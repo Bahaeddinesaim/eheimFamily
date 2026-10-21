@@ -1,0 +1,619 @@
+{
+  "id": "react",
+  "title": "React",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "react-001",
+      "level": "Débutant",
+      "question": "Quel problème React résout-il ?",
+      "answer": "React permet de décrire une interface comme une fonction de ses données, puis de synchroniser le DOM avec cette description à travers des composants réutilisables."
+    },
+    {
+      "id": "react-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un composant fonctionnel ?",
+      "answer": "Une fonction dont le nom commence par une majuscule et qui retourne du JSX. React l'appelle pour produire une description de l'interface."
+    },
+    {
+      "id": "react-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce que JSX ?",
+      "answer": "Une syntaxe transformée en objets décrivant l'interface. Ce n'est ni une chaîne HTML ni un moteur de template exécuté directement par le navigateur."
+    },
+    {
+      "id": "react-004",
+      "level": "Débutant",
+      "question": "Comment insérer une expression dans JSX ?",
+      "answer": "Utiliser des accolades, par exemple {user.name}. Les instructions comme if se placent dans la logique JavaScript, hors de l'expression JSX."
+    },
+    {
+      "id": "react-005",
+      "level": "Débutant",
+      "question": "Pourquoi un composant retourne-t-il un seul élément racine ?",
+      "answer": "Le retour est une expression JavaScript unique. Un Fragment, écrit <>...</>, regroupe plusieurs éléments sans ajouter de nœud DOM."
+    },
+    {
+      "id": "react-006",
+      "level": "Débutant",
+      "question": "À quoi servent les props ?",
+      "answer": "Elles transmettent des données du parent vers l'enfant. Elles sont en lecture seule pour le composant qui les reçoit."
+    },
+    {
+      "id": "react-007",
+      "level": "Débutant",
+      "question": "Quelle différence entre props et state ?",
+      "answer": "Les props proviennent du parent ; le state est une mémoire locale gérée par React. Les deux peuvent déclencher une nouvelle description de l'interface."
+    },
+    {
+      "id": "react-008",
+      "level": "Débutant",
+      "question": "Comment déclarer un état local ?",
+      "answer": "Avec useState, qui retourne une valeur et une fonction de mise à jour : const [count, setCount] = useState(0).",
+      "language": "javascript",
+      "code": "import { useState } from 'react';\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}"
+    },
+    {
+      "id": "react-009",
+      "level": "Débutant",
+      "question": "Pourquoi ne faut-il pas modifier directement un état ?",
+      "answer": "React doit recevoir une nouvelle valeur via le setter pour planifier un rendu. La mutation directe rend les changements difficiles à détecter et corrompt les instantanés précédents."
+    },
+    {
+      "id": "react-010",
+      "level": "Débutant",
+      "question": "Comment augmenter un compteur à partir de sa valeur précédente ?",
+      "answer": "Employer setCount(c => c + 1). La fonction de mise à jour est calculée sur la valeur en attente, utile lorsque plusieurs mises à jour sont regroupées."
+    },
+    {
+      "id": "react-011",
+      "level": "Débutant",
+      "question": "Pourquoi la valeur lue juste après setState semble-t-elle ancienne ?",
+      "answer": "Un rendu voit un instantané d'état. Le setter demande un prochain rendu, sans modifier les variables déjà capturées par le gestionnaire courant."
+    },
+    {
+      "id": "react-012",
+      "level": "Débutant",
+      "question": "Comment gérer un clic ?",
+      "answer": "Passer une fonction à onClick, par exemple onClick={handleClick}. Écrire onClick={handleClick()} appelle la fonction pendant le rendu."
+    },
+    {
+      "id": "react-013",
+      "level": "Débutant",
+      "question": "Comment afficher une condition ?",
+      "answer": "Utiliser une condition JavaScript, un ternaire ou &&. Attention à 0 && <Item /> : React peut afficher le nombre zéro."
+    },
+    {
+      "id": "react-014",
+      "level": "Débutant",
+      "question": "Comment rendre une liste ?",
+      "answer": "Transformer le tableau avec map et fournir une key stable pour chaque élément frère afin que React identifie les éléments entre les rendus.",
+      "language": "jsx",
+      "code": "<ul>{users.map(user => <li key={user.id}>{user.name}</li>)}</ul>"
+    },
+    {
+      "id": "react-015",
+      "level": "Débutant",
+      "question": "Pourquoi éviter l'index comme key d'une liste modifiable ?",
+      "answer": "Un tri ou une insertion peut associer l'état local au mauvais élément. Préférer un identifiant métier stable."
+    },
+    {
+      "id": "react-016",
+      "level": "Débutant",
+      "question": "À quoi sert className ?",
+      "answer": "C'est la prop JSX utilisée pour définir la classe CSS d'un élément DOM, par exemple className=\"button\"."
+    },
+    {
+      "id": "react-017",
+      "level": "Débutant",
+      "question": "Comment appliquer un style inline ?",
+      "answer": "La prop style reçoit un objet JavaScript, avec des propriétés camelCase : style={{ backgroundColor: 'black' }}."
+    },
+    {
+      "id": "react-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un champ contrôlé ?",
+      "answer": "Un champ dont value vient du state et dont onChange met cet état à jour. L'état React devient la source de vérité.",
+      "language": "jsx",
+      "code": "const [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;"
+    },
+    {
+      "id": "react-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un champ non contrôlé ?",
+      "answer": "Un champ dont la valeur reste gérée par le DOM ; defaultValue initialise sa valeur et une ref permet de la lire si nécessaire."
+    },
+    {
+      "id": "react-020",
+      "level": "Débutant",
+      "question": "Comment éviter le rechargement lors d'un submit ?",
+      "answer": "Appeler event.preventDefault() dans le gestionnaire onSubmit du formulaire, puis traiter explicitement la soumission."
+    },
+    {
+      "id": "react-021",
+      "level": "Débutant",
+      "question": "À quoi sert children ?",
+      "answer": "Cette prop représente le contenu imbriqué entre les balises d'un composant. Elle permet de concevoir des conteneurs et des mises en page réutilisables."
+    },
+    {
+      "id": "react-022",
+      "level": "Débutant",
+      "question": "Pourquoi les noms de composants commencent-ils par une majuscule ?",
+      "answer": "JSX traite un nom minuscule comme une balise DOM et un nom majuscule comme une référence à un composant JavaScript."
+    },
+    {
+      "id": "react-023",
+      "level": "Débutant",
+      "question": "Quand utiliser un Fragment ?",
+      "answer": "Pour retourner plusieurs éléments sans conteneur supplémentaire, notamment à l'intérieur d'un tableau ou d'une structure HTML contrainte."
+    },
+    {
+      "id": "react-024",
+      "level": "Débutant",
+      "question": "Comment réutiliser une logique avec un Hook personnalisé ?",
+      "answer": "Écrire une fonction préfixée use qui appelle des Hooks. Elle partage la logique, pas automatiquement la même instance d'état entre ses utilisateurs."
+    },
+    {
+      "id": "react-025",
+      "level": "Débutant",
+      "question": "Quelles sont les règles de base des Hooks ?",
+      "answer": "Les appeler au niveau supérieur des composants ou des Hooks personnalisés, sans conditions ni boucles, afin de préserver l'ordre des appels."
+    },
+    {
+      "id": "react-026",
+      "level": "Débutant",
+      "question": "À quoi sert useEffect ?",
+      "answer": "À synchroniser un composant avec un système externe, comme un abonnement, un minuteur ou une API du navigateur, après le commit."
+    },
+    {
+      "id": "react-027",
+      "level": "Débutant",
+      "question": "À quoi sert le nettoyage d'un effet ?",
+      "answer": "Il annule la synchronisation précédente : désabonnement, suppression d'écouteur ou annulation de requête. React l'appelle avant un nouvel effet concerné et au démontage.",
+      "language": "javascript",
+      "code": "useEffect(() => {\n  const timer = setInterval(() => setCount(c => c + 1), 1000);\n  return () => clearInterval(timer);\n}, []);"
+    },
+    {
+      "id": "react-028",
+      "level": "Débutant",
+      "question": "Que signifie un tableau de dépendances vide ?",
+      "answer": "L'effet ne dépend d'aucune valeur réactive du composant. Il s'installe au montage ; le développement avec Strict Mode peut effectuer un cycle de vérification supplémentaire."
+    },
+    {
+      "id": "react-029",
+      "level": "Débutant",
+      "question": "Quand ne faut-il pas utiliser un effet ?",
+      "answer": "Pour une valeur calculable pendant le rendu ou une action directement causée par un clic. Les effets inutiles ajoutent des rendus et compliquent le flux de données."
+    },
+    {
+      "id": "react-030",
+      "level": "Débutant",
+      "question": "Comment partager un état entre deux composants frères ?",
+      "answer": "Remonter cet état dans leur ancêtre commun le plus proche, puis transmettre la valeur et les callbacks via les props."
+    },
+    {
+      "id": "react-031",
+      "level": "Débutant",
+      "question": "Comment mettre à jour un objet dans le state ?",
+      "answer": "Créer un nouvel objet en copiant les champs conservés : setUser(u => ({ ...u, name: 'Nadia' })).",
+      "language": "javascript",
+      "code": "setUser(previous => ({ ...previous, name: 'Nadia' }));"
+    },
+    {
+      "id": "react-032",
+      "level": "Débutant",
+      "question": "Comment ajouter un élément à un tableau d'état ?",
+      "answer": "Créer un nouveau tableau, par exemple setItems(items => [...items, newItem]), au lieu de modifier le tableau existant avec push."
+    },
+    {
+      "id": "react-033",
+      "level": "Débutant",
+      "question": "Comment retirer un élément d'un tableau d'état ?",
+      "answer": "Utiliser filter et transmettre le nouveau tableau au setter, en se basant sur l'identifiant stable de l'élément."
+    },
+    {
+      "id": "react-034",
+      "level": "Débutant",
+      "question": "Qu'est-ce que React DevTools apporte ?",
+      "answer": "L'inspection de l'arbre de composants, des props, des Hooks et des rendus. Le Profiler aide à identifier les composants coûteux."
+    },
+    {
+      "id": "react-035",
+      "level": "Intermédiaire",
+      "question": "Pourquoi calculer une valeur dérivée pendant le rendu ?",
+      "answer": "Cela évite de stocker deux états qui doivent rester synchronisés. Un total calculé depuis les lignes du panier reste cohérent sans effet supplémentaire."
+    },
+    {
+      "id": "react-036",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne useRef ?",
+      "answer": "Il retourne un objet stable dont current peut changer sans déclencher de rendu. Il sert à référencer un nœud DOM ou conserver une donnée impérative."
+    },
+    {
+      "id": "react-037",
+      "level": "Intermédiaire",
+      "question": "Quand une ref ne remplace-t-elle pas useState ?",
+      "answer": "Lorsque la modification doit apparaître dans l'interface. Une ref ne demande aucun rendu ; l'état est nécessaire pour une donnée affichée."
+    },
+    {
+      "id": "react-038",
+      "level": "Intermédiaire",
+      "question": "Comment placer le focus dans un champ ?",
+      "answer": "Associer une ref au champ puis appeler ref.current?.focus() dans un gestionnaire ou un effet approprié, après sa présence dans le DOM."
+    },
+    {
+      "id": "react-039",
+      "level": "Intermédiaire",
+      "question": "À quoi sert useContext ?",
+      "answer": "À lire la valeur du fournisseur de contexte le plus proche. Il évite de transmettre une prop à travers tous les composants intermédiaires."
+    },
+    {
+      "id": "react-040",
+      "level": "Intermédiaire",
+      "question": "Quand le contexte devient-il inadapté ?",
+      "answer": "Pour un état très fréquent qui force de nombreux consommateurs à se rendre. Scinder les contextes ou adopter un store avec abonnements sélectifs peut réduire ce coût."
+    },
+    {
+      "id": "react-041",
+      "level": "Intermédiaire",
+      "question": "À quoi sert useReducer ?",
+      "answer": "À centraliser les transitions d'un état complexe dans une fonction pure recevant l'état précédent et une action."
+    },
+    {
+      "id": "react-042",
+      "level": "Intermédiaire",
+      "question": "Quelle propriété un reducer doit-il respecter ?",
+      "answer": "Il doit être pur : pas d'effet réseau, pas de mutation d'état, et une même entrée produit la même sortie."
+    },
+    {
+      "id": "react-043",
+      "level": "Intermédiaire",
+      "question": "Comment structurer une requête réseau dans un effet ?",
+      "answer": "Gérer chargement, succès et erreur, puis empêcher une réponse obsolète de remplacer une réponse récente via annulation ou indicateur de nettoyage."
+    },
+    {
+      "id": "react-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une fermeture peut-elle lire un ancien state ?",
+      "answer": "Elle capture les variables du rendu où elle a été créée. Ajuster les dépendances, utiliser une mise à jour fonctionnelle ou une ref selon la sémantique attendue."
+    },
+    {
+      "id": "react-045",
+      "level": "Intermédiaire",
+      "question": "Comment éviter un intervalle qui incrémente toujours la même valeur ?",
+      "answer": "Utiliser une mise à jour fonctionnelle dans le callback : setCount(c => c + 1), puis nettoyer l'intervalle au démontage."
+    },
+    {
+      "id": "react-046",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas supprimer arbitrairement une dépendance d'effet ?",
+      "answer": "Cela masque une fermeture obsolète. Repenser la responsabilité de l'effet ou stabiliser les valeurs nécessaires plutôt que contourner le contrôle."
+    },
+    {
+      "id": "react-047",
+      "level": "Intermédiaire",
+      "question": "À quoi sert useMemo ?",
+      "answer": "À mémoriser le résultat d'un calcul entre rendus tant que ses dépendances sont identiques. C'est une optimisation, pas une garantie de correction."
+    },
+    {
+      "id": "react-048",
+      "level": "Intermédiaire",
+      "question": "À quoi sert useCallback ?",
+      "answer": "À conserver une identité de fonction entre rendus lorsque ses dépendances ne changent pas, notamment pour un enfant mémorisé ou une dépendance d'effet."
+    },
+    {
+      "id": "react-049",
+      "level": "Intermédiaire",
+      "question": "Que fait memo ?",
+      "answer": "Il permet de sauter certains rendus lorsque les props n'ont pas changé selon la comparaison utilisée. Le state local et le contexte peuvent toujours provoquer un rendu."
+    },
+    {
+      "id": "react-050",
+      "level": "Intermédiaire",
+      "question": "Pourquoi memo peut-il être inefficace avec une prop objet ?",
+      "answer": "Un objet créé à chaque rendu possède une nouvelle identité. Il faut d'abord mesurer le coût et éventuellement stabiliser cette valeur.",
+      "language": "javascript",
+      "code": "const visibleItems = useMemo(\n  () => items.filter(item => item.active),\n  [items]\n);"
+    },
+    {
+      "id": "react-051",
+      "level": "Intermédiaire",
+      "question": "Comment réinitialiser l'état d'un formulaire selon l'utilisateur ?",
+      "answer": "Donner au composant une key fondée sur l'identifiant utilisateur. Le changement de key crée une nouvelle identité et réinitialise son état."
+    },
+    {
+      "id": "react-052",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la réconciliation ?",
+      "answer": "Le processus qui rapproche deux descriptions successives de l'interface. Le type, la position et les keys aident React à préserver ou remplacer les composants."
+    },
+    {
+      "id": "react-053",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre rendu et commit ?",
+      "answer": "Le rendu calcule la prochaine interface ; le commit applique les changements au DOM. Un calcul de rendu peut être abandonné avant tout commit."
+    },
+    {
+      "id": "react-054",
+      "level": "Intermédiaire",
+      "question": "Pourquoi le rendu doit-il rester pur ?",
+      "answer": "React peut répéter ou interrompre ce calcul. Une mutation externe pendant le rendu pourrait alors se produire plusieurs fois sans action utilisateur correspondante."
+    },
+    {
+      "id": "react-055",
+      "level": "Intermédiaire",
+      "question": "Que vérifie Strict Mode en développement ?",
+      "answer": "Il aide à repérer des comportements impurs, notamment par des appels supplémentaires de rendu et des cycles de vérification des effets. Ces vérifications ne décrivent pas le fonctionnement de production."
+    },
+    {
+      "id": "react-056",
+      "level": "Intermédiaire",
+      "question": "Comment charger un composant à la demande ?",
+      "answer": "Utiliser lazy pour importer son module, puis Suspense pour afficher un fallback pendant son chargement."
+    },
+    {
+      "id": "react-057",
+      "level": "Intermédiaire",
+      "question": "Que capture une Error Boundary ?",
+      "answer": "Les erreurs de rendu de ses descendants et certains cycles React. Elle ne capture pas automatiquement les erreurs des gestionnaires d'événements ni toutes les erreurs asynchrones."
+    },
+    {
+      "id": "react-058",
+      "level": "Intermédiaire",
+      "question": "Comment tester un composant de formulaire ?",
+      "answer": "Rendre le composant, interagir comme un utilisateur, puis vérifier les messages visibles et le résultat. Éviter de tester uniquement des détails d'implémentation internes."
+    },
+    {
+      "id": "react-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi privilégier les requêtes par rôle dans les tests ?",
+      "answer": "Elles reflètent la sémantique accessible utilisée par les utilisateurs et détectent plus facilement un bouton sans nom ou un champ mal associé."
+    },
+    {
+      "id": "react-060",
+      "level": "Intermédiaire",
+      "question": "Comment rendre un accordéon accessible ?",
+      "answer": "Employer un bouton avec aria-expanded et aria-controls, un panneau identifié et une navigation clavier naturelle ; conserver un focus prévisible."
+    },
+    {
+      "id": "react-061",
+      "level": "Intermédiaire",
+      "question": "Comment gérer un état de chargement sans saut de page ?",
+      "answer": "Réserver l'espace nécessaire, fournir un statut accessible et conserver si possible le contenu précédent pendant le chargement suivant."
+    },
+    {
+      "id": "react-062",
+      "level": "Intermédiaire",
+      "question": "Quel risque présente dangerouslySetInnerHTML ?",
+      "answer": "L'insertion de HTML non fiable peut provoquer une XSS. Préférer le rendu de texte et, si le HTML est indispensable, une désinfection adaptée."
+    },
+    {
+      "id": "react-063",
+      "level": "Intermédiaire",
+      "question": "Comment organiser les composants d'une fonctionnalité ?",
+      "answer": "Regrouper interface, Hooks et accès aux données par domaine fonctionnel, avec des composants partagés seulement lorsque leur réutilisation est réelle."
+    },
+    {
+      "id": "react-064",
+      "level": "Intermédiaire",
+      "question": "Comment éviter un prop drilling excessif ?",
+      "answer": "Essayer la composition avec children, rapprocher les états de leurs consommateurs, puis utiliser un contexte pour les données réellement transversales."
+    },
+    {
+      "id": "react-065",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter de stocker un élément JSX comme état métier ?",
+      "answer": "L'état devrait représenter les données et le rendu les interpréter. Stocker le JSX mélange modèle et présentation et rend les mises à jour moins claires."
+    },
+    {
+      "id": "react-066",
+      "level": "Intermédiaire",
+      "question": "Comment synchroniser une application avec localStorage ?",
+      "answer": "Initialiser prudemment l'état, sérialiser les changements et gérer les erreurs de stockage. En SSR, ne pas accéder à window pendant le rendu serveur."
+    },
+    {
+      "id": "react-067",
+      "level": "Intermédiaire",
+      "question": "Que vérifier avant d'optimiser un composant lent ?",
+      "answer": "Mesurer le temps de rendu, le volume du DOM et les interactions avec le Profiler. Identifier ensuite les états trop hauts, les calculs coûteux ou les listes à virtualiser."
+    },
+    {
+      "id": "react-068",
+      "level": "Avancé",
+      "question": "Quel est le rôle de useTransition ?",
+      "answer": "Marquer certaines mises à jour comme non urgentes afin qu'une interaction prioritaire reste réactive. Il ne rend pas un calcul JavaScript synchrone moins coûteux."
+    },
+    {
+      "id": "react-069",
+      "level": "Avancé",
+      "question": "À quoi sert useDeferredValue ?",
+      "answer": "À laisser une partie de l'interface afficher temporairement une ancienne valeur pendant un rendu moins prioritaire, sans imposer un délai fixe comme un debounce."
+    },
+    {
+      "id": "react-070",
+      "level": "Avancé",
+      "question": "Pourquoi la virtualisation améliore-t-elle une longue liste ?",
+      "answer": "Elle limite les nœuds DOM et les composants rendus aux éléments visibles et à une marge. Il faut néanmoins prévoir navigation clavier, hauteur et accessibilité."
+    },
+    {
+      "id": "react-071",
+      "level": "Avancé",
+      "question": "Que signifie hydrater une page ?",
+      "answer": "Attacher React à un HTML produit côté serveur en réutilisant son DOM initial et en rendant l'interface interactive."
+    },
+    {
+      "id": "react-072",
+      "level": "Avancé",
+      "question": "Quelles causes fréquentes produisent une erreur d'hydratation ?",
+      "answer": "Un rendu serveur et client différents : date aléatoire, format local, accès à window, structure HTML invalide ou données initiales non synchronisées."
+    },
+    {
+      "id": "react-073",
+      "level": "Avancé",
+      "question": "Comment éviter une fuite d'état entre requêtes SSR ?",
+      "answer": "Créer les stores et caches dépendant de l'utilisateur par requête, sans les placer dans un singleton partagé entre visiteurs."
+    },
+    {
+      "id": "react-074",
+      "level": "Avancé",
+      "question": "Quelle différence entre SSR et génération statique ?",
+      "answer": "Le SSR produit le HTML au moment de la requête ; la génération statique le produit à la construction ou lors d'une régénération définie par le framework."
+    },
+    {
+      "id": "react-075",
+      "level": "Avancé",
+      "question": "Que sont les Server Components ?",
+      "answer": "Des composants exécutés côté serveur dans un environnement et un framework compatibles. Leur code serveur n'est pas envoyé comme JavaScript interactif au client."
+    },
+    {
+      "id": "react-076",
+      "level": "Avancé",
+      "question": "Que marque une frontière 'use client' ?",
+      "answer": "Dans un environnement React Server Components, elle définit une entrée du graphe client et autorise état et interactions. Elle ne signifie pas que le HTML ne peut pas être pré-rendu."
+    },
+    {
+      "id": "react-077",
+      "level": "Avancé",
+      "question": "Pourquoi les props traversant une frontière serveur-client doivent-elles être sérialisables ?",
+      "answer": "Le framework doit transmettre les valeurs au navigateur via son protocole. Des objets arbitraires ou des fonctions ordinaires ne peuvent pas traverser cette frontière librement."
+    },
+    {
+      "id": "react-078",
+      "level": "Avancé",
+      "question": "Comment éviter une cascade de requêtes dans une arborescence ?",
+      "answer": "Charger en parallèle les données indépendantes dans une couche adaptée ou au niveau du routage, plutôt que d'attendre le montage successif de chaque enfant."
+    },
+    {
+      "id": "react-079",
+      "level": "Avancé",
+      "question": "Pourquoi un cache de données serveur diffère-t-il du state UI ?",
+      "answer": "Il doit gérer fraîcheur, déduplication, invalidation et cohérence entre vues. Un simple useState ne fournit pas ces politiques."
+    },
+    {
+      "id": "react-080",
+      "level": "Avancé",
+      "question": "Comment fonctionne une mise à jour optimiste ?",
+      "answer": "L'interface anticipe le succès, conserve de quoi restaurer l'état en cas d'échec, puis réconcilie avec la réponse du serveur."
+    },
+    {
+      "id": "react-081",
+      "level": "Avancé",
+      "question": "Comment gérer deux mutations concurrentes optimistes ?",
+      "answer": "Identifier chaque mutation, conserver leur ordre ou version et éviter qu'un rollback ancien n'annule un succès plus récent. La stratégie dépend du modèle serveur."
+    },
+    {
+      "id": "react-082",
+      "level": "Avancé",
+      "question": "À quoi sert useSyncExternalStore ?",
+      "answer": "À lire de façon cohérente un store externe via une fonction d'abonnement et une fonction de snapshot, avec un snapshot serveur lorsque nécessaire."
+    },
+    {
+      "id": "react-083",
+      "level": "Avancé",
+      "question": "Que doit garantir getSnapshot dans useSyncExternalStore ?",
+      "answer": "Retourner une valeur stable tant que le store n'a pas changé, afin d'éviter des rendus infinis et de fournir un instantané cohérent."
+    },
+    {
+      "id": "react-084",
+      "level": "Avancé",
+      "question": "Quand utiliser useLayoutEffect ?",
+      "answer": "Pour mesurer ou ajuster le DOM avant l'affichage du navigateur lorsqu'un effet normal produirait un clignotement visible. Il bloque le paint et doit rester limité."
+    },
+    {
+      "id": "react-085",
+      "level": "Avancé",
+      "question": "Pourquoi une animation doit-elle éviter les mises à jour React à chaque pixel si possible ?",
+      "answer": "Des styles CSS ou une API impérative peuvent animer sans recalculer tout l'arbre. Réserver React à l'état sémantique et mesurer les interactions réelles."
+    },
+    {
+      "id": "react-086",
+      "level": "Avancé",
+      "question": "Comment concevoir un Hook de recherche avec debounce ?",
+      "answer": "Conserver la saisie immédiate, retarder la valeur de recherche avec un timer nettoyé, annuler les requêtes obsolètes et traiter séparément les états de résultat."
+    },
+    {
+      "id": "react-087",
+      "level": "Avancé",
+      "question": "Comment éviter une boucle infinie dans un effet qui dépend d'un objet ?",
+      "answer": "Déplacer la création de l'objet dans l'effet ou dépendre de ses primitives pertinentes. Une identité nouvellement créée à chaque rendu réactive sinon l'effet."
+    },
+    {
+      "id": "react-088",
+      "level": "Avancé",
+      "question": "Pourquoi définir un composant dans un autre peut-il réinitialiser son état ?",
+      "answer": "Une nouvelle fonction composant est créée à chaque rendu, ce qui peut changer son type React. Définir les composants au niveau du module."
+    },
+    {
+      "id": "react-089",
+      "level": "Avancé",
+      "question": "Comment préserver le focus lorsqu'une liste est réordonnée ?",
+      "answer": "Conserver des keys stables et éviter de remplacer inutilement les nœuds. Prévoir un déplacement explicite du focus si l'élément actif disparaît."
+    },
+    {
+      "id": "react-090",
+      "level": "Avancé",
+      "question": "Comment gérer un modal accessible en React ?",
+      "answer": "Gérer focus initial, confinement du focus, fermeture par Échap et restitution du focus. Un portail règle le placement DOM mais pas ces comportements accessibles."
+    },
+    {
+      "id": "react-091",
+      "level": "Avancé",
+      "question": "À quoi sert createPortal ?",
+      "answer": "À rendre un sous-arbre dans un autre conteneur DOM tout en conservant ses relations React, notamment contexte et propagation des événements dans l'arbre React."
+    },
+    {
+      "id": "react-092",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas mémoriser toutes les valeurs systématiquement ?",
+      "answer": "La mémorisation ajoute complexité et comparaisons ; beaucoup de calculs sont peu coûteux. Elle doit répondre à une mesure ou à une contrainte d'identité précise."
+    },
+    {
+      "id": "react-093",
+      "level": "Avancé",
+      "question": "Comment séparer état local, état d'URL et état distant ?",
+      "answer": "Garder les interactions temporaires localement, les filtres partageables dans l'URL et les données serveur dans un cache adapté. Éviter de dupliquer la même source de vérité."
+    },
+    {
+      "id": "react-094",
+      "level": "Avancé",
+      "question": "Comment prévenir une soumission multiple ?",
+      "answer": "Désactiver ou verrouiller la soumission en attente pour l'UX, puis assurer l'idempotence côté serveur. Le verrouillage client seul ne garantit pas l'unicité."
+    },
+    {
+      "id": "react-095",
+      "level": "Avancé",
+      "question": "Comment rendre une interface résiliente à une requête lente ?",
+      "answer": "Afficher un état d'attente explicite, permettre annulation ou nouvelle tentative selon le besoin, conserver le contexte et borner la durée réseau."
+    },
+    {
+      "id": "react-096",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer un re-render sans changement visible ?",
+      "answer": "Examiner le parent, le contexte et l'identité des props avec le Profiler. Un rendu n'implique pas forcément une mutation coûteuse du DOM."
+    },
+    {
+      "id": "react-097",
+      "level": "Avancé",
+      "question": "Comment tester les courses entre requêtes ?",
+      "answer": "Simuler deux réponses dans un ordre inversé et vérifier que seul le résultat de la recherche la plus récente est affiché."
+    },
+    {
+      "id": "react-098",
+      "level": "Avancé",
+      "question": "Pourquoi conserver les règles métier hors des composants complexes ?",
+      "answer": "Des fonctions pures rendent ces règles testables sans DOM, réduisent les dépendances React et facilitent leur réutilisation côté serveur."
+    },
+    {
+      "id": "react-099",
+      "level": "Avancé",
+      "question": "Que doit contenir une stratégie de performance React ?",
+      "answer": "Un budget JavaScript, le suivi des interactions et du chargement, des mesures de production, puis des optimisations ciblées du réseau, du rendu et du DOM."
+    },
+    {
+      "id": "react-100",
+      "level": "Avancé",
+      "question": "Comment expliquer un choix React lors d'un entretien d'architecture ?",
+      "answer": "Relier composants, gestion d'état et rendu aux besoins réels : interactivité, SEO, équipe, maintenance et performance. Exposer aussi les coûts de livraison JavaScript et de complexité."
+    }
+  ]
+}

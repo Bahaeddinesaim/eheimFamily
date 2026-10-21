@@ -1,0 +1,617 @@
+{
+  "id": "sql",
+  "title": "SQL",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "sql-001",
+      "level": "Débutant",
+      "question": "À quoi sert SQL ?",
+      "answer": "Il décrit des opérations sur des données relationnelles : définition, lecture, modification et contrôle selon le moteur."
+    },
+    {
+      "id": "sql-002",
+      "level": "Débutant",
+      "question": "Que fait SELECT ?",
+      "answer": "Il produit un résultat à partir d'expressions et éventuellement de tables."
+    },
+    {
+      "id": "sql-003",
+      "level": "Débutant",
+      "question": "Que fait WHERE ?",
+      "answer": "Il filtre les lignes avant regroupement selon une condition.",
+      "code": "SELECT id, nom\nFROM candidats\nWHERE actif = TRUE;",
+      "language": "sql"
+    },
+    {
+      "id": "sql-004",
+      "level": "Débutant",
+      "question": "Quelle différence entre WHERE et HAVING ?",
+      "answer": "WHERE filtre les lignes ; HAVING filtre les groupes après agrégation."
+    },
+    {
+      "id": "sql-005",
+      "level": "Débutant",
+      "question": "À quoi sert ORDER BY ?",
+      "answer": "Il impose un ordre au résultat ; sans lui, aucun ordre stable n'est garanti."
+    },
+    {
+      "id": "sql-006",
+      "level": "Débutant",
+      "question": "Que fait DISTINCT ?",
+      "answer": "Il élimine les doublons sur l'ensemble des colonnes sélectionnées."
+    },
+    {
+      "id": "sql-007",
+      "level": "Débutant",
+      "question": "Quelle différence entre INNER et LEFT JOIN ?",
+      "answer": "INNER garde les correspondances ; LEFT conserve aussi les lignes de gauche sans correspondance.",
+      "code": "SELECT c.nom, e.date_entretien\nFROM candidats c\nLEFT JOIN entretiens e ON e.candidat_id = c.id;",
+      "language": "sql"
+    },
+    {
+      "id": "sql-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une clé primaire ?",
+      "answer": "Une contrainte identifiant chaque ligne, avec unicité et absence de null."
+    },
+    {
+      "id": "sql-009",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une clé étrangère ?",
+      "answer": "Une contrainte reliant des valeurs à une clé référencée pour préserver l'intégrité."
+    },
+    {
+      "id": "sql-010",
+      "level": "Débutant",
+      "question": "Que signifie NULL ?",
+      "answer": "Une information absente ou inconnue ; la tester avec IS NULL plutôt que = NULL."
+    },
+    {
+      "id": "sql-011",
+      "level": "Débutant",
+      "question": "Pourquoi NULL = NULL n'est-il pas true ?",
+      "answer": "La comparaison produit UNKNOWN dans la logique SQL à trois valeurs."
+    },
+    {
+      "id": "sql-012",
+      "level": "Débutant",
+      "question": "Comment compter les lignes ?",
+      "answer": "COUNT(*) compte les lignes ; COUNT(colonne) ignore celles dont cette colonne vaut null."
+    },
+    {
+      "id": "sql-013",
+      "level": "Débutant",
+      "question": "Que font SUM et AVG ?",
+      "answer": "Elles agrègent les valeurs non nulles ; un ensemble sans valeur peut produire null."
+    },
+    {
+      "id": "sql-014",
+      "level": "Débutant",
+      "question": "À quoi sert GROUP BY ?",
+      "answer": "Il regroupe des lignes selon des expressions pour calculer des agrégats par groupe.",
+      "code": "SELECT technologie, COUNT(*) AS nombre\nFROM questions\nGROUP BY technologie;",
+      "language": "sql"
+    },
+    {
+      "id": "sql-015",
+      "level": "Débutant",
+      "question": "À quoi sert COALESCE ?",
+      "answer": "Il retourne le premier argument non null selon les règles de type du moteur."
+    },
+    {
+      "id": "sql-016",
+      "level": "Débutant",
+      "question": "Comment filtrer plusieurs valeurs possibles ?",
+      "answer": "Utiliser IN avec une liste ou une sous-requête, en traitant correctement les null."
+    },
+    {
+      "id": "sql-017",
+      "level": "Débutant",
+      "question": "Que fait BETWEEN ?",
+      "answer": "Il teste un intervalle inclusif ; pour les dates-heures, des bornes semi-ouvertes sont souvent plus sûres."
+    },
+    {
+      "id": "sql-018",
+      "level": "Débutant",
+      "question": "À quoi sert LIKE ?",
+      "answer": "Il cherche selon un motif, avec % pour une suite et _ pour un caractère selon le moteur."
+    },
+    {
+      "id": "sql-019",
+      "level": "Débutant",
+      "question": "Comment ajouter une ligne ?",
+      "answer": "INSERT ajoute des données ; préciser les colonnes évite une dépendance à leur ordre physique."
+    },
+    {
+      "id": "sql-020",
+      "level": "Débutant",
+      "question": "Comment modifier une ligne ?",
+      "answer": "UPDATE affecte de nouvelles valeurs ; vérifier la condition WHERE et le nombre de lignes affectées."
+    },
+    {
+      "id": "sql-021",
+      "level": "Débutant",
+      "question": "Comment supprimer certaines lignes ?",
+      "answer": "DELETE avec une condition ; tester préalablement le périmètre lorsque l'opération est sensible."
+    },
+    {
+      "id": "sql-022",
+      "level": "Débutant",
+      "question": "Quelle différence entre DELETE et DROP ?",
+      "answer": "DELETE retire des lignes ; DROP supprime un objet de base comme une table."
+    },
+    {
+      "id": "sql-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une contrainte UNIQUE ?",
+      "answer": "Elle impose l'unicité selon les règles du moteur, notamment son traitement des null."
+    },
+    {
+      "id": "sql-024",
+      "level": "Débutant",
+      "question": "À quoi sert CHECK ?",
+      "answer": "Il impose une condition sur les données ; UNKNOWN peut être accepté selon la règle standard."
+    },
+    {
+      "id": "sql-025",
+      "level": "Débutant",
+      "question": "Pourquoi ajouter NOT NULL ?",
+      "answer": "Il interdit l'absence de valeur indépendamment des autres contraintes."
+    },
+    {
+      "id": "sql-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une valeur DEFAULT ?",
+      "answer": "Une valeur utilisée quand l'insertion omet la colonne ou demande explicitement le défaut."
+    },
+    {
+      "id": "sql-027",
+      "level": "Débutant",
+      "question": "Quelle différence entre CHAR et VARCHAR ?",
+      "answer": "CHAR a une longueur fixe logique ; VARCHAR une longueur variable, avec détails dépendant du moteur."
+    },
+    {
+      "id": "sql-028",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser DECIMAL pour les montants ?",
+      "answer": "Il représente une précision décimale définie, contrairement aux flottants binaires approximatifs."
+    },
+    {
+      "id": "sql-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un alias SQL ?",
+      "answer": "Un nom temporaire de colonne ou table qui rend la requête plus lisible."
+    },
+    {
+      "id": "sql-030",
+      "level": "Débutant",
+      "question": "À quoi sert CASE ?",
+      "answer": "Il calcule une expression selon plusieurs conditions ou correspondances."
+    },
+    {
+      "id": "sql-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une sous-requête ?",
+      "answer": "Une requête imbriquée utilisée comme valeur, ensemble ou source de lignes."
+    },
+    {
+      "id": "sql-032",
+      "level": "Débutant",
+      "question": "Quelle différence entre UNION et UNION ALL ?",
+      "answer": "UNION élimine les doublons ; UNION ALL les conserve et évite ce coût."
+    },
+    {
+      "id": "sql-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une vue ?",
+      "answer": "Une requête nommée exposée comme une relation ; elle ne stocke pas nécessairement son résultat."
+    },
+    {
+      "id": "sql-034",
+      "level": "Débutant",
+      "question": "Pourquoi paramétrer les requêtes ?",
+      "answer": "Pour séparer valeurs et syntaxe, empêchant l'injection sur les paramètres correctement liés."
+    },
+    {
+      "id": "sql-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index ?",
+      "answer": "Une structure accélérant certains accès au prix d'espace et de travail lors des écritures."
+    },
+    {
+      "id": "sql-036",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un index n'accélère-t-il pas toutes les requêtes ?",
+      "answer": "Sa pertinence dépend du prédicat, de la sélectivité, de l'ordre et du coût estimé."
+    },
+    {
+      "id": "sql-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index composite ?",
+      "answer": "Un index sur plusieurs colonnes dont l'ordre influence les recherches efficaces."
+    },
+    {
+      "id": "sql-038",
+      "level": "Intermédiaire",
+      "question": "Quelle est la règle du préfixe gauche ?",
+      "answer": "Un index B-tree composite sert généralement mieux les prédicats commençant par ses premières colonnes."
+    },
+    {
+      "id": "sql-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un prédicat sargable ?",
+      "answer": "Une condition exploitable efficacement par un accès indexé sans transformation bloquante de la colonne."
+    },
+    {
+      "id": "sql-040",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une fonction sur une colonne peut-elle gêner l'index ?",
+      "answer": "L'index ordinaire porte les valeurs originales ; utiliser des bornes ou un index d'expression si disponible."
+    },
+    {
+      "id": "sql-041",
+      "level": "Intermédiaire",
+      "question": "À quoi sert EXPLAIN ?",
+      "answer": "Il montre le plan choisi ; les options d'exécution mesurent des coûts réels mais exécutent parfois la requête."
+    },
+    {
+      "id": "sql-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une jointure cartésienne ?",
+      "answer": "Chaque ligne d'un ensemble se combine à chaque ligne de l'autre, volontairement ou par condition manquante."
+    },
+    {
+      "id": "sql-043",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une jointure peut-elle multiplier les lignes ?",
+      "answer": "Plusieurs correspondances existent de chaque côté ; vérifier la cardinalité plutôt que masquer avec DISTINCT."
+    },
+    {
+      "id": "sql-044",
+      "level": "Intermédiaire",
+      "question": "Comment trouver des lignes sans correspondance ?",
+      "answer": "Utiliser NOT EXISTS ou une anti-jointure correctement écrite."
+    },
+    {
+      "id": "sql-045",
+      "level": "Intermédiaire",
+      "question": "Pourquoi NOT IN avec des null peut-il surprendre ?",
+      "answer": "Une valeur null dans l'ensemble peut rendre les comparaisons UNKNOWN et éliminer les résultats attendus."
+    },
+    {
+      "id": "sql-046",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre EXISTS et COUNT pour tester l'existence ?",
+      "answer": "EXISTS exprime directement le besoin et peut s'arrêter dès une correspondance."
+    },
+    {
+      "id": "sql-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une CTE ?",
+      "answer": "Une expression de table nommée par WITH, utile pour structurer une requête."
+    },
+    {
+      "id": "sql-048",
+      "level": "Intermédiaire",
+      "question": "Une CTE est-elle toujours matérialisée ?",
+      "answer": "Non ; le comportement dépend du moteur, de sa version et des options."
+    },
+    {
+      "id": "sql-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une fonction fenêtre ?",
+      "answer": "Un calcul sur un ensemble de lignes liées sans réduire automatiquement une ligne par groupe.",
+      "code": "SELECT candidat_id, score,\n       RANK() OVER (ORDER BY score DESC) AS rang\nFROM resultats;",
+      "language": "sql"
+    },
+    {
+      "id": "sql-050",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre ROW_NUMBER et RANK ?",
+      "answer": "ROW_NUMBER attribue des numéros distincts ; RANK partage les égalités et laisse des trous."
+    },
+    {
+      "id": "sql-051",
+      "level": "Intermédiaire",
+      "question": "À quoi sert DENSE_RANK ?",
+      "answer": "Il classe les égalités au même rang sans sauter de numéro ensuite."
+    },
+    {
+      "id": "sql-052",
+      "level": "Intermédiaire",
+      "question": "À quoi servent LAG et LEAD ?",
+      "answer": "Ils lisent une valeur d'une ligne précédente ou suivante selon l'ordre de la fenêtre."
+    },
+    {
+      "id": "sql-053",
+      "level": "Intermédiaire",
+      "question": "Comment calculer un cumul ?",
+      "answer": "Utiliser SUM(...) OVER avec ORDER BY et une frame explicite adaptée."
+    },
+    {
+      "id": "sql-054",
+      "level": "Intermédiaire",
+      "question": "Pourquoi préciser ROWS dans une fenêtre cumulative ?",
+      "answer": "La frame par défaut peut grouper les lignes de même ordre avec RANGE, modifiant le résultat attendu."
+    },
+    {
+      "id": "sql-055",
+      "level": "Intermédiaire",
+      "question": "Comment sélectionner le dernier événement par utilisateur ?",
+      "answer": "Numéroter par utilisateur avec un ordre décroissant et une clé de départage, puis garder le premier.",
+      "code": "WITH classement AS (\n  SELECT e.*, ROW_NUMBER() OVER (\n    PARTITION BY utilisateur_id\n    ORDER BY date_evenement DESC, id DESC\n  ) AS rn\n  FROM evenements e\n)\nSELECT * FROM classement WHERE rn = 1;",
+      "language": "sql"
+    },
+    {
+      "id": "sql-056",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'ordre d'une fenêtre ne trie-t-il pas forcément le résultat ?",
+      "answer": "Il définit le calcul ; l'ordre de sortie exige un ORDER BY final."
+    },
+    {
+      "id": "sql-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une transaction ?",
+      "answer": "Un ensemble d'opérations validées ensemble ou annulées selon les garanties du moteur."
+    },
+    {
+      "id": "sql-058",
+      "level": "Intermédiaire",
+      "question": "Que signifie ACID ?",
+      "answer": "Atomicité, cohérence, isolation et durabilité, dont les détails pratiques dépendent du moteur et de sa configuration."
+    },
+    {
+      "id": "sql-059",
+      "level": "Intermédiaire",
+      "question": "À quoi servent COMMIT et ROLLBACK ?",
+      "answer": "COMMIT valide la transaction ; ROLLBACK annule ses changements non validés."
+    },
+    {
+      "id": "sql-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un savepoint ?",
+      "answer": "Un point permettant une annulation partielle dans une transaction."
+    },
+    {
+      "id": "sql-061",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une lecture sale ?",
+      "answer": "Lire des données écrites par une transaction non validée."
+    },
+    {
+      "id": "sql-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une lecture non répétable ?",
+      "answer": "Relire une ligne et voir une valeur différente à cause d'une transaction concurrente."
+    },
+    {
+      "id": "sql-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une lecture fantôme ?",
+      "answer": "Relancer un prédicat et observer un ensemble de lignes différent dû à la concurrence."
+    },
+    {
+      "id": "sql-064",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une mise à jour perdue ?",
+      "answer": "Une écriture écrase le résultat concurrent d'une autre sans coordination appropriée."
+    },
+    {
+      "id": "sql-065",
+      "level": "Intermédiaire",
+      "question": "Comment éviter une mise à jour perdue ?",
+      "answer": "Utiliser une mise à jour atomique, un verrou approprié ou un contrôle optimiste avec version."
+    },
+    {
+      "id": "sql-066",
+      "level": "Intermédiaire",
+      "question": "Pourquoi normaliser un schéma ?",
+      "answer": "Pour réduire redondances et anomalies de modification en organisant les dépendances."
+    },
+    {
+      "id": "sql-067",
+      "level": "Intermédiaire",
+      "question": "Quand dénormaliser ?",
+      "answer": "Après mesure d'un besoin, avec une stratégie explicite pour maintenir les copies cohérentes."
+    },
+    {
+      "id": "sql-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que MVCC ?",
+      "answer": "Un mécanisme de versions permettant des lectures cohérentes et moins de blocages entre lectures et écritures."
+    },
+    {
+      "id": "sql-069",
+      "level": "Avancé",
+      "question": "Snapshot isolation équivaut-il à serializable ?",
+      "answer": "Pas toujours ; des anomalies comme le write skew peuvent subsister."
+    },
+    {
+      "id": "sql-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un write skew ?",
+      "answer": "Deux transactions lisent un état compatible puis modifient des lignes distinctes, violant ensemble un invariant."
+    },
+    {
+      "id": "sql-071",
+      "level": "Avancé",
+      "question": "Comment protéger un invariant inter-lignes ?",
+      "answer": "Employer contraintes adaptées, verrouillage explicite ou isolation sérialisable avec gestion des retries."
+    },
+    {
+      "id": "sql-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un deadlock SQL ?",
+      "answer": "Des transactions attendent circulairement des verrous ; le moteur en annule généralement une."
+    },
+    {
+      "id": "sql-073",
+      "level": "Avancé",
+      "question": "Comment réduire les deadlocks ?",
+      "answer": "Accéder aux ressources dans un ordre stable, réduire les transactions et indexer les accès utiles."
+    },
+    {
+      "id": "sql-074",
+      "level": "Avancé",
+      "question": "Pourquoi faut-il réessayer certaines transactions ?",
+      "answer": "Un conflit sérialisable ou deadlock peut être transitoire ; rejouer toute la transaction de façon sûre."
+    },
+    {
+      "id": "sql-075",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un index couvrant ?",
+      "answer": "Il contient les données nécessaires à une requête, réduisant potentiellement les lectures de table."
+    },
+    {
+      "id": "sql-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un index partiel ?",
+      "answer": "Un index ne couvrant que les lignes satisfaisant un prédicat, si le moteur le supporte."
+    },
+    {
+      "id": "sql-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un index fonctionnel ?",
+      "answer": "Un index sur une expression, utile lorsque les requêtes utilisent une transformation compatible."
+    },
+    {
+      "id": "sql-078",
+      "level": "Avancé",
+      "question": "Quelle différence entre B-tree et hash ?",
+      "answer": "B-tree sert égalités et plages ; hash cible principalement l'égalité selon les capacités du moteur."
+    },
+    {
+      "id": "sql-079",
+      "level": "Avancé",
+      "question": "Pourquoi des statistiques obsolètes dégradent-elles un plan ?",
+      "answer": "Le moteur estime mal cardinalités et coûts, pouvant choisir une stratégie inadaptée."
+    },
+    {
+      "id": "sql-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une estimation de cardinalité ?",
+      "answer": "La prévision du nombre de lignes intermédiaires, déterminante pour les choix de jointure et mémoire."
+    },
+    {
+      "id": "sql-081",
+      "level": "Avancé",
+      "question": "Quelle différence entre nested loop et hash join ?",
+      "answer": "Nested loop répète un accès pour chaque ligne ; hash join construit une table de hash pour les égalités."
+    },
+    {
+      "id": "sql-082",
+      "level": "Avancé",
+      "question": "Quand un merge join peut-il être efficace ?",
+      "answer": "Lorsque les entrées sont triées de manière compatible, évitant parfois une construction de hash."
+    },
+    {
+      "id": "sql-083",
+      "level": "Avancé",
+      "question": "Pourquoi LIMIT avec un grand OFFSET ralentit-il ?",
+      "answer": "Le moteur doit souvent parcourir et ignorer de nombreuses lignes ; un curseur sur clé peut mieux évoluer."
+    },
+    {
+      "id": "sql-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le partitionnement ?",
+      "answer": "La division logique d'une grande table en partitions selon une clé ou règle."
+    },
+    {
+      "id": "sql-085",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le partition pruning ?",
+      "answer": "Le moteur exclut les partitions impossibles au regard du prédicat."
+    },
+    {
+      "id": "sql-086",
+      "level": "Avancé",
+      "question": "Partitionner remplace-t-il les index ?",
+      "answer": "Non ; les index et le partitionnement répondent à des besoins complémentaires."
+    },
+    {
+      "id": "sql-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une vue matérialisée ?",
+      "answer": "Un résultat stocké à rafraîchir, offrant des lectures rapides avec un compromis de fraîcheur."
+    },
+    {
+      "id": "sql-088",
+      "level": "Avancé",
+      "question": "Comment gérer la fraîcheur d'une vue matérialisée ?",
+      "answer": "Définir fréquence, coût de rafraîchissement et contrat de disponibilité selon le moteur."
+    },
+    {
+      "id": "sql-089",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une CTE récursive ?",
+      "answer": "Une requête avec cas initial et étape récursive, utile pour hiérarchies ou graphes bornés."
+    },
+    {
+      "id": "sql-090",
+      "level": "Avancé",
+      "question": "Pourquoi borner une récursion ?",
+      "answer": "Les cycles ou données incorrectes peuvent empêcher la terminaison ou exploser le volume."
+    },
+    {
+      "id": "sql-091",
+      "level": "Avancé",
+      "question": "Comment détecter des doublons métier ?",
+      "answer": "Grouper par clé métier et filtrer COUNT(*) > 1, après avoir défini les règles de normalisation."
+    },
+    {
+      "id": "sql-092",
+      "level": "Avancé",
+      "question": "Comment supprimer des doublons de façon déterministe ?",
+      "answer": "Choisir une ligne survivante avec un ordre stable, puis supprimer les autres dans un cadre contrôlé."
+    },
+    {
+      "id": "sql-093",
+      "level": "Avancé",
+      "question": "Pourquoi les collations influencent-elles l'unicité ?",
+      "answer": "Elles définissent comparaison et tri, notamment casse et accents ; les clés peuvent être considérées égales."
+    },
+    {
+      "id": "sql-094",
+      "level": "Avancé",
+      "question": "Comment migrer une grosse table sans longue interruption ?",
+      "answer": "Utiliser une stratégie compatible progressive, backfill borné et bascule contrôlée, selon les capacités du moteur."
+    },
+    {
+      "id": "sql-095",
+      "level": "Avancé",
+      "question": "Pourquoi SELECT * fragilise-t-il un contrat applicatif ?",
+      "answer": "Il transfère des colonnes inutiles et couple le résultat aux évolutions de schéma."
+    },
+    {
+      "id": "sql-096",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une clé surrogate ?",
+      "answer": "Un identifiant technique sans signification métier, distinct d'une contrainte d'unicité métier."
+    },
+    {
+      "id": "sql-097",
+      "level": "Avancé",
+      "question": "Comment gérer une insertion concurrente unique ?",
+      "answer": "Laisser la contrainte arbitrer puis traiter le conflit ; une vérification préalable seule ne suffit pas."
+    },
+    {
+      "id": "sql-098",
+      "level": "Avancé",
+      "question": "À quoi sert UPSERT ?",
+      "answer": "Il combine insertion et traitement d'un conflit d'unicité avec une syntaxe propre au moteur."
+    },
+    {
+      "id": "sql-099",
+      "level": "Avancé",
+      "question": "Pourquoi une transaction longue pose-t-elle problème ?",
+      "answer": "Elle peut retenir verrous ou anciennes versions et accroître contention, stockage et délai de maintenance."
+    },
+    {
+      "id": "sql-100",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une requête lente ?",
+      "answer": "Mesurer durée, plan réel, volumes, attentes et index ; vérifier ensuite le résultat et le gain sur données représentatives."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+.openai/*.local.*
+*.tar.gz
+__pycache__/
+
+.openai/
+.env
+.env.*
+!.env.example
+.vercel/
+.netlify/

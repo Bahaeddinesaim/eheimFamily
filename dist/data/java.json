@@ -1,0 +1,617 @@
+{
+  "id": "java",
+  "title": "Java",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "java-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la JVM ?",
+      "answer": "La machine virtuelle exécutant le bytecode Java et fournissant notamment GC et compilation JIT."
+    },
+    {
+      "id": "java-002",
+      "level": "Débutant",
+      "question": "Quelle différence entre JDK et JRE ?",
+      "answer": "Le JDK inclut les outils de développement ; un environnement d'exécution fournit de quoi lancer les applications."
+    },
+    {
+      "id": "java-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le bytecode ?",
+      "answer": "Un code intermédiaire portable produit par le compilateur et interprété ou compilé par la JVM."
+    },
+    {
+      "id": "java-004",
+      "level": "Débutant",
+      "question": "Pourquoi main est-il static ?",
+      "answer": "La JVM peut appeler ce point d'entrée classique sans construire une instance."
+    },
+    {
+      "id": "java-005",
+      "level": "Débutant",
+      "question": "Java passe-t-il les objets par référence ?",
+      "answer": "Non : tous les arguments passent par valeur, y compris la valeur d'une référence d'objet."
+    },
+    {
+      "id": "java-006",
+      "level": "Débutant",
+      "question": "Quelle différence entre == et equals ?",
+      "answer": "Pour les objets, == compare les références ; equals compare selon le contrat du type.",
+      "code": "String a = new String(\"IT\");\nString b = new String(\"IT\");\nSystem.out.println(a.equals(b)); // true",
+      "language": "java"
+    },
+    {
+      "id": "java-007",
+      "level": "Débutant",
+      "question": "Pourquoi String est-il immuable ?",
+      "answer": "Son contenu ne change pas ; partage, cache et utilisation comme clé sont ainsi facilités."
+    },
+    {
+      "id": "java-008",
+      "level": "Débutant",
+      "question": "À quoi sert StringBuilder ?",
+      "answer": "Il accumule efficacement des modifications de texte dans un objet mutable."
+    },
+    {
+      "id": "java-009",
+      "level": "Débutant",
+      "question": "Quelle différence entre int et Integer ?",
+      "answer": "int est primitif ; Integer est un objet enveloppe pouvant aussi valoir null."
+    },
+    {
+      "id": "java-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'autoboxing ?",
+      "answer": "Une conversion automatique entre primitif et wrapper, avec coûts et risques de null associés."
+    },
+    {
+      "id": "java-011",
+      "level": "Débutant",
+      "question": "Que signifie final sur une variable ?",
+      "answer": "Elle ne peut être réaffectée après initialisation ; l'objet référencé peut rester mutable."
+    },
+    {
+      "id": "java-012",
+      "level": "Débutant",
+      "question": "Que signifie static ?",
+      "answer": "Le membre appartient à la classe plutôt qu'à une instance."
+    },
+    {
+      "id": "java-013",
+      "level": "Débutant",
+      "question": "Que signifie private ?",
+      "answer": "L'accès est limité par les règles du type contenant, notamment ses classes imbriquées."
+    },
+    {
+      "id": "java-014",
+      "level": "Débutant",
+      "question": "Que signifie protected ?",
+      "answer": "Il permet l'accès dans le package et dans certaines situations d'héritage hors package."
+    },
+    {
+      "id": "java-015",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un package ?",
+      "answer": "Un espace de noms organisant les types et participant au contrôle d'accès."
+    },
+    {
+      "id": "java-016",
+      "level": "Débutant",
+      "question": "À quoi sert un constructeur ?",
+      "answer": "Il initialise l'état d'une instance ; il ne déclare aucun type de retour."
+    },
+    {
+      "id": "java-017",
+      "level": "Débutant",
+      "question": "Peut-on surcharger un constructeur ?",
+      "answer": "Oui, plusieurs signatures permettent différents modes d'initialisation."
+    },
+    {
+      "id": "java-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'héritage simple ?",
+      "answer": "Une classe Java n'étend qu'une seule classe, mais peut implémenter plusieurs interfaces."
+    },
+    {
+      "id": "java-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une interface ?",
+      "answer": "Un contrat de type, pouvant aussi contenir des méthodes default et static."
+    },
+    {
+      "id": "java-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une classe abstraite ?",
+      "answer": "Une classe non instanciable directement, pouvant partager état et implémentation."
+    },
+    {
+      "id": "java-021",
+      "level": "Débutant",
+      "question": "Quelle différence entre surcharge et redéfinition ?",
+      "answer": "La surcharge change les paramètres ; la redéfinition spécialise une méthode héritée."
+    },
+    {
+      "id": "java-022",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser @Override ?",
+      "answer": "Le compilateur vérifie qu'une méthode redéfinit bien un contrat existant."
+    },
+    {
+      "id": "java-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le polymorphisme ?",
+      "answer": "Une référence de base peut appeler l'implémentation redéfinie du type réel."
+    },
+    {
+      "id": "java-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une exception ?",
+      "answer": "Un objet signalant une rupture du flux normal et pouvant être intercepté."
+    },
+    {
+      "id": "java-025",
+      "level": "Débutant",
+      "question": "À quoi sert finally ?",
+      "answer": "Il exécute un nettoyage à la sortie du try dans les situations ordinaires."
+    },
+    {
+      "id": "java-026",
+      "level": "Débutant",
+      "question": "Quelle différence entre throw et throws ?",
+      "answer": "throw lance une exception ; throws annonce des exceptions dans une signature."
+    },
+    {
+      "id": "java-027",
+      "level": "Débutant",
+      "question": "Quelle différence entre checked et unchecked ?",
+      "answer": "Les checked doivent être traitées ou déclarées ; les RuntimeException échappent à cette obligation."
+    },
+    {
+      "id": "java-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un tableau ?",
+      "answer": "Une séquence indexée de longueur fixe, dont les accès sont vérifiés.",
+      "code": "int[] valeurs = {2, 4, 6};\nfor (int valeur : valeurs) {\n    System.out.println(valeur);\n}",
+      "language": "java"
+    },
+    {
+      "id": "java-029",
+      "level": "Débutant",
+      "question": "Quand choisir ArrayList ?",
+      "answer": "Pour un accès indexé rapide et des ajouts en fin généralement efficaces."
+    },
+    {
+      "id": "java-030",
+      "level": "Débutant",
+      "question": "À quoi sert HashMap ?",
+      "answer": "Il associe des clés à des valeurs via hash et égalité."
+    },
+    {
+      "id": "java-031",
+      "level": "Débutant",
+      "question": "À quoi sert HashSet ?",
+      "answer": "Il conserve des éléments uniques selon equals et hashCode."
+    },
+    {
+      "id": "java-032",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser des génériques ?",
+      "answer": "Ils expriment les types des éléments et détectent des incohérences à la compilation."
+    },
+    {
+      "id": "java-033",
+      "level": "Débutant",
+      "question": "Que fait enhanced for ?",
+      "answer": "Il parcourt un tableau ou Iterable sans exposer directement l'itérateur."
+    },
+    {
+      "id": "java-034",
+      "level": "Débutant",
+      "question": "Comment comparer des chaînes sans tenir compte de la casse ?",
+      "answer": "equalsIgnoreCase convient à certaines comparaisons ; les règles linguistiques exigent une politique de locale explicite."
+    },
+    {
+      "id": "java-035",
+      "level": "Intermédiaire",
+      "question": "Quel contrat lie equals et hashCode ?",
+      "answer": "Deux objets égaux doivent avoir le même hash ; l'inverse n'est pas garanti."
+    },
+    {
+      "id": "java-036",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter une clé mutable dans HashMap ?",
+      "answer": "Modifier les champs participant au hash peut rendre l'entrée introuvable."
+    },
+    {
+      "id": "java-037",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre HashMap et TreeMap ?",
+      "answer": "HashMap ne trie pas ; TreeMap ordonne les clés et fournit des opérations logarithmiques."
+    },
+    {
+      "id": "java-038",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre ArrayList et LinkedList ?",
+      "answer": "ArrayList favorise localité et indexation ; LinkedList ajoute des nœuds et un accès indexé linéaire."
+    },
+    {
+      "id": "java-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un Iterator fail-fast ?",
+      "answer": "Il peut détecter une modification structurelle inattendue ; ce n'est pas une garantie de synchronisation."
+    },
+    {
+      "id": "java-040",
+      "level": "Intermédiaire",
+      "question": "Comment retirer un élément pendant une itération ?",
+      "answer": "Utiliser Iterator.remove quand autorisé, ou removeIf avec un prédicat adapté."
+    },
+    {
+      "id": "java-041",
+      "level": "Intermédiaire",
+      "question": "À quoi sert try-with-resources ?",
+      "answer": "Il ferme automatiquement les AutoCloseable, y compris lors d'une exception.",
+      "code": "try (var lecteur = Files.newBufferedReader(chemin)) {\n    System.out.println(lecteur.readLine());\n}",
+      "language": "java"
+    },
+    {
+      "id": "java-042",
+      "level": "Intermédiaire",
+      "question": "Dans quel ordre les ressources sont-elles fermées ?",
+      "answer": "Dans l'ordre inverse de leur déclaration ; les erreurs supplémentaires peuvent devenir suppressed."
+    },
+    {
+      "id": "java-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une lambda Java ?",
+      "answer": "Une implémentation concise d'une interface fonctionnelle."
+    },
+    {
+      "id": "java-044",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une interface fonctionnelle ?",
+      "answer": "Une interface possédant une seule méthode abstraite pertinente ; @FunctionalInterface vérifie cette intention."
+    },
+    {
+      "id": "java-045",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre Stream et collection ?",
+      "answer": "Une collection stocke ; un Stream décrit un calcul consommable sur des éléments."
+    },
+    {
+      "id": "java-046",
+      "level": "Intermédiaire",
+      "question": "Que signifie opération intermédiaire lazy ?",
+      "answer": "Elle construit le pipeline sans traiter les éléments avant une opération terminale."
+    },
+    {
+      "id": "java-047",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre map et flatMap ?",
+      "answer": "map transforme ; flatMap transforme puis aplatit les flux produits.",
+      "code": "List<String> mots = phrases.stream()\n    .flatMap(p -> Arrays.stream(p.split(\" \")))\n    .toList();",
+      "language": "java"
+    },
+    {
+      "id": "java-048",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Optional ?",
+      "answer": "Il exprime explicitement une absence de résultat ; éviter get sans contrôle préalable."
+    },
+    {
+      "id": "java-049",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre orElse et orElseGet ?",
+      "answer": "orElse évalue son argument immédiatement ; orElseGet appelle son fournisseur si nécessaire."
+    },
+    {
+      "id": "java-050",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter les effets de bord dans un Stream ?",
+      "answer": "Ils compliquent raisonnement, réutilisation et parallélisation du pipeline."
+    },
+    {
+      "id": "java-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un record ?",
+      "answer": "Un type de données à composants finaux avec constructeur, accesseurs, equals et hashCode générés."
+    },
+    {
+      "id": "java-052",
+      "level": "Intermédiaire",
+      "question": "Un record est-il profondément immuable ?",
+      "answer": "Non : ses composants peuvent référencer des objets mutables."
+    },
+    {
+      "id": "java-053",
+      "level": "Intermédiaire",
+      "question": "À quoi sert enum ?",
+      "answer": "Il représente un ensemble d'instances nommé et peut porter état et comportement."
+    },
+    {
+      "id": "java-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un wildcard générique ?",
+      "answer": "Un ? décrit un type inconnu, éventuellement borné avec extends ou super."
+    },
+    {
+      "id": "java-055",
+      "level": "Intermédiaire",
+      "question": "Que signifie PECS ?",
+      "answer": "Producer Extends, Consumer Super : choisir une borne selon lecture ou écriture d'éléments."
+    },
+    {
+      "id": "java-056",
+      "level": "Intermédiaire",
+      "question": "Pourquoi List<Integer> n'est-il pas List<Number> ?",
+      "answer": "Les génériques sont invariants ; sinon on pourrait y insérer un Double."
+    },
+    {
+      "id": "java-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'effacement des types ?",
+      "answer": "Une grande partie des paramètres génériques disparaît du modèle d'exécution, avec casts et ponts éventuels."
+    },
+    {
+      "id": "java-058",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne peut-on pas créer directement new T[] ?",
+      "answer": "Le type T n'est généralement pas réifié à l'exécution ; la création serait non sûre."
+    },
+    {
+      "id": "java-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Comparable ?",
+      "answer": "Il définit un ordre naturel via compareTo."
+    },
+    {
+      "id": "java-060",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Comparator ?",
+      "answer": "Il définit un ordre externe, composable et indépendant du type comparé."
+    },
+    {
+      "id": "java-061",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser BigDecimal pour certains montants ?",
+      "answer": "Il représente des décimaux avec précision contrôlée ; définir aussi l'arrondi et l'échelle métier."
+    },
+    {
+      "id": "java-062",
+      "level": "Intermédiaire",
+      "question": "Pourquoi construire BigDecimal depuis une chaîne ?",
+      "answer": "Cela évite d'importer l'approximation binaire d'un double."
+    },
+    {
+      "id": "java-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser java.time ?",
+      "answer": "L'API distingue instants, dates locales et fuseaux avec des types généralement immuables."
+    },
+    {
+      "id": "java-064",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre Instant et LocalDateTime ?",
+      "answer": "Instant identifie un point temporel ; LocalDateTime ne possède ni décalage ni fuseau."
+    },
+    {
+      "id": "java-065",
+      "level": "Intermédiaire",
+      "question": "À quoi sert synchronized ?",
+      "answer": "Il protège une section critique et établit des garanties de visibilité entre acquisitions du même moniteur.",
+      "code": "private final Object verrou = new Object();\nvoid incrementer() {\n    synchronized (verrou) { compteur++; }\n}",
+      "language": "java"
+    },
+    {
+      "id": "java-066",
+      "level": "Intermédiaire",
+      "question": "Que garantit volatile ?",
+      "answer": "La visibilité et l'ordre de certains accès ; il ne rend pas i++ atomique."
+    },
+    {
+      "id": "java-067",
+      "level": "Intermédiaire",
+      "question": "À quoi sert AtomicInteger ?",
+      "answer": "Il propose des opérations atomiques comme incrementAndGet sur une valeur entière."
+    },
+    {
+      "id": "java-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une relation happens-before ?",
+      "answer": "Une règle de visibilité et d'ordre du modèle mémoire entre actions synchronisées."
+    },
+    {
+      "id": "java-069",
+      "level": "Avancé",
+      "question": "Pourquoi un objet doit-il être publié correctement ?",
+      "answer": "Sans synchronisation appropriée, un autre thread peut observer un état incomplet ou ancien."
+    },
+    {
+      "id": "java-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un deadlock ?",
+      "answer": "Des threads attendent circulairement des ressources détenues les uns par les autres."
+    },
+    {
+      "id": "java-071",
+      "level": "Avancé",
+      "question": "Comment réduire le risque de deadlock ?",
+      "answer": "Imposer un ordre de verrous, limiter les sections critiques et éviter les appels externes sous verrou."
+    },
+    {
+      "id": "java-072",
+      "level": "Avancé",
+      "question": "À quoi sert ExecutorService ?",
+      "answer": "Il sépare soumission de tâches et gestion des threads ; prévoir sa fermeture."
+    },
+    {
+      "id": "java-073",
+      "level": "Avancé",
+      "question": "Quelle différence entre submit et execute ?",
+      "answer": "submit fournit un Future ; execute lance une tâche sans résultat retourné directement."
+    },
+    {
+      "id": "java-074",
+      "level": "Avancé",
+      "question": "À quoi sert CompletableFuture ?",
+      "answer": "Il compose des opérations asynchrones, leurs résultats et leurs erreurs."
+    },
+    {
+      "id": "java-075",
+      "level": "Avancé",
+      "question": "Pourquoi éviter de bloquer le common pool ?",
+      "answer": "Des tâches bloquantes peuvent priver d'autres travaux de threads ; choisir un exécuteur approprié."
+    },
+    {
+      "id": "java-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un virtual thread ?",
+      "answer": "Un thread léger géré par la JVM, utile pour beaucoup de tâches principalement bloquées en E/S."
+    },
+    {
+      "id": "java-077",
+      "level": "Avancé",
+      "question": "Les virtual threads accélèrent-ils les calculs CPU ?",
+      "answer": "Non : le parallélisme CPU reste limité par les cœurs et l'ordonnancement."
+    },
+    {
+      "id": "java-078",
+      "level": "Avancé",
+      "question": "Quelle différence entre lock et synchronized ?",
+      "answer": "Lock expose acquisition interruptible, temporisée et conditions ; il exige une libération explicite fiable."
+    },
+    {
+      "id": "java-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce que ConcurrentHashMap garantit ?",
+      "answer": "Des opérations concurrentes définies ; utiliser compute ou merge pour une mise à jour composée atomique."
+    },
+    {
+      "id": "java-080",
+      "level": "Avancé",
+      "question": "Pourquoi un check-then-act est-il dangereux ?",
+      "answer": "L'état peut changer entre vérification et action ; utiliser une primitive atomique adaptée."
+    },
+    {
+      "id": "java-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une fuite mémoire Java ?",
+      "answer": "Des références inutiles restent accessibles, empêchant la récupération par le GC."
+    },
+    {
+      "id": "java-082",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un GC root ?",
+      "answer": "Une source d'accessibilité comme une pile de thread ou certaines références statiques."
+    },
+    {
+      "id": "java-083",
+      "level": "Avancé",
+      "question": "Quelle différence entre mémoire heap et stack ?",
+      "answer": "Le heap héberge principalement les objets ; les piles portent les cadres d'appels et leurs variables."
+    },
+    {
+      "id": "java-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le JIT ?",
+      "answer": "Il compile des portions chaudes de bytecode en code machine selon les observations d'exécution."
+    },
+    {
+      "id": "java-085",
+      "level": "Avancé",
+      "question": "Pourquoi un microbenchmark naïf est-il trompeur ?",
+      "answer": "Échauffement, élimination de code et optimisations faussent les mesures ; utiliser JMH."
+    },
+    {
+      "id": "java-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'échappement d'objet ?",
+      "answer": "Un objet devient accessible au-delà du contexte local ; l'analyse influence certaines optimisations d'allocation."
+    },
+    {
+      "id": "java-087",
+      "level": "Avancé",
+      "question": "À quoi sert ClassLoader ?",
+      "answer": "Il charge les classes ; des chargeurs distincts peuvent donner des identités différentes au même nom."
+    },
+    {
+      "id": "java-088",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la réflexion ?",
+      "answer": "L'inspection et l'invocation dynamiques de types, avec contraintes d'accès et coûts possibles."
+    },
+    {
+      "id": "java-089",
+      "level": "Avancé",
+      "question": "À quoi sert le système de modules ?",
+      "answer": "Il exprime dépendances et exports, renforçant l'encapsulation au-delà des packages."
+    },
+    {
+      "id": "java-090",
+      "level": "Avancé",
+      "question": "Pourquoi éviter la désérialisation native de données non fiables ?",
+      "answer": "Elle peut déclencher des comportements inattendus ; préférer des formats contrôlés et une validation stricte."
+    },
+    {
+      "id": "java-091",
+      "level": "Avancé",
+      "question": "Comment préserver un invariant lors d'une construction ?",
+      "answer": "Valider les arguments et éviter de publier this avant la fin du constructeur."
+    },
+    {
+      "id": "java-092",
+      "level": "Avancé",
+      "question": "Pourquoi une copie défensive est-elle utile ?",
+      "answer": "Elle empêche l'appelant de modifier indirectement l'état interne via une collection partagée."
+    },
+    {
+      "id": "java-093",
+      "level": "Avancé",
+      "question": "Quelle différence entre List.copyOf et vue non modifiable ?",
+      "answer": "copyOf produit une copie non modifiable ; une vue peut refléter les modifications de sa source."
+    },
+    {
+      "id": "java-094",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une exception supprimée ?",
+      "answer": "Une erreur de fermeture conservée sans remplacer l'exception principale, accessible via getSuppressed."
+    },
+    {
+      "id": "java-095",
+      "level": "Avancé",
+      "question": "Comment gérer interruption d'un thread ?",
+      "answer": "Propager InterruptedException ou restaurer le drapeau si l'on ne peut pas propager ; ne pas l'ignorer."
+    },
+    {
+      "id": "java-096",
+      "level": "Avancé",
+      "question": "Pourquoi ThreadLocal peut-il fuir dans un pool ?",
+      "answer": "Les threads survivent aux requêtes ; supprimer les valeurs en finally évite leur rétention accidentelle."
+    },
+    {
+      "id": "java-097",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une latence Java ?",
+      "answer": "Corréler traces, profils CPU, pauses GC, allocations et attentes de verrous."
+    },
+    {
+      "id": "java-098",
+      "level": "Avancé",
+      "question": "À quoi sert une sealed class ?",
+      "answer": "Elle limite explicitement les sous-types autorisés et facilite un modèle de domaine fermé."
+    },
+    {
+      "id": "java-099",
+      "level": "Avancé",
+      "question": "Pourquoi éviter parallelStream par défaut ?",
+      "answer": "Son bénéfice dépend des données, du coût par élément et des ressources partagées ; mesurer avant adoption."
+    },
+    {
+      "id": "java-100",
+      "level": "Avancé",
+      "question": "Comment rendre une API Java testable ?",
+      "answer": "Injecter dépendances externes et horloge, limiter l'état global et exprimer les contrats d'erreur."
+    }
+  ]
+}

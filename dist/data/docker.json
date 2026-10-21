@@ -1,0 +1,619 @@
+{
+  "id": "docker",
+  "title": "Docker",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "docker-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un conteneur ?",
+      "answer": "Un processus isolé avec son environnement de fichiers et ses limites ; il partage généralement le noyau de l'hôte."
+    },
+    {
+      "id": "docker-002",
+      "level": "Débutant",
+      "question": "Conteneur et machine virtuelle diffèrent-ils ?",
+      "answer": "La VM embarque un noyau invité ; le conteneur partage celui de l'hôte, avec une isolation différente."
+    },
+    {
+      "id": "docker-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une image Docker ?",
+      "answer": "Un modèle immuable composé de couches de fichiers et de métadonnées pour créer des conteneurs."
+    },
+    {
+      "id": "docker-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Dockerfile ?",
+      "answer": "Un fichier déclarant les étapes de construction d'une image et sa configuration par défaut."
+    },
+    {
+      "id": "docker-005",
+      "level": "Débutant",
+      "question": "Que fait docker build ?",
+      "answer": "Il construit une image à partir d'un contexte et d'un Dockerfile."
+    },
+    {
+      "id": "docker-006",
+      "level": "Débutant",
+      "question": "Que fait docker run ?",
+      "answer": "Il crée et démarre un conteneur à partir d'une image."
+    },
+    {
+      "id": "docker-007",
+      "level": "Débutant",
+      "question": "Que fait docker ps ?",
+      "answer": "Il liste les conteneurs actifs ; -a inclut les conteneurs arrêtés."
+    },
+    {
+      "id": "docker-008",
+      "level": "Débutant",
+      "question": "Comment arrêter un conteneur ?",
+      "answer": "docker stop envoie le signal d'arrêt configuré, puis force après le délai si nécessaire."
+    },
+    {
+      "id": "docker-009",
+      "level": "Débutant",
+      "question": "Comment lire les journaux ?",
+      "answer": "docker logs conteneur affiche les sorties standard ; -f suit les nouvelles lignes.",
+      "language": "bash",
+      "code": "docker logs --tail 100 -f app"
+    },
+    {
+      "id": "docker-010",
+      "level": "Débutant",
+      "question": "Comment exécuter une commande dans un conteneur actif ?",
+      "answer": "docker exec lance un processus supplémentaire, par exemple docker exec -it app sh."
+    },
+    {
+      "id": "docker-011",
+      "level": "Débutant",
+      "question": "À quoi sert FROM ?",
+      "answer": "Il définit l'image de base ou démarre une nouvelle étape de construction."
+    },
+    {
+      "id": "docker-012",
+      "level": "Débutant",
+      "question": "À quoi sert RUN ?",
+      "answer": "Il exécute une commande pendant la construction et enregistre son résultat dans une couche."
+    },
+    {
+      "id": "docker-013",
+      "level": "Débutant",
+      "question": "À quoi sert COPY ?",
+      "answer": "Il copie des fichiers du contexte, ou d'une autre étape, dans l'image."
+    },
+    {
+      "id": "docker-014",
+      "level": "Débutant",
+      "question": "Quelle différence entre CMD et RUN ?",
+      "answer": "RUN intervient pendant la construction ; CMD définit la commande par défaut au démarrage."
+    },
+    {
+      "id": "docker-015",
+      "level": "Débutant",
+      "question": "À quoi sert ENTRYPOINT ?",
+      "answer": "Il définit l'exécutable principal ; les arguments CMD peuvent compléter sa configuration."
+    },
+    {
+      "id": "docker-016",
+      "level": "Débutant",
+      "question": "Que fait WORKDIR ?",
+      "answer": "Il choisit le répertoire de travail pour les instructions suivantes et l'exécution."
+    },
+    {
+      "id": "docker-017",
+      "level": "Débutant",
+      "question": "À quoi sert EXPOSE ?",
+      "answer": "Il documente un port utilisé par l'application sans le publier automatiquement sur l'hôte."
+    },
+    {
+      "id": "docker-018",
+      "level": "Débutant",
+      "question": "Comment publier un port ?",
+      "answer": "docker run -p 8080:80 mappe le port 8080 de l'hôte vers le port 80 du conteneur.",
+      "language": "bash",
+      "code": "docker run --rm -p 8080:80 nginx:stable"
+    },
+    {
+      "id": "docker-019",
+      "level": "Débutant",
+      "question": "Pourquoi l'application doit-elle écouter sur 0.0.0.0 ?",
+      "answer": "Écouter seulement sur la boucle locale du conteneur peut empêcher l'accès depuis le réseau Docker."
+    },
+    {
+      "id": "docker-020",
+      "level": "Débutant",
+      "question": "À quoi sert ENV ?",
+      "answer": "Il définit une variable d'environnement persistante dans la configuration de l'image."
+    },
+    {
+      "id": "docker-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un volume ?",
+      "answer": "Un stockage géré séparément du cycle de vie du conteneur pour conserver des données."
+    },
+    {
+      "id": "docker-022",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un bind mount ?",
+      "answer": "Le montage direct d'un chemin de l'hôte dans le conteneur."
+    },
+    {
+      "id": "docker-023",
+      "level": "Débutant",
+      "question": "Pourquoi les données du conteneur sont-elles éphémères ?",
+      "answer": "Sa couche accessible en écriture disparaît à sa suppression ; utiliser un stockage persistant pour les données utiles."
+    },
+    {
+      "id": "docker-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un registry ?",
+      "answer": "Un service distribuant des images ; Docker Hub et des registries privés en sont des exemples."
+    },
+    {
+      "id": "docker-025",
+      "level": "Débutant",
+      "question": "Que signifie un tag d'image ?",
+      "answer": "Une étiquette modifiable pointant vers une version ; elle n'est pas une garantie d'immuabilité."
+    },
+    {
+      "id": "docker-026",
+      "level": "Débutant",
+      "question": "Comment télécharger une image ?",
+      "answer": "docker pull récupère l'image et ses couches depuis un registry."
+    },
+    {
+      "id": "docker-027",
+      "level": "Débutant",
+      "question": "Comment envoyer une image ?",
+      "answer": "Authentifier le client, attribuer un nom de registry puis utiliser docker push."
+    },
+    {
+      "id": "docker-028",
+      "level": "Débutant",
+      "question": "À quoi sert .dockerignore ?",
+      "answer": "Il exclut des fichiers du contexte, réduisant taille, temps de transfert et risque de fuite."
+    },
+    {
+      "id": "docker-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Docker Compose ?",
+      "answer": "Un outil décrivant et orchestrant plusieurs services locaux à partir d'un fichier YAML."
+    },
+    {
+      "id": "docker-030",
+      "level": "Débutant",
+      "question": "Que fait docker compose up ?",
+      "answer": "Il crée et démarre les services, réseaux et volumes définis ; -d détache l'exécution."
+    },
+    {
+      "id": "docker-031",
+      "level": "Débutant",
+      "question": "Que fait docker compose down ?",
+      "answer": "Il supprime les conteneurs et réseaux du projet ; les volumes nommés restent sauf option explicite."
+    },
+    {
+      "id": "docker-032",
+      "level": "Débutant",
+      "question": "Comment consulter l'utilisation des ressources ?",
+      "answer": "docker stats affiche notamment CPU, mémoire et entrées-sorties des conteneurs."
+    },
+    {
+      "id": "docker-033",
+      "level": "Débutant",
+      "question": "Pourquoi nommer un conteneur ?",
+      "answer": "Un nom explicite facilite commandes, supervision et diagnostic, sans remplacer la découverte réseau des services."
+    },
+    {
+      "id": "docker-034",
+      "level": "Débutant",
+      "question": "Pourquoi éviter les secrets dans une image ?",
+      "answer": "Ils peuvent rester dans les couches, métadonnées ou caches même après suppression apparente."
+    },
+    {
+      "id": "docker-035",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne le cache de construction ?",
+      "answer": "Les étapes réutilisent un résultat si leurs entrées correspondent ; une invalidation peut affecter les étapes suivantes."
+    },
+    {
+      "id": "docker-036",
+      "level": "Intermédiaire",
+      "question": "Pourquoi copier les dépendances avant le code ?",
+      "answer": "Un manifeste stable permet de réutiliser la couche d'installation lorsque seul le code change."
+    },
+    {
+      "id": "docker-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une construction multi-stage ?",
+      "answer": "Plusieurs étapes séparent compilation et exécution, ne copiant que les artefacts utiles dans l'image finale."
+    },
+    {
+      "id": "docker-038",
+      "level": "Intermédiaire",
+      "question": "Pourquoi réduire la taille d'image ?",
+      "answer": "Pour accélérer transferts et démarrages et limiter les composants à maintenir ; taille seule ne mesure pas la sécurité."
+    },
+    {
+      "id": "docker-039",
+      "level": "Intermédiaire",
+      "question": "Alpine convient-il à toute application ?",
+      "answer": "Non. Son utilisation de musl peut compliquer des dépendances natives ; tester compatibilité et performances."
+    },
+    {
+      "id": "docker-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une image distroless ?",
+      "answer": "Une image d'exécution minimale, souvent sans shell ni gestionnaire de paquets, nécessitant une stratégie de diagnostic."
+    },
+    {
+      "id": "docker-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser USER ?",
+      "answer": "Pour exécuter l'application avec un utilisateur non privilégié plutôt que root lorsque possible.",
+      "language": "dockerfile",
+      "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY app.py .\nUSER 10001:10001\nCMD [\"python\", \"app.py\"]"
+    },
+    {
+      "id": "docker-042",
+      "level": "Intermédiaire",
+      "question": "Que fait HEALTHCHECK ?",
+      "answer": "Il lance un contrôle périodique et attribue un état de santé au conteneur."
+    },
+    {
+      "id": "docker-043",
+      "level": "Intermédiaire",
+      "question": "Un HEALTHCHECK redémarre-t-il automatiquement le conteneur ?",
+      "answer": "Pas à lui seul dans Docker standard ; une politique ou un orchestrateur doit exploiter ce signal."
+    },
+    {
+      "id": "docker-044",
+      "level": "Intermédiaire",
+      "question": "Comment limiter la mémoire ?",
+      "answer": "Définir une limite, par exemple --memory=512m, puis observer le comportement en cas de dépassement.",
+      "language": "bash",
+      "code": "docker run --memory=512m --cpus=1 mon-application:1.0"
+    },
+    {
+      "id": "docker-045",
+      "level": "Intermédiaire",
+      "question": "Comment limiter le CPU ?",
+      "answer": "Utiliser notamment --cpus et mesurer si la limitation respecte les objectifs de latence."
+    },
+    {
+      "id": "docker-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un réseau bridge ?",
+      "answer": "Un réseau virtuel local reliant des conteneurs, avec accès externe généralement via traduction d'adresses."
+    },
+    {
+      "id": "docker-047",
+      "level": "Intermédiaire",
+      "question": "Comment Compose résout-il les noms ?",
+      "answer": "Les services d'un réseau commun peuvent se joindre via leur nom de service dans le DNS intégré."
+    },
+    {
+      "id": "docker-048",
+      "level": "Intermédiaire",
+      "question": "Pourquoi localhost ne désigne-t-il pas un autre conteneur ?",
+      "answer": "Chaque espace réseau possède sa boucle locale ; utiliser le nom du service distant."
+    },
+    {
+      "id": "docker-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le réseau host ?",
+      "answer": "Le conteneur partage l'espace réseau de l'hôte lorsque pris en charge, réduisant l'isolation réseau."
+    },
+    {
+      "id": "docker-050",
+      "level": "Intermédiaire",
+      "question": "Comment consulter les paramètres d'un conteneur ?",
+      "answer": "docker inspect expose configuration, montages, réseau et état sous forme JSON.",
+      "language": "bash",
+      "code": "docker inspect app\ndocker stats app"
+    },
+    {
+      "id": "docker-051",
+      "level": "Intermédiaire",
+      "question": "À quoi sert docker image history ?",
+      "answer": "Il décrit les couches et commandes de construction, utile pour analyser taille et métadonnées exposées."
+    },
+    {
+      "id": "docker-052",
+      "level": "Intermédiaire",
+      "question": "Comment exporter une image ?",
+      "answer": "docker save produit une archive réimportable avec docker load en conservant images et tags."
+    },
+    {
+      "id": "docker-053",
+      "level": "Intermédiaire",
+      "question": "Export et save sont-ils équivalents ?",
+      "answer": "Non. export archive le système de fichiers d'un conteneur ; save conserve la structure d'images."
+    },
+    {
+      "id": "docker-054",
+      "level": "Intermédiaire",
+      "question": "Comment gérer les variables Compose ?",
+      "answer": "L'interpolation du YAML et l'environnement du conteneur sont distincts ; vérifier env_file et environment."
+    },
+    {
+      "id": "docker-055",
+      "level": "Intermédiaire",
+      "question": "Que fait depends_on ?",
+      "answer": "Il ordonne les démarrages ; utiliser une condition de santé si nécessaire, sans remplacer les retries applicatifs."
+    },
+    {
+      "id": "docker-056",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'application doit-elle gérer les retries ?",
+      "answer": "Une dépendance peut devenir indisponible après démarrage, indépendamment de l'ordre initial des services."
+    },
+    {
+      "id": "docker-057",
+      "level": "Intermédiaire",
+      "question": "Que sont les build arguments ?",
+      "answer": "Des variables de construction définies par ARG ; ils ne constituent pas un canal sûr pour les secrets."
+    },
+    {
+      "id": "docker-058",
+      "level": "Intermédiaire",
+      "question": "Comment fournir un secret au build ?",
+      "answer": "Utiliser les montages secrets BuildKit, en évitant de recopier leur contenu dans les couches."
+    },
+    {
+      "id": "docker-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que BuildKit ?",
+      "answer": "Le moteur de construction moderne offrant cache avancé, montages temporaires et exécution parallèle d'étapes indépendantes."
+    },
+    {
+      "id": "docker-060",
+      "level": "Intermédiaire",
+      "question": "Comment comparer deux images de même tag ?",
+      "answer": "Inspecter leur digest ; un tag peut être réaffecté à un autre contenu."
+    },
+    {
+      "id": "docker-061",
+      "level": "Intermédiaire",
+      "question": "Pourquoi épingler par digest ?",
+      "answer": "Pour sélectionner exactement le contenu souhaité ; prévoir une procédure de mise à jour de sécurité."
+    },
+    {
+      "id": "docker-062",
+      "level": "Intermédiaire",
+      "question": "Comment nettoyer Docker avec prudence ?",
+      "answer": "Lister les objets inutilisés puis supprimer précisément ; les commandes prune peuvent enlever des ressources encore utiles."
+    },
+    {
+      "id": "docker-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter latest en production ?",
+      "answer": "Il rend la version peu explicite et peut évoluer ; utiliser une version contrôlée ou un digest."
+    },
+    {
+      "id": "docker-064",
+      "level": "Intermédiaire",
+      "question": "Comment démarrer temporairement un outil ?",
+      "answer": "docker run --rm supprime le conteneur après sa sortie ; conserver les résultats dans un montage approprié."
+    },
+    {
+      "id": "docker-065",
+      "level": "Intermédiaire",
+      "question": "Comment sauvegarder une base conteneurisée ?",
+      "answer": "Préférer ses outils de sauvegarde cohérente ; copier un volume en activité peut produire des données incohérentes."
+    },
+    {
+      "id": "docker-066",
+      "level": "Intermédiaire",
+      "question": "Comment choisir volume ou bind mount ?",
+      "answer": "Volume pour stockage géré et portable dans Docker ; bind pour accès explicite à des fichiers hôtes."
+    },
+    {
+      "id": "docker-067",
+      "level": "Intermédiaire",
+      "question": "Que faire si un conteneur termine immédiatement ?",
+      "answer": "Examiner exit code et logs ; le conteneur vit tant que son processus principal reste actif."
+    },
+    {
+      "id": "docker-068",
+      "level": "Avancé",
+      "question": "Pourquoi PID 1 exige-t-il de l'attention ?",
+      "answer": "Il a des responsabilités particulières de signaux et de récupération des processus enfants."
+    },
+    {
+      "id": "docker-069",
+      "level": "Avancé",
+      "question": "Pourquoi préférer la forme exec pour ENTRYPOINT ?",
+      "answer": "Le processus reçoit directement les signaux sans shell intermédiaire, facilitant l'arrêt propre.",
+      "language": "dockerfile",
+      "code": "ENTRYPOINT [\"python\", \"-m\", \"mon_application\"]"
+    },
+    {
+      "id": "docker-070",
+      "level": "Avancé",
+      "question": "À quoi sert --init ?",
+      "answer": "Il ajoute un petit processus init pour transmettre les signaux et récupérer les processus enfants terminés."
+    },
+    {
+      "id": "docker-071",
+      "level": "Avancé",
+      "question": "Comment implémenter un arrêt propre ?",
+      "answer": "Capturer SIGTERM, arrêter d'accepter du travail, terminer les opérations puis sortir avant le délai maximal."
+    },
+    {
+      "id": "docker-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un conteneur privilégié ?",
+      "answer": "Un conteneur doté de privilèges et accès étendus ; il augmente fortement les risques pour l'hôte."
+    },
+    {
+      "id": "docker-073",
+      "level": "Avancé",
+      "question": "Pourquoi monter le socket Docker est-il sensible ?",
+      "answer": "L'accès à l'API Docker peut permettre de contrôler l'hôte via création de conteneurs et montages."
+    },
+    {
+      "id": "docker-074",
+      "level": "Avancé",
+      "question": "Que sont les capabilities Linux ?",
+      "answer": "Des privilèges granulaires ; supprimer celles inutiles réduit les pouvoirs du conteneur."
+    },
+    {
+      "id": "docker-075",
+      "level": "Avancé",
+      "question": "À quoi sert seccomp ?",
+      "answer": "Il filtre les appels système disponibles au processus et réduit certaines surfaces d'attaque."
+    },
+    {
+      "id": "docker-076",
+      "level": "Avancé",
+      "question": "Comment renforcer le système de fichiers ?",
+      "answer": "Utiliser --read-only et des montages temporaires ou persistants pour les seuls chemins nécessitant des écritures."
+    },
+    {
+      "id": "docker-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Docker rootless ?",
+      "answer": "Le démon et les conteneurs s'exécutent sans root hôte, avec des limites fonctionnelles à évaluer."
+    },
+    {
+      "id": "docker-078",
+      "level": "Avancé",
+      "question": "Comment scanner une image ?",
+      "answer": "Analyser paquets et dépendances puis prioriser selon exposition et exploitabilité ; actualiser la base du scanner."
+    },
+    {
+      "id": "docker-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une SBOM ?",
+      "answer": "Un inventaire des composants logiciels utile pour identifier les dépendances et suivre les vulnérabilités."
+    },
+    {
+      "id": "docker-080",
+      "level": "Avancé",
+      "question": "Pourquoi signer une image ?",
+      "answer": "Pour vérifier son origine et son intégrité dans une politique de chaîne d'approvisionnement."
+    },
+    {
+      "id": "docker-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un manifeste multiarchitecture ?",
+      "answer": "Un index reliant une référence d'image à plusieurs images adaptées aux plateformes CPU et systèmes."
+    },
+    {
+      "id": "docker-082",
+      "level": "Avancé",
+      "question": "Comment construire pour plusieurs architectures ?",
+      "answer": "Utiliser buildx avec des plateformes cibles et tester les résultats sur les architectures attendues."
+    },
+    {
+      "id": "docker-083",
+      "level": "Avancé",
+      "question": "Pourquoi une image ARM ne démarre-t-elle pas toujours sur x86 ?",
+      "answer": "Le binaire cible une autre architecture ; il faut une variante native ou une émulation configurée."
+    },
+    {
+      "id": "docker-084",
+      "level": "Avancé",
+      "question": "Comment utiliser le cache en CI ?",
+      "answer": "Exporter et importer le cache BuildKit via un backend partagé avec droits d'accès appropriés."
+    },
+    {
+      "id": "docker-085",
+      "level": "Avancé",
+      "question": "Pourquoi nettoyer apt dans la même instruction RUN ?",
+      "answer": "Supprimer les index avant création de la couche évite de les conserver dans une couche précédente."
+    },
+    {
+      "id": "docker-086",
+      "level": "Avancé",
+      "question": "Une suppression de fichier efface-t-elle les anciennes couches ?",
+      "answer": "Non. Le contenu peut subsister dans les couches antérieures accessibles dans l'image."
+    },
+    {
+      "id": "docker-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le copy-on-write ?",
+      "answer": "Les couches partagées restent immuables ; les modifications sont écrites dans la couche propre au conteneur."
+    },
+    {
+      "id": "docker-088",
+      "level": "Avancé",
+      "question": "Quels risques présentent les montages en écriture ?",
+      "answer": "Le processus peut modifier ou supprimer les fichiers de l'hôte ou d'un stockage partagé."
+    },
+    {
+      "id": "docker-089",
+      "level": "Avancé",
+      "question": "Comment réduire les droits d'un montage ?",
+      "answer": "Le monter en lecture seule quand possible et limiter le chemin exposé."
+    },
+    {
+      "id": "docker-090",
+      "level": "Avancé",
+      "question": "Pourquoi des UID identiques comptent-ils pour un bind mount ?",
+      "answer": "Les droits sont vérifiés par identifiants numériques ; les noms d'utilisateurs peuvent différer entre hôte et conteneur."
+    },
+    {
+      "id": "docker-091",
+      "level": "Avancé",
+      "question": "Comment traiter un OOM kill ?",
+      "answer": "Comparer usage, limite et logs de l'hôte ; corriger fuite ou dimensionnement plutôt que relancer indéfiniment."
+    },
+    {
+      "id": "docker-092",
+      "level": "Avancé",
+      "question": "Un redémarrage automatique assure-t-il la disponibilité ?",
+      "answer": "Non. Il ne remplace ni plusieurs instances, ni équilibrage, ni supervision, ni gestion des dépendances."
+    },
+    {
+      "id": "docker-093",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une résolution DNS défaillante ?",
+      "answer": "Vérifier réseau commun, noms de services, configuration DNS et résolution depuis le conteneur concerné."
+    },
+    {
+      "id": "docker-094",
+      "level": "Avancé",
+      "question": "Comment garder des builds reproductibles ?",
+      "answer": "Verrouiller dépendances et images, contrôler contexte et outils, puis vérifier les artefacts produits."
+    },
+    {
+      "id": "docker-095",
+      "level": "Avancé",
+      "question": "Pourquoi éviter les builds dépendant de l'heure ?",
+      "answer": "Ils produisent des résultats différents à sources identiques et compliquent cache, audit et reproductibilité."
+    },
+    {
+      "id": "docker-096",
+      "level": "Avancé",
+      "question": "Comment gérer des migrations avec Compose ?",
+      "answer": "Utiliser une étape explicite et contrôlée, compatible avec la version applicative et le retour arrière prévu."
+    },
+    {
+      "id": "docker-097",
+      "level": "Avancé",
+      "question": "Quel est le risque d'une image contenant des outils de compilation ?",
+      "answer": "Elle augmente composants et surface à maintenir ; garder seulement ce qui est requis en exécution."
+    },
+    {
+      "id": "docker-098",
+      "level": "Avancé",
+      "question": "Comment surveiller les journaux en production ?",
+      "answer": "Émettre sur stdout/stderr et centraliser avec rotation et limites pour éviter de saturer le disque."
+    },
+    {
+      "id": "docker-099",
+      "level": "Avancé",
+      "question": "Pourquoi un conteneur n'est-il pas une frontière parfaite ?",
+      "answer": "Il partage le noyau ; vulnérabilités, configuration et privilèges peuvent permettre une évasion."
+    },
+    {
+      "id": "docker-100",
+      "level": "Avancé",
+      "question": "Comment évaluer la préparation d'une image pour production ?",
+      "answer": "Vérifier utilisateur, signaux, santé, dépendances, vulnérabilités, ressources, traçabilité et comportement en panne."
+    }
+  ]
+}

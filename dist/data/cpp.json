@@ -1,0 +1,617 @@
+{
+  "id": "cpp",
+  "title": "C++",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "cpp-001",
+      "level": "Débutant",
+      "question": "Qu'apporte C++ par rapport à C ?",
+      "answer": "Des abstractions comme classes, templates et RAII, tout en permettant un contrôle fin des ressources."
+    },
+    {
+      "id": "cpp-002",
+      "level": "Débutant",
+      "question": "Que fait std::cout ?",
+      "answer": "Il écrit dans le flux de sortie standard avec des opérateurs typés."
+    },
+    {
+      "id": "cpp-003",
+      "level": "Débutant",
+      "question": "Pourquoi préférer nullptr à NULL ?",
+      "answer": "nullptr possède un type dédié et évite les ambiguïtés avec les surcharges entières.",
+      "code": "void afficher(int);\nvoid afficher(const char*);\nafficher(nullptr); // Choisit le pointeur",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une référence ?",
+      "answer": "Un alias d'objet qui doit être initialisé ; elle ne se réaffecte pas comme un pointeur."
+    },
+    {
+      "id": "cpp-005",
+      "level": "Débutant",
+      "question": "Quelle différence entre class et struct ?",
+      "answer": "Les accès et héritages sont privés par défaut pour class, publics pour struct."
+    },
+    {
+      "id": "cpp-006",
+      "level": "Débutant",
+      "question": "À quoi sert un constructeur ?",
+      "answer": "Il initialise un objet et établit ses invariants avant utilisation."
+    },
+    {
+      "id": "cpp-007",
+      "level": "Débutant",
+      "question": "À quoi sert un destructeur ?",
+      "answer": "Il libère les ressources détenues quand la durée de vie de l'objet se termine."
+    },
+    {
+      "id": "cpp-008",
+      "level": "Débutant",
+      "question": "Que signifie public ?",
+      "answer": "Les membres publics sont accessibles par les utilisateurs du type."
+    },
+    {
+      "id": "cpp-009",
+      "level": "Débutant",
+      "question": "Que signifie private ?",
+      "answer": "Les membres privés sont accessibles par la classe et ses amis, pas directement par ses utilisateurs."
+    },
+    {
+      "id": "cpp-010",
+      "level": "Débutant",
+      "question": "Que signifie protected ?",
+      "answer": "Le membre est accessible dans la classe et ses classes dérivées selon les règles du langage."
+    },
+    {
+      "id": "cpp-011",
+      "level": "Débutant",
+      "question": "À quoi sert const sur une méthode ?",
+      "answer": "Elle interdit les modifications ordinaires des membres via this ; les membres mutable constituent une exception."
+    },
+    {
+      "id": "cpp-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la surcharge ?",
+      "answer": "Plusieurs fonctions partagent un nom avec des signatures distinctes ; la résolution choisit un candidat."
+    },
+    {
+      "id": "cpp-013",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'encapsulation ?",
+      "answer": "Une classe protège son état et expose des opérations qui préservent ses invariants."
+    },
+    {
+      "id": "cpp-014",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser std::string ?",
+      "answer": "Il gère la mémoire et la longueur d'une chaîne, contrairement à un simple pointeur de caractères."
+    },
+    {
+      "id": "cpp-015",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser std::vector ?",
+      "answer": "Il fournit un tableau dynamique contigu avec gestion automatique de mémoire.",
+      "code": "std::vector<int> notes{12, 15};\nnotes.push_back(18);",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp-016",
+      "level": "Débutant",
+      "question": "Quelle différence entre size et capacity ?",
+      "answer": "size compte les éléments construits ; capacity indique le nombre stockable sans réallocation."
+    },
+    {
+      "id": "cpp-017",
+      "level": "Débutant",
+      "question": "Que fait push_back ?",
+      "answer": "Il ajoute un élément en fin de vecteur, avec réallocation éventuelle."
+    },
+    {
+      "id": "cpp-018",
+      "level": "Débutant",
+      "question": "Que fait at ?",
+      "answer": "Il accède avec vérification de borne et lance std::out_of_range en cas d'indice invalide."
+    },
+    {
+      "id": "cpp-019",
+      "level": "Débutant",
+      "question": "Que signifie auto ?",
+      "answer": "Le compilateur déduit le type depuis l'initialiseur ; ce n'est pas un typage dynamique."
+    },
+    {
+      "id": "cpp-020",
+      "level": "Débutant",
+      "question": "À quoi sert une boucle range-for ?",
+      "answer": "Elle parcourt les éléments d'une plage sans gérer explicitement un indice."
+    },
+    {
+      "id": "cpp-021",
+      "level": "Débutant",
+      "question": "Pourquoi écrire const auto& dans une boucle ?",
+      "answer": "Pour lire les éléments sans copie et sans permettre leur modification.",
+      "code": "for (const auto& nom : noms) {\n    std::cout << nom << \"\\n\";\n}",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp-022",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un namespace ?",
+      "answer": "Un espace de noms organise les symboles et réduit les collisions de noms."
+    },
+    {
+      "id": "cpp-023",
+      "level": "Débutant",
+      "question": "Pourquoi éviter using namespace std dans un en-tête ?",
+      "answer": "Il pollue tous les fichiers qui incluent l'en-tête et peut rendre des noms ambigus."
+    },
+    {
+      "id": "cpp-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une exception ?",
+      "answer": "Un mécanisme de propagation d'erreur qui déroule la pile jusqu'à un gestionnaire compatible."
+    },
+    {
+      "id": "cpp-025",
+      "level": "Débutant",
+      "question": "Comment intercepter une exception standard ?",
+      "answer": "Avec catch(const std::exception& e), afin d'éviter une copie et de conserver le polymorphisme."
+    },
+    {
+      "id": "cpp-026",
+      "level": "Débutant",
+      "question": "À quoi sert new ?",
+      "answer": "Il alloue du stockage et construit un objet ; préférer souvent un conteneur ou un smart pointer."
+    },
+    {
+      "id": "cpp-027",
+      "level": "Débutant",
+      "question": "À quoi sert delete ?",
+      "answer": "Il détruit puis libère un objet alloué par new ; delete[] correspond aux tableaux."
+    },
+    {
+      "id": "cpp-028",
+      "level": "Débutant",
+      "question": "Que représente this ?",
+      "answer": "Un pointeur vers l'objet sur lequel une méthode non statique s'exécute."
+    },
+    {
+      "id": "cpp-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une fonction membre static ?",
+      "answer": "Elle appartient au type et ne possède pas de pointeur this."
+    },
+    {
+      "id": "cpp-030",
+      "level": "Débutant",
+      "question": "Pourquoi un en-tête possède-t-il une garde d'inclusion ?",
+      "answer": "Pour éviter plusieurs définitions dans une même unité de traduction."
+    },
+    {
+      "id": "cpp-031",
+      "level": "Débutant",
+      "question": "À quoi sert enum class ?",
+      "answer": "Il définit une énumération fortement typée avec des noms limités à son périmètre."
+    },
+    {
+      "id": "cpp-032",
+      "level": "Débutant",
+      "question": "Que fait std::sort ?",
+      "answer": "Il trie une plage selon un ordre strict ; les itérateurs doivent être à accès aléatoire."
+    },
+    {
+      "id": "cpp-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un itérateur ?",
+      "answer": "Une abstraction de position et de parcours, avec des capacités dépendant de sa catégorie."
+    },
+    {
+      "id": "cpp-034",
+      "level": "Débutant",
+      "question": "Que signifie composition ?",
+      "answer": "Un objet possède d'autres objets ; elle permet souvent une conception moins couplée que l'héritage."
+    },
+    {
+      "id": "cpp-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que RAII ?",
+      "answer": "La durée de vie d'un objet pilote acquisition et libération d'une ressource, y compris lors d'exceptions."
+    },
+    {
+      "id": "cpp-036",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre unique_ptr et shared_ptr ?",
+      "answer": "unique_ptr exprime une propriété exclusive ; shared_ptr partage la propriété avec comptage de références."
+    },
+    {
+      "id": "cpp-037",
+      "level": "Intermédiaire",
+      "question": "À quoi sert weak_ptr ?",
+      "answer": "Il observe une propriété partagée sans prolonger la durée de vie et permet de casser des cycles."
+    },
+    {
+      "id": "cpp-038",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser make_unique ?",
+      "answer": "Il construit un objet possédé exclusivement sans manipulation explicite de new.",
+      "code": "auto p = std::make_unique<int>(42);",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un constructeur de copie ?",
+      "answer": "Il construit un objet à partir d'un autre objet du même type, généralement reçu par référence constante."
+    },
+    {
+      "id": "cpp-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un constructeur de déplacement ?",
+      "answer": "Il transfère des ressources depuis un objet source dont l'état reste valide mais souvent non spécifié."
+    },
+    {
+      "id": "cpp-041",
+      "level": "Intermédiaire",
+      "question": "Que fait réellement std::move ?",
+      "answer": "Il convertit en référence rvalue ; le déplacement dépend ensuite de l'opération sélectionnée."
+    },
+    {
+      "id": "cpp-042",
+      "level": "Intermédiaire",
+      "question": "Quelle est la règle de zéro ?",
+      "answer": "Confier les ressources à des types RAII pour ne définir aucun membre spécial de gestion manuelle."
+    },
+    {
+      "id": "cpp-043",
+      "level": "Intermédiaire",
+      "question": "Quelle est la règle de cinq ?",
+      "answer": "Une gestion manuelle de ressource impose d'examiner destructeur, copie et déplacement, en construction et affectation."
+    },
+    {
+      "id": "cpp-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi rendre un destructeur de base virtuel ?",
+      "answer": "Pour détruire correctement un objet dérivé via un pointeur de base lorsque cet usage est permis."
+    },
+    {
+      "id": "cpp-045",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une méthode virtuelle pure ?",
+      "answer": "Une méthode déclarée avec = 0 ; elle rend la classe abstraite."
+    },
+    {
+      "id": "cpp-046",
+      "level": "Intermédiaire",
+      "question": "À quoi sert override ?",
+      "answer": "Il demande au compilateur de vérifier que la méthode redéfinit effectivement une méthode virtuelle."
+    },
+    {
+      "id": "cpp-047",
+      "level": "Intermédiaire",
+      "question": "À quoi sert final ?",
+      "answer": "Il interdit la dérivation d'une classe ou la redéfinition ultérieure d'une méthode virtuelle."
+    },
+    {
+      "id": "cpp-048",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le slicing ?",
+      "answer": "Copier un objet dérivé dans un objet base par valeur élimine sa partie dérivée."
+    },
+    {
+      "id": "cpp-049",
+      "level": "Intermédiaire",
+      "question": "Pourquoi préférer dynamic_cast dans certains accès polymorphes ?",
+      "answer": "Il vérifie une conversion dans une hiérarchie polymorphe ; un pointeur échoue avec nullptr."
+    },
+    {
+      "id": "cpp-050",
+      "level": "Intermédiaire",
+      "question": "À quoi sert static_cast ?",
+      "answer": "Il exprime certaines conversions connues à la compilation sans vérification générale du type dynamique."
+    },
+    {
+      "id": "cpp-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un template de fonction ?",
+      "answer": "Un modèle générant des fonctions pour différents types à partir d'une définition paramétrée."
+    },
+    {
+      "id": "cpp-052",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une spécialisation ?",
+      "answer": "Une implémentation particulière d'un template pour certains paramètres."
+    },
+    {
+      "id": "cpp-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une lambda ?",
+      "answer": "Un objet fonction anonyme pouvant capturer un contexte et définir un appel opérateur."
+    },
+    {
+      "id": "cpp-054",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre capture par valeur et par référence ?",
+      "answer": "La première stocke une copie ; la seconde référence l'objet original et impose de surveiller sa durée de vie."
+    },
+    {
+      "id": "cpp-055",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une capture [&] peut-elle devenir dangereuse ?",
+      "answer": "La lambda peut survivre aux variables référencées et accéder à des objets détruits."
+    },
+    {
+      "id": "cpp-056",
+      "level": "Intermédiaire",
+      "question": "À quoi sert std::optional ?",
+      "answer": "Il représente une valeur éventuellement absente sans allocation obligatoire ni valeur sentinelle.",
+      "code": "std::optional<int> chercher(bool existe) {\n    if (existe) return 42;\n    return std::nullopt;\n}",
+      "language": "cpp"
+    },
+    {
+      "id": "cpp-057",
+      "level": "Intermédiaire",
+      "question": "À quoi sert std::variant ?",
+      "answer": "Il contient une valeur parmi plusieurs types connus et permet une visite contrôlée."
+    },
+    {
+      "id": "cpp-058",
+      "level": "Intermédiaire",
+      "question": "À quoi sert std::string_view ?",
+      "answer": "Il référence une séquence de caractères sans la posséder ; la source doit rester vivante."
+    },
+    {
+      "id": "cpp-059",
+      "level": "Intermédiaire",
+      "question": "Quand les itérateurs d'un vector sont-ils invalidés ?",
+      "answer": "Une réallocation les invalide tous ; d'autres modifications invalident certaines positions selon l'opération."
+    },
+    {
+      "id": "cpp-060",
+      "level": "Intermédiaire",
+      "question": "À quoi sert reserve ?",
+      "answer": "Il réserve de la capacité sans créer d'éléments ; il peut réduire les réallocations."
+    },
+    {
+      "id": "cpp-061",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre emplace_back et push_back ?",
+      "answer": "emplace_back construit depuis des arguments ; push_back reçoit un objet à copier ou déplacer."
+    },
+    {
+      "id": "cpp-062",
+      "level": "Intermédiaire",
+      "question": "Quand choisir map plutôt qu'unordered_map ?",
+      "answer": "Pour un ordre de clés et des garanties logarithmiques ; unordered_map offre un accès moyen constant sans ordre."
+    },
+    {
+      "id": "cpp-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi le hash seul n'identifie-t-il pas une clé ?",
+      "answer": "Des collisions sont possibles ; le conteneur utilise aussi l'égalité des clés."
+    },
+    {
+      "id": "cpp-064",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'exception safety forte ?",
+      "answer": "En cas d'échec, l'opération conserve l'état observable antérieur, comme une transaction."
+    },
+    {
+      "id": "cpp-065",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les destructeurs ne doivent-ils généralement pas lancer ?",
+      "answer": "Une exception pendant le déroulement de pile peut terminer le programme ; la libération doit être fiable."
+    },
+    {
+      "id": "cpp-066",
+      "level": "Intermédiaire",
+      "question": "À quoi sert noexcept ?",
+      "answer": "Il déclare qu'une opération ne propage pas d'exception ; une violation appelle std::terminate."
+    },
+    {
+      "id": "cpp-067",
+      "level": "Intermédiaire",
+      "question": "Pourquoi passer un gros objet par const référence ?",
+      "answer": "Cela évite une copie tout en empêchant sa modification via ce paramètre."
+    },
+    {
+      "id": "cpp-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le perfect forwarding ?",
+      "answer": "std::forward préserve la catégorie de valeur d'un paramètre déduit pour transmettre ses arguments correctement."
+    },
+    {
+      "id": "cpp-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une forwarding reference ?",
+      "answer": "Une référence T&& où T est déduit dans le contexte approprié, capable de lier lvalues et rvalues."
+    },
+    {
+      "id": "cpp-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce que SFINAE ?",
+      "answer": "Un échec de substitution peut éliminer un candidat template sans provoquer d'erreur globale de compilation."
+    },
+    {
+      "id": "cpp-071",
+      "level": "Avancé",
+      "question": "Qu'apportent les concepts C++20 ?",
+      "answer": "Des contraintes nommées sur les paramètres templates, avec une intention et des diagnostics plus clairs."
+    },
+    {
+      "id": "cpp-072",
+      "level": "Avancé",
+      "question": "Quelle différence entre constexpr et const ?",
+      "answer": "constexpr permet certaines évaluations à la compilation ; const interdit une modification par l'objet qualifié."
+    },
+    {
+      "id": "cpp-073",
+      "level": "Avancé",
+      "question": "À quoi sert consteval ?",
+      "answer": "Il impose l'évaluation à la compilation des appels immédiats valides."
+    },
+    {
+      "id": "cpp-074",
+      "level": "Avancé",
+      "question": "Pourquoi la définition d'un template est-elle généralement dans l'en-tête ?",
+      "answer": "Le compilateur doit la voir pour instancier les types nécessaires, sauf stratégies d'instanciation explicite."
+    },
+    {
+      "id": "cpp-075",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'ODR ?",
+      "answer": "La règle d'une définition encadre les définitions multiples des entités et leur cohérence entre unités."
+    },
+    {
+      "id": "cpp-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce que copy elision ?",
+      "answer": "Le langage permet ou impose certaines constructions directes sans copie ni déplacement intermédiaire."
+    },
+    {
+      "id": "cpp-077",
+      "level": "Avancé",
+      "question": "Que garantit un objet déplacé ?",
+      "answer": "Sauf contrat plus précis, les types de bibliothèque restent dans un état valide mais non spécifié."
+    },
+    {
+      "id": "cpp-078",
+      "level": "Avancé",
+      "question": "Pourquoi std::move sur une variable const copie-t-il souvent ?",
+      "answer": "Il produit une référence rvalue constante, incompatible avec le déplacement usuel qui modifie la source."
+    },
+    {
+      "id": "cpp-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un allocateur ?",
+      "answer": "Une abstraction de fourniture de stockage aux conteneurs, séparée de la construction des objets."
+    },
+    {
+      "id": "cpp-080",
+      "level": "Avancé",
+      "question": "À quoi sert std::span ?",
+      "answer": "Une vue non propriétaire d'éléments contigus avec longueur explicite ; elle ne prolonge pas leur durée de vie."
+    },
+    {
+      "id": "cpp-081",
+      "level": "Avancé",
+      "question": "Comment éviter un cycle de shared_ptr ?",
+      "answer": "Identifier la propriété réelle et remplacer un des liens observateurs par weak_ptr."
+    },
+    {
+      "id": "cpp-082",
+      "level": "Avancé",
+      "question": "Pourquoi shared_ptr ne rend-il pas l'objet thread-safe ?",
+      "answer": "Le comptage partagé est protégé selon son contrat ; les accès concurrents à l'objet demandent leur propre synchronisation."
+    },
+    {
+      "id": "cpp-083",
+      "level": "Avancé",
+      "question": "À quoi sert lock_guard ?",
+      "answer": "Il acquiert un mutex puis le libère automatiquement à la sortie de portée."
+    },
+    {
+      "id": "cpp-084",
+      "level": "Avancé",
+      "question": "Comment éviter un deadlock avec plusieurs mutex ?",
+      "answer": "Établir un ordre global ou utiliser std::scoped_lock pour une acquisition coordonnée."
+    },
+    {
+      "id": "cpp-085",
+      "level": "Avancé",
+      "question": "Pourquoi attendre une condition avec un prédicat ?",
+      "answer": "Des réveils intempestifs existent ; le prédicat vérifie l'état partagé sous verrou."
+    },
+    {
+      "id": "cpp-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une data race en C++ ?",
+      "answer": "Des accès concurrents incompatibles non synchronisés à une même mémoire, dont une écriture ; le comportement est indéfini."
+    },
+    {
+      "id": "cpp-087",
+      "level": "Avancé",
+      "question": "Quand utiliser un atomic relaxed ?",
+      "answer": "Pour une atomicité indépendante sans publication d'autres données, par exemple certains compteurs statistiques."
+    },
+    {
+      "id": "cpp-088",
+      "level": "Avancé",
+      "question": "Que relient acquire et release ?",
+      "answer": "Une lecture acquire observant une publication release rend visibles les écritures qui la précèdent."
+    },
+    {
+      "id": "cpp-089",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le faux partage ?",
+      "answer": "Des threads modifient des variables distinctes sur une même ligne de cache, provoquant des invalidations coûteuses."
+    },
+    {
+      "id": "cpp-090",
+      "level": "Avancé",
+      "question": "Pourquoi vector<bool> est-il particulier ?",
+      "answer": "Sa représentation compacte utilise souvent des références proxy plutôt que de véritables bool&."
+    },
+    {
+      "id": "cpp-091",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une coroutine C++20 ?",
+      "answer": "Une fonction suspendable dont l'état est conservé ; elle nécessite un type de promesse et une gestion de durée de vie."
+    },
+    {
+      "id": "cpp-092",
+      "level": "Avancé",
+      "question": "Quelle différence entre std::async et un pool de threads ?",
+      "answer": "std::async crée une tâche selon sa politique ; un pool contrôle explicitement travailleurs et file de tâches."
+    },
+    {
+      "id": "cpp-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'effacement de type ?",
+      "answer": "Une interface uniforme masque le type concret, comme std::function pour des objets appelables."
+    },
+    {
+      "id": "cpp-094",
+      "level": "Avancé",
+      "question": "Quel coût peut avoir std::function ?",
+      "answer": "Indirection, éventuelle allocation et restrictions de copie ; mesurer avant de remplacer par un template."
+    },
+    {
+      "id": "cpp-095",
+      "level": "Avancé",
+      "question": "Pourquoi les vues ranges peuvent-elles pendre ?",
+      "answer": "Elles peuvent référencer des données temporaires détruites ; vérifier la propriété et les règles de borrowed_range."
+    },
+    {
+      "id": "cpp-096",
+      "level": "Avancé",
+      "question": "Comment préserver la compatibilité binaire d'une bibliothèque ?",
+      "answer": "Stabiliser l'ABI, contrôler symboles et disposition ; l'idiome Pimpl cache une partie de l'implémentation."
+    },
+    {
+      "id": "cpp-097",
+      "level": "Avancé",
+      "question": "Quel est le rôle de std::launder ?",
+      "answer": "Dans certains remplacements d'objet en place, il permet d'obtenir un pointeur respectant les nouvelles règles de durée de vie."
+    },
+    {
+      "id": "cpp-098",
+      "level": "Avancé",
+      "question": "Pourquoi préférer des benchmarks représentatifs ?",
+      "answer": "Cache, optimisations et distribution des entrées changent les résultats ; empêcher aussi l'élimination du travail mesuré."
+    },
+    {
+      "id": "cpp-099",
+      "level": "Avancé",
+      "question": "Comment tester une classe propriétaire de ressource ?",
+      "answer": "Vérifier acquisition, libération, déplacement, échecs et invariants, avec sanitizers pour les accès mémoire."
+    },
+    {
+      "id": "cpp-100",
+      "level": "Avancé",
+      "question": "Pourquoi une interface noexcept doit-elle être réfléchie ?",
+      "answer": "Elle influence les garanties et les choix de conteneurs ; une promesse injustifiée transforme une erreur en terminaison."
+    }
+  ]
+}

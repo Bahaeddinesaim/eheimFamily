@@ -1,0 +1,617 @@
+{
+  "id": "python",
+  "title": "Python",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "python-001",
+      "level": "Débutant",
+      "question": "Quelle différence entre liste et tuple ?",
+      "answer": "La liste est mutable ; le tuple est immuable mais peut contenir des objets mutables."
+    },
+    {
+      "id": "python-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un dictionnaire ?",
+      "answer": "Une association de clés hachables à des valeurs, conservant l'ordre d'insertion."
+    },
+    {
+      "id": "python-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un set ?",
+      "answer": "Une collection d'éléments distincts et hachables, sans ordre de parcours contractuel utile."
+    },
+    {
+      "id": "python-004",
+      "level": "Débutant",
+      "question": "Que signifie typage dynamique ?",
+      "answer": "Les objets ont des types ; un nom peut référencer successivement des objets de types différents."
+    },
+    {
+      "id": "python-005",
+      "level": "Débutant",
+      "question": "Pourquoi l'indentation compte-t-elle ?",
+      "answer": "Elle délimite les blocs syntaxiques ; utiliser une convention cohérente, généralement quatre espaces."
+    },
+    {
+      "id": "python-006",
+      "level": "Débutant",
+      "question": "Quelle différence entre == et is ?",
+      "answer": "== compare l'égalité selon le type ; is compare l'identité des objets."
+    },
+    {
+      "id": "python-007",
+      "level": "Débutant",
+      "question": "Que représente None ?",
+      "answer": "Le singleton exprimant habituellement l'absence de valeur ; le tester avec is None."
+    },
+    {
+      "id": "python-008",
+      "level": "Débutant",
+      "question": "Comment fonctionne un slicing ?",
+      "answer": "sequence[debut:fin:pas] sélectionne une plage dont la borne finale est exclue.",
+      "code": "valeurs = [0, 1, 2, 3, 4]\nprint(valeurs[1:4])  # [1, 2, 3]",
+      "language": "python"
+    },
+    {
+      "id": "python-009",
+      "level": "Débutant",
+      "question": "Que fait range ?",
+      "answer": "Il représente paresseusement une progression d'entiers, sans créer une liste complète."
+    },
+    {
+      "id": "python-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une compréhension de liste ?",
+      "answer": "Une syntaxe de construction avec transformation et éventuellement filtrage des éléments."
+    },
+    {
+      "id": "python-011",
+      "level": "Débutant",
+      "question": "À quoi sert enumerate ?",
+      "answer": "Il produit les couples index-valeur pendant un parcours.",
+      "code": "for index, nom in enumerate(noms, start=1):\n    print(index, nom)",
+      "language": "python"
+    },
+    {
+      "id": "python-012",
+      "level": "Débutant",
+      "question": "À quoi sert zip ?",
+      "answer": "Il regroupe les éléments correspondants de plusieurs itérables et s'arrête au plus court par défaut."
+    },
+    {
+      "id": "python-013",
+      "level": "Débutant",
+      "question": "Comment fusionner deux dictionnaires ?",
+      "answer": "Utiliser a | b ou un déballage ; en cas de collision, la valeur de droite gagne."
+    },
+    {
+      "id": "python-014",
+      "level": "Débutant",
+      "question": "Que fait in sur un dictionnaire ?",
+      "answer": "Il teste l'existence d'une clé, et non d'une valeur."
+    },
+    {
+      "id": "python-015",
+      "level": "Débutant",
+      "question": "Comment lire une clé facultative ?",
+      "answer": "dict.get permet une valeur par défaut ; il distingue mal absence et valeur identique au défaut."
+    },
+    {
+      "id": "python-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une fonction ?",
+      "answer": "Un objet appelable défini notamment avec def, pouvant recevoir des arguments et retourner une valeur."
+    },
+    {
+      "id": "python-017",
+      "level": "Débutant",
+      "question": "Que retourne une fonction sans return ?",
+      "answer": "None est retourné implicitement."
+    },
+    {
+      "id": "python-018",
+      "level": "Débutant",
+      "question": "À quoi servent *args ?",
+      "answer": "Ils regroupent les arguments positionnels supplémentaires dans un tuple."
+    },
+    {
+      "id": "python-019",
+      "level": "Débutant",
+      "question": "À quoi servent **kwargs ?",
+      "answer": "Ils regroupent les arguments nommés supplémentaires dans un dictionnaire."
+    },
+    {
+      "id": "python-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une lambda ?",
+      "answer": "Une petite fonction anonyme limitée à une expression."
+    },
+    {
+      "id": "python-021",
+      "level": "Débutant",
+      "question": "Comment gérer une exception ?",
+      "answer": "Entourer l'opération pertinente de try et intercepter des exceptions précises avec except."
+    },
+    {
+      "id": "python-022",
+      "level": "Débutant",
+      "question": "À quoi sert finally ?",
+      "answer": "Il exécute un nettoyage à la sortie du bloc, même en présence d'exception."
+    },
+    {
+      "id": "python-023",
+      "level": "Débutant",
+      "question": "Comment ouvrir un fichier proprement ?",
+      "answer": "Utiliser with open(...) pour fermer le fichier de façon déterministe.",
+      "code": "with open(\"notes.txt\", encoding=\"utf-8\") as fichier:\n    texte = fichier.read()",
+      "language": "python"
+    },
+    {
+      "id": "python-024",
+      "level": "Débutant",
+      "question": "Quelle différence entre texte et bytes ?",
+      "answer": "str représente du texte Unicode ; bytes représente une séquence d'octets à décoder explicitement."
+    },
+    {
+      "id": "python-025",
+      "level": "Débutant",
+      "question": "Pourquoi préciser encoding en lecture texte ?",
+      "answer": "Cela évite une dépendance à l'encodage implicite de l'environnement."
+    },
+    {
+      "id": "python-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un module ?",
+      "answer": "Un espace de noms chargeable, souvent défini dans un fichier .py."
+    },
+    {
+      "id": "python-027",
+      "level": "Débutant",
+      "question": "À quoi sert if __name__ == '__main__' ?",
+      "answer": "Il réserve un bloc à l'exécution directe plutôt qu'à l'import du module."
+    },
+    {
+      "id": "python-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un environnement virtuel ?",
+      "answer": "Un environnement isolant les installations Python d'un projet sans changer le Python système."
+    },
+    {
+      "id": "python-029",
+      "level": "Débutant",
+      "question": "Que fait pip ?",
+      "answer": "Il installe des distributions Python ; les versions et sources doivent être contrôlées pour la reproductibilité."
+    },
+    {
+      "id": "python-030",
+      "level": "Débutant",
+      "question": "À quoi sert une classe ?",
+      "answer": "Elle définit un type regroupant état et comportement."
+    },
+    {
+      "id": "python-031",
+      "level": "Débutant",
+      "question": "Que représente self ?",
+      "answer": "Le premier paramètre conventionnel d'une méthode d'instance, recevant l'objet concerné."
+    },
+    {
+      "id": "python-032",
+      "level": "Débutant",
+      "question": "À quoi sert __init__ ?",
+      "answer": "Il initialise une instance déjà créée ; ce n'est pas l'opération d'allocation elle-même."
+    },
+    {
+      "id": "python-033",
+      "level": "Débutant",
+      "question": "Quelle différence entre append et extend ?",
+      "answer": "append ajoute un seul objet ; extend ajoute chaque élément d'un itérable."
+    },
+    {
+      "id": "python-034",
+      "level": "Débutant",
+      "question": "Comment trier sans modifier la liste source ?",
+      "answer": "Utiliser sorted ; list.sort trie la liste en place et retourne None."
+    },
+    {
+      "id": "python-035",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter une liste comme argument par défaut ?",
+      "answer": "Elle est créée une fois puis partagée entre appels ; préférer None puis créer la liste.",
+      "code": "def ajouter(valeur, elements=None):\n    if elements is None:\n        elements = []\n    elements.append(valeur)\n    return elements",
+      "language": "python"
+    },
+    {
+      "id": "python-036",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre copie superficielle et profonde ?",
+      "answer": "La première partage les objets imbriqués ; deepcopy cherche à les copier récursivement."
+    },
+    {
+      "id": "python-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un itérable ?",
+      "answer": "Un objet permettant d'obtenir un itérateur, généralement via iter."
+    },
+    {
+      "id": "python-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un itérateur ?",
+      "answer": "Un objet produisant des valeurs via next jusqu'à StopIteration."
+    },
+    {
+      "id": "python-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un générateur ?",
+      "answer": "Un itérateur dont l'exécution suspendue avec yield conserve l'état local."
+    },
+    {
+      "id": "python-040",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser un générateur sur un gros fichier ?",
+      "answer": "Il traite les éléments progressivement sans charger tout le contenu en mémoire."
+    },
+    {
+      "id": "python-041",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre yield et return ?",
+      "answer": "yield suspend en produisant une valeur ; return termine l'appel ou le générateur."
+    },
+    {
+      "id": "python-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un décorateur ?",
+      "answer": "Un appelable transformant un autre appelable lors de sa définition."
+    },
+    {
+      "id": "python-043",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser functools.wraps ?",
+      "answer": "Il conserve des métadonnées et le lien vers la fonction enveloppée pour l'inspection."
+    },
+    {
+      "id": "python-044",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une closure ?",
+      "answer": "Une fonction qui conserve l'accès à des variables de son environnement lexical."
+    },
+    {
+      "id": "python-045",
+      "level": "Intermédiaire",
+      "question": "Pourquoi des lambdas en boucle peuvent-elles voir la même valeur ?",
+      "answer": "Les variables sont résolues à l'appel ; capturer une valeur via argument par défaut si nécessaire."
+    },
+    {
+      "id": "python-046",
+      "level": "Intermédiaire",
+      "question": "Que fait nonlocal ?",
+      "answer": "Il permet de réaffecter un nom dans une portée englobante non globale."
+    },
+    {
+      "id": "python-047",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre global et nonlocal ?",
+      "answer": "global cible le module ; nonlocal cible une portée de fonction englobante."
+    },
+    {
+      "id": "python-048",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un gestionnaire de contexte ?",
+      "answer": "Un objet définissant entrée et sortie pour gérer une ressource ou un état avec with."
+    },
+    {
+      "id": "python-049",
+      "level": "Intermédiaire",
+      "question": "À quoi sert contextlib.contextmanager ?",
+      "answer": "Il permet d'écrire un gestionnaire de contexte avec un générateur comportant un yield."
+    },
+    {
+      "id": "python-050",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre __str__ et __repr__ ?",
+      "answer": "__str__ vise une présentation lisible ; __repr__ vise un diagnostic précis et si possible non ambigu."
+    },
+    {
+      "id": "python-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une dataclass ?",
+      "answer": "Un type dont certaines méthodes de données, notamment __init__ et __repr__, sont générées."
+    },
+    {
+      "id": "python-052",
+      "level": "Intermédiaire",
+      "question": "Une dataclass frozen est-elle profondément immuable ?",
+      "answer": "Non ; elle bloque les affectations ordinaires des champs mais leurs objets internes peuvent rester mutables."
+    },
+    {
+      "id": "python-053",
+      "level": "Intermédiaire",
+      "question": "À quoi servent les annotations de type ?",
+      "answer": "Elles documentent et alimentent les analyseurs ; Python ne les impose généralement pas à l'exécution."
+    },
+    {
+      "id": "python-054",
+      "level": "Intermédiaire",
+      "question": "Que signifie Optional[T] ?",
+      "answer": "T ou None ; cela ne signifie pas qu'un argument peut être omis sans valeur par défaut."
+    },
+    {
+      "id": "python-055",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Protocol ?",
+      "answer": "Il décrit un contrat structurel de méthodes et attributs pour l'analyse statique."
+    },
+    {
+      "id": "python-056",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre isinstance et type(x) is T ?",
+      "answer": "isinstance reconnaît aussi les sous-types ; l'autre teste exactement le type."
+    },
+    {
+      "id": "python-057",
+      "level": "Intermédiaire",
+      "question": "Comment rendre un objet hachable ?",
+      "answer": "Fournir un hash stable cohérent avec l'égalité ; les champs déterminants ne doivent pas changer."
+    },
+    {
+      "id": "python-058",
+      "level": "Intermédiaire",
+      "question": "Pourquoi [] * n ne crée-t-il pas n sous-listes indépendantes ?",
+      "answer": "La multiplication réplique les références ; utiliser une compréhension pour construire chaque sous-liste."
+    },
+    {
+      "id": "python-059",
+      "level": "Intermédiaire",
+      "question": "Comment détecter une dépendance circulaire ?",
+      "answer": "Examiner la chaîne d'imports ; extraire un contrat commun ou déplacer une dépendance selon la conception."
+    },
+    {
+      "id": "python-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas intercepter toutes les exceptions silencieusement ?",
+      "answer": "Cela masque les défauts et rend l'état incertain ; traiter les erreurs attendues et journaliser le contexte utile."
+    },
+    {
+      "id": "python-061",
+      "level": "Intermédiaire",
+      "question": "À quoi sert raise ... from ... ?",
+      "answer": "Il exprime explicitement la cause d'une nouvelle exception et conserve le contexte."
+    },
+    {
+      "id": "python-062",
+      "level": "Intermédiaire",
+      "question": "Comment valider une entrée JSON ?",
+      "answer": "Décoder puis vérifier structure, types, bornes et règles métier ; un JSON valide n'est pas un objet métier valide."
+    },
+    {
+      "id": "python-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi préférer pathlib pour les chemins ?",
+      "answer": "Il fournit des opérations explicites et portables sur les chemins sans concaténations fragiles."
+    },
+    {
+      "id": "python-064",
+      "level": "Intermédiaire",
+      "question": "Comment éviter l'injection shell avec subprocess ?",
+      "answer": "Passer une liste d'arguments avec shell=False et valider les données selon le programme appelé."
+    },
+    {
+      "id": "python-065",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser logging plutôt que print en production ?",
+      "answer": "logging fournit niveaux, contexte, destinations et configuration sans changer les appels métier."
+    },
+    {
+      "id": "python-066",
+      "level": "Intermédiaire",
+      "question": "À quoi sert functools.lru_cache ?",
+      "answer": "Il mémorise les résultats selon les arguments hachables ; contrôler taille, invalidation et effets de bord."
+    },
+    {
+      "id": "python-067",
+      "level": "Intermédiaire",
+      "question": "Comment tester une fonction dépendante du temps ?",
+      "answer": "Injecter une horloge ou un fournisseur de date plutôt que d'attendre réellement."
+    },
+    {
+      "id": "python-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le GIL dans CPython classique ?",
+      "answer": "Un verrou limitant l'exécution simultanée de bytecode Python par plusieurs threads dans un même interpréteur."
+    },
+    {
+      "id": "python-069",
+      "level": "Avancé",
+      "question": "Les threads accélèrent-ils un calcul Python CPU-bound ?",
+      "answer": "Souvent peu avec le GIL classique ; envisager processus, extensions natives ou une version free-threaded adaptée."
+    },
+    {
+      "id": "python-070",
+      "level": "Avancé",
+      "question": "Quand utiliser des threads ?",
+      "answer": "Pour des opérations bloquantes d'E/S ou des extensions libérant le GIL, selon les bibliothèques."
+    },
+    {
+      "id": "python-071",
+      "level": "Avancé",
+      "question": "Quand utiliser multiprocessing ?",
+      "answer": "Pour paralléliser des tâches CPU indépendantes, en tenant compte de la sérialisation et du démarrage."
+    },
+    {
+      "id": "python-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une coroutine asyncio ?",
+      "answer": "Une fonction async dont l'exécution peut se suspendre sur await, pilotée par une boucle événementielle.",
+      "code": "async def pause():\n    await asyncio.sleep(0.1)",
+      "language": "python"
+    },
+    {
+      "id": "python-073",
+      "level": "Avancé",
+      "question": "Pourquoi time.sleep bloque-t-il asyncio ?",
+      "answer": "Il bloque le thread de la boucle ; utiliser await asyncio.sleep pour céder coopérativement."
+    },
+    {
+      "id": "python-074",
+      "level": "Avancé",
+      "question": "Quelle différence entre concurrence asyncio et parallélisme ?",
+      "answer": "asyncio entrelace des tâches ; il ne garantit pas une exécution CPU simultanée."
+    },
+    {
+      "id": "python-075",
+      "level": "Avancé",
+      "question": "Comment limiter les appels asynchrones concurrents ?",
+      "answer": "Utiliser un sémaphore et des limites de connexions avec une politique de délai et d'annulation."
+    },
+    {
+      "id": "python-076",
+      "level": "Avancé",
+      "question": "Comment gérer l'annulation d'une coroutine ?",
+      "answer": "Nettoyer en finally et laisser généralement CancelledError se propager."
+    },
+    {
+      "id": "python-077",
+      "level": "Avancé",
+      "question": "À quoi sert TaskGroup ?",
+      "answer": "Il structure un groupe de tâches avec attente collective et gestion coordonnée des échecs."
+    },
+    {
+      "id": "python-078",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le comptage de références CPython ?",
+      "answer": "Un mécanisme de récupération immédiate lorsque le compteur atteint zéro, complété par un collecteur de cycles."
+    },
+    {
+      "id": "python-079",
+      "level": "Avancé",
+      "question": "Pourquoi __del__ est-il fragile pour fermer une ressource ?",
+      "answer": "Son moment d'exécution n'est pas portable et les interactions de finalisation compliquent le nettoyage."
+    },
+    {
+      "id": "python-080",
+      "level": "Avancé",
+      "question": "À quoi sert __slots__ ?",
+      "answer": "Il limite généralement les attributs d'instance et peut réduire la mémoire ; héritage et weakrefs demandent attention."
+    },
+    {
+      "id": "python-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un descripteur ?",
+      "answer": "Un objet contrôlant l'accès à un attribut via __get__, __set__ ou __delete__."
+    },
+    {
+      "id": "python-082",
+      "level": "Avancé",
+      "question": "Comment fonctionne property ?",
+      "answer": "C'est un descripteur qui expose des méthodes sous une syntaxe d'attribut."
+    },
+    {
+      "id": "python-083",
+      "level": "Avancé",
+      "question": "Quelle différence entre classmethod et staticmethod ?",
+      "answer": "classmethod reçoit la classe ; staticmethod ne reçoit implicitement ni classe ni instance."
+    },
+    {
+      "id": "python-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la MRO ?",
+      "answer": "L'ordre de résolution des méthodes dans l'héritage multiple, calculé avec l'algorithme C3."
+    },
+    {
+      "id": "python-085",
+      "level": "Avancé",
+      "question": "Pourquoi utiliser super dans un héritage coopératif ?",
+      "answer": "Il appelle le prochain élément de la MRO, pas simplement une base choisie textuellement."
+    },
+    {
+      "id": "python-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une métaclasse ?",
+      "answer": "Le type qui crée les classes ; préférer des mécanismes plus simples si le besoin ne l'exige pas."
+    },
+    {
+      "id": "python-087",
+      "level": "Avancé",
+      "question": "À quoi sert __init_subclass__ ?",
+      "answer": "Il personnalise la création de sous-classes sans écrire nécessairement une métaclasse."
+    },
+    {
+      "id": "python-088",
+      "level": "Avancé",
+      "question": "Pourquoi pickle est-il dangereux pour une entrée non fiable ?",
+      "answer": "La désérialisation peut exécuter du code ; ne charger que des données de confiance."
+    },
+    {
+      "id": "python-089",
+      "level": "Avancé",
+      "question": "Quelle différence entre wheel et distribution source ?",
+      "answer": "Une wheel est une distribution construite ; une source peut nécessiter compilation et dépendances de construction."
+    },
+    {
+      "id": "python-090",
+      "level": "Avancé",
+      "question": "Comment verrouiller les dépendances ?",
+      "answer": "Conserver des versions résolues et, selon l'outil, des hashes ; tester la résolution dans un environnement propre."
+    },
+    {
+      "id": "python-091",
+      "level": "Avancé",
+      "question": "Comment profiler CPU et mémoire ?",
+      "answer": "Utiliser cProfile pour les appels et tracemalloc pour les allocations Python, avec une charge représentative."
+    },
+    {
+      "id": "python-092",
+      "level": "Avancé",
+      "question": "Pourquoi timeit répète-t-il les mesures ?",
+      "answer": "Les répétitions réduisent le bruit ; elles ne remplacent pas un benchmark du système complet."
+    },
+    {
+      "id": "python-093",
+      "level": "Avancé",
+      "question": "Comment éviter une complexité quadratique dans une recherche répétée ?",
+      "answer": "Préconstruire un set ou dictionnaire si le coût mémoire et la sémantique le permettent."
+    },
+    {
+      "id": "python-094",
+      "level": "Avancé",
+      "question": "Pourquoi une expression régulière peut-elle ralentir dangereusement ?",
+      "answer": "Certains motifs provoquent un backtracking explosif ; limiter entrées et revoir le motif."
+    },
+    {
+      "id": "python-095",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le duck typing ?",
+      "answer": "Utiliser les opérations offertes par un objet plutôt qu'exiger son type nominal précis."
+    },
+    {
+      "id": "python-096",
+      "level": "Avancé",
+      "question": "Quelle différence entre EAFP et LBYL ?",
+      "answer": "EAFP tente puis gère l'échec ; LBYL vérifie avant, avec un risque de changement entre contrôle et action."
+    },
+    {
+      "id": "python-097",
+      "level": "Avancé",
+      "question": "Pourquoi une vérification d'existence avant ouverture peut-elle être fragile ?",
+      "answer": "Le fichier peut changer entre les deux opérations ; ouvrir directement et gérer l'erreur pertinente."
+    },
+    {
+      "id": "python-098",
+      "level": "Avancé",
+      "question": "Comment rendre des tests aléatoires reproductibles ?",
+      "answer": "Injecter un générateur ou fixer une graine locale, sans dépendre involontairement de l'état global."
+    },
+    {
+      "id": "python-099",
+      "level": "Avancé",
+      "question": "Pourquoi séparer modèle métier et E/S ?",
+      "answer": "Des fonctions pures facilitent tests, réutilisation et contrôle des erreurs externes."
+    },
+    {
+      "id": "python-100",
+      "level": "Avancé",
+      "question": "Comment concevoir un import sans effets de bord coûteux ?",
+      "answer": "Limiter l'import aux définitions et déplacer connexions, calculs lourds et démarrage dans des fonctions explicites."
+    }
+  ]
+}

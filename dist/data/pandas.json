@@ -1,0 +1,621 @@
+{
+  "id": "pandas",
+  "title": "Pandas",
+  "category": "Data",
+  "questions": [
+    {
+      "id": "pandas-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un DataFrame ?",
+      "answer": "Une structure tabulaire bidimensionnelle avec index et colonnes, dont chaque colonne possède un type."
+    },
+    {
+      "id": "pandas-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une Series ?",
+      "answer": "Une structure unidimensionnelle associant valeurs et index ; une colonne de DataFrame est généralement une Series."
+    },
+    {
+      "id": "pandas-003",
+      "level": "Débutant",
+      "question": "Comment lire un CSV ?",
+      "answer": "Utiliser pd.read_csv en précisant types, délimiteur et encodage lorsque nécessaire ; vérifier le résultat après import.",
+      "code": "import pandas as pd\ndf = pd.read_csv(\"ventes.csv\", dtype={\"client_id\": \"string\"})",
+      "language": "python"
+    },
+    {
+      "id": "pandas-004",
+      "level": "Débutant",
+      "question": "Comment lire un fichier Excel ?",
+      "answer": "pd.read_excel lit une feuille selon sheet_name et nécessite un moteur compatible avec le format du fichier."
+    },
+    {
+      "id": "pandas-005",
+      "level": "Débutant",
+      "question": "Comment examiner les premières lignes ?",
+      "answer": "df.head() retourne les cinq premières lignes par défaut ; ce n'est pas un contrôle représentatif de tout le jeu."
+    },
+    {
+      "id": "pandas-006",
+      "level": "Débutant",
+      "question": "Comment connaître les dimensions ?",
+      "answer": "df.shape retourne le couple nombre de lignes, nombre de colonnes."
+    },
+    {
+      "id": "pandas-007",
+      "level": "Débutant",
+      "question": "Comment inspecter les types ?",
+      "answer": "df.dtypes affiche les types par colonne ; df.info() ajoute des informations de taille et de valeurs non nulles."
+    },
+    {
+      "id": "pandas-008",
+      "level": "Débutant",
+      "question": "Comment sélectionner une colonne ?",
+      "answer": "df['nom'] retourne une Series ; df[['nom']] conserve un DataFrame à une colonne."
+    },
+    {
+      "id": "pandas-009",
+      "level": "Débutant",
+      "question": "Comment sélectionner plusieurs colonnes ?",
+      "answer": "Passer une liste de noms : df[['client', 'montant']]. Les noms doivent exister dans le DataFrame."
+    },
+    {
+      "id": "pandas-010",
+      "level": "Débutant",
+      "question": "loc ou iloc ?",
+      "answer": "loc sélectionne par étiquettes ; iloc par positions entières. Les tranches loc incluent généralement la borne finale nommée."
+    },
+    {
+      "id": "pandas-011",
+      "level": "Débutant",
+      "question": "Comment filtrer des lignes ?",
+      "answer": "Utiliser un masque booléen, par exemple df.loc[df['montant'] > 100].",
+      "code": "selection = df.loc[df['montant'] > 100, ['client', 'montant']]",
+      "language": "python"
+    },
+    {
+      "id": "pandas-012",
+      "level": "Débutant",
+      "question": "Comment combiner deux conditions ?",
+      "answer": "Utiliser & pour ET et des parenthèses autour de chaque condition ; and ne combine pas des Series élément par élément.",
+      "code": "selection = df.loc[(df['montant'] > 100) & (df['statut'] == 'payé')]",
+      "language": "python"
+    },
+    {
+      "id": "pandas-013",
+      "level": "Débutant",
+      "question": "Comment tester une liste de valeurs ?",
+      "answer": "La méthode isin produit un masque, par exemple df['statut'].isin(['A', 'B'])."
+    },
+    {
+      "id": "pandas-014",
+      "level": "Débutant",
+      "question": "Comment détecter les valeurs manquantes ?",
+      "answer": "isna() retourne un masque. Comparer directement à NaN n'est pas une méthode fiable."
+    },
+    {
+      "id": "pandas-015",
+      "level": "Débutant",
+      "question": "Comment compter les valeurs manquantes ?",
+      "answer": "df.isna().sum() compte les valeurs absentes par colonne ; rapporter ces comptes aux volumes pour comparer les colonnes."
+    },
+    {
+      "id": "pandas-016",
+      "level": "Débutant",
+      "question": "Comment remplacer des valeurs absentes ?",
+      "answer": "fillna applique un remplacement choisi. Le sens métier doit justifier la valeur, notamment avant de remplacer par zéro."
+    },
+    {
+      "id": "pandas-017",
+      "level": "Débutant",
+      "question": "Comment supprimer des lignes incomplètes ?",
+      "answer": "dropna supprime selon les colonnes et règles indiquées ; mesurer la perte et vérifier qu'elle ne biaise pas l'analyse."
+    },
+    {
+      "id": "pandas-018",
+      "level": "Débutant",
+      "question": "Comment renommer des colonnes ?",
+      "answer": "df.rename(columns={'ancien':'nouveau'}) retourne une version renommée par défaut."
+    },
+    {
+      "id": "pandas-019",
+      "level": "Débutant",
+      "question": "Comment supprimer une colonne ?",
+      "answer": "df.drop(columns=['nom']) retourne un DataFrame sans cette colonne ; affecter le résultat si nécessaire."
+    },
+    {
+      "id": "pandas-020",
+      "level": "Débutant",
+      "question": "Comment trier les lignes ?",
+      "answer": "sort_values trie selon une ou plusieurs colonnes, avec un ordre et une politique pour les valeurs absentes."
+    },
+    {
+      "id": "pandas-021",
+      "level": "Débutant",
+      "question": "Comment créer une colonne ?",
+      "answer": "Affecter une expression, par exemple df['total'] = df['prix'] * df['quantite']."
+    },
+    {
+      "id": "pandas-022",
+      "level": "Débutant",
+      "question": "Comment convertir un type ?",
+      "answer": "astype effectue une conversion explicite ; des données invalides peuvent provoquer une erreur, qu'il faut diagnostiquer."
+    },
+    {
+      "id": "pandas-023",
+      "level": "Débutant",
+      "question": "Comment convertir un texte en nombre ?",
+      "answer": "pd.to_numeric accepte une politique d'erreur ; errors='coerce' transforme les valeurs invalides en absences, à contrôler."
+    },
+    {
+      "id": "pandas-024",
+      "level": "Débutant",
+      "question": "Comment convertir une date ?",
+      "answer": "pd.to_datetime avec format et politique d'erreur explicites ; traiter les fuseaux et dates ambiguës volontairement.",
+      "code": "df['date'] = pd.to_datetime(df['date'], format='%Y-%m-%d', errors='coerce')\ninvalides = df.loc[df['date'].isna()]",
+      "language": "python"
+    },
+    {
+      "id": "pandas-025",
+      "level": "Débutant",
+      "question": "Comment compter les catégories ?",
+      "answer": "value_counts compte les valeurs distinctes ; les valeurs manquantes sont exclues par défaut et peuvent être incluses avec dropna=False."
+    },
+    {
+      "id": "pandas-026",
+      "level": "Débutant",
+      "question": "Que fait describe ?",
+      "answer": "Il calcule des statistiques descriptives selon les types sélectionnés. Il ne remplace ni l'analyse de distribution ni les contrôles métier."
+    },
+    {
+      "id": "pandas-027",
+      "level": "Débutant",
+      "question": "Comment calculer une somme ?",
+      "answer": "sum agrège une Series ou les colonnes compatibles. Définir la politique concernant valeurs manquantes et colonnes non numériques."
+    },
+    {
+      "id": "pandas-028",
+      "level": "Débutant",
+      "question": "Comment exporter un CSV ?",
+      "answer": "to_csv écrit les données ; utiliser index=False si l'index n'est pas une variable à exporter."
+    },
+    {
+      "id": "pandas-029",
+      "level": "Débutant",
+      "question": "Comment obtenir les valeurs uniques ?",
+      "answer": "unique retourne les valeurs distinctes ; nunique donne leur nombre, avec un traitement des absences paramétrable."
+    },
+    {
+      "id": "pandas-030",
+      "level": "Débutant",
+      "question": "Comment identifier des doublons ?",
+      "answer": "duplicated crée un masque selon une clé et une règle de conservation ; un doublon de clé peut révéler un mauvais grain."
+    },
+    {
+      "id": "pandas-031",
+      "level": "Débutant",
+      "question": "Comment supprimer des doublons ?",
+      "answer": "drop_duplicates avec subset et keep explicites ; ne pas dédupliquer pour masquer une jointure mal définie."
+    },
+    {
+      "id": "pandas-032",
+      "level": "Débutant",
+      "question": "Comment transformer une colonne texte ?",
+      "answer": "Utiliser l'accesseur .str, par exemple .str.strip() ou .str.lower(), en contrôlant les valeurs non textuelles."
+    },
+    {
+      "id": "pandas-033",
+      "level": "Débutant",
+      "question": "Comment vérifier l'absence de lignes ?",
+      "answer": "df.empty indique qu'un axe a une taille nulle ; un DataFrame rempli de NaN n'est pas considéré vide."
+    },
+    {
+      "id": "pandas-034",
+      "level": "Débutant",
+      "question": "Pourquoi conserver un identifiant en texte ?",
+      "answer": "Pour préserver les zéros initiaux et éviter des conversions numériques inutiles sur une variable non quantitative."
+    },
+    {
+      "id": "pandas-035",
+      "level": "Intermédiaire",
+      "question": "À quoi sert groupby ?",
+      "answer": "À séparer les données en groupes et appliquer agrégations, transformations ou filtres selon une ou plusieurs clés."
+    },
+    {
+      "id": "pandas-036",
+      "level": "Intermédiaire",
+      "question": "agg ou transform ?",
+      "answer": "agg réduit généralement chaque groupe ; transform produit un résultat aligné sur les lignes d'origine, comme une moyenne de groupe répétée."
+    },
+    {
+      "id": "pandas-037",
+      "level": "Intermédiaire",
+      "question": "Comment faire plusieurs agrégations nommées ?",
+      "answer": "Utiliser des agrégations nommées dans agg pour contrôler les noms et fonctions sans colonnes multiniveaux inutiles.",
+      "code": "stats = df.groupby('client', dropna=False).agg(\n    ca=('montant', 'sum'),\n    commandes=('commande_id', 'nunique'),\n)",
+      "language": "python"
+    },
+    {
+      "id": "pandas-038",
+      "level": "Intermédiaire",
+      "question": "merge ou concat ?",
+      "answer": "merge joint selon des clés ; concat assemble des objets le long d'un axe en alignant leurs étiquettes."
+    },
+    {
+      "id": "pandas-039",
+      "level": "Intermédiaire",
+      "question": "Quels types de jointure propose merge ?",
+      "answer": "Notamment inner, left, right et outer ; choisir selon la population à conserver et contrôler les non-correspondances."
+    },
+    {
+      "id": "pandas-040",
+      "level": "Intermédiaire",
+      "question": "Comment éviter une explosion de lignes lors d'une jointure ?",
+      "answer": "Vérifier l'unicité des clés et utiliser validate='many_to_one' ou une autre cardinalité attendue dans merge.",
+      "code": "resultat = ventes.merge(clients, on='client_id', how='left', validate='many_to_one', indicator=True)",
+      "language": "python"
+    },
+    {
+      "id": "pandas-041",
+      "level": "Intermédiaire",
+      "question": "À quoi sert indicator dans merge ?",
+      "answer": "Il ajoute une colonne indiquant les lignes présentes à gauche, à droite ou dans les deux, utile pour les rapprochements."
+    },
+    {
+      "id": "pandas-042",
+      "level": "Intermédiaire",
+      "question": "Les valeurs nulles se joignent-elles comme en SQL ?",
+      "answer": "Non : merge peut faire correspondre des clés nulles entre elles, contrairement au comportement SQL ordinaire. Contrôler ce cas explicitement."
+    },
+    {
+      "id": "pandas-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'alignement d'index ?",
+      "answer": "Les opérations entre objets peuvent aligner les valeurs par étiquettes plutôt que par position, créant des absences ou des résultats inattendus."
+    },
+    {
+      "id": "pandas-044",
+      "level": "Intermédiaire",
+      "question": "Comment réinitialiser l'index ?",
+      "answer": "reset_index transforme l'index en colonne, sauf avec drop=True. Vérifier si l'ancien index contient une information utile."
+    },
+    {
+      "id": "pandas-045",
+      "level": "Intermédiaire",
+      "question": "Comment définir un index ?",
+      "answer": "set_index utilise une ou plusieurs colonnes comme index ; vérifier l'unicité si les opérations suivantes l'exigent."
+    },
+    {
+      "id": "pandas-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un MultiIndex ?",
+      "answer": "Un index hiérarchique de plusieurs niveaux, utile pour certaines agrégations mais nécessitant des sélections et tris adaptés."
+    },
+    {
+      "id": "pandas-047",
+      "level": "Intermédiaire",
+      "question": "pivot ou pivot_table ?",
+      "answer": "pivot exige une combinaison unique index-colonne ; pivot_table agrège les doublons selon une fonction définie."
+    },
+    {
+      "id": "pandas-048",
+      "level": "Intermédiaire",
+      "question": "À quoi sert melt ?",
+      "answer": "À transformer un format large en format long en conservant des identifiants et en regroupant les mesures dans des colonnes variable/valeur."
+    },
+    {
+      "id": "pandas-049",
+      "level": "Intermédiaire",
+      "question": "Que fait explode ?",
+      "answer": "Il transforme les éléments de listes en lignes, en répétant les autres colonnes. Vérifier les listes vides et l'index répété."
+    },
+    {
+      "id": "pandas-050",
+      "level": "Intermédiaire",
+      "question": "Comment calculer un cumul ?",
+      "answer": "cumsum calcule une somme cumulative dans l'ordre courant ; trier préalablement selon l'ordre métier."
+    },
+    {
+      "id": "pandas-051",
+      "level": "Intermédiaire",
+      "question": "Comment calculer une différence temporelle ?",
+      "answer": "diff ou shift comparent des lignes adjacentes ; trier et grouper par entité pour éviter de mélanger plusieurs séries."
+    },
+    {
+      "id": "pandas-052",
+      "level": "Intermédiaire",
+      "question": "Comment calculer une moyenne mobile ?",
+      "answer": "rolling définit une fenêtre en nombre de lignes ou en durée, avec min_periods et ordre temporel explicités."
+    },
+    {
+      "id": "pandas-053",
+      "level": "Intermédiaire",
+      "question": "Comment agréger par mois ?",
+      "answer": "Utiliser resample sur un index temporel ou Grouper sur une colonne date, avec fréquence et conventions de bornes définies."
+    },
+    {
+      "id": "pandas-054",
+      "level": "Intermédiaire",
+      "question": "Comment gérer un fuseau horaire ?",
+      "answer": "tz_localize attribue un fuseau à des heures naïves ; tz_convert transforme des instants déjà localisés vers un autre fuseau."
+    },
+    {
+      "id": "pandas-055",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les changements d'heure sont-ils délicats ?",
+      "answer": "Certaines heures locales sont ambiguës ou inexistantes. Choisir une politique explicite lors de la localisation."
+    },
+    {
+      "id": "pandas-056",
+      "level": "Intermédiaire",
+      "question": "apply est-il toujours nécessaire ?",
+      "answer": "Non. Préférer les opérations vectorisées et fonctions intégrées quand elles expriment le calcul ; apply ligne par ligne peut être coûteux."
+    },
+    {
+      "id": "pandas-057",
+      "level": "Intermédiaire",
+      "question": "Comment effectuer un remplacement conditionnel ?",
+      "answer": "Utiliser .loc pour une affectation ciblée ou where/mask pour une transformation vectorisée, avec des conditions alignées."
+    },
+    {
+      "id": "pandas-058",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une affectation chaînée ?",
+      "answer": "Une écriture via plusieurs sélections successives dont la portée peut être ambiguë selon le mode et la version. Préférer df.loc[masque, colonne] = valeur."
+    },
+    {
+      "id": "pandas-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas supposer qu'inplace économise la mémoire ?",
+      "answer": "Il peut encore créer des objets temporaires et ne garantit pas une meilleure performance. Choisir d'abord un code clair et mesurer."
+    },
+    {
+      "id": "pandas-060",
+      "level": "Intermédiaire",
+      "question": "Comment lire un gros CSV par morceaux ?",
+      "answer": "Utiliser chunksize et traiter chaque bloc avec des agrégations combinables, sans conserver tous les blocs si la mémoire est limitée."
+    },
+    {
+      "id": "pandas-061",
+      "level": "Intermédiaire",
+      "question": "Quel intérêt du type category ?",
+      "answer": "Il stocke un ensemble de catégories et des codes, souvent avantageux pour les textes répétitifs ; moins utile si presque toutes les valeurs sont uniques."
+    },
+    {
+      "id": "pandas-062",
+      "level": "Intermédiaire",
+      "question": "Comment contrôler la mémoire ?",
+      "answer": "memory_usage(deep=True) estime la mémoire des colonnes, incluant davantage les objets ; ce n'est pas tout le coût du processus."
+    },
+    {
+      "id": "pandas-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter iterrows pour des calculs volumineux ?",
+      "answer": "Il crée des Series par ligne et peut modifier les représentations de types. Préférer vectorisation ou itertuples si une boucle est nécessaire."
+    },
+    {
+      "id": "pandas-064",
+      "level": "Intermédiaire",
+      "question": "Comment utiliser query ?",
+      "answer": "query filtre à partir d'une expression ; ne pas y injecter du texte utilisateur non maîtrisé, et utiliser les paramètres de façon contrôlée."
+    },
+    {
+      "id": "pandas-065",
+      "level": "Intermédiaire",
+      "question": "Comment comparer deux DataFrames ?",
+      "answer": "equals teste égalité de valeurs, index et types ; compare aide à inspecter les différences après alignement des axes."
+    },
+    {
+      "id": "pandas-066",
+      "level": "Intermédiaire",
+      "question": "Comment tester un résultat Pandas ?",
+      "answer": "Utiliser pandas.testing.assert_frame_equal avec tolérances explicites et des cas couvrant types, index, absences et ordre.",
+      "code": "from pandas.testing import assert_frame_equal\nassert_frame_equal(resultat, attendu, check_dtype=True)",
+      "language": "python"
+    },
+    {
+      "id": "pandas-067",
+      "level": "Intermédiaire",
+      "question": "Comment conserver la traçabilité d'un nettoyage ?",
+      "answer": "Conserver la source, enregistrer les règles appliquées et produire les volumes et exceptions à chaque étape."
+    },
+    {
+      "id": "pandas-068",
+      "level": "Avancé",
+      "question": "Que change Copy-on-Write ?",
+      "answer": "Il vise à isoler les modifications d'objets dérivés tout en partageant des données tant qu'elles ne sont pas modifiées ; vérifier le comportement de la version utilisée."
+    },
+    {
+      "id": "pandas-069",
+      "level": "Avancé",
+      "question": "Pourquoi la copie profonde n'est-elle pas toujours récursive ?",
+      "answer": "Une copie du tableau ne duplique pas nécessairement les objets Python imbriqués dans une colonne object ; éviter de supposer leur indépendance."
+    },
+    {
+      "id": "pandas-070",
+      "level": "Avancé",
+      "question": "Comment gérer les types nullables ?",
+      "answer": "Utiliser les types d'extension comme Int64, boolean et string selon le besoin, qui préservent un type cohérent avec pd.NA."
+    },
+    {
+      "id": "pandas-071",
+      "level": "Avancé",
+      "question": "Quelle différence entre NaN et pd.NA ?",
+      "answer": "NaN est une valeur flottante spéciale ; pd.NA représente une absence dans plusieurs types d'extension avec une logique de propagation différente."
+    },
+    {
+      "id": "pandas-072",
+      "level": "Avancé",
+      "question": "Pourquoi un test booléen peut-il échouer avec pd.NA ?",
+      "answer": "Sa vérité est ambiguë. Définir une politique pour les absences avant de convertir une condition en booléen unique."
+    },
+    {
+      "id": "pandas-073",
+      "level": "Avancé",
+      "question": "Comment éviter un biais dans fillna ?",
+      "answer": "Choisir une règle justifiée, apprendre les paramètres seulement sur les données d'entraînement et mesurer l'impact par population."
+    },
+    {
+      "id": "pandas-074",
+      "level": "Avancé",
+      "question": "Pourquoi forward fill exige-t-il des précautions ?",
+      "answer": "Il suppose que la dernière valeur reste valide. Trier, grouper par entité et limiter la propagation pour éviter des imputations injustifiées."
+    },
+    {
+      "id": "pandas-075",
+      "level": "Avancé",
+      "question": "Comment réaliser une jointure temporelle approchée ?",
+      "answer": "merge_asof associe des observations triées selon la proximité temporelle, avec direction, tolérance et éventuellement une clé de groupe."
+    },
+    {
+      "id": "pandas-076",
+      "level": "Avancé",
+      "question": "Comment éviter la fuite future avec merge_asof ?",
+      "answer": "Utiliser une direction backward lorsque seules les informations disponibles avant l'événement sont autorisées, et vérifier les dates de disponibilité réelles."
+    },
+    {
+      "id": "pandas-077",
+      "level": "Avancé",
+      "question": "Comment contrôler une jointure many-to-many légitime ?",
+      "answer": "Prévoir le grain de sortie, vérifier les multiplicités attendues et rapprocher les totaux ; le produit des correspondances doit être intentionnel."
+    },
+    {
+      "id": "pandas-078",
+      "level": "Avancé",
+      "question": "Comment gérer des index dupliqués ?",
+      "answer": "Les détecter avec index.is_unique ou duplicated, puis définir si leur multiplicité est acceptable avant réindexation et alignement."
+    },
+    {
+      "id": "pandas-079",
+      "level": "Avancé",
+      "question": "Pourquoi un rééchantillonnage donne-t-il des décalages ?",
+      "answer": "Les options de fermeture et d'étiquette des intervalles déterminent à quelle période une observation appartient. Les préciser pour les frontières sensibles."
+    },
+    {
+      "id": "pandas-080",
+      "level": "Avancé",
+      "question": "Comment traiter des intervalles temporels ?",
+      "answer": "Définir des bornes inclusives ou exclusives sans chevauchement, puis tester exactement les valeurs aux frontières."
+    },
+    {
+      "id": "pandas-081",
+      "level": "Avancé",
+      "question": "Comment calculer un indicateur semi-additif ?",
+      "answer": "Agréger selon la règle métier sur chaque axe : par exemple dernier stock valide par période plutôt que somme des stocks quotidiens."
+    },
+    {
+      "id": "pandas-082",
+      "level": "Avancé",
+      "question": "Comment optimiser un groupby coûteux ?",
+      "answer": "Réduire colonnes et lignes, utiliser des agrégations intégrées, types adaptés et paramètres explicites ; mesurer sur un volume représentatif."
+    },
+    {
+      "id": "pandas-083",
+      "level": "Avancé",
+      "question": "Quel effet de observed sur un groupby catégoriel ?",
+      "answer": "Il contrôle l'inclusion des seules combinaisons observées ou de catégories non observées. Le définir explicitement évite les surprises entre versions."
+    },
+    {
+      "id": "pandas-084",
+      "level": "Avancé",
+      "question": "Quel effet de dropna sur groupby ?",
+      "answer": "Il contrôle la présence des groupes dont les clés sont manquantes. Une valeur par défaut non vérifiée peut faire perdre une partie des totaux."
+    },
+    {
+      "id": "pandas-085",
+      "level": "Avancé",
+      "question": "Comment lire uniquement des colonnes utiles ?",
+      "answer": "Utiliser usecols à l'import CSV ou Excel et columns avec Parquet lorsque disponible, pour réduire mémoire et travail."
+    },
+    {
+      "id": "pandas-086",
+      "level": "Avancé",
+      "question": "Pourquoi utiliser Parquet ?",
+      "answer": "Format colonnaire typé et compressé, adapté à la lecture sélective et aux échanges analytiques ; vérifier compatibilité des types et index."
+    },
+    {
+      "id": "pandas-087",
+      "level": "Avancé",
+      "question": "Comment choisir entre Pandas et un moteur distribué ?",
+      "answer": "Évaluer mémoire, coût des jointures, parallélisme, stockage et exploitation. Un grand nombre de lignes seul ne justifie pas automatiquement une architecture distribuée."
+    },
+    {
+      "id": "pandas-088",
+      "level": "Avancé",
+      "question": "Comment éviter les copies inutiles dans une chaîne de transformations ?",
+      "answer": "Sélectionner tôt les données utiles, comprendre les opérations qui matérialisent des tableaux et mesurer la mémoire ; ne pas sacrifier la correction pour une optimisation supposée."
+    },
+    {
+      "id": "pandas-089",
+      "level": "Avancé",
+      "question": "À quoi sert pipe ?",
+      "answer": "À composer des fonctions de transformation lisibles dans une chaîne, en passant le DataFrame comme argument contrôlé."
+    },
+    {
+      "id": "pandas-090",
+      "level": "Avancé",
+      "question": "Comment garantir le déterminisme d'un échantillon ?",
+      "answer": "Fixer random_state et conserver population et ordre d'entrée ; pour un suivi durable, un hachage de clé peut être préférable."
+    },
+    {
+      "id": "pandas-091",
+      "level": "Avancé",
+      "question": "Comment échantillonner par groupe ?",
+      "answer": "Utiliser une méthode de groupe adaptée avec une règle sur les petits groupes et une graine reproductible ; vérifier la représentativité finale."
+    },
+    {
+      "id": "pandas-092",
+      "level": "Avancé",
+      "question": "Comment détecter des valeurs impossibles ?",
+      "answer": "Définir des contraintes de domaine et intercolonnes, produire les lignes invalides et décider explicitement rejet, correction ou quarantaine."
+    },
+    {
+      "id": "pandas-093",
+      "level": "Avancé",
+      "question": "Comment contrôler un schéma de DataFrame ?",
+      "answer": "Vérifier noms, types, contraintes, clés et valeurs autorisées à l'entrée et à la sortie, avec erreurs informatives."
+    },
+    {
+      "id": "pandas-094",
+      "level": "Avancé",
+      "question": "Comment gérer des décimaux financiers ?",
+      "answer": "Éviter les hypothèses d'exactitude des flottants binaires ; utiliser des entiers d'unités minimales ou un type décimal adapté et une règle d'arrondi."
+    },
+    {
+      "id": "pandas-095",
+      "level": "Avancé",
+      "question": "Comment trouver des enregistrements manquants entre deux tables ?",
+      "answer": "Faire une jointure avec indicator et conserver left_only ou right_only selon le côté recherché ; contrôler les clés nulles."
+    },
+    {
+      "id": "pandas-096",
+      "level": "Avancé",
+      "question": "Pourquoi un ratio global diffère-t-il d'une moyenne des ratios ?",
+      "answer": "Le ratio des sommes est pondéré par les dénominateurs. La moyenne simple donne le même poids à chaque ligne."
+    },
+    {
+      "id": "pandas-097",
+      "level": "Avancé",
+      "question": "Comment tester un pipeline sans se limiter au nombre de lignes ?",
+      "answer": "Vérifier schéma, unicité, références, distributions, invariants métier et rapprochements de montants ; des erreurs peuvent se compenser dans les volumes."
+    },
+    {
+      "id": "pandas-098",
+      "level": "Avancé",
+      "question": "Comment gérer des colonnes imbriquées JSON ?",
+      "answer": "json_normalize peut les aplatir ; conserver une stratégie pour les listes, collisions de noms et changements de structure."
+    },
+    {
+      "id": "pandas-099",
+      "level": "Avancé",
+      "question": "Comment rendre un notebook exploitable en production ?",
+      "answer": "Extraire des fonctions pures, paramétrer les entrées, ajouter contrôles et journaux, puis exécuter le pipeline hors de l'état interactif."
+    },
+    {
+      "id": "pandas-100",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une hausse soudaine de mémoire ?",
+      "answer": "Mesurer par étape, inspecter types object, cardinalités de jointure et objets conservés ; reproduire avec un sous-ensemble représentatif."
+    }
+  ]
+}

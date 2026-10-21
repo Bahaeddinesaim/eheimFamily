@@ -1,0 +1,617 @@
+{
+  "id": "aws-azure",
+  "title": "AWS/Azure",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "aws-azure-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le cloud computing ?",
+      "answer": "La fourniture à la demande de ressources informatiques via des services accessibles et facturés selon leur modèle d'usage."
+    },
+    {
+      "id": "aws-azure-002",
+      "level": "Débutant",
+      "question": "IaaS, PaaS et SaaS diffèrent-ils ?",
+      "answer": "IaaS fournit l'infrastructure, PaaS gère une plateforme applicative et SaaS fournit une application prête à utiliser."
+    },
+    {
+      "id": "aws-azure-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une région cloud ?",
+      "answer": "Une zone géographique regroupant des infrastructures ; choix guidé par latence, disponibilité des services et exigences de données."
+    },
+    {
+      "id": "aws-azure-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une zone de disponibilité ?",
+      "answer": "Un domaine d'infrastructure distinct dans une région, conçu pour réduire les défaillances communes."
+    },
+    {
+      "id": "aws-azure-005",
+      "level": "Débutant",
+      "question": "Pourquoi répartir sur plusieurs zones ?",
+      "answer": "Pour maintenir le service malgré la défaillance d'une zone, si les autres dépendances sont également résilientes."
+    },
+    {
+      "id": "aws-azure-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'AWS EC2 ?",
+      "answer": "Un service de machines virtuelles dont le client configure système, application et capacité."
+    },
+    {
+      "id": "aws-azure-007",
+      "level": "Débutant",
+      "question": "Quel service Azure fournit des VM ?",
+      "answer": "Azure Virtual Machines fournit des instances avec choix de taille, système et options réseau et stockage."
+    },
+    {
+      "id": "aws-azure-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'Amazon S3 ?",
+      "answer": "Un stockage objet accessible via API, adapté aux fichiers, sauvegardes et données analytiques."
+    },
+    {
+      "id": "aws-azure-009",
+      "level": "Débutant",
+      "question": "Quel équivalent Azure sert au stockage objet ?",
+      "answer": "Azure Blob Storage stocke des objets dans des conteneurs avec différents niveaux et politiques d'accès."
+    },
+    {
+      "id": "aws-azure-010",
+      "level": "Débutant",
+      "question": "Objet, bloc et fichier diffèrent-ils ?",
+      "answer": "L'objet expose une API par objet, le bloc un disque brut et le fichier une arborescence partagée."
+    },
+    {
+      "id": "aws-azure-011",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'AWS IAM ?",
+      "answer": "Un service de gestion des identités et permissions d'accès aux ressources AWS."
+    },
+    {
+      "id": "aws-azure-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Microsoft Entra ID ?",
+      "answer": "Un service d'identité et d'authentification utilisé notamment pour accéder à Azure et aux applications."
+    },
+    {
+      "id": "aws-azure-013",
+      "level": "Débutant",
+      "question": "À quoi sert Azure RBAC ?",
+      "answer": "À attribuer des rôles sur une portée donnée pour autoriser l'accès aux ressources Azure."
+    },
+    {
+      "id": "aws-azure-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une VPC AWS ?",
+      "answer": "Un réseau virtuel isolé logiquement, avec sous-réseaux, routes et contrôles réseau configurables."
+    },
+    {
+      "id": "aws-azure-015",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un VNet Azure ?",
+      "answer": "Un réseau virtuel permettant communication et segmentation entre ressources Azure et réseaux connectés."
+    },
+    {
+      "id": "aws-azure-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un sous-réseau ?",
+      "answer": "Une plage d'adresses dans un réseau virtuel associée à des règles et ressources réseau."
+    },
+    {
+      "id": "aws-azure-017",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un security group AWS ?",
+      "answer": "Un pare-feu à état appliqué aux interfaces ou ressources compatibles, basé sur des règles autorisées."
+    },
+    {
+      "id": "aws-azure-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un NSG Azure ?",
+      "answer": "Un ensemble de règles filtrant le trafic entrant et sortant de sous-réseaux ou interfaces réseau."
+    },
+    {
+      "id": "aws-azure-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une IP publique ?",
+      "answer": "Une adresse joignable via Internet selon routage et filtrage ; son existence n'impose pas d'ouvrir tous les ports."
+    },
+    {
+      "id": "aws-azure-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un load balancer ?",
+      "answer": "Un service répartissant des connexions ou requêtes entre plusieurs cibles selon protocole et règles."
+    },
+    {
+      "id": "aws-azure-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'autoscaling ?",
+      "answer": "L'ajustement automatique de capacité selon métriques, horaires ou demandes, dans des bornes définies."
+    },
+    {
+      "id": "aws-azure-022",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'AWS Lambda ?",
+      "answer": "Un service exécutant des fonctions sans gestion directe des serveurs, avec limites d'exécution et modèle événementiel."
+    },
+    {
+      "id": "aws-azure-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'Azure Functions ?",
+      "answer": "Une plateforme d'exécution de fonctions déclenchées par événements, avec plusieurs options d'hébergement."
+    },
+    {
+      "id": "aws-azure-024",
+      "level": "Débutant",
+      "question": "Que signifie serverless ?",
+      "answer": "L'exploitation des serveurs est abstraite ; le client reste responsable notamment du code, des données et des permissions."
+    },
+    {
+      "id": "aws-azure-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'Amazon RDS ?",
+      "answer": "Un service de bases relationnelles gérées, avec fonctionnalités dépendant du moteur et de la configuration."
+    },
+    {
+      "id": "aws-azure-026",
+      "level": "Débutant",
+      "question": "Quel service Azure fournit PostgreSQL géré ?",
+      "answer": "Azure Database for PostgreSQL fournit une base administrée avec options de sauvegarde, réseau et disponibilité."
+    },
+    {
+      "id": "aws-azure-027",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'Amazon DynamoDB ?",
+      "answer": "Une base NoSQL gérée de type clé-valeur et document, conçue autour des clés et des modèles d'accès."
+    },
+    {
+      "id": "aws-azure-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'Azure Cosmos DB ?",
+      "answer": "Un service de bases distribuées proposant plusieurs API et options de cohérence selon configuration."
+    },
+    {
+      "id": "aws-azure-029",
+      "level": "Débutant",
+      "question": "À quoi servent CloudWatch et Azure Monitor ?",
+      "answer": "À collecter métriques, journaux et alertes pour observer ressources et applications."
+    },
+    {
+      "id": "aws-azure-030",
+      "level": "Débutant",
+      "question": "Pourquoi définir un budget cloud ?",
+      "answer": "Pour suivre les dépenses et recevoir des alertes ; une alerte budgétaire n'arrête pas nécessairement les ressources.",
+      "language": "bash",
+      "code": "# Examiner son identité avant de gérer des ressources AWS\naws sts get-caller-identity\n# Examiner le contexte Azure actif\naz account show"
+    },
+    {
+      "id": "aws-azure-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la responsabilité partagée ?",
+      "answer": "Le fournisseur protège certaines couches ; le client reste responsable de ses usages, configurations, identités et données."
+    },
+    {
+      "id": "aws-azure-032",
+      "level": "Débutant",
+      "question": "Pourquoi activer MFA sur les comptes sensibles ?",
+      "answer": "Pour réduire le risque de prise de contrôle lorsqu'un mot de passe est compromis."
+    },
+    {
+      "id": "aws-azure-033",
+      "level": "Débutant",
+      "question": "Faut-il utiliser le compte racine AWS quotidiennement ?",
+      "answer": "Non. Le réserver aux tâches nécessaires, le protéger et utiliser des identités déléguées au quotidien."
+    },
+    {
+      "id": "aws-azure-034",
+      "level": "Débutant",
+      "question": "Pourquoi éviter les clés cloud dans le code ?",
+      "answer": "Elles peuvent fuiter via dépôts ou artefacts ; utiliser identités temporaires et gestionnaires de secrets."
+    },
+    {
+      "id": "aws-azure-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un rôle IAM ?",
+      "answer": "Une identité assumable fournissant des permissions temporaires à des utilisateurs, services ou workloads autorisés."
+    },
+    {
+      "id": "aws-azure-036",
+      "level": "Intermédiaire",
+      "question": "Pourquoi préférer les identités managées Azure ?",
+      "answer": "Elles permettent aux ressources compatibles d'obtenir des jetons sans gérer une clé applicative persistante."
+    },
+    {
+      "id": "aws-azure-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le moindre privilège ?",
+      "answer": "Accorder seulement les actions et ressources nécessaires, puis réviser les accès selon l'usage réel."
+    },
+    {
+      "id": "aws-azure-038",
+      "level": "Intermédiaire",
+      "question": "Comment protéger un bucket ou conteneur objet ?",
+      "answer": "Bloquer l'accès public inutile, limiter les permissions, chiffrer et journaliser selon les exigences.",
+      "language": "bash",
+      "code": "# Inspection des protections d’accès public d’un bucket\naws s3api get-public-access-block --bucket mon-bucket"
+    },
+    {
+      "id": "aws-azure-039",
+      "level": "Intermédiaire",
+      "question": "Versioning et sauvegarde sont-ils équivalents ?",
+      "answer": "Non. Le versioning aide à récupérer des modifications mais ne remplace pas une sauvegarde isolée et testée."
+    },
+    {
+      "id": "aws-azure-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une politique de cycle de vie ?",
+      "answer": "Une règle déplaçant ou supprimant des objets selon âge ou critères, en tenant compte des besoins de restauration."
+    },
+    {
+      "id": "aws-azure-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi le stockage d'archive peut-il coûter à restaurer ?",
+      "answer": "Les coûts et délais de récupération varient selon le niveau ; comparer le coût complet au simple stockage."
+    },
+    {
+      "id": "aws-azure-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un endpoint privé ?",
+      "answer": "Un accès à un service via le réseau privé, réduisant l'exposition Internet avec DNS et routage adaptés."
+    },
+    {
+      "id": "aws-azure-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une passerelle NAT ?",
+      "answer": "Un mécanisme permettant notamment une sortie Internet depuis des ressources privées sans entrée directe équivalente."
+    },
+    {
+      "id": "aws-azure-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une ressource privée ne rejoint-elle pas Internet ?",
+      "answer": "Vérifier routes, NAT, DNS et filtres ; une adresse privée seule ne suffit pas pour sortir."
+    },
+    {
+      "id": "aws-azure-045",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le peering réseau ?",
+      "answer": "Une connexion entre réseaux virtuels ; les routes et limites de transit doivent être comprises."
+    },
+    {
+      "id": "aws-azure-046",
+      "level": "Intermédiaire",
+      "question": "VPN et liaison privée dédiée diffèrent-ils ?",
+      "answer": "Le VPN chiffre via un réseau intermédiaire ; la liaison dédiée fournit une connectivité privée avec caractéristiques contractuelles distinctes."
+    },
+    {
+      "id": "aws-azure-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Route 53 ?",
+      "answer": "Un service AWS de DNS avec routage et contrôles de santé selon fonctionnalités configurées."
+    },
+    {
+      "id": "aws-azure-048",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'Azure DNS ?",
+      "answer": "Un service d'hébergement de zones DNS publiques ou privées selon le type choisi."
+    },
+    {
+      "id": "aws-azure-049",
+      "level": "Intermédiaire",
+      "question": "À quoi servent CloudFront et Azure Front Door ?",
+      "answer": "Ils rapprochent contenu et routage HTTP des utilisateurs, avec fonctions variables de cache et protection."
+    },
+    {
+      "id": "aws-azure-050",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un CDN réduit-il la latence ?",
+      "answer": "Il peut servir les réponses depuis un point proche, évitant un accès systématique à l'origine."
+    },
+    {
+      "id": "aws-azure-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un WAF cloud ?",
+      "answer": "Un filtrage des requêtes web selon des règles ; il complète la sécurité applicative sans corriger le code vulnérable."
+    },
+    {
+      "id": "aws-azure-052",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'AWS ECS ?",
+      "answer": "Un service d'orchestration de conteneurs proposant plusieurs modes de capacité, notamment EC2 et Fargate."
+    },
+    {
+      "id": "aws-azure-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'AWS EKS ?",
+      "answer": "Un service Kubernetes géré dont le périmètre de gestion dépend des composants et options utilisés."
+    },
+    {
+      "id": "aws-azure-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'Azure AKS ?",
+      "answer": "Un service Kubernetes géré ; le client conserve des responsabilités sur workloads, accès et configuration."
+    },
+    {
+      "id": "aws-azure-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'AWS Fargate ?",
+      "answer": "Un moteur exécutant des conteneurs sans gérer directement les machines sous-jacentes dans les services compatibles."
+    },
+    {
+      "id": "aws-azure-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'Azure Container Apps ?",
+      "answer": "Une plateforme gérée pour applications conteneurisées, avec mise à l'échelle et intégrations événementielles."
+    },
+    {
+      "id": "aws-azure-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'infrastructure as code ?",
+      "answer": "La définition versionnée de ressources dans des fichiers permettant revue, automatisation et reproductibilité."
+    },
+    {
+      "id": "aws-azure-058",
+      "level": "Intermédiaire",
+      "question": "CloudFormation et Bicep servent-ils au même cloud ?",
+      "answer": "CloudFormation cible AWS ; Bicep est un langage déclaratif pour déployer des ressources Azure."
+    },
+    {
+      "id": "aws-azure-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Terraform ?",
+      "answer": "Un outil déclaratif utilisant des fournisseurs pour gérer des ressources et un état de correspondance."
+    },
+    {
+      "id": "aws-azure-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi protéger l'état Terraform ?",
+      "answer": "Il décrit l'infrastructure et peut contenir des valeurs sensibles ; chiffrer, contrôler et verrouiller son accès."
+    },
+    {
+      "id": "aws-azure-061",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un plan Terraform ?",
+      "answer": "Un aperçu des changements proposés à partir de la configuration, de l'état et des ressources observées.",
+      "language": "bash",
+      "code": "terraform init\nterraform validate\nterraform plan -out=plan.tfplan\n# Examiner le plan avant toute application."
+    },
+    {
+      "id": "aws-azure-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un tag cloud ?",
+      "answer": "Une métadonnée aidant à attribuer propriétaire, environnement, coûts ou politiques ; imposer une convention utile.",
+      "language": "json",
+      "code": "{\"environment\":\"staging\",\"owner\":\"equipe-data\",\"cost-center\":\"analytics\"}"
+    },
+    {
+      "id": "aws-azure-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que FinOps ?",
+      "answer": "Une pratique collaborative visant à relier dépenses cloud et valeur métier par mesure, gouvernance et optimisation."
+    },
+    {
+      "id": "aws-azure-064",
+      "level": "Intermédiaire",
+      "question": "Comment réduire des coûts inutiles ?",
+      "answer": "Identifier ressources orphelines, surdimensionnement, transferts et stockage inutilisé avant d'acheter des engagements."
+    },
+    {
+      "id": "aws-azure-065",
+      "level": "Intermédiaire",
+      "question": "Instances réservées ou engagement de consommation ?",
+      "answer": "Ils réduisent certains tarifs en échange d'engagements ; comparer flexibilité, usage stable et règles propres au fournisseur."
+    },
+    {
+      "id": "aws-azure-066",
+      "level": "Intermédiaire",
+      "question": "Pourquoi le cloud n'est-il pas automatiquement moins cher ?",
+      "answer": "Facturation détaillée, architecture, exploitation et transferts peuvent dépasser les économies sur le matériel."
+    },
+    {
+      "id": "aws-azure-067",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un RTO ?",
+      "answer": "Le délai cible maximal de rétablissement d'un service après interruption."
+    },
+    {
+      "id": "aws-azure-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un RPO ?",
+      "answer": "La quantité maximale de données perdues acceptable, exprimée comme durée depuis le dernier état récupérable."
+    },
+    {
+      "id": "aws-azure-069",
+      "level": "Avancé",
+      "question": "Comment choisir multi-zone ou multi-région ?",
+      "answer": "Partir des risques, RTO/RPO et contraintes de données ; le multi-région ajoute coût, latence et complexité."
+    },
+    {
+      "id": "aws-azure-070",
+      "level": "Avancé",
+      "question": "Réplication et sauvegarde protègent-elles des mêmes risques ?",
+      "answer": "La réplication propage souvent erreurs et suppressions ; une sauvegarde indépendante conserve des états récupérables."
+    },
+    {
+      "id": "aws-azure-071",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une file de messages gérée ?",
+      "answer": "Un service découplant producteurs et consommateurs en conservant des messages jusqu'à leur traitement selon garanties offertes."
+    },
+    {
+      "id": "aws-azure-072",
+      "level": "Avancé",
+      "question": "Que fournissent SQS et Azure Service Bus ?",
+      "answer": "Des capacités de messagerie gérée ; comparer livraison, ordre, déduplication et transactions selon le besoin."
+    },
+    {
+      "id": "aws-azure-073",
+      "level": "Avancé",
+      "question": "Pourquoi prévoir des messages dupliqués ?",
+      "answer": "Les modèles de livraison au moins une fois permettent des doublons ; rendre les traitements idempotents."
+    },
+    {
+      "id": "aws-azure-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une dead-letter queue ?",
+      "answer": "Une file recueillant les messages qui échouent selon une politique pour analyse et retraitement contrôlé."
+    },
+    {
+      "id": "aws-azure-075",
+      "level": "Avancé",
+      "question": "EventBridge et Event Grid servent-ils à quoi ?",
+      "answer": "Ils distribuent des événements entre producteurs et consommateurs selon des règles et intégrations gérées."
+    },
+    {
+      "id": "aws-azure-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un cold start de fonction ?",
+      "answer": "La préparation d'un nouvel environnement d'exécution, pouvant augmenter la latence du premier traitement."
+    },
+    {
+      "id": "aws-azure-077",
+      "level": "Avancé",
+      "question": "Comment limiter l'impact des cold starts ?",
+      "answer": "Réduire initialisation et dépendances, choisir des options de capacité adaptées puis mesurer dans la configuration cible."
+    },
+    {
+      "id": "aws-azure-078",
+      "level": "Avancé",
+      "question": "Pourquoi des fonctions peuvent-elles saturer une base ?",
+      "answer": "Une montée en concurrence ouvre trop de connexions ; contrôler concurrence et utiliser des solutions de pooling adaptées."
+    },
+    {
+      "id": "aws-azure-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce que KMS ou Key Vault ?",
+      "answer": "AWS KMS gère des clés cryptographiques ; Azure Key Vault gère notamment secrets, clés et certificats."
+    },
+    {
+      "id": "aws-azure-080",
+      "level": "Avancé",
+      "question": "Pourquoi séparer accès aux données et aux clés ?",
+      "answer": "Cela limite les privilèges cumulés et permet de contrôler indépendamment usage et administration cryptographiques."
+    },
+    {
+      "id": "aws-azure-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la rotation des secrets ?",
+      "answer": "Le renouvellement contrôlé des valeurs et de leurs consommateurs sans interruption ni conservation inutile de l'ancien secret."
+    },
+    {
+      "id": "aws-azure-082",
+      "level": "Avancé",
+      "question": "Qu'apporte CloudTrail ?",
+      "answer": "Un historique des événements API AWS selon configuration, utile pour audit et investigations."
+    },
+    {
+      "id": "aws-azure-083",
+      "level": "Avancé",
+      "question": "Qu'apporte Azure Activity Log ?",
+      "answer": "Des événements du plan de contrôle Azure ; les accès aux données nécessitent souvent des journaux supplémentaires."
+    },
+    {
+      "id": "aws-azure-084",
+      "level": "Avancé",
+      "question": "Comment protéger les journaux d'audit ?",
+      "answer": "Centraliser dans un compte ou espace contrôlé, limiter suppression et modification, définir rétention et alertes."
+    },
+    {
+      "id": "aws-azure-085",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une landing zone ?",
+      "answer": "Une base organisée de comptes ou souscriptions, réseau, identités, politiques et journalisation pour accueillir les workloads."
+    },
+    {
+      "id": "aws-azure-086",
+      "level": "Avancé",
+      "question": "Pourquoi séparer comptes ou souscriptions ?",
+      "answer": "Pour isoler responsabilités, environnements, facturation et impact de certaines erreurs ou compromissions."
+    },
+    {
+      "id": "aws-azure-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'AWS Organizations ?",
+      "answer": "Un service organisant plusieurs comptes et appliquant notamment des politiques de contrôle à l'échelle de l'organisation."
+    },
+    {
+      "id": "aws-azure-088",
+      "level": "Avancé",
+      "question": "À quoi servent Azure Policy et les management groups ?",
+      "answer": "À organiser des souscriptions et appliquer des règles de conformité sur des portées cohérentes."
+    },
+    {
+      "id": "aws-azure-089",
+      "level": "Avancé",
+      "question": "Une politique d'organisation accorde-t-elle forcément des droits ?",
+      "answer": "Non. Une politique de restriction fixe des limites ; les permissions d'identité doivent toujours autoriser l'action."
+    },
+    {
+      "id": "aws-azure-090",
+      "level": "Avancé",
+      "question": "Comment concevoir une haute disponibilité de base ?",
+      "answer": "Prévoir réplication, bascule, sauvegardes, comportement des clients et tests ; activer une option seule ne suffit pas."
+    },
+    {
+      "id": "aws-azure-091",
+      "level": "Avancé",
+      "question": "Pourquoi un SLA fournisseur n'est-il pas un SLO applicatif ?",
+      "answer": "Le service dépend aussi d'architecture, code et autres composants ; les définitions et exclusions diffèrent."
+    },
+    {
+      "id": "aws-azure-092",
+      "level": "Avancé",
+      "question": "Comment comparer deux services managés ?",
+      "answer": "Évaluer garanties, limites, coûts complets, sécurité, intégration, exploitation et possibilités de sortie."
+    },
+    {
+      "id": "aws-azure-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le vendor lock-in ?",
+      "answer": "Le coût et la difficulté de changer de fournisseur liés aux API, données, compétences et processus."
+    },
+    {
+      "id": "aws-azure-094",
+      "level": "Avancé",
+      "question": "Faut-il toujours éviter les services propriétaires ?",
+      "answer": "Non. Évaluer leur valeur face au coût de dépendance et prévoir une stratégie de migration proportionnée."
+    },
+    {
+      "id": "aws-azure-095",
+      "level": "Avancé",
+      "question": "Pourquoi chiffrer ne suffit-il pas à sécuriser les données ?",
+      "answer": "Une identité autorisée ou une application compromise peut toujours y accéder ; limiter accès et surveiller les usages."
+    },
+    {
+      "id": "aws-azure-096",
+      "level": "Avancé",
+      "question": "Comment tester un plan de reprise cloud ?",
+      "answer": "Simuler une perte réaliste dans un périmètre contrôlé et mesurer restauration, intégrité, dépendances et communication."
+    },
+    {
+      "id": "aws-azure-097",
+      "level": "Avancé",
+      "question": "Comment gérer les quotas cloud ?",
+      "answer": "Surveiller usage et limites régionales, demander les augmentations avant les pics et prévoir les échecs d'allocation.",
+      "language": "bash",
+      "code": "# Exemple : consulter les quotas EC2 de la région configurée\naws service-quotas list-service-quotas --service-code ec2"
+    },
+    {
+      "id": "aws-azure-098",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une architecture Well-Architected ?",
+      "answer": "Une démarche d'évaluation structurée des compromis opérationnels, sécurité, fiabilité, performance et coûts selon le cadre du fournisseur."
+    },
+    {
+      "id": "aws-azure-099",
+      "level": "Avancé",
+      "question": "Quel risque présente une dépendance à une seule région pour l'identité ?",
+      "answer": "Une panne peut bloquer l'accès ou le rétablissement ; identifier les dépendances du plan de contrôle et procédures d'urgence."
+    },
+    {
+      "id": "aws-azure-100",
+      "level": "Avancé",
+      "question": "Comment défendre un choix AWS ou Azure en entretien ?",
+      "answer": "Relier besoins, compétences, intégration existante, conformité, coûts et résilience à des critères mesurables plutôt qu'à une préférence personnelle."
+    }
+  ]
+}

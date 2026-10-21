@@ -1,0 +1,619 @@
+{
+  "id": "django",
+  "title": "Django",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "django-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Django ?",
+      "answer": "Un framework web Python comprenant ORM, routage, templates, formulaires, authentification et interface d'administration."
+    },
+    {
+      "id": "django-002",
+      "level": "Débutant",
+      "question": "Quelle différence entre projet et application Django ?",
+      "answer": "Le projet assemble configuration et applications ; une application regroupe une fonctionnalité réutilisable, comme facturation ou catalogue."
+    },
+    {
+      "id": "django-003",
+      "level": "Débutant",
+      "question": "À quoi sert manage.py ?",
+      "answer": "À lancer des commandes dans le contexte du projet : serveur de développement, migrations, tests ou commandes personnalisées."
+    },
+    {
+      "id": "django-004",
+      "level": "Débutant",
+      "question": "Que contient settings.py ?",
+      "answer": "La configuration du projet : applications, base, middlewares, templates et options de sécurité. Les secrets doivent venir d'une source protégée."
+    },
+    {
+      "id": "django-005",
+      "level": "Débutant",
+      "question": "Quel est le rôle d'urls.py ?",
+      "answer": "Associer des chemins à des vues. include permet de déléguer une partie du routage à une application."
+    },
+    {
+      "id": "django-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une vue Django ?",
+      "answer": "Un callable recevant une requête et renvoyant une réponse. Une vue peut être fonctionnelle ou basée sur une classe."
+    },
+    {
+      "id": "django-007",
+      "level": "Débutant",
+      "question": "Comment retourner une page HTML ?",
+      "answer": "Appeler render avec la requête, un template et un contexte. Le moteur construit le contenu de la réponse.",
+      "code": "from django.shortcuts import render\n\ndef accueil(request):\n    return render(request, 'accueil.html', {'titre': 'Bienvenue'})",
+      "language": "python"
+    },
+    {
+      "id": "django-008",
+      "level": "Débutant",
+      "question": "À quoi sert JsonResponse ?",
+      "answer": "À sérialiser une réponse JSON avec son type de contenu. Les données exposées doivent rester explicitement contrôlées."
+    },
+    {
+      "id": "django-009",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le modèle MTV ?",
+      "answer": "Model gère les données, Template la présentation et View la coordination de la requête. C'est une terminologie propre à l'organisation de Django."
+    },
+    {
+      "id": "django-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un modèle Django ?",
+      "answer": "Une classe décrivant des champs et comportements liés aux données. L'ORM traduit ses opérations en requêtes vers la base."
+    },
+    {
+      "id": "django-011",
+      "level": "Débutant",
+      "question": "À quoi sert une migration ?",
+      "answer": "À versionner une évolution du schéma ou des données. Elle permet de faire progresser les environnements de façon cohérente."
+    },
+    {
+      "id": "django-012",
+      "level": "Débutant",
+      "question": "Quelle différence entre makemigrations et migrate ?",
+      "answer": "makemigrations produit des fichiers de migration à partir des changements de modèles ; migrate les applique à la base."
+    },
+    {
+      "id": "django-013",
+      "level": "Débutant",
+      "question": "Pourquoi versionner les migrations ?",
+      "answer": "Elles font partie de l'historique nécessaire pour reproduire le schéma. Les ignorer rend les installations et déploiements incohérents."
+    },
+    {
+      "id": "django-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un QuerySet ?",
+      "answer": "Une représentation composable d'une requête. Son évaluation est généralement différée jusqu'à ce qu'un résultat soit effectivement demandé."
+    },
+    {
+      "id": "django-015",
+      "level": "Débutant",
+      "question": "Comment filtrer des modèles ?",
+      "answer": "Utiliser filter avec des critères de champs. Les lookups comme prix__gte expriment des comparaisons supplémentaires.",
+      "code": "produits = Produit.objects.filter(prix__gte=10, actif=True)",
+      "language": "python"
+    },
+    {
+      "id": "django-016",
+      "level": "Débutant",
+      "question": "Quelle différence entre get et filter ?",
+      "answer": "get attend exactement un objet et lève une exception sinon ; filter renvoie un QuerySet pouvant contenir zéro à plusieurs objets."
+    },
+    {
+      "id": "django-017",
+      "level": "Débutant",
+      "question": "Comment créer un enregistrement ?",
+      "answer": "Utiliser objects.create ou instancier un modèle puis appeler save. Valider les données d'entrée avant l'écriture."
+    },
+    {
+      "id": "django-018",
+      "level": "Débutant",
+      "question": "Comment mettre à jour un modèle ?",
+      "answer": "Modifier ses attributs puis save, éventuellement avec update_fields. Une mise à jour de QuerySet a des effets de cycle de vie différents."
+    },
+    {
+      "id": "django-019",
+      "level": "Débutant",
+      "question": "À quoi sert une ForeignKey ?",
+      "answer": "À représenter une relation plusieurs-vers-un. Le paramètre on_delete définit le comportement Django lors de la suppression de la cible."
+    },
+    {
+      "id": "django-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une ManyToManyField ?",
+      "answer": "Une relation plusieurs-à-plusieurs appuyée sur une table intermédiaire. Un modèle through permet d'ajouter des attributs au lien."
+    },
+    {
+      "id": "django-021",
+      "level": "Débutant",
+      "question": "Quelle différence entre null et blank ?",
+      "answer": "null concerne le stockage SQL de NULL ; blank concerne l'acceptation d'une valeur vide lors de la validation, notamment dans les formulaires."
+    },
+    {
+      "id": "django-022",
+      "level": "Débutant",
+      "question": "À quoi sert __str__ sur un modèle ?",
+      "answer": "À fournir une représentation lisible, utilisée entre autres dans l'administration. Éviter d'y déclencher des requêtes inutiles."
+    },
+    {
+      "id": "django-023",
+      "level": "Débutant",
+      "question": "Comment activer un modèle dans l'administration ?",
+      "answer": "L'enregistrer auprès du site d'administration, éventuellement avec une classe ModelAdmin personnalisant listes, filtres et champs."
+    },
+    {
+      "id": "django-024",
+      "level": "Débutant",
+      "question": "L'administration Django est-elle un portail public prêt à l'emploi ?",
+      "answer": "Elle vise surtout les opérations internes. Pour des parcours métier publics, construire une interface et des autorisations adaptées."
+    },
+    {
+      "id": "django-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un formulaire Django ?",
+      "answer": "Un objet décrivant les champs, leur validation et leurs erreurs. Il aide à distinguer données brutes et données nettoyées."
+    },
+    {
+      "id": "django-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un ModelForm ?",
+      "answer": "Un formulaire construit à partir d'un modèle. Déclarer explicitement les champs exposés pour éviter une modification involontaire de champs sensibles."
+    },
+    {
+      "id": "django-027",
+      "level": "Débutant",
+      "question": "Que contient cleaned_data ?",
+      "answer": "Les valeurs converties et validées des champs réussis. On l'utilise après validation plutôt que les entrées brutes du navigateur."
+    },
+    {
+      "id": "django-028",
+      "level": "Débutant",
+      "question": "À quoi sert is_valid ?",
+      "answer": "À déclencher la validation du formulaire et indiquer si elle réussit. Les erreurs restent disponibles pour affichage."
+    },
+    {
+      "id": "django-029",
+      "level": "Débutant",
+      "question": "Comment protéger un formulaire contre CSRF ?",
+      "answer": "Conserver le middleware CSRF et inclure le jeton attendu dans les soumissions. Les requêtes JavaScript doivent aussi respecter le mécanisme configuré."
+    },
+    {
+      "id": "django-030",
+      "level": "Débutant",
+      "question": "Comment fonctionne l'échappement des templates ?",
+      "answer": "Django échappe le HTML des valeurs par défaut. safe désactive cette protection et exige une source de confiance ou un assainissement préalable."
+    },
+    {
+      "id": "django-031",
+      "level": "Débutant",
+      "question": "Comment réutiliser un template ?",
+      "answer": "Avec l'héritage via extends et block, ou des fragments inclus. Garder la logique métier complexe hors des templates."
+    },
+    {
+      "id": "django-032",
+      "level": "Débutant",
+      "question": "Comment servir les fichiers statiques en production ?",
+      "answer": "Collecter les fichiers puis les servir avec une infrastructure adaptée, par exemple serveur web ou stockage/CDN. runserver n'est pas un serveur de production."
+    },
+    {
+      "id": "django-033",
+      "level": "Débutant",
+      "question": "Quelle différence entre static et media ?",
+      "answer": "static concerne les assets applicatifs ; media les fichiers envoyés par les utilisateurs. Leurs risques et règles d'accès diffèrent."
+    },
+    {
+      "id": "django-034",
+      "level": "Débutant",
+      "question": "Comment lancer les tests Django ?",
+      "answer": "Avec manage.py test ou un runner configuré. Choisir des classes de test adaptées aux besoins de base, transactions et client HTTP."
+    },
+    {
+      "id": "django-035",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un QuerySet est-il paresseux ?",
+      "answer": "Il permet de composer les filtres avant d'exécuter le SQL. Réutiliser ou transformer un QuerySet peut toutefois entraîner plusieurs exécutions selon les opérations."
+    },
+    {
+      "id": "django-036",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre exists et count ?",
+      "answer": "exists vérifie la présence d'au moins une ligne ; count demande le nombre total. Choisir selon l'information réellement nécessaire."
+    },
+    {
+      "id": "django-037",
+      "level": "Intermédiaire",
+      "question": "À quoi sert select_related ?",
+      "answer": "À charger par jointure des relations simples, ForeignKey ou OneToOne. Cela évite des requêtes supplémentaires lors de leur consultation.",
+      "code": "commandes = Commande.objects.select_related('client')\nfor commande in commandes:\n    print(commande.client.nom)",
+      "language": "python"
+    },
+    {
+      "id": "django-038",
+      "level": "Intermédiaire",
+      "question": "À quoi sert prefetch_related ?",
+      "answer": "À charger des relations séparément puis associer les objets en Python. Il convient notamment aux relations multiples et inverses."
+    },
+    {
+      "id": "django-039",
+      "level": "Intermédiaire",
+      "question": "Comment reconnaître un N+1 ?",
+      "answer": "Une première requête charge une liste puis chaque objet déclenche une requête pour sa relation. Mesurer les requêtes et ajouter le préchargement adapté."
+    },
+    {
+      "id": "django-040",
+      "level": "Intermédiaire",
+      "question": "Que fait annotate ?",
+      "answer": "Ajouter une expression ou agrégation calculée à chaque objet d'un QuerySet. Examiner groupements et jointures pour éviter les décomptes inattendus."
+    },
+    {
+      "id": "django-041",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre aggregate et annotate ?",
+      "answer": "aggregate renvoie un résultat synthétique sur l'ensemble ; annotate enrichit les lignes, souvent avec un groupement implicite."
+    },
+    {
+      "id": "django-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une expression F ?",
+      "answer": "Une référence à un champ dans une expression exécutée en base. Elle permet par exemple d'incrémenter sans relire puis réécrire une valeur en Python.",
+      "code": "from django.db.models import F\nProduit.objects.filter(pk=produit_id).update(vues=F('vues') + 1)",
+      "language": "python"
+    },
+    {
+      "id": "django-043",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Q ?",
+      "answer": "À combiner des conditions de recherche avec des opérations logiques. Les paramètres restent séparés du SQL généré."
+    },
+    {
+      "id": "django-044",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser values ou values_list ?",
+      "answer": "Quand seuls certains champs sont nécessaires. Ils réduisent les colonnes transférées et évitent l'hydratation de modèles complets."
+    },
+    {
+      "id": "django-045",
+      "level": "Intermédiaire",
+      "question": "Pourquoi iterator peut-il réduire la mémoire ?",
+      "answer": "Il évite le cache normal des résultats du QuerySet. Le comportement réel dépend aussi du driver et des options de lecture."
+    },
+    {
+      "id": "django-046",
+      "level": "Intermédiaire",
+      "question": "Comment créer une contrainte unique composite ?",
+      "answer": "Déclarer une UniqueConstraint dans Meta puis générer et appliquer la migration. La validation applicative ne remplace pas la contrainte en base.",
+      "code": "class Meta:\n    constraints = [\n        models.UniqueConstraint(\n            fields=['tenant', 'reference'], name='reference_par_tenant'\n        )\n    ]",
+      "language": "python"
+    },
+    {
+      "id": "django-047",
+      "level": "Intermédiaire",
+      "question": "Comment définir un index ?",
+      "answer": "Dans Meta.indexes ou via les options de champ adaptées. Choisir selon les filtres, jointures et tris réellement exécutés."
+    },
+    {
+      "id": "django-048",
+      "level": "Intermédiaire",
+      "question": "Que fait transaction.atomic ?",
+      "answer": "Il délimite un bloc transactionnel ; un succès valide et une erreur provoque un rollback selon l'imbrication et les points de sauvegarde.",
+      "code": "from django.db import transaction\n\nwith transaction.atomic():\n    commande.save()\n    ligne.save()",
+      "language": "python"
+    },
+    {
+      "id": "django-049",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser transaction.on_commit ?",
+      "answer": "Pour déclencher une action seulement après validation de la transaction. Cela évite de notifier un changement finalement annulé."
+    },
+    {
+      "id": "django-050",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une vue basée sur une classe ?",
+      "answer": "Une classe exposant un callable via as_view et répartissant notamment les méthodes HTTP. Les mixins permettent de composer des comportements."
+    },
+    {
+      "id": "django-051",
+      "level": "Intermédiaire",
+      "question": "Quand une vue fonctionnelle est-elle préférable ?",
+      "answer": "Quand le traitement est court et spécifique, et qu'une hiérarchie de classes rendrait la logique moins lisible. Le choix dépend de la complexité réelle."
+    },
+    {
+      "id": "django-052",
+      "level": "Intermédiaire",
+      "question": "À quoi sert get_object_or_404 ?",
+      "answer": "À charger un objet ou lever Http404 s'il manque. Fournir un QuerySet déjà limité aux ressources autorisées si nécessaire."
+    },
+    {
+      "id": "django-053",
+      "level": "Intermédiaire",
+      "question": "Comment authentifier un utilisateur ?",
+      "answer": "Utiliser les mécanismes d'authentification et de session configurés, puis authenticate et login dans un flux approprié. Ne pas comparer soi-même les mots de passe en clair."
+    },
+    {
+      "id": "django-054",
+      "level": "Intermédiaire",
+      "question": "Comment limiter une vue aux utilisateurs connectés ?",
+      "answer": "Utiliser login_required ou un mixin équivalent. Ajouter ensuite les contrôles de droits et de propriété nécessaires."
+    },
+    {
+      "id": "django-055",
+      "level": "Intermédiaire",
+      "question": "À quoi servent les permissions Django ?",
+      "answer": "À représenter des capacités attribuables à des utilisateurs ou groupes. Les droits par objet demandent une logique ou un backend approprié."
+    },
+    {
+      "id": "django-056",
+      "level": "Intermédiaire",
+      "question": "Pourquoi choisir tôt un modèle utilisateur personnalisé ?",
+      "answer": "Le changer après création des tables est complexe. AUTH_USER_MODEL permet de définir le modèle initial dès le début du projet."
+    },
+    {
+      "id": "django-057",
+      "level": "Intermédiaire",
+      "question": "Comment référencer le modèle utilisateur sans le figer ?",
+      "answer": "Utiliser settings.AUTH_USER_MODEL dans les relations et get_user_model dans le code exécuté, plutôt qu'importer directement le modèle par défaut."
+    },
+    {
+      "id": "django-058",
+      "level": "Intermédiaire",
+      "question": "Comment valider un fichier uploadé ?",
+      "answer": "Limiter taille et types réellement acceptés, ne pas se fier à l'extension et stocker dans une zone empêchant son exécution. Ajouter une analyse si le contexte l'exige."
+    },
+    {
+      "id": "django-059",
+      "level": "Intermédiaire",
+      "question": "Comment tester une vue avec le client Django ?",
+      "answer": "Envoyer une requête via le client de test puis vérifier statut, contenu et effets en base. Le client de test ne reproduit pas tous les comportements d'un navigateur."
+    },
+    {
+      "id": "django-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que RequestFactory ?",
+      "answer": "Un outil créant des objets requête pour tester une vue directement. Il n'exécute pas automatiquement toute la chaîne des middlewares."
+    },
+    {
+      "id": "django-061",
+      "level": "Intermédiaire",
+      "question": "Comment mocker un email dans les tests ?",
+      "answer": "Utiliser le backend mémoire de test et inspecter la boîte d'envoi. Vérifier destinataires, sujet et contenu utile."
+    },
+    {
+      "id": "django-062",
+      "level": "Intermédiaire",
+      "question": "Pourquoi DEBUG doit-il être désactivé en production ?",
+      "answer": "Les pages de debug exposent des informations internes. Configurer aussi hôtes autorisés, logs, HTTPS et gestion sûre des secrets."
+    },
+    {
+      "id": "django-063",
+      "level": "Intermédiaire",
+      "question": "À quoi sert ALLOWED_HOSTS ?",
+      "answer": "À valider les hôtes acceptés par Django et réduire certains risques liés à Host. Ce n'est ni une configuration CORS ni une liste d'utilisateurs autorisés."
+    },
+    {
+      "id": "django-064",
+      "level": "Intermédiaire",
+      "question": "Comment configurer Django derrière un proxy HTTPS ?",
+      "answer": "Définir les en-têtes de proxy fiables conformément à l'infrastructure et empêcher leur usurpation. Une mauvaise configuration peut fausser détection HTTPS et redirections."
+    },
+    {
+      "id": "django-065",
+      "level": "Intermédiaire",
+      "question": "Que fait collectstatic ?",
+      "answer": "Il rassemble les assets des applications et emplacements configurés dans la destination de déploiement. Leur publication reste une responsabilité distincte."
+    },
+    {
+      "id": "django-066",
+      "level": "Intermédiaire",
+      "question": "Comment exécuter une tâche longue ?",
+      "answer": "La confier à un système de tâches adapté et renvoyer un identifiant de suivi si nécessaire. Ne pas conserver une requête HTTP ouverte sans raison."
+    },
+    {
+      "id": "django-067",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les signaux doivent-ils rester limités ?",
+      "answer": "Ils rendent les effets moins visibles et peuvent compliquer ordre, transactions et tests. Préférer un service explicite pour un workflow métier important."
+    },
+    {
+      "id": "django-068",
+      "level": "Avancé",
+      "question": "Quelle différence entre save et QuerySet.update ?",
+      "answer": "save agit sur une instance et son cycle de vie ; update exécute directement une mise à jour SQL et ne déclenche pas les mêmes hooks ou signaux individuels."
+    },
+    {
+      "id": "django-069",
+      "level": "Avancé",
+      "question": "Quelles limites a bulk_create ?",
+      "answer": "Il optimise les insertions mais ne reproduit pas tous les effets de save et des signaux. Le support de certains retours et conflits dépend de la base et de la version."
+    },
+    {
+      "id": "django-070",
+      "level": "Avancé",
+      "question": "Comment empêcher deux réservations de la dernière place ?",
+      "answer": "Utiliser une contrainte et une opération atomique ou un verrou de ligne dans une transaction. Une validation avant insertion seule est vulnérable à la concurrence."
+    },
+    {
+      "id": "django-071",
+      "level": "Avancé",
+      "question": "Comment utiliser select_for_update ?",
+      "answer": "Évaluer le QuerySet dans une transaction sur une base supportant les verrous requis. Vérifier options et comportement réels du backend SQL."
+    },
+    {
+      "id": "django-072",
+      "level": "Avancé",
+      "question": "Pourquoi SQLite peut-il masquer des problèmes de concurrence ?",
+      "answer": "Ses verrous et fonctionnalités diffèrent d'autres bases de production. Tester les transactions critiques sur le même moteur que celui déployé."
+    },
+    {
+      "id": "django-073",
+      "level": "Avancé",
+      "question": "Comment tester un véritable comportement transactionnel ?",
+      "answer": "Employer TransactionTestCase ou un mécanisme permettant les commits réels. TestCase enveloppe les tests dans des transactions qui peuvent changer l'observation."
+    },
+    {
+      "id": "django-074",
+      "level": "Avancé",
+      "question": "Comment gérer un deadlock en Django ?",
+      "answer": "Maintenir un ordre de verrou cohérent et des transactions courtes, puis réessayer de manière bornée une transaction idempotente quand le moteur le permet."
+    },
+    {
+      "id": "django-075",
+      "level": "Avancé",
+      "question": "Comment structurer une migration de données ?",
+      "answer": "Utiliser RunPython et les modèles historiques fournis par apps. Éviter d'importer directement les modèles actuels qui évolueront plus tard."
+    },
+    {
+      "id": "django-076",
+      "level": "Avancé",
+      "question": "Pourquoi une migration ne doit-elle pas dépendre d'une API externe ?",
+      "answer": "L'API peut changer ou devenir indisponible lors d'une réinstallation. Séparer les enrichissements réseau et rendre les migrations reproductibles."
+    },
+    {
+      "id": "django-077",
+      "level": "Avancé",
+      "question": "Comment ajouter une colonne obligatoire à une grande table ?",
+      "answer": "Ajouter d'abord une colonne compatible, déployer le code, remplir par lots puis imposer la contrainte. Évaluer les verrous selon le moteur."
+    },
+    {
+      "id": "django-078",
+      "level": "Avancé",
+      "question": "Comment éviter un import circulaire entre modèles ?",
+      "answer": "Utiliser les références différées de modèles dans les relations et réduire le couplage des modules. Les imports tardifs ne doivent pas masquer une architecture confuse."
+    },
+    {
+      "id": "django-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce que WSGI ?",
+      "answer": "Une interface standard entre serveur web Python et application synchrone. Elle reste adaptée à de nombreux traitements HTTP classiques."
+    },
+    {
+      "id": "django-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'ASGI ?",
+      "answer": "Une interface pour applications asynchrones et protocoles durables. Django prend en charge des vues async, mais toute la pile doit être évaluée pour profiter de l'asynchronisme."
+    },
+    {
+      "id": "django-081",
+      "level": "Avancé",
+      "question": "Pourquoi une vue async peut-elle rester bloquante ?",
+      "answer": "Si elle appelle une fonction synchrone lente sur son thread d'exécution. Employer des API async ou une adaptation correcte des opérations synchrones."
+    },
+    {
+      "id": "django-082",
+      "level": "Avancé",
+      "question": "Comment appeler du code synchrone depuis une vue async ?",
+      "answer": "Utiliser une adaptation comme sync_to_async avec les options appropriées. Les accès base exigent de respecter les contraintes de connexion et de thread."
+    },
+    {
+      "id": "django-083",
+      "level": "Avancé",
+      "question": "Une vue async rend-elle un calcul CPU plus rapide ?",
+      "answer": "Non. L'asynchronisme améliore surtout l'attente concurrente ; un calcul lourd nécessite un traitement séparé ou une optimisation algorithmique."
+    },
+    {
+      "id": "django-084",
+      "level": "Avancé",
+      "question": "Comment gérer les connexions base dans une architecture async ?",
+      "answer": "Suivre les recommandations du backend et du serveur, utiliser les API adaptées et éviter de partager une connexion arbitrairement entre tâches concurrentes."
+    },
+    {
+      "id": "django-085",
+      "level": "Avancé",
+      "question": "Comment prévenir une fuite de données multi-tenant ?",
+      "answer": "Limiter systématiquement les QuerySets au tenant, autoriser les objets et tester les accès croisés. Inclure commandes, admin et tâches asynchrones dans la stratégie."
+    },
+    {
+      "id": "django-086",
+      "level": "Avancé",
+      "question": "Pourquoi get_object_or_404 ne résout-il pas une IDOR ?",
+      "answer": "Il cherche un objet existant, sans vérifier automatiquement que l'utilisateur y a droit. Fournir un QuerySet autorisé ou appliquer une vérification explicite."
+    },
+    {
+      "id": "django-087",
+      "level": "Avancé",
+      "question": "Comment sécuriser l'admin pour une équipe sensible ?",
+      "answer": "Limiter l'accès réseau si possible, renforcer l'authentification, appliquer le moindre privilège et journaliser les opérations importantes."
+    },
+    {
+      "id": "django-088",
+      "level": "Avancé",
+      "question": "Comment utiliser le cache sans mélanger les utilisateurs ?",
+      "answer": "Inclure les dimensions de visibilité pertinentes dans la clé et éviter de cacher une réponse privée sous une clé partagée. Tester les variations d'identité."
+    },
+    {
+      "id": "django-089",
+      "level": "Avancé",
+      "question": "Quelle limite a le cache local en mémoire ?",
+      "answer": "Il n'est pas partagé entre processus et disparaît au redémarrage. Il convient mal aux verrous distribués ou à une invalidation globale cohérente."
+    },
+    {
+      "id": "django-090",
+      "level": "Avancé",
+      "question": "Comment éviter de publier un événement avant commit ?",
+      "answer": "Utiliser on_commit ; pour une garantie durable face aux pannes après commit, enregistrer une outbox dans la transaction."
+    },
+    {
+      "id": "django-091",
+      "level": "Avancé",
+      "question": "Comment rendre un consumer de tâche idempotent ?",
+      "answer": "Enregistrer une clé d'opération unique et traiter atomiquement les effets en base. Gérer séparément les effets externes qui peuvent être répétés."
+    },
+    {
+      "id": "django-092",
+      "level": "Avancé",
+      "question": "Pourquoi les fixtures de production sont-elles risquées dans les tests ?",
+      "answer": "Elles peuvent exposer des données personnelles et produire des dépendances fragiles. Créer des données synthétiques minimales représentant les cas métier."
+    },
+    {
+      "id": "django-093",
+      "level": "Avancé",
+      "question": "Comment mesurer une optimisation ORM ?",
+      "answer": "Comparer nombre de requêtes, plans SQL, volume transféré et temps sous un jeu représentatif. Une réduction du nombre de requêtes peut augmenter le coût d'une jointure."
+    },
+    {
+      "id": "django-094",
+      "level": "Avancé",
+      "question": "Comment inspecter un plan SQL ?",
+      "answer": "Utiliser explain sur le QuerySet et les outils du moteur, avec prudence pour les variantes exécutant réellement la requête. Rechercher scans, mauvais index et estimations erronées."
+    },
+    {
+      "id": "django-095",
+      "level": "Avancé",
+      "question": "Comment traiter des millions de lignes sans tout charger ?",
+      "answer": "Parcourir par lots stables ou avec iterator adapté, sélectionner les colonnes nécessaires et enregistrer des points de reprise. Éviter les offsets coûteux et instables."
+    },
+    {
+      "id": "django-096",
+      "level": "Avancé",
+      "question": "Comment gérer l'argent dans un modèle ?",
+      "answer": "Utiliser DecimalField avec précision définie ou unités entières, conserver la devise et appliquer une règle d'arrondi explicite."
+    },
+    {
+      "id": "django-097",
+      "level": "Avancé",
+      "question": "Pourquoi distinguer date et datetime ?",
+      "answer": "Une date civile ne représente pas un instant ; un datetime peut porter un fuseau. Les conversions implicites créent des décalages de jour."
+    },
+    {
+      "id": "django-098",
+      "level": "Avancé",
+      "question": "Comment gérer une erreur interne en API ?",
+      "answer": "Renvoyer un contrat d'erreur stable sans trace sensible, journaliser le détail avec corrélation et distinguer erreur client, métier et infrastructure."
+    },
+    {
+      "id": "django-099",
+      "level": "Avancé",
+      "question": "Comment organiser un déploiement Django sans interruption ?",
+      "answer": "Construire un artefact reproductible, appliquer des migrations compatibles, vérifier readiness et basculer progressivement le trafic. Prévoir retour arrière du code et compatibilité du schéma."
+    },
+    {
+      "id": "django-100",
+      "level": "Avancé",
+      "question": "Comment vérifier une configuration de production ?",
+      "answer": "Exécuter les vérifications de déploiement Django puis compléter par tests d'intégration, revue des secrets, HTTPS, stockage, permissions et restauration des sauvegardes."
+    }
+  ]
+}

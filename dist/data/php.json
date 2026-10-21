@@ -1,0 +1,617 @@
+{
+  "id": "php",
+  "title": "PHP",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "php-001",
+      "level": "Débutant",
+      "question": "Quel rôle joue PHP sur un serveur web ?",
+      "answer": "Il exécute une logique serveur et génère une réponse, souvent HTML ou JSON."
+    },
+    {
+      "id": "php-002",
+      "level": "Débutant",
+      "question": "Comment nommer une variable ?",
+      "answer": "Son nom commence par $, suivi d'un identifiant valide ; les noms sont sensibles à la casse."
+    },
+    {
+      "id": "php-003",
+      "level": "Débutant",
+      "question": "Quelle différence entre echo et return ?",
+      "answer": "echo écrit dans la sortie ; return termine une fonction en fournissant sa valeur."
+    },
+    {
+      "id": "php-004",
+      "level": "Débutant",
+      "question": "Quels types scalaires PHP possède-t-il ?",
+      "answer": "bool, int, float et string ; d'autres types couvrent tableaux, objets, null et ressources."
+    },
+    {
+      "id": "php-005",
+      "level": "Débutant",
+      "question": "Quelle différence entre == et === ?",
+      "answer": "== autorise des conversions ; === exige même type et même valeur."
+    },
+    {
+      "id": "php-006",
+      "level": "Débutant",
+      "question": "Pourquoi les comparaisons faibles sont-elles risquées ?",
+      "answer": "Les conversions peuvent rapprocher des entrées différentes ; valider puis comparer strictement."
+    },
+    {
+      "id": "php-007",
+      "level": "Débutant",
+      "question": "À quoi sert declare(strict_types=1) ?",
+      "answer": "Il renforce les contrôles scalaires pour les appels émis depuis le fichier ; il ne désactive pas toute conversion."
+    },
+    {
+      "id": "php-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un tableau PHP ?",
+      "answer": "Une table ordonnée associant des clés entières ou chaînes à des valeurs.",
+      "code": "$scores = [\"Ada\" => 18, \"Linus\" => 17];\nforeach ($scores as $nom => $score) {\n    echo \"$nom : $score\\n\";\n}",
+      "language": "php"
+    },
+    {
+      "id": "php-009",
+      "level": "Débutant",
+      "question": "Comment ajouter un élément à un tableau ?",
+      "answer": "Utiliser $tableau[] = $valeur pour une nouvelle clé entière disponible."
+    },
+    {
+      "id": "php-010",
+      "level": "Débutant",
+      "question": "Quelle différence entre isset et array_key_exists ?",
+      "answer": "isset vaut false pour une valeur null ; array_key_exists teste la présence effective de la clé."
+    },
+    {
+      "id": "php-011",
+      "level": "Débutant",
+      "question": "Que fait empty ?",
+      "answer": "Il teste une absence ou une valeur considérée vide, incluant notamment la chaîne '0'."
+    },
+    {
+      "id": "php-012",
+      "level": "Débutant",
+      "question": "À quoi sert l'opérateur ?? ?",
+      "answer": "Il fournit un défaut quand l'opérande n'existe pas ou vaut null."
+    },
+    {
+      "id": "php-013",
+      "level": "Débutant",
+      "question": "Comment concaténer des chaînes ?",
+      "answer": "Avec le point ; les guillemets doubles permettent aussi l'interpolation de certaines variables."
+    },
+    {
+      "id": "php-014",
+      "level": "Débutant",
+      "question": "Quelle différence entre quotes simples et doubles ?",
+      "answer": "Les doubles interprètent interpolation et plusieurs séquences ; les simples restent plus littérales."
+    },
+    {
+      "id": "php-015",
+      "level": "Débutant",
+      "question": "Comment parcourir un tableau ?",
+      "answer": "foreach expose chaque valeur et éventuellement sa clé, sans gérer un index manuel."
+    },
+    {
+      "id": "php-016",
+      "level": "Débutant",
+      "question": "À quoi sert une fonction ?",
+      "answer": "Elle regroupe un comportement avec paramètres, portée locale et valeur de retour éventuelle."
+    },
+    {
+      "id": "php-017",
+      "level": "Débutant",
+      "question": "Comment typer un paramètre nullable ?",
+      "answer": "Avec ?T ou T|null, selon le type et le style retenu."
+    },
+    {
+      "id": "php-018",
+      "level": "Débutant",
+      "question": "Que signifie un retour void ?",
+      "answer": "La fonction ne retourne pas de valeur utile ; un return sans expression reste possible."
+    },
+    {
+      "id": "php-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une classe ?",
+      "answer": "Une définition d'objets regroupant propriétés et méthodes."
+    },
+    {
+      "id": "php-020",
+      "level": "Débutant",
+      "question": "Que représente $this ?",
+      "answer": "L'objet courant dans une méthode d'instance ; il n'existe pas dans une méthode static."
+    },
+    {
+      "id": "php-021",
+      "level": "Débutant",
+      "question": "À quoi sert __construct ?",
+      "answer": "Il initialise une instance lors de sa construction."
+    },
+    {
+      "id": "php-022",
+      "level": "Débutant",
+      "question": "Quelle différence entre public et private ?",
+      "answer": "public expose le membre ; private réserve son accès à la classe qui le déclare."
+    },
+    {
+      "id": "php-023",
+      "level": "Débutant",
+      "question": "Que signifie protected ?",
+      "answer": "Le membre est accessible dans la classe et ses classes dérivées selon les règles du langage."
+    },
+    {
+      "id": "php-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une interface ?",
+      "answer": "Un contrat de méthodes que des classes implémentent."
+    },
+    {
+      "id": "php-025",
+      "level": "Débutant",
+      "question": "À quoi sert une classe abstraite ?",
+      "answer": "Elle partage une base et peut imposer des méthodes sans être instanciable directement."
+    },
+    {
+      "id": "php-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un namespace ?",
+      "answer": "Un espace de noms organisant les symboles et réduisant les collisions."
+    },
+    {
+      "id": "php-027",
+      "level": "Débutant",
+      "question": "À quoi sert use pour une classe ?",
+      "answer": "Il importe ou aliasse un nom dans le fichier ; il ne charge pas nécessairement lui-même le code."
+    },
+    {
+      "id": "php-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Composer ?",
+      "answer": "Le gestionnaire de dépendances PHP, fournissant aussi un mécanisme d'autoload."
+    },
+    {
+      "id": "php-029",
+      "level": "Débutant",
+      "question": "À quoi sert composer.json ?",
+      "answer": "Il décrit dépendances, autoload et métadonnées du projet."
+    },
+    {
+      "id": "php-030",
+      "level": "Débutant",
+      "question": "Pourquoi conserver composer.lock ?",
+      "answer": "Il fixe les versions résolues pour rendre les installations cohérentes."
+    },
+    {
+      "id": "php-031",
+      "level": "Débutant",
+      "question": "Comment traiter une exception ?",
+      "answer": "Avec try/catch, en capturant une catégorie précise et en préservant un contexte utile."
+    },
+    {
+      "id": "php-032",
+      "level": "Débutant",
+      "question": "À quoi sert finally ?",
+      "answer": "Il exécute un nettoyage lors de la sortie du bloc, avec ou sans exception."
+    },
+    {
+      "id": "php-033",
+      "level": "Débutant",
+      "question": "Comment lire du JSON ?",
+      "answer": "Utiliser json_decode et gérer les erreurs, par exemple avec JSON_THROW_ON_ERROR.",
+      "code": "$donnees = json_decode($json, true, 512, JSON_THROW_ON_ERROR);",
+      "language": "php"
+    },
+    {
+      "id": "php-034",
+      "level": "Débutant",
+      "question": "Comment produire du JSON HTTP ?",
+      "answer": "Encoder les données, vérifier les erreurs et définir un Content-Type adapté."
+    },
+    {
+      "id": "php-035",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre require et include ?",
+      "answer": "Un échec de require interrompt le flux par erreur ; include émet un avertissement et peut continuer."
+    },
+    {
+      "id": "php-036",
+      "level": "Intermédiaire",
+      "question": "À quoi servent require_once et include_once ?",
+      "answer": "Ils évitent de charger à nouveau un fichier déjà inclus, sans remplacer une architecture d'autoload."
+    },
+    {
+      "id": "php-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que PSR-4 ?",
+      "answer": "Une convention d'autoload reliant préfixes de namespaces et chemins de fichiers."
+    },
+    {
+      "id": "php-038",
+      "level": "Intermédiaire",
+      "question": "Pourquoi préférer l'injection de dépendances ?",
+      "answer": "Elle explicite les besoins et facilite remplacement, tests et contrôle de durée de vie."
+    },
+    {
+      "id": "php-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un trait ?",
+      "answer": "Un mécanisme de réutilisation de méthodes entre classes sans héritage multiple de classes."
+    },
+    {
+      "id": "php-040",
+      "level": "Intermédiaire",
+      "question": "Comment résoudre un conflit de traits ?",
+      "answer": "Utiliser insteadof pour sélectionner et as pour créer un alias ou ajuster une visibilité."
+    },
+    {
+      "id": "php-041",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre self et static ?",
+      "answer": "self se lie à la classe de définition ; static permet la liaison statique tardive."
+    },
+    {
+      "id": "php-042",
+      "level": "Intermédiaire",
+      "question": "Que fait parent ?",
+      "answer": "Il permet d'accéder à l'implémentation ou aux membres accessibles de la classe parente."
+    },
+    {
+      "id": "php-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une closure ?",
+      "answer": "Une fonction anonyme pouvant capturer explicitement des variables avec use."
+    },
+    {
+      "id": "php-044",
+      "level": "Intermédiaire",
+      "question": "Comment une arrow function capture-t-elle les variables ?",
+      "answer": "Elle capture implicitement par valeur les variables utilisées de la portée externe."
+    },
+    {
+      "id": "php-045",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une capture par référence exige-t-elle de la prudence ?",
+      "answer": "Des modifications ultérieures partagent le même état et peuvent produire des effets de bord difficiles à suivre."
+    },
+    {
+      "id": "php-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un générateur PHP ?",
+      "answer": "Une fonction utilisant yield pour produire progressivement des valeurs sans construire toute la collection."
+    },
+    {
+      "id": "php-047",
+      "level": "Intermédiaire",
+      "question": "À quoi sert iterable ?",
+      "answer": "Il accepte un tableau ou un objet Traversable comme contrat de parcours."
+    },
+    {
+      "id": "php-048",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre array_map et array_filter ?",
+      "answer": "Le premier transforme les valeurs ; le second conserve celles satisfaisant un critère."
+    },
+    {
+      "id": "php-049",
+      "level": "Intermédiaire",
+      "question": "Pourquoi array_filter peut-il laisser des indices discontinus ?",
+      "answer": "Il conserve les clés ; array_values peut réindexer si une liste dense est nécessaire."
+    },
+    {
+      "id": "php-050",
+      "level": "Intermédiaire",
+      "question": "Comment copier un objet ?",
+      "answer": "clone crée une copie superficielle puis appelle éventuellement __clone pour adapter la copie."
+    },
+    {
+      "id": "php-051",
+      "level": "Intermédiaire",
+      "question": "Que signifie readonly pour une propriété ?",
+      "answer": "Elle restreint les affectations après initialisation ; l'objet qu'elle référence peut rester mutable."
+    },
+    {
+      "id": "php-052",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une enum PHP ?",
+      "answer": "Un type à cas nommés, éventuellement adossés à une valeur scalaire unique."
+    },
+    {
+      "id": "php-053",
+      "level": "Intermédiaire",
+      "question": "À quoi sert match ?",
+      "answer": "Une sélection expressive utilisant une comparaison stricte, sans fallthrough et avec valeur de résultat."
+    },
+    {
+      "id": "php-054",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre Throwable et Exception ?",
+      "answer": "Throwable couvre Error et Exception ; attraper Exception seul ne couvre pas toutes les erreurs."
+    },
+    {
+      "id": "php-055",
+      "level": "Intermédiaire",
+      "question": "Comment sécuriser une requête SQL ?",
+      "answer": "Utiliser des requêtes préparées et lier les valeurs ; les noms de colonnes exigent une liste autorisée."
+    },
+    {
+      "id": "php-056",
+      "level": "Intermédiaire",
+      "question": "À quoi sert PDO ?",
+      "answer": "Une interface d'accès aux bases fournissant notamment requêtes préparées et transactions selon le pilote.",
+      "code": "$stmt = $pdo->prepare(\"SELECT id FROM users WHERE email = :email\");\n$stmt->execute([\"email\" => $email]);",
+      "language": "php"
+    },
+    {
+      "id": "php-057",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas concaténer une entrée dans SQL ?",
+      "answer": "Elle peut devenir une partie de la syntaxe et permettre une injection."
+    },
+    {
+      "id": "php-058",
+      "level": "Intermédiaire",
+      "question": "Comment stocker un mot de passe ?",
+      "answer": "Avec password_hash et vérification password_verify ; ne pas utiliser un hash général rapide seul.",
+      "code": "$hash = password_hash($motDePasse, PASSWORD_DEFAULT);\n$valide = password_verify($saisie, $hash);",
+      "language": "php"
+    },
+    {
+      "id": "php-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi password_needs_rehash est-il utile ?",
+      "answer": "Il détecte qu'un hash doit être renouvelé avec la politique courante après une connexion réussie."
+    },
+    {
+      "id": "php-060",
+      "level": "Intermédiaire",
+      "question": "Comment réduire une XSS en sortie HTML ?",
+      "answer": "Échapper selon le contexte, par exemple htmlspecialchars pour du texte HTML avec paramètres adaptés.",
+      "code": "echo htmlspecialchars($texte, ENT_QUOTES | ENT_SUBSTITUTE, \"UTF-8\");",
+      "language": "php"
+    },
+    {
+      "id": "php-061",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'échappement HTML ne suffit-il pas pour tout ?",
+      "answer": "Les contextes JavaScript, URL et CSS nécessitent des politiques différentes ; éviter l'insertion directe."
+    },
+    {
+      "id": "php-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une session PHP ?",
+      "answer": "Un état serveur associé à un identifiant généralement transmis dans un cookie."
+    },
+    {
+      "id": "php-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi régénérer l'identifiant de session après connexion ?",
+      "answer": "Cela réduit la fixation de session en changeant l'identifiant lors du changement de privilège."
+    },
+    {
+      "id": "php-064",
+      "level": "Intermédiaire",
+      "question": "Comment protéger un formulaire contre CSRF ?",
+      "answer": "Utiliser un token vérifié côté serveur et une politique de cookies adaptée, sans confondre avec l'authentification."
+    },
+    {
+      "id": "php-065",
+      "level": "Intermédiaire",
+      "question": "Comment sécuriser un upload ?",
+      "answer": "Limiter taille, vérifier contenu réel, générer le nom et stocker hors d'un chemin exécutable."
+    },
+    {
+      "id": "php-066",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas afficher les erreurs détaillées en production ?",
+      "answer": "Elles peuvent divulguer chemins, requêtes ou secrets ; journaliser côté serveur et fournir une réponse contrôlée."
+    },
+    {
+      "id": "php-067",
+      "level": "Intermédiaire",
+      "question": "À quoi sert OPcache ?",
+      "answer": "Il conserve le bytecode compilé en mémoire pour éviter de recompiler les scripts à chaque requête."
+    },
+    {
+      "id": "php-068",
+      "level": "Avancé",
+      "question": "Quelle différence entre modèle PHP-FPM et processus persistant ?",
+      "answer": "FPM isole habituellement l'état de requête ; un serveur persistant exige de réinitialiser l'état partagé explicitement."
+    },
+    {
+      "id": "php-069",
+      "level": "Avancé",
+      "question": "Pourquoi un service singleton mutable peut-il fuir des données ?",
+      "answer": "Dans un worker persistant, son état peut survivre et être réutilisé pour une autre requête."
+    },
+    {
+      "id": "php-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une covariance de retour ?",
+      "answer": "Une redéfinition peut retourner un type plus spécifique compatible avec le contrat parent."
+    },
+    {
+      "id": "php-071",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une contravariance de paramètre ?",
+      "answer": "Une redéfinition peut accepter un type plus large lorsque les règles de compatibilité l'autorisent."
+    },
+    {
+      "id": "php-072",
+      "level": "Avancé",
+      "question": "À quoi servent les types union ?",
+      "answer": "Ils expriment plusieurs types acceptés ou retournés sans recourir à mixed."
+    },
+    {
+      "id": "php-073",
+      "level": "Avancé",
+      "question": "Quand utiliser mixed ?",
+      "answer": "Quand le contrat accepte réellement toute valeur ; l'affiner dès que la structure devient connue."
+    },
+    {
+      "id": "php-074",
+      "level": "Avancé",
+      "question": "Que signifie never comme retour ?",
+      "answer": "La fonction ne retourne pas normalement, par exemple parce qu'elle lance toujours ou termine l'exécution."
+    },
+    {
+      "id": "php-075",
+      "level": "Avancé",
+      "question": "À quoi servent les attributs PHP ?",
+      "answer": "Ils associent des métadonnées structurées inspectables par réflexion à des éléments du code."
+    },
+    {
+      "id": "php-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la réflexion ?",
+      "answer": "Une API d'inspection dynamique de types et signatures ; son usage doit être mesuré et contrôlé."
+    },
+    {
+      "id": "php-077",
+      "level": "Avancé",
+      "question": "Pourquoi éviter unserialize sur une donnée non fiable ?",
+      "answer": "La reconstruction d'objets peut déclencher des méthodes magiques et des chaînes d'exploitation."
+    },
+    {
+      "id": "php-078",
+      "level": "Avancé",
+      "question": "Quelle différence entre __get et propriété déclarée ?",
+      "answer": "__get intercepte certains accès inexistants ou inaccessibles ; il masque parfois les contrats aux outils statiques."
+    },
+    {
+      "id": "php-079",
+      "level": "Avancé",
+      "question": "Pourquoi limiter les propriétés dynamiques ?",
+      "answer": "Elles peuvent cacher les fautes de frappe et compliquent l'analyse ; déclarer le modèle explicitement."
+    },
+    {
+      "id": "php-080",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une fuite mémoire dans un worker ?",
+      "answer": "Mesurer l'évolution mémoire, rechercher références conservées, caches sans limite et cycles persistants."
+    },
+    {
+      "id": "php-081",
+      "level": "Avancé",
+      "question": "Le comptage de références récupère-t-il tous les cycles ?",
+      "answer": "Non à lui seul ; le collecteur cyclique complète le mécanisme pour les cycles récupérables."
+    },
+    {
+      "id": "php-082",
+      "level": "Avancé",
+      "question": "Pourquoi fermer explicitement une ressource ?",
+      "answer": "Le nettoyage déterministe évite de garder fichiers, transactions ou connexions plus longtemps que nécessaire."
+    },
+    {
+      "id": "php-083",
+      "level": "Avancé",
+      "question": "Comment gérer une transaction avec exception ?",
+      "answer": "Démarrer, valider par commit après succès, rollback sur échec, puis propager ou traduire l'erreur."
+    },
+    {
+      "id": "php-084",
+      "level": "Avancé",
+      "question": "Pourquoi les transactions imbriquées dépendent-elles de la bibliothèque ?",
+      "answer": "Les pilotes ne proposent pas tous une vraie imbrication ; certains frameworks utilisent des savepoints."
+    },
+    {
+      "id": "php-085",
+      "level": "Avancé",
+      "question": "Comment éviter N+1 dans un accès aux données ?",
+      "answer": "Charger les associations nécessaires en lot et examiner les requêtes produites."
+    },
+    {
+      "id": "php-086",
+      "level": "Avancé",
+      "question": "Pourquoi paginer une grande collection ?",
+      "answer": "Cela borne mémoire et temps de réponse ; choisir un ordre stable et une stratégie adaptée aux changements."
+    },
+    {
+      "id": "php-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une pagination par curseur ?",
+      "answer": "La page suivante part d'une clé ordonnée connue plutôt que d'un grand décalage."
+    },
+    {
+      "id": "php-088",
+      "level": "Avancé",
+      "question": "Comment rendre une commande idempotente ?",
+      "answer": "Identifier l'opération et garantir qu'une répétition ne reproduit pas les effets métier déjà réalisés."
+    },
+    {
+      "id": "php-089",
+      "level": "Avancé",
+      "question": "Comment éviter les doublons dans une file de messages ?",
+      "answer": "Concevoir un consommateur idempotent et enregistrer une clé de traitement avec une garantie transactionnelle adaptée."
+    },
+    {
+      "id": "php-090",
+      "level": "Avancé",
+      "question": "Pourquoi un retry nécessite-t-il une politique ?",
+      "answer": "Certaines erreurs sont permanentes ; définir délais, plafond, jitter et sécurité des effets répétés."
+    },
+    {
+      "id": "php-091",
+      "level": "Avancé",
+      "question": "Comment tester un service PHP sans base réelle ?",
+      "answer": "Isoler les règles avec des interfaces, puis tester séparément le contrat d'intégration de la persistance."
+    },
+    {
+      "id": "php-092",
+      "level": "Avancé",
+      "question": "À quoi servent PHPStan ou Psalm ?",
+      "answer": "Ils analysent statiquement types et flux pour détecter des défauts avant exécution."
+    },
+    {
+      "id": "php-093",
+      "level": "Avancé",
+      "question": "Pourquoi un test de typage ne remplace-t-il pas un test métier ?",
+      "answer": "Une fonction peut être bien typée tout en calculant un résultat incorrect."
+    },
+    {
+      "id": "php-094",
+      "level": "Avancé",
+      "question": "Comment profiler une application PHP ?",
+      "answer": "Mesurer le parcours réel, distinguer CPU, E/S et base, puis confirmer le gain après correction."
+    },
+    {
+      "id": "php-095",
+      "level": "Avancé",
+      "question": "Pourquoi une dépendance Composer doit-elle être auditée ?",
+      "answer": "Les vulnérabilités et abandons évoluent ; contrôler versions et provenance dans le processus de maintenance."
+    },
+    {
+      "id": "php-096",
+      "level": "Avancé",
+      "question": "Comment garder des secrets hors du dépôt ?",
+      "answer": "Les injecter via un mécanisme d'environnement ou de secrets, avec accès minimal et rotation."
+    },
+    {
+      "id": "php-097",
+      "level": "Avancé",
+      "question": "Comment gérer les fuseaux horaires ?",
+      "answer": "Stocker les instants selon une convention explicite et convertir pour l'affichage avec un fuseau connu."
+    },
+    {
+      "id": "php-098",
+      "level": "Avancé",
+      "question": "Pourquoi comparer des montants float est-il risqué ?",
+      "answer": "La représentation binaire est approximative ; utiliser unités entières ou arithmétique décimale adaptée."
+    },
+    {
+      "id": "php-099",
+      "level": "Avancé",
+      "question": "Quel avantage apporte une API de résultat explicite ?",
+      "answer": "Elle distingue absence, validation et erreur technique sans surcharger une valeur sentinelle ambiguë."
+    },
+    {
+      "id": "php-100",
+      "level": "Avancé",
+      "question": "Comment préparer une montée de version PHP ?",
+      "answer": "Vérifier compatibilité des dépendances, dépréciations, tests et changements de comportement avant déploiement progressif."
+    }
+  ]
+}

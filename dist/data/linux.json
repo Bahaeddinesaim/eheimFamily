@@ -1,0 +1,619 @@
+{
+  "id": "linux",
+  "title": "Linux",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "linux-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Linux ?",
+      "answer": "Un noyau utilisé par de nombreux systèmes, généralement avec des outils et services formant une distribution."
+    },
+    {
+      "id": "linux-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une distribution ?",
+      "answer": "Un ensemble cohérent comprenant noyau, logiciels, gestionnaire de paquets et politiques de maintenance."
+    },
+    {
+      "id": "linux-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un shell ?",
+      "answer": "Un interpréteur de commandes offrant exécution de programmes, redirections et scripts."
+    },
+    {
+      "id": "linux-004",
+      "level": "Débutant",
+      "question": "À quoi sert pwd ?",
+      "answer": "Il affiche le répertoire de travail courant."
+    },
+    {
+      "id": "linux-005",
+      "level": "Débutant",
+      "question": "Comment lister les fichiers ?",
+      "answer": "ls liste le contenu ; -l détaille les métadonnées et -a inclut les fichiers cachés."
+    },
+    {
+      "id": "linux-006",
+      "level": "Débutant",
+      "question": "Comment changer de répertoire ?",
+      "answer": "cd chemin change le répertoire courant ; cd sans argument rejoint normalement le répertoire personnel."
+    },
+    {
+      "id": "linux-007",
+      "level": "Débutant",
+      "question": "Chemin absolu ou relatif ?",
+      "answer": "Un chemin absolu commence à la racine ; un chemin relatif dépend du répertoire courant."
+    },
+    {
+      "id": "linux-008",
+      "level": "Débutant",
+      "question": "À quoi sert /etc ?",
+      "answer": "Il contient principalement la configuration système et de nombreux services."
+    },
+    {
+      "id": "linux-009",
+      "level": "Débutant",
+      "question": "À quoi sert /var ?",
+      "answer": "Il accueille des données variables comme journaux, caches et files d'attente."
+    },
+    {
+      "id": "linux-010",
+      "level": "Débutant",
+      "question": "À quoi sert /home ?",
+      "answer": "Il héberge habituellement les répertoires personnels des utilisateurs ordinaires."
+    },
+    {
+      "id": "linux-011",
+      "level": "Débutant",
+      "question": "Comment créer un répertoire ?",
+      "answer": "mkdir crée un répertoire ; -p crée aussi les parents absents."
+    },
+    {
+      "id": "linux-012",
+      "level": "Débutant",
+      "question": "Comment copier un fichier ?",
+      "answer": "cp source destination ; vérifier les options avant copie récursive ou écrasement."
+    },
+    {
+      "id": "linux-013",
+      "level": "Débutant",
+      "question": "Comment déplacer un fichier ?",
+      "answer": "mv source destination déplace ou renomme ; un déplacement entre systèmes de fichiers nécessite une copie puis suppression."
+    },
+    {
+      "id": "linux-014",
+      "level": "Débutant",
+      "question": "Pourquoi rm exige-t-il de la prudence ?",
+      "answer": "Il supprime les entrées sans corbeille habituelle ; vérifier les chemins avant une suppression récursive."
+    },
+    {
+      "id": "linux-015",
+      "level": "Débutant",
+      "question": "Comment afficher un fichier texte ?",
+      "answer": "cat affiche tout ; less permet de parcourir un fichier volumineux sans tout afficher simultanément."
+    },
+    {
+      "id": "linux-016",
+      "level": "Débutant",
+      "question": "À quoi servent head et tail ?",
+      "answer": "Ils affichent respectivement le début et la fin d'un fichier ; tail -f suit les ajouts."
+    },
+    {
+      "id": "linux-017",
+      "level": "Débutant",
+      "question": "Comment rechercher du texte ?",
+      "answer": "grep recherche un motif ; -n affiche les numéros de lignes et -i ignore la casse."
+    },
+    {
+      "id": "linux-018",
+      "level": "Débutant",
+      "question": "Comment rechercher des fichiers ?",
+      "answer": "find sélectionne selon nom, type, dates ou taille ; limiter le répertoire réduit coût et bruit."
+    },
+    {
+      "id": "linux-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un processus ?",
+      "answer": "Une instance de programme disposant d'un identifiant, d'un espace mémoire et de ressources."
+    },
+    {
+      "id": "linux-020",
+      "level": "Débutant",
+      "question": "Comment lister les processus ?",
+      "answer": "ps fournit un instantané ; top ou un équivalent permet une observation continue."
+    },
+    {
+      "id": "linux-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un PID ?",
+      "answer": "L'identifiant numérique d'un processus, réutilisable après sa terminaison."
+    },
+    {
+      "id": "linux-022",
+      "level": "Débutant",
+      "question": "Que fait kill ?",
+      "answer": "Il envoie un signal à un processus ; par défaut SIGTERM, demandant généralement un arrêt propre."
+    },
+    {
+      "id": "linux-023",
+      "level": "Débutant",
+      "question": "Pourquoi éviter SIGKILL d'abord ?",
+      "answer": "Il ne permet aucun nettoyage applicatif ; tenter SIGTERM puis diagnostiquer avant de forcer."
+    },
+    {
+      "id": "linux-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce que root ?",
+      "answer": "L'identité utilisateur privilégiée, généralement UID 0, ayant des pouvoirs très étendus."
+    },
+    {
+      "id": "linux-025",
+      "level": "Débutant",
+      "question": "À quoi sert sudo ?",
+      "answer": "Il exécute une commande sous une autre identité selon une politique d'autorisation, souvent avec journalisation."
+    },
+    {
+      "id": "linux-026",
+      "level": "Débutant",
+      "question": "Comment lire les permissions rwx ?",
+      "answer": "r autorise la lecture, w l'écriture et x l'exécution ; les triplets concernent propriétaire, groupe et autres."
+    },
+    {
+      "id": "linux-027",
+      "level": "Débutant",
+      "question": "À quoi sert chmod ?",
+      "answer": "Il change les permissions ; chmod 640 donne lecture-écriture au propriétaire et lecture au groupe."
+    },
+    {
+      "id": "linux-028",
+      "level": "Débutant",
+      "question": "À quoi sert chown ?",
+      "answer": "Il modifie le propriétaire et éventuellement le groupe d'un fichier, selon les droits disponibles."
+    },
+    {
+      "id": "linux-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un groupe ?",
+      "answer": "Un ensemble d'identités utilisé notamment pour partager des permissions sur fichiers et services."
+    },
+    {
+      "id": "linux-030",
+      "level": "Débutant",
+      "question": "Comment connaître son identité ?",
+      "answer": "id affiche UID, GID et groupes ; whoami affiche le nom effectif.",
+      "language": "bash",
+      "code": "id\nwhoami"
+    },
+    {
+      "id": "linux-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une variable d'environnement ?",
+      "answer": "Une valeur transmise aux processus enfants, utilisée pour configurer leur comportement."
+    },
+    {
+      "id": "linux-032",
+      "level": "Débutant",
+      "question": "À quoi sert PATH ?",
+      "answer": "Il définit les répertoires parcourus pour trouver les exécutables sans chemin explicite."
+    },
+    {
+      "id": "linux-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un pipe ?",
+      "answer": "Le symbole | connecte la sortie standard d'un programme à l'entrée standard du suivant."
+    },
+    {
+      "id": "linux-034",
+      "level": "Débutant",
+      "question": "À quoi servent stdout et stderr ?",
+      "answer": "Ce sont les flux standard de résultat et de diagnostic, redirigeables séparément."
+    },
+    {
+      "id": "linux-035",
+      "level": "Intermédiaire",
+      "question": "Comment rediriger vers un fichier ?",
+      "answer": "> remplace le contenu ; >> ajoute à la fin. Vérifier la destination avant écrasement.",
+      "language": "bash",
+      "code": "commande > resultat.log 2> erreurs.log\ncommande >> resultat.log"
+    },
+    {
+      "id": "linux-036",
+      "level": "Intermédiaire",
+      "question": "Que signifie 2>&1 ?",
+      "answer": "Il redirige stderr vers la destination courante de stdout ; l'ordre des redirections compte."
+    },
+    {
+      "id": "linux-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un code de sortie ?",
+      "answer": "Un entier indiquant le résultat d'une commande ; zéro signifie conventionnellement succès."
+    },
+    {
+      "id": "linux-038",
+      "level": "Intermédiaire",
+      "question": "Comment lire le dernier code de sortie ?",
+      "answer": "Dans un shell compatible, $? contient le statut de la commande terminée précédemment."
+    },
+    {
+      "id": "linux-039",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre && et ; ?",
+      "answer": "&& exécute la suite seulement après succès ; ; enchaîne indépendamment du statut précédent."
+    },
+    {
+      "id": "linux-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un lien symbolique ?",
+      "answer": "Un fichier contenant un chemin cible, pouvant devenir invalide si cette cible disparaît."
+    },
+    {
+      "id": "linux-041",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un lien physique ?",
+      "answer": "Un second nom du même inode, généralement sur le même système de fichiers."
+    },
+    {
+      "id": "linux-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un inode ?",
+      "answer": "Une structure de métadonnées représentant un objet du système de fichiers, indépendamment de son nom."
+    },
+    {
+      "id": "linux-043",
+      "level": "Intermédiaire",
+      "question": "Pourquoi df et du donnent-ils des valeurs différentes ?",
+      "answer": "df mesure l'occupation globale ; du additionne les fichiers accessibles, avec écarts possibles pour fichiers supprimés ouverts ou montages."
+    },
+    {
+      "id": "linux-044",
+      "level": "Intermédiaire",
+      "question": "Comment contrôler l'espace disque ?",
+      "answer": "df -h mesure l'occupation des systèmes montés ; du aide à localiser les répertoires volumineux.",
+      "language": "bash",
+      "code": "df -h\ndu -h --max-depth=1 /var"
+    },
+    {
+      "id": "linux-045",
+      "level": "Intermédiaire",
+      "question": "Comment contrôler les inodes disponibles ?",
+      "answer": "df -i montre leur consommation ; beaucoup de petits fichiers peuvent épuiser les inodes avant les octets."
+    },
+    {
+      "id": "linux-046",
+      "level": "Intermédiaire",
+      "question": "Comment voir la mémoire utilisée ?",
+      "answer": "free -h présente mémoire et swap ; regarder available plutôt que seulement free."
+    },
+    {
+      "id": "linux-047",
+      "level": "Intermédiaire",
+      "question": "Pourquoi Linux utilise-t-il la mémoire pour le cache ?",
+      "answer": "Le cache accélère les accès disque et peut être récupéré pour les applications selon les besoins."
+    },
+    {
+      "id": "linux-048",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la swap ?",
+      "answer": "Un espace disque utilisé pour certaines pages mémoire ; elle est plus lente que la RAM."
+    },
+    {
+      "id": "linux-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que systemd ?",
+      "answer": "Un gestionnaire de services et de démarrage utilisé par de nombreuses distributions."
+    },
+    {
+      "id": "linux-050",
+      "level": "Intermédiaire",
+      "question": "Comment voir l'état d'un service ?",
+      "answer": "systemctl status nom affiche son état et des informations de diagnostic."
+    },
+    {
+      "id": "linux-051",
+      "level": "Intermédiaire",
+      "question": "Enable et start diffèrent-ils ?",
+      "answer": "start démarre maintenant ; enable configure un démarrage automatique via les dépendances d'unités."
+    },
+    {
+      "id": "linux-052",
+      "level": "Intermédiaire",
+      "question": "Comment lire les journaux systemd ?",
+      "answer": "journalctl -u service filtre l'unité ; -b cible le démarrage courant et -f suit les nouvelles entrées.",
+      "language": "bash",
+      "code": "journalctl -u nginx -b --since \"1 hour ago\"\njournalctl -u nginx -f"
+    },
+    {
+      "id": "linux-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un daemon ?",
+      "answer": "Un service s'exécutant en arrière-plan, souvent supervisé par le gestionnaire de services."
+    },
+    {
+      "id": "linux-054",
+      "level": "Intermédiaire",
+      "question": "À quoi sert cron ?",
+      "answer": "Il planifie des commandes ; définir explicitement environnement, chemins et traitement des erreurs."
+    },
+    {
+      "id": "linux-055",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un script fonctionne-t-il manuellement mais pas dans cron ?",
+      "answer": "L'environnement, PATH, utilisateur ou répertoire diffèrent ; utiliser chemins absolus et journaux explicites."
+    },
+    {
+      "id": "linux-056",
+      "level": "Intermédiaire",
+      "question": "Comment examiner les ports ouverts ?",
+      "answer": "ss -lntup liste les sockets en écoute ; certains détails nécessitent des privilèges.",
+      "language": "bash",
+      "code": "ss -lntup"
+    },
+    {
+      "id": "linux-057",
+      "level": "Intermédiaire",
+      "question": "Comment tester une requête HTTP ?",
+      "answer": "curl permet de contrôler méthode, en-têtes, corps et délais ; ne pas exposer les secrets dans l'historique."
+    },
+    {
+      "id": "linux-058",
+      "level": "Intermédiaire",
+      "question": "Comment consulter les interfaces réseau ?",
+      "answer": "ip addr affiche les adresses et ip link l'état des interfaces."
+    },
+    {
+      "id": "linux-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert ip route ?",
+      "answer": "Il affiche ou modifie les routes, dont la passerelle par défaut."
+    },
+    {
+      "id": "linux-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que SSH ?",
+      "answer": "Un protocole chiffré pour accès distant, transferts et tunnels, avec authentification et vérification du serveur."
+    },
+    {
+      "id": "linux-061",
+      "level": "Intermédiaire",
+      "question": "Pourquoi vérifier la clé d'hôte SSH ?",
+      "answer": "Elle permet d'identifier le serveur et de détecter une substitution potentielle."
+    },
+    {
+      "id": "linux-062",
+      "level": "Intermédiaire",
+      "question": "Comment privilégier l'authentification SSH par clé ?",
+      "answer": "Protéger la clé privée par phrase secrète et déployer seulement la clé publique sur le serveur."
+    },
+    {
+      "id": "linux-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un gestionnaire de paquets ?",
+      "answer": "Un outil installant et mettant à jour des paquets en gérant dépendances et métadonnées de dépôts."
+    },
+    {
+      "id": "linux-064",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas mélanger arbitrairement les dépôts ?",
+      "answer": "Des versions incompatibles peuvent casser dépendances et maintenance ; préférer les sources validées pour la distribution."
+    },
+    {
+      "id": "linux-065",
+      "level": "Intermédiaire",
+      "question": "Comment archiver et compresser des fichiers ?",
+      "answer": "tar regroupe les chemins ; gzip ou une option intégrée compresse l'archive."
+    },
+    {
+      "id": "linux-066",
+      "level": "Intermédiaire",
+      "question": "À quoi sert rsync ?",
+      "answer": "Il synchronise des fichiers en limitant les transferts ; --dry-run permet de vérifier l'action prévue."
+    },
+    {
+      "id": "linux-067",
+      "level": "Intermédiaire",
+      "question": "Pourquoi tester rsync --delete avant exécution ?",
+      "answer": "Cette option supprime les fichiers destination absents de la source ; une erreur de chemin peut être destructrice.",
+      "language": "bash",
+      "code": "rsync -avn --delete /source/ /destination/\n# Examiner la simulation avant de retirer -n."
+    },
+    {
+      "id": "linux-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la load average ?",
+      "answer": "Une moyenne du nombre de tâches exécutables ou en attente non interruptible ; elle ne représente pas directement un pourcentage CPU."
+    },
+    {
+      "id": "linux-069",
+      "level": "Avancé",
+      "question": "Comment distinguer charge CPU et attente disque ?",
+      "answer": "Croiser top, vmstat, iostat et état des processus ; une charge élevée peut provenir d'I/O bloquées."
+    },
+    {
+      "id": "linux-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un processus zombie ?",
+      "answer": "Un processus terminé dont le parent n'a pas encore récupéré le statut de sortie."
+    },
+    {
+      "id": "linux-071",
+      "level": "Avancé",
+      "question": "Comment traiter de nombreux zombies ?",
+      "answer": "Corriger ou redémarrer prudemment le parent responsable ; tuer un zombie ne libère pas directement son entrée."
+    },
+    {
+      "id": "linux-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un signal ?",
+      "answer": "Une notification asynchrone au processus ; certains signaux sont interceptables, SIGKILL et SIGSTOP ne le sont pas."
+    },
+    {
+      "id": "linux-073",
+      "level": "Avancé",
+      "question": "Que contrôle umask ?",
+      "answer": "Les bits retirés des permissions initialement demandées lors de création de fichiers et répertoires."
+    },
+    {
+      "id": "linux-074",
+      "level": "Avancé",
+      "question": "Que signifie setgid sur un répertoire ?",
+      "answer": "Les nouveaux éléments héritent généralement de son groupe, facilitant les espaces partagés."
+    },
+    {
+      "id": "linux-075",
+      "level": "Avancé",
+      "question": "À quoi sert le sticky bit sur /tmp ?",
+      "answer": "Il limite la suppression ou le renommage d'entrées par des utilisateurs qui n'en sont pas propriétaires."
+    },
+    {
+      "id": "linux-076",
+      "level": "Avancé",
+      "question": "Pourquoi setuid est-il sensible ?",
+      "answer": "Un exécutable peut obtenir l'identité effective du propriétaire ; une faille peut élever les privilèges."
+    },
+    {
+      "id": "linux-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une ACL de fichiers ?",
+      "answer": "Des permissions complémentaires par utilisateur ou groupe, au-delà du modèle propriétaire-groupe-autres."
+    },
+    {
+      "id": "linux-078",
+      "level": "Avancé",
+      "question": "Qu'est-ce que SELinux ?",
+      "answer": "Un contrôle d'accès obligatoire appliquant des politiques de sécurité au-delà des permissions Unix."
+    },
+    {
+      "id": "linux-079",
+      "level": "Avancé",
+      "question": "Que faire face à un refus SELinux ?",
+      "answer": "Examiner les événements et corriger contexte ou politique ; désactiver le contrôle masque la cause."
+    },
+    {
+      "id": "linux-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'AppArmor ?",
+      "answer": "Un mécanisme de contrôle obligatoire utilisant des profils associés aux programmes et aux chemins."
+    },
+    {
+      "id": "linux-081",
+      "level": "Avancé",
+      "question": "À quoi servent les namespaces Linux ?",
+      "answer": "Ils isolent des vues de ressources comme processus, réseau et montages, fondements des conteneurs."
+    },
+    {
+      "id": "linux-082",
+      "level": "Avancé",
+      "question": "À quoi servent les cgroups ?",
+      "answer": "Ils regroupent et contrôlent la consommation de ressources des processus."
+    },
+    {
+      "id": "linux-083",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une limite de descripteurs ?",
+      "answer": "Un plafond de fichiers ou sockets ouverts, pouvant provoquer Too many open files."
+    },
+    {
+      "id": "linux-084",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une fuite de descripteurs ?",
+      "answer": "Observer /proc/PID/fd et les métriques ; corriger la fermeture des ressources plutôt que seulement relever la limite."
+    },
+    {
+      "id": "linux-085",
+      "level": "Avancé",
+      "question": "À quoi sert lsof ?",
+      "answer": "Il liste les fichiers et sockets ouverts par les processus, utile notamment pour trouver un fichier supprimé encore utilisé."
+    },
+    {
+      "id": "linux-086",
+      "level": "Avancé",
+      "question": "Pourquoi un fichier supprimé occupe-t-il encore du disque ?",
+      "answer": "Un processus conserve un descripteur ouvert ; l'espace sera libéré après fermeture de la dernière référence."
+    },
+    {
+      "id": "linux-087",
+      "level": "Avancé",
+      "question": "À quoi sert strace ?",
+      "answer": "Il trace appels système et signaux, permettant d'identifier accès refusés, fichiers absents ou blocages."
+    },
+    {
+      "id": "linux-088",
+      "level": "Avancé",
+      "question": "Pourquoi strace peut-il être sensible en production ?",
+      "answer": "Il ajoute un coût et peut afficher des données confidentielles ; limiter durée, cible et diffusion."
+    },
+    {
+      "id": "linux-089",
+      "level": "Avancé",
+      "question": "Comment analyser un crash natif ?",
+      "answer": "Utiliser un core dump et les symboles correspondants, en protégeant la mémoire pouvant contenir des secrets."
+    },
+    {
+      "id": "linux-090",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un montage ?",
+      "answer": "L'association d'un système de fichiers à un point de l'arborescence ; le contenu précédent y devient temporairement masqué."
+    },
+    {
+      "id": "linux-091",
+      "level": "Avancé",
+      "question": "À quoi sert /etc/fstab ?",
+      "answer": "Il déclare des systèmes de fichiers et options à monter, notamment au démarrage."
+    },
+    {
+      "id": "linux-092",
+      "level": "Avancé",
+      "question": "Pourquoi utiliser UUID dans fstab ?",
+      "answer": "Les noms de périphériques peuvent changer ; un identifiant stable limite les erreurs de montage."
+    },
+    {
+      "id": "linux-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce que LVM ?",
+      "answer": "Une couche de gestion de volumes permettant allocation flexible, extension et certains types d'instantanés."
+    },
+    {
+      "id": "linux-094",
+      "level": "Avancé",
+      "question": "Un RAID remplace-t-il une sauvegarde ?",
+      "answer": "Non. Il améliore certaines disponibilités mais ne protège pas des suppressions, rançongiciels ou pertes de site."
+    },
+    {
+      "id": "linux-095",
+      "level": "Avancé",
+      "question": "Comment concevoir une rotation de logs ?",
+      "answer": "Définir rétention, compression, droits et mécanisme de réouverture des fichiers par le service."
+    },
+    {
+      "id": "linux-096",
+      "level": "Avancé",
+      "question": "Pourquoi la synchronisation de l'heure est-elle critique ?",
+      "answer": "Elle soutient corrélation des logs, certificats, authentification et cohérence des traitements distribués."
+    },
+    {
+      "id": "linux-097",
+      "level": "Avancé",
+      "question": "Comment investiguer un serveur devenu lent ?",
+      "answer": "Établir une chronologie, mesurer CPU, mémoire, I/O et réseau, puis corréler avec changements et charge."
+    },
+    {
+      "id": "linux-098",
+      "level": "Avancé",
+      "question": "Pourquoi éviter chmod 777 comme correction ?",
+      "answer": "Il accorde des droits excessifs ; identifier précisément propriétaire, groupe et opération bloquée."
+    },
+    {
+      "id": "linux-099",
+      "level": "Avancé",
+      "question": "Comment durcir un serveur exposé ?",
+      "answer": "Réduire services, appliquer mises à jour, limiter accès réseau et privilèges, centraliser journaux et vérifier les sauvegardes."
+    },
+    {
+      "id": "linux-100",
+      "level": "Avancé",
+      "question": "Comment valider une restauration Linux ?",
+      "answer": "Restaurer dans un environnement isolé et vérifier services, données, permissions, dépendances et délai de récupération."
+    }
+  ]
+}

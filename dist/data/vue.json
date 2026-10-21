@@ -1,0 +1,619 @@
+{
+  "id": "vue",
+  "title": "Vue",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "vue-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Vue ?",
+      "answer": "Un framework progressif d'interfaces fondé sur des composants et un système réactif. Il peut enrichir une page existante ou structurer une application complète."
+    },
+    {
+      "id": "vue-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un composant Vue ?",
+      "answer": "Une unité réutilisable qui regroupe interface, données et comportements, avec des entrées et événements définissant son contrat."
+    },
+    {
+      "id": "vue-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Single-File Component ?",
+      "answer": "Un fichier .vue contenant généralement template, script et style. Un outil de construction compile ces blocs pour le navigateur."
+    },
+    {
+      "id": "vue-004",
+      "level": "Débutant",
+      "question": "À quoi sert le bloc template ?",
+      "answer": "À décrire la structure de l'interface avec HTML et des expressions Vue, puis à générer des fonctions de rendu."
+    },
+    {
+      "id": "vue-005",
+      "level": "Débutant",
+      "question": "Quelle différence entre Options API et Composition API ?",
+      "answer": "Options API regroupe le code par options comme data et methods ; Composition API organise les fonctions réactives par responsabilité, notamment avec setup."
+    },
+    {
+      "id": "vue-006",
+      "level": "Débutant",
+      "question": "À quoi sert script setup ?",
+      "answer": "Une syntaxe de compilation qui simplifie l'utilisation de Composition API dans un SFC. Les déclarations utiles sont directement accessibles au template."
+    },
+    {
+      "id": "vue-007",
+      "level": "Débutant",
+      "question": "Comment afficher une variable dans un template ?",
+      "answer": "Utiliser {{ message }}. Vue échappe le texte interpolé pour éviter de l'interpréter comme du HTML."
+    },
+    {
+      "id": "vue-008",
+      "level": "Débutant",
+      "question": "Comment lier un attribut ?",
+      "answer": "Utiliser v-bind ou son raccourci :, par exemple :disabled=\"saving\". L'expression est évaluée comme une valeur JavaScript."
+    },
+    {
+      "id": "vue-009",
+      "level": "Débutant",
+      "question": "Comment écouter un événement DOM ?",
+      "answer": "Utiliser v-on ou @, par exemple @click=\"save\". Le gestionnaire est appelé lorsque l'événement se produit."
+    },
+    {
+      "id": "vue-010",
+      "level": "Débutant",
+      "question": "Comment empêcher le comportement par défaut d'un événement ?",
+      "answer": "Le modificateur .prevent appelle preventDefault, par exemple @submit.prevent=\"save\" pour traiter un formulaire sans navigation native."
+    },
+    {
+      "id": "vue-011",
+      "level": "Débutant",
+      "question": "À quoi sert v-if ?",
+      "answer": "À créer ou retirer conditionnellement une branche du DOM. La branche absente n'a pas de composants montés."
+    },
+    {
+      "id": "vue-012",
+      "level": "Débutant",
+      "question": "Quelle différence entre v-if et v-show ?",
+      "answer": "v-if monte et démonte ; v-show conserve le contenu et modifie son affichage CSS. Le choix dépend du coût initial et de la fréquence des changements."
+    },
+    {
+      "id": "vue-013",
+      "level": "Débutant",
+      "question": "Comment afficher plusieurs branches conditionnelles ?",
+      "answer": "Enchaîner v-if, v-else-if et v-else sur des éléments adjacents ou des blocs template adaptés."
+    },
+    {
+      "id": "vue-014",
+      "level": "Débutant",
+      "question": "À quoi sert v-for ?",
+      "answer": "À répéter un fragment à partir d'un tableau, d'un objet ou d'une plage. Une key stable est importante pour les listes avec état."
+    },
+    {
+      "id": "vue-015",
+      "level": "Débutant",
+      "question": "Pourquoi une key stable est-elle nécessaire ?",
+      "answer": "Elle indique l'identité des éléments afin de réutiliser les bonnes instances et éviter qu'un état de saisie suive la mauvaise ligne après un tri."
+    },
+    {
+      "id": "vue-016",
+      "level": "Débutant",
+      "question": "Pourquoi éviter v-if et v-for sur le même élément ?",
+      "answer": "Leur priorité et leur portée rendent le comportement moins clair ; filtrer la collection ou placer la condition dans un bloc enveloppant explicite."
+    },
+    {
+      "id": "vue-017",
+      "level": "Débutant",
+      "question": "Comment créer une valeur réactive primitive ?",
+      "answer": "Utiliser ref, par exemple const count = ref(0). Le code JavaScript lit et écrit count.value.",
+      "language": "javascript",
+      "code": "import { ref } from 'vue';\nconst count = ref(0);\ncount.value += 1;"
+    },
+    {
+      "id": "vue-018",
+      "level": "Débutant",
+      "question": "Pourquoi faut-il .value avec ref dans le script ?",
+      "answer": "Le conteneur fournit un getter et un setter qui permettent de suivre les lectures et notifier les changements ; la variable primitive seule ne le permet pas."
+    },
+    {
+      "id": "vue-019",
+      "level": "Débutant",
+      "question": "Faut-il écrire .value dans le template ?",
+      "answer": "Les refs exposées au niveau supérieur du contexte de template sont généralement déballées automatiquement. Les conteneurs imbriqués ont des règles particulières à connaître."
+    },
+    {
+      "id": "vue-020",
+      "level": "Débutant",
+      "question": "À quoi sert reactive ?",
+      "answer": "À créer un proxy réactif pour un objet. Les accès aux propriétés peuvent ainsi être suivis et leurs mutations déclencher les consommateurs."
+    },
+    {
+      "id": "vue-021",
+      "level": "Débutant",
+      "question": "Quelle différence pratique entre ref et reactive ?",
+      "answer": "ref peut contenir toute valeur et être remplacée via .value ; reactive vise un objet et conserver son proxy est important pour préserver les consommateurs."
+    },
+    {
+      "id": "vue-022",
+      "level": "Débutant",
+      "question": "À quoi sert computed ?",
+      "answer": "À définir une valeur dérivée réactive dont le résultat est mis en cache tant que ses dépendances n'ont pas changé."
+    },
+    {
+      "id": "vue-023",
+      "level": "Débutant",
+      "question": "Quelle différence entre computed et une méthode ?",
+      "answer": "Une méthode appelée dans le rendu s'exécute à nouveau ; computed mémorise un calcul dérivé et se recalcule lorsque ses dépendances réactives l'exigent.",
+      "language": "javascript",
+      "code": "import { ref, computed } from 'vue';\nconst price = ref(20);\nconst quantity = ref(3);\nconst total = computed(() => price.value * quantity.value);"
+    },
+    {
+      "id": "vue-024",
+      "level": "Débutant",
+      "question": "À quoi sert watch ?",
+      "answer": "À exécuter un effet de bord lorsqu'une source réactive explicite change, avec accès possible aux anciennes et nouvelles valeurs."
+    },
+    {
+      "id": "vue-025",
+      "level": "Débutant",
+      "question": "Quand préférer computed à watch ?",
+      "answer": "Lorsqu'il faut produire une valeur à partir d'autres données, sans effet externe. Un computed évite la synchronisation manuelle de deux états."
+    },
+    {
+      "id": "vue-026",
+      "level": "Débutant",
+      "question": "Comment déclarer les props avec script setup ?",
+      "answer": "Utiliser defineProps, une macro de compilation. Le composant reçoit les valeurs du parent selon le contrat déclaré."
+    },
+    {
+      "id": "vue-027",
+      "level": "Débutant",
+      "question": "Pourquoi éviter de muter les props ?",
+      "answer": "Le parent possède la source de vérité. Émettre un événement permet de demander une modification sans créer de flux de données ambigu."
+    },
+    {
+      "id": "vue-028",
+      "level": "Débutant",
+      "question": "Comment émettre un événement de composant ?",
+      "answer": "Déclarer les événements via defineEmits puis appeler la fonction retournée avec le nom et la charge utile."
+    },
+    {
+      "id": "vue-029",
+      "level": "Débutant",
+      "question": "À quoi sert v-model sur un champ natif ?",
+      "answer": "À synchroniser la valeur d'un contrôle avec une donnée réactive selon le type de champ et les événements correspondants."
+    },
+    {
+      "id": "vue-030",
+      "level": "Débutant",
+      "question": "À quoi sert .trim sur v-model ?",
+      "answer": "À retirer les espaces en début et fin lors de la synchronisation de la saisie, selon le comportement du champ concerné."
+    },
+    {
+      "id": "vue-031",
+      "level": "Débutant",
+      "question": "À quoi sert .number sur v-model ?",
+      "answer": "À tenter une conversion numérique de la saisie. Une valeur non convertible ne devient pas automatiquement un nombre valide.",
+      "language": "html",
+      "code": "<input v-model.number=\"quantity\" type=\"number\" min=\"0\">"
+    },
+    {
+      "id": "vue-032",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un slot ?",
+      "answer": "Un emplacement où le parent fournit un contenu que l'enfant positionne dans son rendu, favorisant la composition."
+    },
+    {
+      "id": "vue-033",
+      "level": "Débutant",
+      "question": "À quoi sert onMounted ?",
+      "answer": "À exécuter du code après le montage de la vue côté client, notamment quand il faut accéder à un élément DOM."
+    },
+    {
+      "id": "vue-034",
+      "level": "Débutant",
+      "question": "À quoi sert onUnmounted ?",
+      "answer": "À nettoyer les ressources créées pour l'instance, comme minuteurs, connexions ou écouteurs non nettoyés automatiquement."
+    },
+    {
+      "id": "vue-035",
+      "level": "Intermédiaire",
+      "question": "Comment créer une référence vers un élément DOM ?",
+      "answer": "Associer une référence de template à l'élément et la lire après le montage. Prévoir qu'elle puisse être nulle lorsque l'élément n'est pas présent."
+    },
+    {
+      "id": "vue-036",
+      "level": "Intermédiaire",
+      "question": "Pourquoi attendre nextTick après une mutation ?",
+      "answer": "Vue regroupe les mises à jour DOM. nextTick attend leur application, utile avant de mesurer un élément ou lui donner le focus."
+    },
+    {
+      "id": "vue-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un composable ?",
+      "answer": "Une fonction qui encapsule une logique avec Composition API, par exemple une recherche ou un abonnement, en exposant une interface réutilisable."
+    },
+    {
+      "id": "vue-038",
+      "level": "Intermédiaire",
+      "question": "Un composable partage-t-il automatiquement son état entre composants ?",
+      "answer": "Non : un état créé lors de chaque appel est distinct. Un état déclaré dans une portée partagée crée en revanche un partage volontaire."
+    },
+    {
+      "id": "vue-039",
+      "level": "Intermédiaire",
+      "question": "Comment préserver la réactivité en déstructurant un objet reactive ?",
+      "answer": "Utiliser toRefs ou toRef pour conserver le lien aux propriétés, plutôt que copier leurs valeurs primitives dans des variables ordinaires.",
+      "language": "javascript",
+      "code": "const state = reactive({ name: 'Nadia', age: 28 });\nconst { name, age } = toRefs(state);\nname.value = 'Salma';"
+    },
+    {
+      "id": "vue-040",
+      "level": "Intermédiaire",
+      "question": "Pourquoi remplacer un objet reactive peut-il perdre les abonnements attendus ?",
+      "answer": "Les consommateurs peuvent rester liés à l'ancien proxy. Utiliser une ref pour remplacer entièrement l'objet ou modifier le proxy existant de façon cohérente."
+    },
+    {
+      "id": "vue-041",
+      "level": "Intermédiaire",
+      "question": "Que fait readonly ?",
+      "answer": "Il expose un proxy qui interdit les mutations via cette vue. Il permet de partager une lecture tout en conservant les mutations dans le propriétaire."
+    },
+    {
+      "id": "vue-042",
+      "level": "Intermédiaire",
+      "question": "À quoi sert shallowRef ?",
+      "answer": "À suivre principalement la valeur .value sans convertir profondément l'objet contenu, utile pour gros objets immuables ou intégrations externes."
+    },
+    {
+      "id": "vue-043",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser markRaw ?",
+      "answer": "Pour éviter qu'un objet soit converti en proxy réactif, par exemple une instance de bibliothèque externe dont l'identité doit être préservée."
+    },
+    {
+      "id": "vue-044",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre watch et watchEffect ?",
+      "answer": "watch suit les sources déclarées ; watchEffect suit les dépendances lues pendant son exécution synchrone et s'exécute immédiatement."
+    },
+    {
+      "id": "vue-045",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une lecture après await n'est-elle pas forcément suivie par watchEffect ?",
+      "answer": "La collecte automatique concerne les accès synchrones avant la suspension. Déclarer explicitement les sources avec watch si le suivi doit être précis."
+    },
+    {
+      "id": "vue-046",
+      "level": "Intermédiaire",
+      "question": "Comment observer une propriété d'objet ?",
+      "answer": "Passer une fonction source, par exemple watch(() => state.userId, handler), afin que Vue suive sa lecture réactive.",
+      "language": "javascript",
+      "code": "watch(() => state.userId, async id => {\n  console.log('Identifiant actif :', id);\n});"
+    },
+    {
+      "id": "vue-047",
+      "level": "Intermédiaire",
+      "question": "À quoi sert immediate dans watch ?",
+      "answer": "À exécuter le callback dès la création de l'observateur en plus des changements suivants, utile pour un premier chargement dépendant d'un identifiant."
+    },
+    {
+      "id": "vue-048",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un watcher profond peut-il être coûteux ?",
+      "answer": "Il doit parcourir les structures suivies. Observer une propriété ciblée ou travailler avec des remplacements immuables peut réduire ce coût."
+    },
+    {
+      "id": "vue-049",
+      "level": "Intermédiaire",
+      "question": "Comment annuler une requête devenue obsolète dans un watcher ?",
+      "answer": "Enregistrer un nettoyage qui interrompt l'opération précédente via AbortController, puis traiter l'annulation sans l'afficher comme une erreur métier.",
+      "language": "javascript",
+      "code": "watch(query, (value, oldValue, onCleanup) => {\n  const controller = new AbortController();\n  onCleanup(() => controller.abort());\n  fetch('/api/search?q=' + encodeURIComponent(value), { signal: controller.signal })\n    .then(r => r.json())\n    .then(data => { results.value = data; })\n    .catch(error => { if (error.name !== 'AbortError') console.error(error); });\n});"
+    },
+    {
+      "id": "vue-050",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser flush: 'post' pour un watcher ?",
+      "answer": "Quand le callback doit consulter le DOM du composant après sa mise à jour, par exemple pour mesurer un élément après changement d'état."
+    },
+    {
+      "id": "vue-051",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les computed doivent-ils rester purs ?",
+      "answer": "Ils représentent des valeurs dérivées mises en cache. Muter un autre état ou lancer une requête dans leur getter rend les dépendances et l'ordre imprévisibles."
+    },
+    {
+      "id": "vue-052",
+      "level": "Intermédiaire",
+      "question": "Peut-on écrire un computed modifiable ?",
+      "answer": "Oui, en fournissant get et set. Le setter doit traduire l'écriture vers la véritable source de données de façon claire."
+    },
+    {
+      "id": "vue-053",
+      "level": "Intermédiaire",
+      "question": "Comment implémenter v-model dans un composant ?",
+      "answer": "Exposer le contrat de valeur et mise à jour, via defineModel dans les projets compatibles ou modelValue avec update:modelValue."
+    },
+    {
+      "id": "vue-054",
+      "level": "Intermédiaire",
+      "question": "Comment proposer plusieurs v-model ?",
+      "answer": "Définir des modèles nommés, par exemple title et open. Chaque modèle possède son contrat de valeur et d'événement associé."
+    },
+    {
+      "id": "vue-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un slot nommé ?",
+      "answer": "Un emplacement identifié comme header ou footer que le parent remplit explicitement, pour composer plusieurs zones d'un composant."
+    },
+    {
+      "id": "vue-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un scoped slot ?",
+      "answer": "Un slot qui reçoit des données de l'enfant. Le parent choisit le rendu tout en utilisant les informations fournies par le composant."
+    },
+    {
+      "id": "vue-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le fallthrough des attributs ?",
+      "answer": "Les attributs non déclarés comme props ou événements peuvent être transmis à l'élément racine selon la structure du composant."
+    },
+    {
+      "id": "vue-058",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser inheritAttrs: false ?",
+      "answer": "Pour contrôler précisément l'élément recevant les attributs du parent et les appliquer explicitement avec $attrs sur la bonne cible."
+    },
+    {
+      "id": "vue-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert provide/inject ?",
+      "answer": "À transmettre une dépendance d'un ancêtre aux descendants sans la passer à chaque composant intermédiaire."
+    },
+    {
+      "id": "vue-060",
+      "level": "Intermédiaire",
+      "question": "Comment garder un provide réactif ?",
+      "answer": "Fournir une ref, un computed ou un objet réactif plutôt qu'une copie de valeur primitive. Garder les mutations près du fournisseur lorsque possible."
+    },
+    {
+      "id": "vue-061",
+      "level": "Intermédiaire",
+      "question": "Quand choisir Pinia ?",
+      "answer": "Pour un état partagé structuré nécessitant conventions, outillage et organisation entre fonctionnalités. L'état purement local n'exige pas nécessairement un store."
+    },
+    {
+      "id": "vue-062",
+      "level": "Intermédiaire",
+      "question": "Que contient un store Pinia ?",
+      "answer": "Un état, des getters dérivés et des actions, avec une définition déclarative ou une syntaxe setup selon le style retenu."
+    },
+    {
+      "id": "vue-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser storeToRefs avec Pinia ?",
+      "answer": "Pour extraire les états et getters comme refs sans casser leur réactivité. Les actions peuvent être extraites directement selon l'API du store."
+    },
+    {
+      "id": "vue-064",
+      "level": "Intermédiaire",
+      "question": "Comment organiser une action asynchrone de store ?",
+      "answer": "Définir explicitement chargement, résultat et erreur, gérer les courses et exposer une promesse exploitable par le consommateur."
+    },
+    {
+      "id": "vue-065",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne Vue Router ?",
+      "answer": "Il associe une URL à un ensemble de composants, gère l'historique et expose l'état de navigation avec route et router."
+    },
+    {
+      "id": "vue-066",
+      "level": "Intermédiaire",
+      "question": "Comment réagir à un changement de paramètre de route ?",
+      "answer": "Observer le paramètre pertinent plutôt que supposer un nouveau montage, car le routeur peut réutiliser la même instance de composant."
+    },
+    {
+      "id": "vue-067",
+      "level": "Intermédiaire",
+      "question": "Comment charger une route à la demande ?",
+      "answer": "Utiliser une fonction d'import dynamique dans la configuration de route, afin de créer un point de découpage du JavaScript."
+    },
+    {
+      "id": "vue-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un guard de navigation Vue Router ?",
+      "answer": "Un point de contrôle permettant autorisation de navigation, redirection ou préparation selon son rôle. Il ne remplace jamais l'autorisation serveur."
+    },
+    {
+      "id": "vue-069",
+      "level": "Avancé",
+      "question": "À quoi sert KeepAlive ?",
+      "answer": "À conserver des instances de composants dynamiques entre activations, afin de préserver leur état plutôt que les démonter systématiquement."
+    },
+    {
+      "id": "vue-070",
+      "level": "Avancé",
+      "question": "Quelle différence entre mounted et activated avec KeepAlive ?",
+      "answer": "mounted concerne le montage initial ; activated est appelé lors de l'activation d'une instance mise en cache, y compris son activation initiale."
+    },
+    {
+      "id": "vue-071",
+      "level": "Avancé",
+      "question": "Quel risque crée un KeepAlive sans limite sur de nombreux écrans ?",
+      "answer": "Le cache peut conserver beaucoup d'instances et ressources. Définir une limite ou un ciblage et nettoyer les activités lors de la désactivation."
+    },
+    {
+      "id": "vue-072",
+      "level": "Avancé",
+      "question": "À quoi sert Teleport ?",
+      "answer": "À rendre une partie du DOM dans un conteneur externe tout en gardant les relations logiques Vue, utile pour les modales et superpositions."
+    },
+    {
+      "id": "vue-073",
+      "level": "Avancé",
+      "question": "Teleport rend-il une modale accessible automatiquement ?",
+      "answer": "Non. Il faut gérer focus initial, confinement, Échap, nom accessible et restitution du focus à l'élément déclencheur."
+    },
+    {
+      "id": "vue-074",
+      "level": "Avancé",
+      "question": "À quoi sert Transition ?",
+      "answer": "À coordonner les animations d'entrée et sortie d'un élément ou composant conditionnel, via classes CSS ou hooks JavaScript."
+    },
+    {
+      "id": "vue-075",
+      "level": "Avancé",
+      "question": "À quoi sert TransitionGroup ?",
+      "answer": "À animer des ajouts, retraits et déplacements d'éléments d'une liste identifiée par des keys stables."
+    },
+    {
+      "id": "vue-076",
+      "level": "Avancé",
+      "question": "Comment tester un composant Vue ?",
+      "answer": "Le monter avec ses dépendances, simuler des interactions et vérifier DOM, événements et comportement visible plutôt que seulement des données internes."
+    },
+    {
+      "id": "vue-077",
+      "level": "Avancé",
+      "question": "Pourquoi attendre une mise à jour après setValue ou trigger dans un test ?",
+      "answer": "Les changements de rendu sont asynchrones et regroupés. Attendre la promesse ou le prochain tick évite une assertion avant la mise à jour du DOM."
+    },
+    {
+      "id": "vue-078",
+      "level": "Avancé",
+      "question": "Comment tester un composable ?",
+      "answer": "Tester directement sa logique pure, puis utiliser un composant de test si les hooks de cycle de vie ou l'injection nécessitent une instance active."
+    },
+    {
+      "id": "vue-079",
+      "level": "Avancé",
+      "question": "Comment éviter les courses dans une recherche réactive ?",
+      "answer": "Annuler la requête précédente ou utiliser un identifiant de génération, afin qu'une réponse ancienne ne remplace pas celle de la dernière recherche."
+    },
+    {
+      "id": "vue-080",
+      "level": "Avancé",
+      "question": "Comment limiter les appels d'une recherche déclenchée à la saisie ?",
+      "answer": "Appliquer un debounce, ignorer les valeurs identiques et annuler les requêtes précédentes. Garder la saisie affichée immédiatement pour une UX réactive."
+    },
+    {
+      "id": "vue-081",
+      "level": "Avancé",
+      "question": "Quel risque présente v-html ?",
+      "answer": "Il insère du HTML sans l'échappement textuel habituel. Une source non fiable peut provoquer une XSS ; désinfecter selon une politique stricte si cet usage est indispensable."
+    },
+    {
+      "id": "vue-082",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas compiler un template provenant d'un utilisateur ?",
+      "answer": "Les templates Vue sont du code applicatif, pas une donnée sûre. Compiler une entrée non fiable ouvre des risques d'exécution et de sécurité."
+    },
+    {
+      "id": "vue-083",
+      "level": "Avancé",
+      "question": "Comment fonctionne la réactivité des objets Vue 3 ?",
+      "answer": "Des proxies interceptent les accès et mutations, permettant de suivre les consommateurs. Les refs fournissent un mécanisme analogue via leur propriété value."
+    },
+    {
+      "id": "vue-084",
+      "level": "Avancé",
+      "question": "Quelle différence d'identité existe entre objet brut et proxy reactive ?",
+      "answer": "Le proxy est un objet distinct du brut. Comparer ou mélanger les deux sans stratégie peut casser des recherches par identité dans des collections."
+    },
+    {
+      "id": "vue-085",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas employer toRaw comme source de mutation courante ?",
+      "answer": "Modifier l'objet brut contourne les notifications réactives. toRaw convient à des besoins d'interopérabilité ciblés, pas à un flux normal d'état UI."
+    },
+    {
+      "id": "vue-086",
+      "level": "Avancé",
+      "question": "À quoi sert effectScope ?",
+      "answer": "À regrouper des effets réactifs afin de les arrêter ensemble, utile pour les composables ou infrastructures qui gèrent explicitement leur durée de vie."
+    },
+    {
+      "id": "vue-087",
+      "level": "Avancé",
+      "question": "Comment éviter une fuite avec un watcher créé tardivement ?",
+      "answer": "Conserver sa fonction d'arrêt et l'appeler à la fin de la portée. Un watcher créé hors de la création synchrone attendue du composant n'est pas nécessairement nettoyé comme prévu."
+    },
+    {
+      "id": "vue-088",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le SSR dans Vue ?",
+      "answer": "Le rendu de l'application en HTML côté serveur avant l'envoi, avec hydratation côté client pour rendre la page interactive."
+    },
+    {
+      "id": "vue-089",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un mismatch d'hydratation ?",
+      "answer": "Une différence entre le DOM serveur et le premier rendu client, souvent due à une valeur aléatoire, une date locale ou une structure HTML corrigée par le navigateur."
+    },
+    {
+      "id": "vue-090",
+      "level": "Avancé",
+      "question": "Comment éviter une fuite d'état entre requêtes SSR ?",
+      "answer": "Créer application, routeur et stores par requête lorsque leur état dépend du visiteur. Éviter un singleton mutable partagé dans le processus serveur."
+    },
+    {
+      "id": "vue-091",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas accéder à document dans le setup exécuté en SSR ?",
+      "answer": "Le DOM navigateur n'existe pas côté serveur. Reporter les opérations DOM au montage client et garder le rendu initial déterministe."
+    },
+    {
+      "id": "vue-092",
+      "level": "Avancé",
+      "question": "Quel intérêt présente Nuxt dans l'écosystème Vue ?",
+      "answer": "Il fournit des conventions pour routage, rendu serveur, génération et chargement de données. Il faut évaluer ces capacités selon le besoin plutôt qu'ajouter une couche sans objectif."
+    },
+    {
+      "id": "vue-093",
+      "level": "Avancé",
+      "question": "Comment réduire le coût d'une grande liste Vue ?",
+      "answer": "Paginer ou virtualiser, stabiliser les props, limiter les observateurs profonds et mesurer les temps de rendu. Préserver les usages clavier et lecteurs d'écran."
+    },
+    {
+      "id": "vue-094",
+      "level": "Avancé",
+      "question": "À quoi sert v-once ?",
+      "answer": "À rendre une sous-arborescence une seule fois pour l'instance, lorsqu'on sait que son contenu n'a pas à évoluer. L'utiliser sur des données changeantes produit une vue obsolète."
+    },
+    {
+      "id": "vue-095",
+      "level": "Avancé",
+      "question": "À quoi sert v-memo ?",
+      "answer": "À permettre le réemploi d'une sous-arborescence selon des dépendances explicites. C'est une optimisation ciblée qui peut masquer des changements si ses dépendances sont incomplètes."
+    },
+    {
+      "id": "vue-096",
+      "level": "Avancé",
+      "question": "Pourquoi stabiliser les props avant une longue liste d'enfants ?",
+      "answer": "Si chaque enfant reçoit seulement une valeur pertinente stable, moins d'instances doivent mettre à jour leur rendu quand un état global change."
+    },
+    {
+      "id": "vue-097",
+      "level": "Avancé",
+      "question": "Comment séparer état de serveur et état d'interface dans Vue ?",
+      "answer": "Gérer fraîcheur et invalidation des données distantes dans une couche dédiée ; conserver sélection, modal et saisie dans leur portée UI appropriée."
+    },
+    {
+      "id": "vue-098",
+      "level": "Avancé",
+      "question": "Comment concevoir une mise à jour optimiste robuste ?",
+      "answer": "Afficher l'intention immédiatement, conserver un état de restauration, identifier l'opération et réconcilier avec la réponse serveur sans annuler une mutation plus récente."
+    },
+    {
+      "id": "vue-099",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer un rendu Vue trop fréquent ?",
+      "answer": "Utiliser Vue DevTools et les outils du navigateur, identifier les dépendances réactives lues et mesurer les calculs ou mises à jour DOM avant d'optimiser."
+    },
+    {
+      "id": "vue-100",
+      "level": "Avancé",
+      "question": "Comment expliquer le choix de Vue en entretien ?",
+      "answer": "Relier son modèle de composants, sa progressivité et sa réactivité aux compétences de l'équipe et aux besoins de rendu, puis expliciter maintenance, accessibilité et performance."
+    }
+  ]
+}

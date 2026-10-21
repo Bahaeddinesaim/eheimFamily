@@ -1,0 +1,617 @@
+{
+  "id": "typescript",
+  "title": "TypeScript",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "typescript-001",
+      "level": "Débutant",
+      "question": "Qu'apporte TypeScript ?",
+      "answer": "Une analyse statique de types sur JavaScript, sans garantir à elle seule la validité des données d'exécution."
+    },
+    {
+      "id": "typescript-002",
+      "level": "Débutant",
+      "question": "Le navigateur exécute-t-il les types TypeScript ?",
+      "answer": "Non ; ils sont généralement retirés lors de la transformation vers JavaScript."
+    },
+    {
+      "id": "typescript-003",
+      "level": "Débutant",
+      "question": "Quelle différence entre string et String ?",
+      "answer": "string désigne le primitif ; String désigne son wrapper objet, généralement à éviter."
+    },
+    {
+      "id": "typescript-004",
+      "level": "Débutant",
+      "question": "Comment annoter un paramètre ?",
+      "answer": "Placer : Type après son nom ; le type du retour peut être annoté séparément.",
+      "code": "function doubler(n: number): number {\n  return n * 2;\n}",
+      "language": "typescript"
+    },
+    {
+      "id": "typescript-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'inférence ?",
+      "answer": "Le compilateur déduit des types à partir des valeurs et des usages."
+    },
+    {
+      "id": "typescript-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une union ?",
+      "answer": "Un type autorisant plusieurs possibilités, par exemple string | number.",
+      "code": "type Identifiant = string | number;",
+      "language": "typescript"
+    },
+    {
+      "id": "typescript-007",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une intersection ?",
+      "answer": "Un type imposant plusieurs contrats simultanément, par exemple A & B."
+    },
+    {
+      "id": "typescript-008",
+      "level": "Débutant",
+      "question": "À quoi sert interface ?",
+      "answer": "Elle décrit la forme d'un objet et peut être étendue ou fusionnée selon ses déclarations."
+    },
+    {
+      "id": "typescript-009",
+      "level": "Débutant",
+      "question": "À quoi sert type ?",
+      "answer": "Il nomme un type, y compris union, tuple ou type conditionnel."
+    },
+    {
+      "id": "typescript-010",
+      "level": "Débutant",
+      "question": "Quelle différence entre type et interface ?",
+      "answer": "interface supporte la fusion de déclarations ; type permet des compositions non limitées aux formes objet."
+    },
+    {
+      "id": "typescript-011",
+      "level": "Débutant",
+      "question": "Comment typer un tableau ?",
+      "answer": "T[] ou Array<T> représente un tableau d'éléments T."
+    },
+    {
+      "id": "typescript-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un tuple ?",
+      "answer": "Un tableau typé par position, avec longueur et éléments éventuellement optionnels ou rest."
+    },
+    {
+      "id": "typescript-013",
+      "level": "Débutant",
+      "question": "Que signifie une propriété optionnelle ?",
+      "answer": "Avec ?, elle peut être absente ; ses règles d'affectation dépendent aussi de la configuration stricte."
+    },
+    {
+      "id": "typescript-014",
+      "level": "Débutant",
+      "question": "À quoi sert readonly ?",
+      "answer": "Il interdit certaines écritures à la compilation, sans geler l'objet à l'exécution."
+    },
+    {
+      "id": "typescript-015",
+      "level": "Débutant",
+      "question": "Qu'est-ce que any ?",
+      "answer": "Un type qui désactive largement les contrôles et propage de l'incertitude ; le limiter aux frontières maîtrisées."
+    },
+    {
+      "id": "typescript-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce que unknown ?",
+      "answer": "Un type acceptant toute valeur mais exigeant un contrôle avant les opérations spécifiques."
+    },
+    {
+      "id": "typescript-017",
+      "level": "Débutant",
+      "question": "Qu'est-ce que never ?",
+      "answer": "Un type sans valeur possible, utile pour impossibilités et vérification d'exhaustivité."
+    },
+    {
+      "id": "typescript-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce que void ?",
+      "answer": "Il exprime qu'un retour n'est pas utilisé ; son assignabilité présente des règles particulières pour les fonctions."
+    },
+    {
+      "id": "typescript-019",
+      "level": "Débutant",
+      "question": "Comment représenter une valeur nullable ?",
+      "answer": "Utiliser une union avec null ou undefined et activer les contrôles stricts."
+    },
+    {
+      "id": "typescript-020",
+      "level": "Débutant",
+      "question": "Que fait strictNullChecks ?",
+      "answer": "Il distingue null et undefined des autres types et oblige à gérer leurs possibilités."
+    },
+    {
+      "id": "typescript-021",
+      "level": "Débutant",
+      "question": "À quoi sert un enum ?",
+      "answer": "Il nomme un ensemble de valeurs ; les enums ordinaires génèrent aussi du JavaScript."
+    },
+    {
+      "id": "typescript-022",
+      "level": "Débutant",
+      "question": "Quand préférer une union de littéraux ?",
+      "answer": "Pour un ensemble de chaînes sans objet enum généré et facile à intégrer aux données."
+    },
+    {
+      "id": "typescript-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un type littéral ?",
+      "answer": "Un type correspondant à une valeur exacte, comme 'lecture' ou 42."
+    },
+    {
+      "id": "typescript-024",
+      "level": "Débutant",
+      "question": "Pourquoi const et let peuvent-ils inférer différemment ?",
+      "answer": "Une liaison réaffectable élargit souvent un littéral vers son type général."
+    },
+    {
+      "id": "typescript-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un générique ?",
+      "answer": "Un paramètre de type reliant les entrées et sorties sans perdre l'information concrète.",
+      "code": "function premier<T>(elements: T[]): T | undefined {\n  return elements[0];\n}",
+      "language": "typescript"
+    },
+    {
+      "id": "typescript-026",
+      "level": "Débutant",
+      "question": "Comment contraindre un générique ?",
+      "answer": "Utiliser extends pour exiger un contrat minimal."
+    },
+    {
+      "id": "typescript-027",
+      "level": "Débutant",
+      "question": "À quoi sert keyof ?",
+      "answer": "Il produit une union des clés connues d'un type."
+    },
+    {
+      "id": "typescript-028",
+      "level": "Débutant",
+      "question": "À quoi sert typeof dans un type ?",
+      "answer": "Il récupère le type statique d'une valeur existante."
+    },
+    {
+      "id": "typescript-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une signature de fonction ?",
+      "answer": "La description des paramètres et du retour d'un appelable."
+    },
+    {
+      "id": "typescript-030",
+      "level": "Débutant",
+      "question": "Comment typer une fonction asynchrone ?",
+      "answer": "Son résultat est Promise<T>, même si elle retourne directement une valeur T."
+    },
+    {
+      "id": "typescript-031",
+      "level": "Débutant",
+      "question": "À quoi sert tsconfig.json ?",
+      "answer": "Il configure compilation, fichiers, résolution des modules et niveau de contrôle."
+    },
+    {
+      "id": "typescript-032",
+      "level": "Débutant",
+      "question": "Que fait noImplicitAny ?",
+      "answer": "Il signale les any implicites qui ne résultent pas d'une inférence acceptable."
+    },
+    {
+      "id": "typescript-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le mode strict ?",
+      "answer": "Un ensemble de contrôles renforcés dont le contenu dépend de la version du compilateur."
+    },
+    {
+      "id": "typescript-034",
+      "level": "Débutant",
+      "question": "Comment importer uniquement un type ?",
+      "answer": "Utiliser import type pour exprimer qu'aucune dépendance de valeur n'est nécessaire."
+    },
+    {
+      "id": "typescript-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le narrowing ?",
+      "answer": "Le compilateur réduit les possibilités d'un type selon les contrôles et le flux."
+    },
+    {
+      "id": "typescript-036",
+      "level": "Intermédiaire",
+      "question": "Comment typeof aide-t-il au narrowing ?",
+      "answer": "Un test typeof x === 'string' permet de traiter x comme une chaîne dans la branche."
+    },
+    {
+      "id": "typescript-037",
+      "level": "Intermédiaire",
+      "question": "Comment in aide-t-il au narrowing ?",
+      "answer": "Il contrôle l'existence d'une propriété ; les propriétés optionnelles demandent une interprétation attentive."
+    },
+    {
+      "id": "typescript-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un type guard personnalisé ?",
+      "answer": "Une fonction dont le retour x is T indique au compilateur le type garanti si elle réussit.",
+      "code": "function estChaine(x: unknown): x is string {\n  return typeof x === \"string\";\n}",
+      "language": "typescript"
+    },
+    {
+      "id": "typescript-039",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un type guard incorrect est-il dangereux ?",
+      "answer": "Le compilateur fait confiance au contrat ; une implémentation fausse crée une sécurité illusoire."
+    },
+    {
+      "id": "typescript-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une union discriminée ?",
+      "answer": "Des variantes possèdent un champ littéral commun permettant une sélection sûre.",
+      "code": "type Etat = { kind: \"ok\"; valeur: number }\n  | { kind: \"erreur\"; message: string };",
+      "language": "typescript"
+    },
+    {
+      "id": "typescript-041",
+      "level": "Intermédiaire",
+      "question": "Comment vérifier tous les cas d'une union ?",
+      "answer": "Dans le cas restant, imposer une valeur never ; ajouter une variante produit alors une erreur."
+    },
+    {
+      "id": "typescript-042",
+      "level": "Intermédiaire",
+      "question": "Que fait as ?",
+      "answer": "Une assertion demande de traiter une valeur selon un type, sans conversion ni validation d'exécution."
+    },
+    {
+      "id": "typescript-043",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre assertion et conversion ?",
+      "answer": "L'assertion change la vision du compilateur ; une conversion transforme réellement la valeur."
+    },
+    {
+      "id": "typescript-044",
+      "level": "Intermédiaire",
+      "question": "Que fait l'assertion non-null ! ?",
+      "answer": "Elle retire null et undefined du type sans vérifier leur absence à l'exécution."
+    },
+    {
+      "id": "typescript-045",
+      "level": "Intermédiaire",
+      "question": "À quoi sert satisfies ?",
+      "answer": "Il vérifie la conformité à un contrat tout en conservant une information de type spécifique utile."
+    },
+    {
+      "id": "typescript-046",
+      "level": "Intermédiaire",
+      "question": "Que fait as const ?",
+      "answer": "Il préserve des littéraux et infère des propriétés ou tuples readonly ; il ne gèle pas à l'exécution."
+    },
+    {
+      "id": "typescript-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Partial<T> ?",
+      "answer": "Un utilitaire rendant toutes les propriétés de premier niveau optionnelles."
+    },
+    {
+      "id": "typescript-048",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Required<T> ?",
+      "answer": "Un utilitaire rendant requises les propriétés de premier niveau."
+    },
+    {
+      "id": "typescript-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Pick<T,K> ?",
+      "answer": "Il construit un type avec les seules propriétés sélectionnées."
+    },
+    {
+      "id": "typescript-050",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Omit<T,K> ?",
+      "answer": "Il construit un type en retirant des propriétés nommées."
+    },
+    {
+      "id": "typescript-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Record<K,V> ?",
+      "answer": "Il décrit une association de clés K vers des valeurs V, selon le domaine de clés."
+    },
+    {
+      "id": "typescript-052",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Readonly<T> ?",
+      "answer": "Il rend les propriétés de premier niveau non assignables via ce type."
+    },
+    {
+      "id": "typescript-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que ReturnType<F> ?",
+      "answer": "Il extrait le type de retour d'une fonction typée."
+    },
+    {
+      "id": "typescript-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Parameters<F> ?",
+      "answer": "Il extrait un tuple représentant les paramètres d'une fonction."
+    },
+    {
+      "id": "typescript-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Awaited<T> ?",
+      "answer": "Il modélise le déballage d'une valeur attendue, notamment de promesses imbriquées."
+    },
+    {
+      "id": "typescript-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un accès indexé de type ?",
+      "answer": "T[K] extrait le type d'une ou plusieurs propriétés du type T."
+    },
+    {
+      "id": "typescript-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un type mappé ?",
+      "answer": "Il transforme un ensemble de propriétés en parcourant leurs clés au niveau des types."
+    },
+    {
+      "id": "typescript-058",
+      "level": "Intermédiaire",
+      "question": "À quoi sert une index signature ?",
+      "answer": "Elle décrit des propriétés dynamiques par type de clé, avec une valeur cohérente."
+    },
+    {
+      "id": "typescript-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi Record<string,T> peut-il masquer une absence ?",
+      "answer": "Le type suggère une valeur pour toute clé ; activer noUncheckedIndexedAccess ou utiliser un modèle plus précis."
+    },
+    {
+      "id": "typescript-060",
+      "level": "Intermédiaire",
+      "question": "Que fait noUncheckedIndexedAccess ?",
+      "answer": "Il ajoute la possibilité undefined à certains accès indexés sans existence garantie."
+    },
+    {
+      "id": "typescript-061",
+      "level": "Intermédiaire",
+      "question": "Que fait exactOptionalPropertyTypes ?",
+      "answer": "Il distingue plus strictement une propriété absente d'une propriété explicitement affectée à undefined."
+    },
+    {
+      "id": "typescript-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le typage structurel ?",
+      "answer": "La compatibilité dépend principalement de la forme des valeurs plutôt que du nom du type."
+    },
+    {
+      "id": "typescript-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un excess property check ?",
+      "answer": "Un contrôle supplémentaire sur certains objets littéraux affectés à un contrat, détectant des propriétés inattendues."
+    },
+    {
+      "id": "typescript-064",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une variable peut-elle contourner ce contrôle supplémentaire ?",
+      "answer": "La compatibilité structurelle ordinaire accepte souvent des propriétés additionnelles hors du contexte littéral initial."
+    },
+    {
+      "id": "typescript-065",
+      "level": "Intermédiaire",
+      "question": "Comment typer un événement DOM ?",
+      "answer": "Choisir Event ou une spécialisation appropriée puis affiner la cible, qui peut être nulle ou générique."
+    },
+    {
+      "id": "typescript-066",
+      "level": "Intermédiaire",
+      "question": "Pourquoi JSON.parse ne valide-t-il pas un type métier ?",
+      "answer": "Son résultat exige une validation de structure ; une annotation seule ne prouve rien."
+    },
+    {
+      "id": "typescript-067",
+      "level": "Intermédiaire",
+      "question": "Comment traiter proprement une erreur catch ?",
+      "answer": "La considérer comme unknown, puis vérifier instanceof Error ou une forme explicitement reconnue."
+    },
+    {
+      "id": "typescript-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un type conditionnel ?",
+      "answer": "Une expression T extends U ? X : Y sélectionnant un type selon une relation de compatibilité."
+    },
+    {
+      "id": "typescript-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce que infer ?",
+      "answer": "Il capture une partie d'un type dans une branche de type conditionnel."
+    },
+    {
+      "id": "typescript-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un conditionnel distributif ?",
+      "answer": "Un paramètre nu distribue le calcul sur les membres d'une union."
+    },
+    {
+      "id": "typescript-071",
+      "level": "Avancé",
+      "question": "Comment désactiver cette distribution ?",
+      "answer": "Encapsuler les côtés dans des tuples, comme [T] extends [U]."
+    },
+    {
+      "id": "typescript-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Exclude<T,U> ?",
+      "answer": "Il retire d'une union T les membres assignables à U."
+    },
+    {
+      "id": "typescript-073",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Extract<T,U> ?",
+      "answer": "Il conserve les membres de T assignables à U."
+    },
+    {
+      "id": "typescript-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce que NonNullable<T> ?",
+      "answer": "Il retire null et undefined du type."
+    },
+    {
+      "id": "typescript-075",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un template literal type ?",
+      "answer": "Un type construisant des chaînes à partir de littéraux et d'unions."
+    },
+    {
+      "id": "typescript-076",
+      "level": "Avancé",
+      "question": "À quoi sert le remapping de clés ?",
+      "answer": "Un type mappé peut renommer ou filtrer ses clés grâce à une clause as."
+    },
+    {
+      "id": "typescript-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un type récursif ?",
+      "answer": "Un type qui se référence pour modéliser une structure imbriquée, avec des limites de complexité du compilateur."
+    },
+    {
+      "id": "typescript-078",
+      "level": "Avancé",
+      "question": "Pourquoi des types très complexes ralentissent-ils l'éditeur ?",
+      "answer": "Le compilateur doit résoudre davantage de combinaisons et d'instanciations ; simplifier les contrats exposés."
+    },
+    {
+      "id": "typescript-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la variance ?",
+      "answer": "La manière dont la compatibilité des paramètres de type influence celle des types construits."
+    },
+    {
+      "id": "typescript-080",
+      "level": "Avancé",
+      "question": "Pourquoi les callbacks demandent-ils une attention aux paramètres ?",
+      "answer": "Un callback trop spécialisé peut recevoir des valeurs qu'il ne sait pas traiter."
+    },
+    {
+      "id": "typescript-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une surcharge de fonction ?",
+      "answer": "Plusieurs signatures publiques décrivent des appels acceptés, avec une implémentation compatible commune."
+    },
+    {
+      "id": "typescript-082",
+      "level": "Avancé",
+      "question": "Quand préférer une union à des surcharges ?",
+      "answer": "Quand paramètres et retour ne nécessitent pas une corrélation distincte selon la forme d'appel."
+    },
+    {
+      "id": "typescript-083",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une assertion function ?",
+      "answer": "Une fonction dont la signature asserts exprime qu'un invariant est garanti après son retour normal."
+    },
+    {
+      "id": "typescript-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un branded type ?",
+      "answer": "Un type structurel enrichi d'une marque pour éviter certaines confusions nominales accidentelles."
+    },
+    {
+      "id": "typescript-085",
+      "level": "Avancé",
+      "question": "Pourquoi un branded ID exige-t-il encore une validation ?",
+      "answer": "La marque disparaît à l'exécution ; l'entrée externe doit être contrôlée avant marquage."
+    },
+    {
+      "id": "typescript-086",
+      "level": "Avancé",
+      "question": "Quelle différence entre private et #champ ?",
+      "answer": "private est principalement une restriction TypeScript ; #champ utilise la confidentialité native JavaScript."
+    },
+    {
+      "id": "typescript-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une declaration file ?",
+      "answer": "Un fichier .d.ts décrit les types d'un code JavaScript sans fournir son implémentation."
+    },
+    {
+      "id": "typescript-088",
+      "level": "Avancé",
+      "question": "À quoi sert declaration merging ?",
+      "answer": "Des déclarations compatibles enrichissent une même entité, notamment interfaces et namespaces."
+    },
+    {
+      "id": "typescript-089",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une module augmentation ?",
+      "answer": "Une extension ciblée des déclarations d'un module existant, qui doit refléter la réalité d'exécution."
+    },
+    {
+      "id": "typescript-090",
+      "level": "Avancé",
+      "question": "Pourquoi un module augmentée peut-il mentir ?",
+      "answer": "Ajouter une déclaration n'ajoute pas l'implémentation correspondante au runtime."
+    },
+    {
+      "id": "typescript-091",
+      "level": "Avancé",
+      "question": "Quelle différence entre target et lib ?",
+      "answer": "target pilote principalement la syntaxe émise ; lib choisit les API connues du compilateur."
+    },
+    {
+      "id": "typescript-092",
+      "level": "Avancé",
+      "question": "TypeScript ajoute-t-il automatiquement les polyfills ?",
+      "answer": "Non ; déclarer une API dans lib ne l'implémente pas sur les anciens environnements."
+    },
+    {
+      "id": "typescript-093",
+      "level": "Avancé",
+      "question": "Pourquoi la résolution de modules doit-elle correspondre au runtime ?",
+      "answer": "Un import accepté par le compilateur doit aussi être résolu correctement par le serveur ou bundler."
+    },
+    {
+      "id": "typescript-094",
+      "level": "Avancé",
+      "question": "À quoi sert isolatedModules ?",
+      "answer": "Il détecte certaines constructions incompatibles avec une transformation indépendante de chaque fichier."
+    },
+    {
+      "id": "typescript-095",
+      "level": "Avancé",
+      "question": "Pourquoi utiliser une version de compilateur verrouillée ?",
+      "answer": "Les inférences, contrôles et options évoluent ; une version stable rend les builds reproductibles."
+    },
+    {
+      "id": "typescript-096",
+      "level": "Avancé",
+      "question": "Comment tester des contrats de type ?",
+      "answer": "Compiler des exemples attendus et des échecs documentés avec @ts-expect-error dans un cadre dédié."
+    },
+    {
+      "id": "typescript-097",
+      "level": "Avancé",
+      "question": "Quelle différence entre @ts-ignore et @ts-expect-error ?",
+      "answer": "Le second signale aussi quand l'erreur attendue disparaît ; le premier masque sans cette vérification."
+    },
+    {
+      "id": "typescript-098",
+      "level": "Avancé",
+      "question": "Comment migrer progressivement du JavaScript ?",
+      "answer": "Activer les contrôles par étapes, typer les frontières et réduire les any en priorité sur les contrats partagés."
+    },
+    {
+      "id": "typescript-099",
+      "level": "Avancé",
+      "question": "Pourquoi séparer DTO et modèle métier ?",
+      "answer": "Les données transportées peuvent être incomplètes ou mal formées ; le domaine exprime des invariants plus forts."
+    },
+    {
+      "id": "typescript-100",
+      "level": "Avancé",
+      "question": "Comment éviter les assertions en chaîne ?",
+      "answer": "Affiner les données avec des contrôles réels et concevoir des fonctions qui retournent des résultats explicitement typés."
+    }
+  ]
+}

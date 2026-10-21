@@ -1,0 +1,607 @@
+{
+  "id": "rh",
+  "title": "Entretien RH / Soft skills",
+  "category": "Entretien RH",
+  "questions": [
+    {
+      "id": "rh-001",
+      "level": "Débutant",
+      "question": "Présentez-vous en deux minutes.",
+      "answer": "Préparer une présentation en trois temps : votre orientation professionnelle, une réalisation vérifiable et le lien avec le poste. Exemple fictif à adapter : « Je suis développeur et je m'intéresse aux applications métier simples à utiliser. Lors d'un projet de gestion de commandes, j'ai pris en charge l'API et les tests, en collaboration avec deux collègues. Nous avons livré le parcours prioritaire et intégré les retours des utilisateurs. Cette expérience m'a appris à clarifier les critères avant de coder. Je souhaite maintenant approfondir la conception d'API dans une équipe qui pratique les revues de code. » Ne reprendre cet exemple que s'il correspond réellement à votre expérience."
+    },
+    {
+      "id": "rh-002",
+      "level": "Débutant",
+      "question": "Pourquoi postulez-vous chez nous ?",
+      "answer": "Montrer que vous avez compris une activité et un besoin précis, puis relier ces éléments à votre expérience. Exemple fictif à adapter à des faits vérifiés : « Votre entreprise développe des outils destinés aux professionnels de santé. Le poste porte sur la fiabilité des échanges de données, un sujet qui m'intéresse parce que les utilisateurs ont besoin d'informations disponibles et justes. Sur un projet précédent, j'ai contribué à contrôler des imports avant leur utilisation. Je souhaite mettre cette méthode au service d'un produit concret et apprendre votre domaine. Comment cette équipe mesure-t-elle aujourd'hui la qualité des données échangées ? » Éviter d'attribuer une activité non vérifiée à l'entreprise."
+    },
+    {
+      "id": "rh-003",
+      "level": "Débutant",
+      "question": "Pourquoi ce poste vous intéresse-t-il ?",
+      "answer": "Décomposer l'offre en deux ou trois missions qui vous attirent réellement. Exemple fictif à adapter : « Ce poste associe préparation des données, modélisation et échanges avec les utilisateurs. J'apprécie ce parcours complet : comprendre la question, fiabiliser les données puis construire une restitution utile. Dans un projet de reporting, j'ai aimé expliquer pourquoi deux indicateurs apparemment proches ne mesuraient pas la même chose. Je souhaite progresser sur cette articulation entre technique et métier. La possibilité de travailler avec des collègues expérimentés est également importante pour moi. » Compléter avec une mission spécifique à l'offre et expliquer ce que vous pouvez apporter dès l'arrivée."
+    },
+    {
+      "id": "rh-004",
+      "level": "Débutant",
+      "question": "Quelles sont vos principales forces ?",
+      "answer": "Choisir deux forces pertinentes et donner une preuve pour chacune. Exemple fictif à adapter : « Ma première force est de clarifier les problèmes avant d'agir. Lors d'un écart de reporting, j'ai comparé les définitions et découvert que les équipes utilisaient deux dates différentes. Ma seconde force est de rendre mon travail reprenable : je documente les décisions et les contrôles, pas seulement le résultat final. Un collègue a ainsi pu reprendre un traitement pendant mon absence. » Décrire votre contribution exacte et accepter les questions de détail. Une force devient crédible avec une situation observable, plutôt qu'avec des qualificatifs comme “perfectionniste” ou “passionné”."
+    },
+    {
+      "id": "rh-005",
+      "level": "Débutant",
+      "question": "Quel est votre principal point faible ?",
+      "answer": "Présenter une difficulté réelle, son effet et une mesure d'amélioration déjà appliquée. Exemple fictif à adapter : « J'avais tendance à explorer trop longtemps une solution technique avant de demander un avis. Sur une tâche mal cadrée, cela m'a fait perdre du temps. J'utilise maintenant une courte phase d'exploration avec une question précise et un point de validation. Lorsque je reste bloqué au-delà du temps prévu, je présente ce que j'ai essayé et je sollicite de l'aide. Je dois encore être vigilant lorsque le sujet me plaît particulièrement. » Éviter une faiblesse incompatible avec une exigence centrale du poste ou une qualité déguisée sans conséquence réelle."
+    },
+    {
+      "id": "rh-006",
+      "level": "Débutant",
+      "question": "Pourquoi devrions-nous vous recruter ?",
+      "answer": "Répondre au besoin du recruteur avec des preuves, sans prétendre connaître les autres candidats. Exemple fictif à adapter : « Vous cherchez quelqu'un capable de produire un reporting fiable et d'échanger avec les métiers. J'ai déjà travaillé sur un jeu de données imparfait, documenté les règles de nettoyage et expliqué les limites du résultat. Je peux donc apporter une méthode de contrôle et une communication claire. Je ne connais pas encore votre domaine, mais je commencerais par comprendre les indicateurs et réaliser une première livraison limitée avec validation. » Terminer par la contribution attendue, puis laisser le recruteur approfondir les expériences qui l'intéressent."
+    },
+    {
+      "id": "rh-007",
+      "level": "Débutant",
+      "question": "Que savez-vous de notre entreprise ?",
+      "answer": "Séparer les faits consultés des hypothèses et citer vos sources de préparation sans réciter toute l'histoire de l'entreprise. Exemple de structure : « J'ai compris votre activité, le type de clients que vous servez et la place du produit concerné par cette offre. J'ai aussi consulté une publication récente pour comprendre vos priorités. Il me reste une question : comment cette équipe contribue-t-elle concrètement à ces objectifs ? » Avant l'entretien, remplacer les généralités par deux faits vérifiés sur le site de l'entreprise ou dans l'offre. Ne pas inventer une actualité pour donner l'impression d'être préparé ; une question précise est préférable à une information incertaine."
+    },
+    {
+      "id": "rh-008",
+      "level": "Débutant",
+      "question": "Pourquoi souhaitez-vous quitter votre poste ?",
+      "answer": "Expliquer l'évolution recherchée en restant respectueux du contexte actuel. Exemple fictif à adapter : « Mon poste m'a permis de gagner en autonomie sur la maintenance d'applications et les échanges avec les utilisateurs. Je souhaite désormais travailler davantage sur la conception et les tests automatisés. Ces missions existent peu dans mon périmètre actuel, et j'ai confirmé que mon évolution serait limitée à court terme. Je cherche donc une étape cohérente, où je pourrai apporter mon expérience et développer ces compétences. » Éviter de transformer la réponse en bilan négatif d'un manager. Si la rupture était subie, la présenter factuellement sans la dissimuler."
+    },
+    {
+      "id": "rh-009",
+      "level": "Débutant",
+      "question": "Pourquoi avez-vous choisi l'informatique ?",
+      "answer": "Relier l'intérêt initial à une activité concrète que vous appréciez encore. Exemple fictif à adapter : « J'ai découvert que j'aimais décomposer un problème et vérifier qu'une solution fonctionne réellement. En construisant un petit outil de suivi, j'ai apprécié autant la compréhension du besoin que le code. Ce qui m'intéresse aujourd'hui est de rendre un processus plus fiable et plus simple pour ses utilisateurs. Je sais aussi que le métier comporte de la maintenance, de la documentation et des échanges, et ces dimensions font partie de mon projet. » Une motivation durable décrit le travail réel, pas seulement l'attrait pour les nouveautés ou la rémunération."
+    },
+    {
+      "id": "rh-010",
+      "level": "Débutant",
+      "question": "Quel projet vous rend fier ?",
+      "answer": "Utiliser la structure situation, responsabilité, actions et résultat. Exemple fictif à adapter : « Une équipe consolidait plusieurs fichiers chaque semaine. Mon rôle était de proposer un traitement reproductible. J'ai clarifié les règles avec un utilisateur, automatisé les étapes stables et créé un contrôle des lignes rejetées. Nous avons ensuite comparé le résultat au traitement manuel avant la mise en service. Le principal bénéfice observé a été de rendre les erreurs visibles et la reprise plus simple ; je ne dispose pas d'une mesure fiable du temps économisé. J'ai appris qu'une automatisation doit être contrôlable, pas seulement rapide. » Ne pas s'attribuer les contributions des autres."
+    },
+    {
+      "id": "rh-011",
+      "level": "Débutant",
+      "question": "Décrivez une journée de travail idéale.",
+      "answer": "Décrire les conditions qui favorisent votre efficacité tout en montrant votre capacité d'adaptation. Exemple à adapter : « Je commence par identifier le résultat prioritaire et les dépendances. J'apprécie ensuite une plage de concentration pour avancer, puis un échange court pour valider les points incertains. Je garde du temps pour une revue ou la documentation nécessaire. Si un incident survient, je sais réorganiser la journée, mais je rends visible ce qui sera décalé. » Le recruteur cherche à comprendre votre fonctionnement quotidien ; éviter une journée idéale qui supposerait l'absence de réunions, de maintenance ou de demandes imprévues."
+    },
+    {
+      "id": "rh-012",
+      "level": "Débutant",
+      "question": "Comment organisez-vous vos priorités ?",
+      "answer": "Présenter une méthode d'arbitrage, puis un exemple. Exemple fictif à adapter : « Je compare l'impact utilisateur, l'urgence réelle et les dépendances. Si un défaut bloque les ventes alors qu'une amélioration graphique est prévue, je propose de traiter le blocage en premier. Je vérifie cependant le diagnostic et le décideur avant de modifier tous les engagements. Lorsque deux demandes ont la même priorité annoncée, je demande un arbitrage en présentant les conséquences sur les délais. Je confirme ensuite l'ordre retenu aux personnes concernées. » Montrer que prioriser signifie aussi reporter explicitement une tâche, pas ajouter une nouvelle urgence sans ajuster la charge."
+    },
+    {
+      "id": "rh-013",
+      "level": "Débutant",
+      "question": "Comment gérez-vous le stress ?",
+      "answer": "Expliquer comment vous conservez la qualité de décision sous pression. Exemple fictif à adapter : « À l'approche d'une démonstration, un import a échoué. J'ai d'abord identifié ce qui était indispensable pour la présentation et ce qui pouvait être reporté. J'ai partagé le blocage, isolé un cas reproductible et demandé une revue ciblée. Nous avons décidé de présenter un périmètre validé plutôt que des résultats incertains. Après la livraison, nous avons corrigé la cause et amélioré le contrôle. » Ne pas affirmer ne jamais ressentir de stress. Montrer plutôt comment vous limitez ses effets et reconnaissez le moment où une aide ou un arbitrage devient nécessaire."
+    },
+    {
+      "id": "rh-014",
+      "level": "Débutant",
+      "question": "Préférez-vous travailler seul ou en équipe ?",
+      "answer": "Montrer une autonomie compatible avec la coordination collective. Exemple à adapter : « J'aime travailler seul sur une tâche dont l'objectif et les contraintes sont clairs, car cela me permet de me concentrer. Pour un choix d'architecture ou un besoin encore flou, je préfère échanger tôt afin d'éviter une mauvaise direction. Ensuite, je rends mon avancement visible et je demande une revue au bon moment. Dans un projet collectif, je distingue les décisions que je peux prendre de celles qui engagent l'équipe. » Appuyer la réponse sur un exemple réel de collaboration et ne pas opposer artificiellement autonomie et esprit d'équipe."
+    },
+    {
+      "id": "rh-015",
+      "level": "Débutant",
+      "question": "Comment décririez-vous votre communication ?",
+      "answer": "Illustrer l'adaptation à l'interlocuteur. Exemple fictif à adapter : « Pour signaler un retard à un responsable métier, je commence par la conséquence sur la livraison, les options et la décision attendue. Avec un collègue technique, j'ajoute le cas reproductible, les logs utiles et les hypothèses déjà testées. Après un échange important, je confirme par écrit le choix retenu et les responsables des actions. Si je sens un malentendu, je reformule plutôt que répéter le même message. » Une communication efficace ne signifie pas transmettre tous les détails à tout le monde ; elle permet surtout à chacun de comprendre et d'agir."
+    },
+    {
+      "id": "rh-016",
+      "level": "Débutant",
+      "question": "Que faites-vous quand vous ne comprenez pas une consigne ?",
+      "answer": "Montrer que demander une clarification évite du travail inutile. Exemple fictif à adapter : « Si l'on me demande un tableau de bord “plus performant”, je demande d'abord quelle décision il doit faciliter et ce qui pose problème aujourd'hui. Je propose un exemple de résultat attendu, puis je vérifie les critères : temps d'affichage, fraîcheur des données ou lisibilité. Si la personne n'est pas disponible, je note mes hypothèses et réalise une étape réversible. » Ne pas attendre passivement une consigne parfaite, mais ne pas non plus transformer une supposition importante en exigence validée sans l'annoncer."
+    },
+    {
+      "id": "rh-017",
+      "level": "Débutant",
+      "question": "Comment apprenez-vous une technologie ?",
+      "answer": "Présenter une démarche courte et vérifiable. Exemple à adapter : « Je définis d'abord une tâche concrète, comme lire un fichier, exposer une API ou exécuter un test. Je consulte la documentation officielle et réalise un exemple minimal. Ensuite, j'ajoute une difficulté représentative du projet et je vérifie les résultats. Je note les erreurs rencontrées et je demande une revue si le choix engage la production. » Éviter de confondre terminer un tutoriel et maîtriser une technologie. Vous pouvez expliquer ce que vous savez déjà faire, ce que vous avez seulement expérimenté et ce qui nécessite encore un accompagnement."
+    },
+    {
+      "id": "rh-018",
+      "level": "Débutant",
+      "question": "Comment restez-vous informé ?",
+      "answer": "Décrire une veille limitée et orientée vers l'usage. Exemple à adapter : « Je consulte régulièrement la documentation et les notes de version des outils que j'utilise. Je garde aussi quelques sources spécialisées pour repérer les évolutions importantes. Quand une nouveauté semble utile, je la teste sur un cas représentatif et je compare le bénéfice au coût de migration. Je partage ensuite une synthèse courte avec l'équipe. » Le but est de montrer un jugement technique, pas de citer beaucoup de réseaux sociaux. Mentionner une information réellement étudiée et expliquer ce qu'elle a changé dans votre pratique."
+    },
+    {
+      "id": "rh-019",
+      "level": "Débutant",
+      "question": "Quel environnement de travail vous convient ?",
+      "answer": "Exprimer vos besoins professionnels sans exiger un environnement parfait. Exemple à adapter : « Je travaille bien lorsque les priorités sont claires, que les décisions importantes sont accessibles et que les retours sont réguliers. J'apprécie une équipe où l'on peut poser une question et signaler un risque tôt. Je peux m'adapter à des périodes plus intenses, à condition que les arbitrages et les attentes restent explicites. » Demander ensuite comment l'équipe fonctionne réellement : fréquence des points, revue de travail et gestion des urgences. La réponse doit permettre d'évaluer une compatibilité réciproque, pas seulement de plaire au recruteur."
+    },
+    {
+      "id": "rh-020",
+      "level": "Débutant",
+      "question": "Comment recevez-vous une critique ?",
+      "answer": "Décrire un comportement observable face au feedback. Exemple fictif à adapter : « Un collègue m'a indiqué que mes comptes rendus étaient trop détaillés pour permettre une décision rapide. J'ai demandé un exemple, puis j'ai changé la structure : résultat, risque, décision attendue et détail en complément. Après quelques échanges, je lui ai demandé si le format répondait mieux à son besoin. Je peux ne pas être d'accord avec une critique, mais je commence par comprendre les faits avant de répondre. » Ne pas prétendre accepter tous les retours sans réflexion ; montrer que vous savez les examiner et transformer ceux qui sont utiles en action."
+    },
+    {
+      "id": "rh-021",
+      "level": "Débutant",
+      "question": "Comment donnez-vous un retour à un collègue ?",
+      "answer": "Faire un retour précis, respectueux et orienté vers une amélioration. Exemple fictif à adapter : « Lors de la reprise du traitement, il manquait la procédure de configuration. Cela m'a bloqué et a retardé le contrôle. Pouvons-nous ajouter les étapes indispensables et les faire tester par une autre personne ? » Avant de conclure, demander le point de vue du collègue : il peut exister une contrainte que vous ignorez. Choisir un échange privé si le sujet est sensible, et distinguer une erreur ponctuelle d'un comportement récurrent. Le but est de rendre la coopération plus fiable, pas de gagner un débat."
+    },
+    {
+      "id": "rh-022",
+      "level": "Débutant",
+      "question": "Que faites-vous après une erreur ?",
+      "answer": "Montrer responsabilité et capacité de récupération. Exemple fictif à adapter : « J'ai publié un résultat avec un filtre incomplet. Dès que je l'ai constaté, j'ai prévenu les destinataires, indiqué quels chiffres étaient concernés et retiré la version incorrecte. J'ai corrigé puis fait vérifier la nouvelle extraction. Ensuite, j'ai ajouté un contrôle du périmètre et une étape de validation avant diffusion. » Décrire les faits sans chercher à masquer l'erreur ni s'accabler. Une bonne réponse explique l'impact, les actions immédiates et l'amélioration du système. Ne pas inventer un incident grave uniquement pour rendre le récit impressionnant."
+    },
+    {
+      "id": "rh-023",
+      "level": "Débutant",
+      "question": "Comment abordez-vous une tâche inconnue ?",
+      "answer": "Expliquer comment vous réduisez l'incertitude avant de promettre un résultat. Exemple à adapter : « Je clarifie la sortie attendue et les contraintes, puis j'identifie les points que je ne connais pas. Je réserve une courte exploration pour tester le risque principal. Je présente ensuite une approche, une estimation et les inconnues restantes. Si une expertise particulière est nécessaire, je demande une aide ciblée avec ce que j'ai déjà vérifié. » Le recruteur doit voir que vous savez démarrer sans être imprudent. Une exploration utile se termine par une décision ou une information, pas par une recherche sans limite."
+    },
+    {
+      "id": "rh-024",
+      "level": "Débutant",
+      "question": "Comment expliquez-vous un sujet technique à un non-technicien ?",
+      "answer": "Partir de l'impact et utiliser un exemple concret. Exemple fictif à adapter : « Plutôt que parler immédiatement d'un problème de partitionnement, j'explique que le rapport lit trop de données et devient lent. Je montre un cas où l'utilisateur attend, puis je présente les options avec leurs délais et leurs risques. Je garde les détails techniques disponibles si on me les demande. Je vérifie enfin que l'interlocuteur comprend la décision attendue. » Éviter les analogies trompeuses et ne pas infantiliser le destinataire. La réussite se mesure à sa compréhension du problème et de ses choix, pas à l'absence totale de vocabulaire technique."
+    },
+    {
+      "id": "rh-025",
+      "level": "Débutant",
+      "question": "Que signifie pour vous la qualité ?",
+      "answer": "Relier la qualité au besoin et au niveau de risque. Exemple à adapter : « Une solution de qualité répond au résultat attendu, fournit des informations justes et peut être maintenue par l'équipe. Pour un traitement critique, je vérifie les contrôles, les erreurs et la reprise ; pour une interface, j'ajoute utilisabilité et accessibilité. Je ne cherche pas une perfection abstraite : je propose des critères adaptés à l'usage et je rends les limites visibles. » Illustrer avec un contrôle que vous avez réellement utilisé. Une démonstration qui fonctionne une fois n'est pas suffisante pour conclure à la fiabilité d'un service."
+    },
+    {
+      "id": "rh-026",
+      "level": "Débutant",
+      "question": "Comment demandez-vous de l'aide ?",
+      "answer": "Préparer une demande qui facilite la collaboration. Exemple fictif à adapter : « J'essaie de rapprocher deux tables sur la clé client. J'ai vérifié les types et les valeurs nulles, mais le nombre de lignes double après la jointure. Voici un exemple minimal et les comptes avant et après. Peux-tu m'aider à vérifier si le grain de la table client est celui que nous attendons ? » Indiquer aussi l'échéance et l'impact si le sujet est urgent. Le but n'est pas de prouver que vous avez tout essayé, mais de donner les éléments utiles et de conserver la responsabilité de la résolution."
+    },
+    {
+      "id": "rh-027",
+      "level": "Débutant",
+      "question": "Comment mesurez-vous votre réussite ?",
+      "answer": "Définir des critères de succès avec les personnes concernées. Exemple fictif à adapter : « Pour un reporting, je vérifie qu'il répond à une question métier, que les chiffres sont rapprochés et que les utilisateurs savent l'actualiser. Si le but est de réduire un temps de traitement, je mesure une situation de départ et une situation comparable après livraison. Lorsque je ne dispose pas d'une mesure fiable, je le précise. » Éviter de présenter le nombre de tickets, de lignes de code ou d'heures travaillées comme une preuve automatique de valeur. La réussite comprend aussi la fiabilité et la capacité de l'équipe à reprendre la solution."
+    },
+    {
+      "id": "rh-028",
+      "level": "Débutant",
+      "question": "Qu'attendez-vous de votre manager ?",
+      "answer": "Énoncer des attentes réciproques et concrètes. Exemple à adapter : « J'attends de mon manager qu'il clarifie les priorités et m'aide à arbitrer les situations où je ne dispose pas de tous les éléments. J'apprécie des retours directs et réguliers sur ce qui fonctionne et ce que je dois améliorer. En échange, je rends mon avancement visible, je signale les risques tôt et je propose des options avant d'escalader. » Demander comment ce fonctionnement se traduit dans l'équipe. Une relation de management ne repose ni sur un contrôle permanent de chaque détail, ni sur une absence complète de retours."
+    },
+    {
+      "id": "rh-029",
+      "level": "Débutant",
+      "question": "Où vous voyez-vous dans trois ans ?",
+      "answer": "Présenter une direction crédible plutôt qu'un titre obligatoire. Exemple à adapter : « Dans trois ans, je souhaite être autonome sur des projets de données de bout en bout, capable de comprendre le besoin, de construire un traitement fiable et d'expliquer ses limites. Je veux aussi savoir accompagner un collègue sur mon domaine. Je choisirai ensuite une évolution plus experte ou davantage tournée vers la coordination selon mes expériences. » Relier cette perspective au poste proposé et accepter qu'elle puisse évoluer. Éviter de promettre une fidélité absolue ou une promotion rapide que ni vous ni l'employeur ne pouvez garantir."
+    },
+    {
+      "id": "rh-030",
+      "level": "Débutant",
+      "question": "Êtes-vous mobile ?",
+      "answer": "Donner une réponse précise sur les contraintes réellement applicables. Exemple fictif de formulation : « Je peux travailler sur le site indiqué et je suis ouvert à des déplacements ponctuels. Avant de confirmer, j'aimerais connaître leur fréquence, leur durée et le délai de prévenance habituel. Pour une mobilité permanente, j'aurais besoin d'organiser mon logement et de convenir d'une date réaliste. » Adapter ces éléments à votre situation exacte ; ne pas reprendre cet exemple comme une disponibilité acquise. La transparence évite un engagement impossible à tenir et permet d'examiner les solutions concrètes proposées par l'entreprise."
+    },
+    {
+      "id": "rh-031",
+      "level": "Débutant",
+      "question": "Quand pouvez-vous commencer ?",
+      "answer": "Annoncer une date que vous pouvez réellement respecter et distinguer les conditions déjà confirmées de celles qui restent à vérifier. Exemple fictif : « Mon préavis se termine à la fin du mois ; je pourrais commencer le lundi suivant, sous réserve de confirmation écrite de la date de départ. Je peux vous communiquer cette confirmation rapidement et préparer les documents nécessaires. » Si vous êtes immédiatement disponible, le dire simplement. Ne pas inventer de préavis ni de contrainte pour négocier. Une réponse utile permet au recruteur de planifier l'intégration avec une marge raisonnable et une information fiable."
+    },
+    {
+      "id": "rh-032",
+      "level": "Débutant",
+      "question": "Quelles sont vos attentes de rémunération ?",
+      "answer": "Préparer une fourchette cohérente avec les missions, votre expérience et le marché concerné. Exemple purement illustratif, sans valeur de référence salariale : « Pour ce périmètre, mon objectif serait compris entre 40 000 et 44 000 euros brut annuel fixe. Je souhaite toutefois comprendre le variable, les avantages et les responsabilités exactes avant de conclure. Quelle fourchette avez-vous prévue ? » Ne reprendre les montants qu'après votre propre analyse. Préciser toujours brut ou net, fixe ou total, et période. Éviter de justifier votre demande uniquement par vos dépenses personnelles ; relier l'attente au poste et à la contribution démontrable."
+    },
+    {
+      "id": "rh-033",
+      "level": "Débutant",
+      "question": "Avez-vous d'autres candidatures en cours ?",
+      "answer": "Être transparent sans divulguer de détails confidentiels. Exemple fictif à adapter : « J'ai deux échanges en cours sur des postes proches de mon projet, mais aucune décision définitive à ce stade. Votre opportunité m'intéresse pour les missions et l'organisation de l'équipe que nous venons d'évoquer. Si une échéance apparaît, je vous en informerai rapidement afin que nous puissions nous organiser. » Ne pas inventer une offre pour accélérer le processus. Il n'est pas nécessaire de communiquer les noms des entreprises ni les montants proposés pour donner une information utile sur le calendrier."
+    },
+    {
+      "id": "rh-034",
+      "level": "Débutant",
+      "question": "Avez-vous des questions ?",
+      "answer": "Choisir trois questions dont les réponses influencent réellement votre décision. Exemple : « Qu'attendez-vous de la personne recrutée pendant les trois premiers mois ? Quel est aujourd'hui le principal obstacle de l'équipe ? Comment vérifiez-vous qu'une livraison répond au besoin utilisateur ? » Après chaque réponse, approfondir un point plutôt qu'enchaîner une liste. Vous pouvez aussi demander la composition de l'équipe, le processus de revue et les prochaines étapes. Éviter de poser une question déjà traitée sans expliquer ce qui reste flou. Ces échanges servent à évaluer le poste autant qu'à montrer votre intérêt."
+    },
+    {
+      "id": "rh-035",
+      "level": "Intermédiaire",
+      "question": "Racontez un conflit professionnel.",
+      "answer": "Raconter un désaccord avec un résultat observable en suivant situation, actions et apprentissage. Exemple fictif à adapter : « Nous hésitions entre ajouter rapidement un correctif et revoir un traitement devenu fragile. J'ai proposé de comparer le risque immédiat, le coût et la fréquence des incidents, puis de tester une correction limitée. Mon collègue a expliqué une contrainte d'exploitation que je n'avais pas prise en compte. Nous avons retenu une solution en deux étapes, avec un contrôle et une date de reprise. J'ai appris à clarifier les critères communs avant de défendre ma préférence. » Ne pas présenter l'autre personne comme irrationnelle."
+    },
+    {
+      "id": "rh-036",
+      "level": "Intermédiaire",
+      "question": "Comment réagissez-vous à un délai irréaliste ?",
+      "answer": "« Je clarifie ce qui rend la date nécessaire, puis je propose un périmètre minimum, des renforts ou une autre échéance. J'explicite les risques associés à chaque option. Je ne promets pas silencieusement un résultat impossible ; je cherche un engagement réaliste et validé. »"
+    },
+    {
+      "id": "rh-037",
+      "level": "Intermédiaire",
+      "question": "Décrivez un échec important.",
+      "answer": "Exemple fictif à adapter : « J'avais sous-estimé le nettoyage nécessaire avant une démonstration. Le jeu de données n'était pas suffisamment fiable et nous avons reporté une partie du contenu. J'ai assumé mon estimation, préparé un périmètre validé puis ajouté une étape de profilage au début des projets suivants. J'ai appris à distinguer volume apparent et qualité réelle des données. » Choisir un échec réellement vécu et expliquer ce que vous avez changé, sans inventer de résultat."
+    },
+    {
+      "id": "rh-038",
+      "level": "Intermédiaire",
+      "question": "Comment gérez-vous plusieurs interlocuteurs exigeants ?",
+      "answer": "« Je rassemble les demandes, clarifie leurs impacts et propose une priorité commune au responsable d'arbitrage. Je confirme ensuite délais et dépendances à chacun. Cela évite les engagements contradictoires et rend visible le coût d'une nouvelle demande urgente. »"
+    },
+    {
+      "id": "rh-039",
+      "level": "Intermédiaire",
+      "question": "Que faites-vous si un collègue ne livre pas sa partie ?",
+      "answer": "« Je vérifie d'abord le blocage avec lui sans supposer un manque d'effort. Nous définissons une aide ou un découpage possible. Si le délai collectif est menacé, je rends le risque visible et j'escalade avec des faits et des solutions. »"
+    },
+    {
+      "id": "rh-040",
+      "level": "Intermédiaire",
+      "question": "Comment contestez-vous une décision technique ?",
+      "answer": "« Je précise le risque et j'apporte un exemple ou une mesure. Je compare une alternative selon coût, délai et maintenance. Si la décision reste raisonnable et validée, je la soutiens ; si elle crée un risque majeur, j'utilise le circuit d'escalade approprié. »"
+    },
+    {
+      "id": "rh-041",
+      "level": "Intermédiaire",
+      "question": "Comment travaillez-vous avec un métier peu disponible ?",
+      "answer": "« Je prépare des questions regroupées, des exemples et des hypothèses explicites pour utiliser efficacement son temps. Je cherche un représentant habilité pour les validations. Je n'interprète pas l'absence de réponse comme une acceptation implicite d'une décision importante. »"
+    },
+    {
+      "id": "rh-042",
+      "level": "Intermédiaire",
+      "question": "Comment gérez-vous un changement de besoin ?",
+      "answer": "« Je vérifie le nouveau résultat attendu, mesure l'impact sur les travaux engagés et propose un nouvel ordre de priorité. Je confirme ce qui est conservé, modifié ou reporté. La flexibilité reste compatible avec la traçabilité et des engagements réalistes. »"
+    },
+    {
+      "id": "rh-043",
+      "level": "Intermédiaire",
+      "question": "Comment estimez-vous une tâche ?",
+      "answer": "« Je découpe le travail, repère les inconnues et m'appuie sur des cas comparables. J'annonce une estimation avec ses hypothèses, puis je la révise si de nouvelles informations apparaissent. Pour une forte incertitude, je propose d'abord une exploration limitée. »"
+    },
+    {
+      "id": "rh-044",
+      "level": "Intermédiaire",
+      "question": "Comment gérez-vous une interruption fréquente ?",
+      "answer": "« Je distingue l'incident réellement urgent des demandes qui peuvent attendre. Je propose des créneaux d'échange et je documente les réponses récurrentes. Si les interruptions empêchent les engagements, j'en discute avec l'équipe pour ajuster l'organisation plutôt que travailler systématiquement plus tard. »"
+    },
+    {
+      "id": "rh-045",
+      "level": "Intermédiaire",
+      "question": "Racontez une initiative personnelle utile.",
+      "answer": "Exemple fictif à adapter : « L'équipe répondait plusieurs fois aux mêmes questions de configuration. J'ai proposé un guide court, puis demandé à un collègue de l'utiliser sans mon aide. Ses difficultés ont permis d'améliorer le document avant de le partager. Le bénéfice a été une prise en main plus autonome ; nous n'avons pas mesuré précisément le temps gagné. » Une initiative doit résoudre un problème reconnu et pouvoir être reprise par l'équipe."
+    },
+    {
+      "id": "rh-046",
+      "level": "Intermédiaire",
+      "question": "Comment gérez-vous un incident en production ?",
+      "answer": "« Je priorise la stabilisation et la communication factuelle. Je vérifie les procédures, garde une trace des actions et demande les compétences nécessaires. Après rétablissement, je participe à l'analyse des causes et aux actions de prévention, sans réduire l'incident à une faute individuelle. »"
+    },
+    {
+      "id": "rh-047",
+      "level": "Intermédiaire",
+      "question": "Comment transmettez-vous votre travail ?",
+      "answer": "« Je documente l'objectif, les décisions, les dépendances, les procédures et les limites connues. Je fais une démonstration puis je laisse la personne réaliser une action représentative. Cette vérification montre si le transfert est réellement utilisable. »"
+    },
+    {
+      "id": "rh-048",
+      "level": "Intermédiaire",
+      "question": "Comment onboarderiez-vous un nouveau collègue ?",
+      "answer": "« Je lui donne un contexte métier, un accès aux ressources autorisées et un premier objectif limité. Je prévois des points courts et un interlocuteur identifié. Je lui demande ensuite ce qui reste flou pour améliorer l'accueil suivant. »"
+    },
+    {
+      "id": "rh-049",
+      "level": "Intermédiaire",
+      "question": "Comment gérez-vous une revue de code difficile ?",
+      "answer": "« Je sépare remarques bloquantes, suggestions et préférences. Je demande les raisons des points contestés et je me réfère aux standards de l'équipe. Si le désaccord persiste, nous sollicitons une décision explicite plutôt que prolonger un échange personnel. »"
+    },
+    {
+      "id": "rh-050",
+      "level": "Intermédiaire",
+      "question": "Que faites-vous si vous découvrez une faille de sécurité ?",
+      "answer": "« Je limite la diffusion aux personnes habilitées, évite toute exploitation inutile et suit le processus de signalement. Je conserve les éléments nécessaires de manière sécurisée. Je n'inclus pas de secrets ni de données personnelles dans des canaux publics. »"
+    },
+    {
+      "id": "rh-051",
+      "level": "Intermédiaire",
+      "question": "Comment protégez-vous les informations confidentielles ?",
+      "answer": "« J'utilise les outils autorisés, les accès minimums nécessaires et les règles de partage de l'entreprise. Je vérifie destinataires, pièces jointes et dépôts. En cas d'erreur, je signale immédiatement l'incident au lieu d'essayer de le masquer. »"
+    },
+    {
+      "id": "rh-052",
+      "level": "Intermédiaire",
+      "question": "Quel est votre rapport à la documentation ?",
+      "answer": "« Je documente surtout ce qui évite une dépendance à une seule personne : décisions, démarrage, opérations et limites. Je préfère une information courte, située près du travail et maintenue, à un document volumineux rapidement obsolète. »"
+    },
+    {
+      "id": "rh-053",
+      "level": "Intermédiaire",
+      "question": "Comment réagissez-vous à une technologie imposée ?",
+      "answer": "« Je cherche les contraintes qui ont motivé le choix : compétences, intégration, sécurité ou coût. Je vérifie si elle permet de satisfaire le besoin. Si je vois un risque, je propose une alternative argumentée ; sinon je m'adapte et j'apprends. »"
+    },
+    {
+      "id": "rh-054",
+      "level": "Intermédiaire",
+      "question": "Comment expliquez-vous un trou dans votre CV ?",
+      "answer": "Exemple fictif à adapter : « J'ai consacré cette période à une transition personnelle et à la préparation de mon retour professionnel. J'ai maintenu une pratique régulière sur des exercices et je suis maintenant disponible pour reprendre un poste. » Adapter au vécu réel et ne mentionner une activité que si elle a eu lieu. Il n'est pas nécessaire de partager des informations médicales ou familiales détaillées pour expliquer un calendrier professionnel."
+    },
+    {
+      "id": "rh-055",
+      "level": "Intermédiaire",
+      "question": "Pourquoi votre parcours comporte-t-il plusieurs changements ?",
+      "answer": "Exemple fictif à adapter : « Mes premières expériences m'ont permis de découvrir plusieurs contextes. J'ai progressivement identifié que les missions de données et l'échange avec les utilisateurs étaient le fil conducteur qui m'intéressait. Je cherche aujourd'hui un poste où construire cette compétence dans la durée. » Expliquer chaque transition de façon factuelle et ne pas inventer une cohérence parfaite ; montrer ce que vos choix vous ont appris."
+    },
+    {
+      "id": "rh-056",
+      "level": "Intermédiaire",
+      "question": "Comment justifiez-vous un manque d'expérience ?",
+      "answer": "Exemple fictif à adapter : « Je n'ai pas encore administré cette technologie en production. J'ai réalisé un projet d'apprentissage où j'ai configuré un service et testé les erreurs courantes. Cela me donne une base, mais je sais que l'exploitation réelle ajoute sécurité, supervision et reprise. Je proposerais de commencer sur un périmètre limité avec une revue. » Distinguer explicitement pratique personnelle et expérience professionnelle."
+    },
+    {
+      "id": "rh-057",
+      "level": "Intermédiaire",
+      "question": "Que faites-vous si vous ignorez une réponse technique ?",
+      "answer": "« Je précise ce que je sais et la partie dont je ne suis pas certain. J'explique comment je vérifierais : documentation, reproduction minimale ou avis spécialisé. Je préfère une hypothèse annoncée à une réponse assurée mais inventée. »"
+    },
+    {
+      "id": "rh-058",
+      "level": "Intermédiaire",
+      "question": "Comment gérez-vous le télétravail ?",
+      "answer": "« Je rends mes disponibilités et mes avancées visibles, je garde des plages de concentration et je privilégie des messages structurés. Pour un sujet ambigu ou sensible, je propose un échange direct. Je respecte aussi les règles de sécurité de l'entreprise. »"
+    },
+    {
+      "id": "rh-059",
+      "level": "Intermédiaire",
+      "question": "Comment travaillez-vous dans une équipe internationale ?",
+      "answer": "« Je clarifie la langue commune, les fuseaux horaires et les conventions de communication. Je confirme les décisions par écrit et évite les implicites culturels. Je laisse de l'espace aux personnes moins à l'aise à l'oral pour contribuer. »"
+    },
+    {
+      "id": "rh-060",
+      "level": "Intermédiaire",
+      "question": "Quel feedback vous a fait progresser ?",
+      "answer": "Exemple fictif à adapter : « On m'a indiqué que je signalais mes blocages trop tard. J'ai demandé des exemples puis adopté un point court dès qu'un risque de délai devenait crédible. Sur la tâche suivante, nous avons obtenu plus tôt une clarification et évité de poursuivre une mauvaise hypothèse. Je garde encore ce réflexe sous surveillance. » Un retour utile montre une évolution concrète sans prétendre que toute difficulté a définitivement disparu."
+    },
+    {
+      "id": "rh-061",
+      "level": "Intermédiaire",
+      "question": "Comment gérez-vous une tâche répétitive ?",
+      "answer": "« Je vérifie si elle reste nécessaire, puis je la standardise ou l'automatise lorsque le coût se justifie. Je conserve des contrôles et une procédure manuelle de secours si le risque l'exige. L'automatisation doit réduire les erreurs, pas simplement déplacer le travail. »"
+    },
+    {
+      "id": "rh-062",
+      "level": "Intermédiaire",
+      "question": "Comment négociez-vous votre salaire ?",
+      "answer": "Exemple de formulation : « Ma demande tient compte des responsabilités, des compétences que je peux démontrer et des conditions du poste. Je souhaite discuter d'une rémunération fixe clairement définie, puis examiner le variable et les avantages. Si votre budget est contraint, pouvons-nous préciser le périmètre et les modalités écrites d'une éventuelle révision ? » Préparer une attente chiffrée réelle avant l'échange et distinguer objectif de négociation et limite personnelle."
+    },
+    {
+      "id": "rh-063",
+      "level": "Intermédiaire",
+      "question": "Que répondre à une offre salariale trop basse ?",
+      "answer": "Exemple de formulation : « Merci pour la proposition. Elle se situe en dessous de l'objectif que j'avais indiqué. Compte tenu des responsabilités décrites, existe-t-il une marge sur le fixe ? Je souhaite également comprendre le variable et les avantages pour évaluer l'ensemble. » Indiquer ensuite votre propre attente réelle et décider selon vos critères. Ne pas accepter sur la base d'une augmentation orale incertaine ni menacer d'une offre concurrente inventée."
+    },
+    {
+      "id": "rh-064",
+      "level": "Intermédiaire",
+      "question": "Comment demander les prochaines étapes ?",
+      "answer": "« Quelles sont les prochaines étapes, les personnes impliquées et le calendrier indicatif ? Souhaitez-vous un élément complémentaire de ma part ? » Cette question permet de suivre le processus sans exiger une décision immédiate."
+    },
+    {
+      "id": "rh-065",
+      "level": "Intermédiaire",
+      "question": "Comment relancer après un entretien ?",
+      "answer": "Exemple fictif : « Bonjour, merci pour notre échange sur le poste de développeur. Le sujet de la fiabilité des API a renforcé mon intérêt pour l'équipe. Je me permets de revenir vers vous concernant les prochaines étapes évoquées lors de notre entretien. Je reste disponible pour tout complément. Bien cordialement. » Adapter le poste et le sujet à l'échange réel, et relancer au calendrier convenu plutôt que multiplier les messages rapprochés."
+    },
+    {
+      "id": "rh-066",
+      "level": "Intermédiaire",
+      "question": "Comment évaluer la culture d'une équipe ?",
+      "answer": "« Je demande un exemple récent de décision, de désaccord ou d'incident, puis comment l'équipe l'a traité. Je m'intéresse aussi aux retours, au partage des connaissances et à la charge de travail. Des exemples concrets sont plus instructifs qu'une liste de valeurs affichées. »"
+    },
+    {
+      "id": "rh-067",
+      "level": "Intermédiaire",
+      "question": "Comment arbitrer qualité et délai ?",
+      "answer": "« Je distingue les exigences non négociables des améliorations reportables. Je propose un périmètre réduit mais utilisable, avec risques et dette documentés. Je fais valider l'arbitrage par la personne responsable du produit ou du risque. »"
+    },
+    {
+      "id": "rh-068",
+      "level": "Avancé",
+      "question": "Comment défendez-vous une priorité technique sans bénéfice immédiat ?",
+      "answer": "« Je relie le travail à un coût observable : incidents, lenteur des livraisons, risque ou charge de maintenance. Je propose une intervention proportionnée et un indicateur de succès. Une amélioration technique doit pouvoir être comparée aux autres investissements. »"
+    },
+    {
+      "id": "rh-069",
+      "level": "Avancé",
+      "question": "Comment gérez-vous une ambiguïté stratégique ?",
+      "answer": "« Je sépare ce qui est connu des hypothèses et j'identifie les décisions réversibles. Je propose une étape courte qui apporte de l'information sans engager tout le budget. Je rends explicites les signaux qui justifieront de poursuivre ou de changer de direction. »"
+    },
+    {
+      "id": "rh-070",
+      "level": "Avancé",
+      "question": "Comment annoncez-vous un retard important ?",
+      "answer": "« Je préviens dès que le risque devient crédible, avec cause, impact et estimation révisée. Je propose plusieurs options et précise la décision attendue. Je mets ensuite en place un suivi adapté pour éviter de nouvelles surprises. »"
+    },
+    {
+      "id": "rh-071",
+      "level": "Avancé",
+      "question": "Comment gérez-vous un désaccord avec votre manager ?",
+      "answer": "« Je commence par comprendre ses contraintes, puis je présente les faits et les effets possibles. Je propose une alternative concrète. Une fois la décision prise, je l'applique loyalement, sauf si elle implique un risque grave ou une demande contraire aux règles applicables. »"
+    },
+    {
+      "id": "rh-072",
+      "level": "Avancé",
+      "question": "Comment réagir à une demande contraire à l'éthique ?",
+      "answer": "« Je clarifie la demande pour éviter un malentendu, puis j'explique le problème et propose une solution conforme. Si nécessaire, j'utilise les canaux internes appropriés. Je documente les faits sans diffuser inutilement d'informations confidentielles. »"
+    },
+    {
+      "id": "rh-073",
+      "level": "Avancé",
+      "question": "Comment gérez-vous un collaborateur très performant mais irrespectueux ?",
+      "answer": "« Je décris les comportements et leur impact sur le collectif, puis je fixe des attentes explicites. La performance technique ne justifie pas un comportement nuisible. Je prévois un suivi et, si mon rôle l'autorise, une escalade vers le manager ou les RH. »"
+    },
+    {
+      "id": "rh-074",
+      "level": "Avancé",
+      "question": "Comment déléguez-vous une responsabilité ?",
+      "answer": "« Je définis le résultat attendu, les contraintes, le niveau d'autonomie et les points de contrôle. Je m'assure que la personne dispose des moyens nécessaires. Je reste disponible sans reprendre chaque détail, puis je donne un retour sur le résultat. »"
+    },
+    {
+      "id": "rh-075",
+      "level": "Avancé",
+      "question": "Comment évitez-vous de devenir un point de dépendance unique ?",
+      "answer": "« Je partage les connaissances, fais tourner certaines responsabilités et documente les opérations critiques. Je vérifie qu'une autre personne peut réaliser les actions essentielles. Être utile à l'équipe signifie aussi lui permettre de fonctionner pendant mon absence. »"
+    },
+    {
+      "id": "rh-076",
+      "level": "Avancé",
+      "question": "Comment accompagnez-vous une personne en difficulté ?",
+      "answer": "« Je cherche la cause avec elle : objectif flou, manque de compétence, surcharge ou contexte personnel qu'elle souhaite signaler. Nous définissons un objectif atteignable, une aide et un suivi. Je traite la situation avec discrétion et dans les limites de mon rôle. »"
+    },
+    {
+      "id": "rh-077",
+      "level": "Avancé",
+      "question": "Comment mesurez-vous la performance d'une équipe IT ?",
+      "answer": "« Je combine résultats produit, fiabilité, délais de flux et soutenabilité du travail. J'évite les classements individuels fondés uniquement sur tickets ou lignes de code. Les indicateurs servent à comprendre le système et à améliorer les décisions. »"
+    },
+    {
+      "id": "rh-078",
+      "level": "Avancé",
+      "question": "Comment conduiriez-vous un changement d'outil ?",
+      "answer": "« Je pars du problème à résoudre, consulte les utilisateurs puis réalise un pilote. Je compare bénéfices, migration, formation et coût de maintenance. Je prévois un retour arrière et mesure l'adoption réelle avant de généraliser. »"
+    },
+    {
+      "id": "rh-079",
+      "level": "Avancé",
+      "question": "Comment gérez-vous une dette technique ancienne ?",
+      "answer": "« Je cartographie ses effets concrets et priorise les zones risquées ou fréquemment modifiées. Je propose des améliorations progressives, liées aux travaux produit quand possible. Une réécriture totale n'est pas mon premier réflexe sans analyse de coût et de risque. »"
+    },
+    {
+      "id": "rh-080",
+      "level": "Avancé",
+      "question": "Comment réagissez-vous à un incident causé par votre décision ?",
+      "answer": "« J'assume la décision et je participe d'abord au rétablissement. Je communique les faits, y compris les hypothèses qui se sont révélées fausses. Après l'incident, je cherche les contrôles ou informations manquants afin de réduire le risque de répétition. »"
+    },
+    {
+      "id": "rh-081",
+      "level": "Avancé",
+      "question": "Comment communiquez-vous une mauvaise nouvelle à un client ?",
+      "answer": "« Je présente rapidement le fait, son impact connu et les actions engagées. Je distingue ce qui est confirmé de ce qui reste à vérifier. J'annonce un prochain point d'information et je respecte cet engagement même si la résolution n'est pas terminée. »"
+    },
+    {
+      "id": "rh-082",
+      "level": "Avancé",
+      "question": "Comment gérez-vous un client qui change constamment d'avis ?",
+      "answer": "« Je cherche si les changements viennent d'une incertitude sur le besoin. Je propose des démonstrations courtes, des critères d'acceptation et une priorisation explicite. Je rends visible le coût des changements sans présenter le client comme le problème. »"
+    },
+    {
+      "id": "rh-083",
+      "level": "Avancé",
+      "question": "Comment vous assurez-vous de l'impact métier d'un projet ?",
+      "answer": "« Je définis avec le métier la décision ou l'action que le produit doit améliorer. Je mesure une situation de départ et des résultats observables après livraison. Je vérifie aussi l'usage : une fonctionnalité livrée mais non utilisée n'a pas automatiquement créé de valeur. »"
+    },
+    {
+      "id": "rh-084",
+      "level": "Avancé",
+      "question": "Comment tranchez-vous entre construire et acheter ?",
+      "answer": "« Je compare adéquation au besoin, coût total, délai, sécurité, dépendance fournisseur et capacités internes. Je teste les hypothèses critiques avec un cas réel. Je documente ce qui rendrait la décision révisable plutôt que supposer qu'elle est définitive. »"
+    },
+    {
+      "id": "rh-085",
+      "level": "Avancé",
+      "question": "Comment gérez-vous une situation sans autorité hiérarchique ?",
+      "answer": "« Je construis un objectif commun, clarifie les responsabilités et apporte des éléments utiles à la décision. Je cherche l'adhésion des personnes concernées et identifie le décideur légitime. L'influence repose sur la confiance et la clarté, pas sur une autorité inventée. »"
+    },
+    {
+      "id": "rh-086",
+      "level": "Avancé",
+      "question": "Comment prioriser pendant une crise avec peu d'informations ?",
+      "answer": "« Je protège d'abord les personnes, les données et la continuité critique. Je distingue actions réversibles et risquées, attribue des rôles et fixe un rythme de communication. Je réévalue les décisions dès que de nouveaux faits apparaissent. »"
+    },
+    {
+      "id": "rh-087",
+      "level": "Avancé",
+      "question": "Comment répondre à une question personnelle sans lien avec le poste ?",
+      "answer": "Exemple de réponse : « Je préfère me concentrer sur ma disponibilité et ma capacité à assurer les missions. Je peux vous confirmer que je suis en mesure de respecter les horaires et déplacements que nous avons précisés. » Ne confirmer que ce qui est exact. Si la question reste ambiguë, demander quel besoin professionnel elle cherche à vérifier, puis répondre à ce besoin sans divulguer des informations personnelles que vous ne souhaitez pas partager."
+    },
+    {
+      "id": "rh-088",
+      "level": "Avancé",
+      "question": "Comment expliquez-vous une reconversion ?",
+      "answer": "Exemple fictif à adapter : « Mon activité précédente m'a appris à comprendre les besoins, gérer des priorités et communiquer avec des utilisateurs. J'ai confirmé mon intérêt pour l'IT par une formation et un projet dont je peux expliquer le code et les limites. Je vise un poste cohérent avec mon niveau technique actuel, où ces compétences transférables seront utiles. » Citer vos réalisations réelles et distinguer ce qui est acquis de ce qui reste à apprendre."
+    },
+    {
+      "id": "rh-089",
+      "level": "Avancé",
+      "question": "Comment gérez-vous une contre-offre de votre employeur ?",
+      "answer": "« J'évalue si elle résout les raisons initiales de mon départ : missions, évolution, management et rémunération. Je demande des engagements précis et écrits. Je prends ma décision selon mon projet, sans transformer les échanges en enchère improvisée. »"
+    },
+    {
+      "id": "rh-090",
+      "level": "Avancé",
+      "question": "Que faites-vous si deux offres arrivent simultanément ?",
+      "answer": "« Je compare les missions réelles, l'équipe, les conditions et les perspectives selon mes critères. J'informe chaque interlocuteur de mon calendrier sans révéler d'informations confidentielles. Je demande un délai raisonnable puis donne une réponse claire dans le délai annoncé. »"
+    },
+    {
+      "id": "rh-091",
+      "level": "Avancé",
+      "question": "Comment négociez-vous le périmètre d'un poste ?",
+      "answer": "« Je demande les responsabilités prioritaires, les moyens et les critères de réussite. Si le périmètre dépasse les ressources, je propose un ordre de déploiement ou une clarification des responsabilités. Le titre seul ne suffit pas à évaluer le poste. »"
+    },
+    {
+      "id": "rh-092",
+      "level": "Avancé",
+      "question": "Quelles questions poser sur les astreintes ?",
+      "answer": "« Quelle est leur fréquence, leur organisation, leur compensation et le volume réel d'interventions ? Existe-t-il des procédures, une formation et une relève ? » Obtenir des conditions concrètes permet d'évaluer la soutenabilité et la responsabilité associée."
+    },
+    {
+      "id": "rh-093",
+      "level": "Avancé",
+      "question": "Quelles questions poser sur la progression professionnelle ?",
+      "answer": "« Comment les objectifs et compétences sont-ils évalués ? Quels exemples récents d'évolution pouvez-vous partager ? Quel temps est consacré à l'apprentissage ? » Chercher des pratiques observables plutôt qu'une promesse générale de carrière rapide."
+    },
+    {
+      "id": "rh-094",
+      "level": "Avancé",
+      "question": "Comment préparer un entretien technique à domicile ?",
+      "answer": "« Je clarifie durée, livrables et critères d'évaluation, puis je limite mon travail au cadre convenu. Je documente mes hypothèses et les compromis, et je teste les parcours essentiels. Je prépare une explication de mes choix, y compris de ce que j'améliorerais ensuite. »"
+    },
+    {
+      "id": "rh-095",
+      "level": "Avancé",
+      "question": "Comment raconter une réussite sans paraître arrogant ?",
+      "answer": "« Je présente le problème, ma contribution exacte, le rôle des autres et le résultat vérifiable. Je reconnais les contraintes et les apprentissages. Cette précision montre ma valeur sans m'attribuer tout le mérite collectif. »"
+    },
+    {
+      "id": "rh-096",
+      "level": "Avancé",
+      "question": "Comment terminer votre présentation finale ?",
+      "answer": "Exemple de conclusion : « Merci pour cet échange. Les missions que vous avez présentées correspondent à mon souhait de construire des solutions utiles et fiables. Mon expérience des contrôles de données et ma façon de travailler avec les utilisateurs me semblent pertinentes pour vos besoins. Je reste disponible pour approfondir un point technique ou vous présenter une réalisation. » Adapter les compétences aux preuves réellement discutées, puis demander les prochaines étapes si elles n'ont pas été précisées."
+    },
+    {
+      "id": "rh-097",
+      "level": "Avancé",
+      "question": "Comment préparer vos 30 premiers jours ?",
+      "answer": "« Je commencerais par comprendre les utilisateurs, les objectifs, l'architecture et les modes de décision. Je réaliserais une première contribution limitée pour apprendre le flux de livraison. Je validerais ensuite avec mon manager les priorités et les compétences à renforcer. »"
+    },
+    {
+      "id": "rh-098",
+      "level": "Avancé",
+      "question": "Quel signal vous ferait refuser un poste ?",
+      "answer": "« Je serais attentif à un écart durable entre les missions annoncées et réelles, à des attentes incompatibles avec mes contraintes ou à des pratiques contraires à mes valeurs professionnelles. Je chercherais d'abord des clarifications factuelles avant de conclure. »"
+    },
+    {
+      "id": "rh-099",
+      "level": "Avancé",
+      "question": "Comment parler d'un résultat non mesuré ?",
+      "answer": "« Je distingue ce que j'ai observé de ce que je ne peux pas chiffrer. Je peux citer un retour utilisateur ou une amélioration constatée, sans inventer de pourcentage. J'explique aussi comment j'aurais instrumenté le résultat pour mieux le mesurer. »"
+    },
+    {
+      "id": "rh-100",
+      "level": "Avancé",
+      "question": "Comment tirer parti d'un refus de candidature ?",
+      "answer": "« Je remercie mon interlocuteur et demande, si possible, un retour ciblé sur les points à améliorer. Je distingue ce qui dépend de moi des contraintes du recrutement. J'ajuste ma préparation avec un plan concret sans interpréter un refus isolé comme un jugement global sur ma valeur. »"
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "id": "nodejs",
+  "title": "Node.js",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "nodejs-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Node.js ?",
+      "answer": "Un environnement d'exécution JavaScript hors du navigateur, fondé sur V8. Il fournit notamment des API réseau, fichiers, processus et flux."
+    },
+    {
+      "id": "nodejs-002",
+      "level": "Débutant",
+      "question": "Node.js est-il un framework web ?",
+      "answer": "Non. C'est un runtime ; Express, Fastify ou Nest sont des frameworks pouvant fonctionner dessus."
+    },
+    {
+      "id": "nodejs-003",
+      "level": "Débutant",
+      "question": "Pourquoi Node.js convient-il aux API ?",
+      "answer": "Ses entrées-sorties asynchrones permettent de gérer de nombreuses connexions sans réserver un thread JavaScript par requête. Le code doit éviter les calculs bloquants."
+    },
+    {
+      "id": "nodejs-004",
+      "level": "Débutant",
+      "question": "Quel est le rôle de V8 ?",
+      "answer": "V8 analyse, compile et exécute JavaScript, et gère sa mémoire. Les API système de Node ne viennent pas de V8."
+    },
+    {
+      "id": "nodejs-005",
+      "level": "Débutant",
+      "question": "Que fait libuv ?",
+      "answer": "Elle fournit la boucle d'événements et des abstractions système pour les entrées-sorties. Certaines opérations, notamment fichiers, utilisent un pool de threads."
+    },
+    {
+      "id": "nodejs-006",
+      "level": "Débutant",
+      "question": "Node.js est-il entièrement monothread ?",
+      "answer": "Le JavaScript d'un contexte tourne généralement sur un thread ; le runtime et son pool exécutent aussi des travaux sur d'autres threads. Les worker threads permettent plusieurs contextes JavaScript."
+    },
+    {
+      "id": "nodejs-007",
+      "level": "Débutant",
+      "question": "Qu'est-ce que npm ?",
+      "answer": "Un gestionnaire de paquets et un registre. Le client installe les dépendances et exécute les scripts déclarés dans package.json."
+    },
+    {
+      "id": "nodejs-008",
+      "level": "Débutant",
+      "question": "À quoi sert package.json ?",
+      "answer": "À décrire le projet, ses scripts, ses dépendances et certains choix de résolution des modules, comme le champ type."
+    },
+    {
+      "id": "nodejs-009",
+      "level": "Débutant",
+      "question": "Pourquoi versionner package-lock.json ?",
+      "answer": "Il fixe l'arbre résolu et les intégrités des dépendances. Il facilite les installations reproductibles, notamment avec npm ci."
+    },
+    {
+      "id": "nodejs-010",
+      "level": "Débutant",
+      "question": "Quelle différence entre npm install et npm ci ?",
+      "answer": "npm install peut mettre à jour le verrou ; npm ci exige un verrou cohérent, nettoie node_modules et installe son contenu sans le modifier."
+    },
+    {
+      "id": "nodejs-011",
+      "level": "Débutant",
+      "question": "Dépendance de production ou de développement ?",
+      "answer": "Une dépendance de production est requise à l'exécution ; une dépendance de développement sert par exemple aux tests ou à la compilation. Le mode d'installation décide lesquelles sont installées."
+    },
+    {
+      "id": "nodejs-012",
+      "level": "Débutant",
+      "question": "Comment lire une variable d'environnement ?",
+      "answer": "Avec process.env.NOM. La valeur est une chaîne ou undefined ; il faut la valider avant usage, notamment pour un port ou un booléen.",
+      "code": "const port = Number(process.env.PORT ?? 3000);\nif (!Number.isInteger(port) || port < 1 || port > 65535) {\n  throw new Error('PORT invalide');\n}",
+      "language": "javascript"
+    },
+    {
+      "id": "nodejs-013",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un module CommonJS ?",
+      "answer": "Un module utilisant require et module.exports. Son chargement est principalement synchrone et son format diffère des modules ECMAScript."
+    },
+    {
+      "id": "nodejs-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un module ES ?",
+      "answer": "Un module utilisant import et export. Dans Node, .mjs ou le champ type: module permettent de sélectionner ce format."
+    },
+    {
+      "id": "nodejs-015",
+      "level": "Débutant",
+      "question": "Comment distinguer .cjs et .mjs ?",
+      "answer": ".cjs impose CommonJS et .mjs impose ESM. Pour .js, Node tient notamment compte du contexte package.json."
+    },
+    {
+      "id": "nodejs-016",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser node:fs plutôt que fs ?",
+      "answer": "Le préfixe node: désigne explicitement le module natif, évite certaines ambiguïtés et rend l'intention visible."
+    },
+    {
+      "id": "nodejs-017",
+      "level": "Débutant",
+      "question": "Quelle différence entre readFile et readFileSync ?",
+      "answer": "readFile termine de manière asynchrone ; readFileSync bloque le thread appelant jusqu'à la lecture complète. En serveur, ce blocage affecte les autres requêtes."
+    },
+    {
+      "id": "nodejs-018",
+      "level": "Débutant",
+      "question": "Comment utiliser fs avec async/await ?",
+      "answer": "Importer node:fs/promises puis attendre les fonctions comme readFile. Une erreur d'accès est une promesse rejetée à traiter.",
+      "code": "import { readFile } from 'node:fs/promises';\nconst contenu = await readFile('config.json', 'utf8');",
+      "language": "javascript"
+    },
+    {
+      "id": "nodejs-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une callback de style Node ?",
+      "answer": "Une fonction dont le premier argument est l'erreur éventuelle et le second le résultat. Une valeur d'erreur non nulle signale généralement l'échec."
+    },
+    {
+      "id": "nodejs-020",
+      "level": "Débutant",
+      "question": "Que renvoie une fonction async ?",
+      "answer": "Toujours une promesse. Un return devient une résolution et une exception devient un rejet."
+    },
+    {
+      "id": "nodejs-021",
+      "level": "Débutant",
+      "question": "Comment traiter une promesse rejetée ?",
+      "answer": "Avec await dans try/catch ou avec catch. Ignorer un rejet peut faire échouer le processus selon la configuration et la version.",
+      "code": "try {\n  const result = await chargerDonnees();\n  console.log(result);\n} catch (error) {\n  console.error('Chargement impossible', error);\n}",
+      "language": "javascript"
+    },
+    {
+      "id": "nodejs-022",
+      "level": "Débutant",
+      "question": "À quoi sert EventEmitter ?",
+      "answer": "À publier des événements nommés auxquels des listeners s'abonnent. Les listeners sont normalement appelés synchroniquement lors de emit."
+    },
+    {
+      "id": "nodejs-023",
+      "level": "Débutant",
+      "question": "Pourquoi écouter l'événement error ?",
+      "answer": "Un EventEmitter qui émet error sans listener approprié peut provoquer une exception non gérée et arrêter le processus."
+    },
+    {
+      "id": "nodejs-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Buffer ?",
+      "answer": "Une représentation d'octets, utile pour fichiers et réseau. Ce n'est pas une chaîne ; l'encodage doit être explicite lors des conversions."
+    },
+    {
+      "id": "nodejs-025",
+      "level": "Débutant",
+      "question": "Pourquoi indiquer utf8 avec readFile ?",
+      "answer": "Sans encodage, la lecture renvoie généralement un Buffer. Avec utf8, Node décode les octets et renvoie une chaîne."
+    },
+    {
+      "id": "nodejs-026",
+      "level": "Débutant",
+      "question": "Comment construire un chemin portable ?",
+      "answer": "Avec node:path, par exemple path.join. Éviter d'assembler manuellement des séparateurs dépendants du système.",
+      "code": "import path from 'node:path';\nconst fichier = path.join(process.cwd(), 'data', 'questions.json');",
+      "language": "javascript"
+    },
+    {
+      "id": "nodejs-027",
+      "level": "Débutant",
+      "question": "À quoi sert process.cwd() ?",
+      "answer": "À connaître le répertoire de travail courant du processus. Il peut différer du dossier du module exécuté."
+    },
+    {
+      "id": "nodejs-028",
+      "level": "Débutant",
+      "question": "Comment démarrer un serveur HTTP minimal ?",
+      "answer": "Créer un serveur avec node:http, écrire un statut et un corps dans le handler, puis écouter un port. Il faut traiter erreurs et arrêt propre en production.",
+      "code": "import { createServer } from 'node:http';\ncreateServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });\n  res.end('Bonjour');\n}).listen(3000);",
+      "language": "javascript"
+    },
+    {
+      "id": "nodejs-029",
+      "level": "Débutant",
+      "question": "Quel est le rôle de res.end() ?",
+      "answer": "Il termine la réponse HTTP. Oublier de terminer un chemin de traitement peut laisser la connexion attendre."
+    },
+    {
+      "id": "nodejs-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un middleware Express ?",
+      "answer": "Une fonction participant à la chaîne requête-réponse. Elle répond, transmet au middleware suivant avec next ou propage une erreur."
+    },
+    {
+      "id": "nodejs-031",
+      "level": "Débutant",
+      "question": "Pourquoi vérifier req.body ?",
+      "answer": "C'est une entrée non fiable, même après parsing JSON. Valider types, tailles, champs et règles métier avant toute utilisation."
+    },
+    {
+      "id": "nodejs-032",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un code de sortie ?",
+      "answer": "Un entier transmis au système à la fin du processus. Zéro indique généralement un succès et une valeur non nulle un échec."
+    },
+    {
+      "id": "nodejs-033",
+      "level": "Débutant",
+      "question": "Comment lancer les tests natifs de Node ?",
+      "answer": "Avec node --test sur des fichiers de test compatibles. Le module node:test fournit l'API de tests et node:assert les assertions."
+    },
+    {
+      "id": "nodejs-034",
+      "level": "Débutant",
+      "question": "Pourquoi ne pas stocker un secret dans le dépôt ?",
+      "answer": "Le dépôt et son historique peuvent être copiés. Injecter les secrets via l'environnement ou un gestionnaire dédié et les faire tourner en cas d'exposition."
+    },
+    {
+      "id": "nodejs-035",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne la boucle d'événements ?",
+      "answer": "Elle traite différentes phases et callbacks prêts, tandis que le système ou le pool effectue certaines opérations. Un callback JavaScript long retarde les autres."
+    },
+    {
+      "id": "nodejs-036",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre microtask et timer ?",
+      "answer": "Une microtask est traitée aux points de vidage prévus avant de poursuivre la boucle ; un timer rend son callback éligible après un délai minimal, sans garantie d'heure exacte."
+    },
+    {
+      "id": "nodejs-037",
+      "level": "Intermédiaire",
+      "question": "setTimeout(fn, 0) exécute-t-il immédiatement fn ?",
+      "answer": "Non. Il programme un callback pour un tour futur ; la charge, les autres callbacks et la phase de la boucle affectent son exécution."
+    },
+    {
+      "id": "nodejs-038",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser setImmediate ?",
+      "answer": "Pour planifier une exécution dans la phase check, souvent après le traitement d'entrées-sorties. Son ordre avec un timer dépend du contexte."
+    },
+    {
+      "id": "nodejs-039",
+      "level": "Intermédiaire",
+      "question": "Quel risque présente process.nextTick en boucle ?",
+      "answer": "Une chaîne récursive peut empêcher la boucle de traiter les entrées-sorties. Réserver cette priorité aux cas nécessaires et céder régulièrement la main."
+    },
+    {
+      "id": "nodejs-040",
+      "level": "Intermédiaire",
+      "question": "Comment paralléliser des requêtes indépendantes ?",
+      "answer": "Les démarrer puis attendre Promise.all. Borner la concurrence pour ne pas saturer le serveur distant ou les connexions disponibles."
+    },
+    {
+      "id": "nodejs-041",
+      "level": "Intermédiaire",
+      "question": "Quand préférer Promise.allSettled ?",
+      "answer": "Quand chaque résultat doit être inspecté même si certains appels échouent. all rejette dès qu'une promesse échoue, sans annuler les autres."
+    },
+    {
+      "id": "nodejs-042",
+      "level": "Intermédiaire",
+      "question": "Comment annuler un fetch ?",
+      "answer": "Passer un AbortSignal et déclencher son contrôleur ou un délai. L'annulation côté client ne garantit pas l'annulation du travail déjà commencé côté serveur.",
+      "code": "const response = await fetch(url, {\n  signal: AbortSignal.timeout(5000)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}`);",
+      "language": "javascript"
+    },
+    {
+      "id": "nodejs-043",
+      "level": "Intermédiaire",
+      "question": "Comment limiter le temps d'un appel réseau ?",
+      "answer": "Configurer un délai effectif avec AbortSignal ou l'API du client. Promise.race seul ne ferme pas nécessairement l'opération sous-jacente."
+    },
+    {
+      "id": "nodejs-044",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un stream ?",
+      "answer": "Une abstraction traitant les données progressivement. Il permet d'éviter de charger un fichier ou une réponse entière en mémoire."
+    },
+    {
+      "id": "nodejs-045",
+      "level": "Intermédiaire",
+      "question": "Quels sont les quatre types de streams ?",
+      "answer": "Readable, Writable, Duplex et Transform. Transform est un Duplex qui produit une sortie transformée à partir de son entrée."
+    },
+    {
+      "id": "nodejs-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la backpressure ?",
+      "answer": "Le ralentissement du producteur lorsque le consommateur ne suit pas. Respecter write() et drain ou utiliser pipeline évite une croissance mémoire incontrôlée."
+    },
+    {
+      "id": "nodejs-047",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser pipeline ?",
+      "answer": "Elle relie les flux, propage les erreurs et aide à leur fermeture. Sa variante promesse s'intègre à async/await.",
+      "code": "import { pipeline } from 'node:stream/promises';\nimport { createReadStream, createWriteStream } from 'node:fs';\nawait pipeline(createReadStream('source.txt'), createWriteStream('copie.txt'));",
+      "language": "javascript"
+    },
+    {
+      "id": "nodejs-048",
+      "level": "Intermédiaire",
+      "question": "Comment servir un gros fichier ?",
+      "answer": "Le transmettre par flux avec gestion des erreurs et déconnexion du client. Éviter readFile pour des fichiers dépassant le budget mémoire."
+    },
+    {
+      "id": "nodejs-049",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre spawn et exec ?",
+      "answer": "spawn expose les flux du processus ; exec passe généralement par un shell et bufferise la sortie. Les entrées non fiables rendent exec particulièrement dangereux."
+    },
+    {
+      "id": "nodejs-050",
+      "level": "Intermédiaire",
+      "question": "Comment éviter une injection de commande ?",
+      "answer": "Éviter le shell et utiliser une commande autorisée avec un tableau d'arguments, par exemple spawn. Valider aussi les arguments susceptibles d'être interprétés comme options."
+    },
+    {
+      "id": "nodejs-051",
+      "level": "Intermédiaire",
+      "question": "À quoi servent les worker threads ?",
+      "answer": "À exécuter des calculs JavaScript intensifs dans d'autres threads. Ils sont moins utiles pour des entrées-sorties déjà asynchrones."
+    },
+    {
+      "id": "nodejs-052",
+      "level": "Intermédiaire",
+      "question": "Comment communiquer avec un worker ?",
+      "answer": "Par messages et ports ; certaines données peuvent être transférées ou partagées. Un transfert de buffer retire son accès au propriétaire initial selon le cas."
+    },
+    {
+      "id": "nodejs-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que cluster ?",
+      "answer": "Un mécanisme de processus Node distincts pouvant partager un port serveur. Il ne partage pas automatiquement l'état mémoire applicatif."
+    },
+    {
+      "id": "nodejs-054",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une session mémoire pose problème avec plusieurs instances ?",
+      "answer": "Chaque instance a son propre état ; une requête suivante peut atteindre une autre instance. Utiliser un stockage partagé ou une stratégie d'authentification adaptée."
+    },
+    {
+      "id": "nodejs-055",
+      "level": "Intermédiaire",
+      "question": "Comment arrêter proprement un serveur ?",
+      "answer": "Sur signal, refuser les nouvelles requêtes, terminer celles en cours avec un délai maximal, fermer les pools puis quitter avec un statut approprié."
+    },
+    {
+      "id": "nodejs-056",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter process.exit immédiatement après un log ?",
+      "answer": "La sortie peut interrompre des écritures en attente. Préférer process.exitCode et laisser les ressources se fermer quand c'est possible."
+    },
+    {
+      "id": "nodejs-057",
+      "level": "Intermédiaire",
+      "question": "Comment prévenir une fuite de listeners ?",
+      "answer": "Retirer les abonnements devenus inutiles, utiliser once pour un événement unique et examiner les avertissements. Augmenter la limite ne corrige pas la cause."
+    },
+    {
+      "id": "nodejs-058",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre Buffer.alloc et allocUnsafe ?",
+      "answer": "alloc initialise les octets ; allocUnsafe peut exposer des données résiduelles si le buffer n'est pas entièrement écrasé avant lecture ou envoi."
+    },
+    {
+      "id": "nodejs-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi Buffer.byteLength diffère-t-il de string.length ?",
+      "answer": "length compte des unités UTF-16 ; byteLength calcule les octets dans l'encodage demandé. Un caractère accentué peut prendre plusieurs octets en UTF-8."
+    },
+    {
+      "id": "nodejs-060",
+      "level": "Intermédiaire",
+      "question": "Comment éviter le N+1 dans une API Node ?",
+      "answer": "Regrouper les requêtes, utiliser les jointures ou un chargement par lots. Mesurer le nombre d'appels SQL par requête HTTP."
+    },
+    {
+      "id": "nodejs-061",
+      "level": "Intermédiaire",
+      "question": "Comment dimensionner un pool SQL ?",
+      "answer": "Tenir compte du maximum de connexions de la base et du nombre d'instances. Une instance ne doit pas réserver à elle seule le budget global."
+    },
+    {
+      "id": "nodejs-062",
+      "level": "Intermédiaire",
+      "question": "Pourquoi valider la configuration au démarrage ?",
+      "answer": "Une erreur explicite avant d'accepter du trafic vaut mieux qu'une défaillance tardive. Vérifier variables obligatoires, formats et valeurs permises."
+    },
+    {
+      "id": "nodejs-063",
+      "level": "Intermédiaire",
+      "question": "Comment structurer la gestion d'erreurs Express ?",
+      "answer": "Distinguer erreurs métier attendues et incidents internes, centraliser la réponse et les logs, et ne pas renvoyer les traces au client."
+    },
+    {
+      "id": "nodejs-064",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'ordre des middlewares compte-t-il ?",
+      "answer": "Ils s'exécutent dans l'ordre déclaré. Authentification, parsing, routes et gestion d'erreurs doivent être positionnés selon leurs dépendances."
+    },
+    {
+      "id": "nodejs-065",
+      "level": "Intermédiaire",
+      "question": "Comment tester une API sans écouter un port fixe ?",
+      "answer": "Exporter l'application séparément du lancement du serveur puis utiliser un client de test ou un port éphémère. Les tests évitent ainsi les conflits de port."
+    },
+    {
+      "id": "nodejs-066",
+      "level": "Intermédiaire",
+      "question": "Comment sécuriser le parsing JSON ?",
+      "answer": "Limiter la taille, rejeter les corps invalides et valider le schéma. Un JSON bien formé ne suffit pas à autoriser une opération."
+    },
+    {
+      "id": "nodejs-067",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre encodage et chiffrement ?",
+      "answer": "L'encodage transforme la représentation et n'assure aucun secret. Le chiffrement nécessite une clé pour protéger la confidentialité."
+    },
+    {
+      "id": "nodejs-068",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une boucle d'événements bloquée ?",
+      "answer": "Mesurer le retard de boucle, profiler le CPU et corréler les pics avec les requêtes. Chercher notamment calculs synchrones, JSON massif et expressions régulières coûteuses."
+    },
+    {
+      "id": "nodejs-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'event loop utilization ?",
+      "answer": "Une mesure du temps où la boucle est active par rapport à son temps total observé. L'interpréter avec le retard de boucle et la charge CPU, pas seule."
+    },
+    {
+      "id": "nodejs-070",
+      "level": "Avancé",
+      "question": "Comment une regex peut-elle bloquer Node ?",
+      "answer": "Certains motifs entraînent un backtracking exponentiel sur des entrées adverses. Limiter la taille et préférer des motifs ou moteurs à coût borné."
+    },
+    {
+      "id": "nodejs-071",
+      "level": "Avancé",
+      "question": "Comment traiter un gros JSON sans bloquer ?",
+      "answer": "Réduire la taille du contrat, paginer, utiliser un format en flux ou déplacer le parsing vers un worker. JSON.parse reste synchrone dans le contexte appelant."
+    },
+    {
+      "id": "nodejs-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'AsyncLocalStorage ?",
+      "answer": "Un mécanisme pour conserver un contexte à travers des opérations asynchrones, utile aux identifiants de requête. Vérifier les frontières où le contexte pourrait être perdu."
+    },
+    {
+      "id": "nodejs-073",
+      "level": "Avancé",
+      "question": "Comment tracer une requête entre services ?",
+      "answer": "Propager un contexte de trace, créer des spans et corréler logs et métriques. Ne pas utiliser les données personnelles comme identifiants de corrélation."
+    },
+    {
+      "id": "nodejs-074",
+      "level": "Avancé",
+      "question": "Comment chercher une fuite mémoire ?",
+      "answer": "Observer la croissance après collectes, comparer des heap snapshots et identifier les objets retenus. Reproduire sous charge avec des données représentatives."
+    },
+    {
+      "id": "nodejs-075",
+      "level": "Avancé",
+      "question": "Pourquoi RSS peut-il dépasser heapUsed ?",
+      "answer": "RSS inclut aussi piles, code natif, buffers et autres allocations externes. Le heap JavaScript n'est qu'une partie de la mémoire du processus."
+    },
+    {
+      "id": "nodejs-076",
+      "level": "Avancé",
+      "question": "Une Map globale peut-elle provoquer une fuite ?",
+      "answer": "Oui si elle conserve indéfiniment des clés et valeurs. Ajouter une limite, une expiration ou un cycle de vie explicite ; WeakMap n'est adaptée qu'aux clés objets."
+    },
+    {
+      "id": "nodejs-077",
+      "level": "Avancé",
+      "question": "Pourquoi augmenter --max-old-space-size ne résout-il pas une fuite ?",
+      "answer": "Cela retarde l'épuisement mémoire sans supprimer les références inutiles. Il faut diagnostiquer les objets conservés et leur durée de vie."
+    },
+    {
+      "id": "nodejs-078",
+      "level": "Avancé",
+      "question": "Quand employer SharedArrayBuffer ?",
+      "answer": "Quand des workers doivent partager des octets sans copie. La synchronisation exige des protocoles corrects, souvent avec Atomics, pour éviter courses et incohérences."
+    },
+    {
+      "id": "nodejs-079",
+      "level": "Avancé",
+      "question": "Comment choisir la taille d'un pool de workers ?",
+      "answer": "La mesurer selon les cœurs disponibles, la mémoire par tâche et les contraintes de conteneur. Borner la file pour éviter une attente illimitée."
+    },
+    {
+      "id": "nodejs-080",
+      "level": "Avancé",
+      "question": "Pourquoi un hash de mot de passe asynchrone peut-il ralentir d'autres appels ?",
+      "answer": "Certaines fonctions crypto partagent le pool libuv avec d'autres travaux. Une forte concurrence peut saturer ce pool ; borner les demandes et mesurer avant réglage."
+    },
+    {
+      "id": "nodejs-081",
+      "level": "Avancé",
+      "question": "Quel compromis implique UV_THREADPOOL_SIZE ?",
+      "answer": "Un pool plus grand peut améliorer certains travaux concurrents mais consomme des ressources et peut augmenter la contention. Il n'accélère pas un calcul JavaScript sur la boucle."
+    },
+    {
+      "id": "nodejs-082",
+      "level": "Avancé",
+      "question": "Comment rendre un consumer de messages idempotent ?",
+      "answer": "Associer une clé stable au message et enregistrer atomiquement traitement et résultat métier. Les redélivrances ne doivent pas répéter les effets externes sans contrôle."
+    },
+    {
+      "id": "nodejs-083",
+      "level": "Avancé",
+      "question": "Comment éviter une double écriture incohérente base/message ?",
+      "answer": "Utiliser par exemple une outbox transactionnelle : enregistrer le changement et l'événement dans la même transaction, puis publier avec reprise et déduplication."
+    },
+    {
+      "id": "nodejs-084",
+      "level": "Avancé",
+      "question": "Comment gérer un rejet inattendu en production ?",
+      "answer": "Le journaliser avec contexte, considérer le processus potentiellement incohérent et organiser un arrêt supervisé. Une politique de redémarrage ne remplace pas la correction."
+    },
+    {
+      "id": "nodejs-085",
+      "level": "Avancé",
+      "question": "Faut-il continuer après uncaughtException ?",
+      "answer": "Généralement non : l'état peut être compromis. Effectuer un nettoyage limité, terminer et laisser un superviseur redémarrer une instance saine."
+    },
+    {
+      "id": "nodejs-086",
+      "level": "Avancé",
+      "question": "Comment sécuriser les dépendances npm ?",
+      "answer": "Verrouiller, examiner les mises à jour, limiter les paquets et scripts d'installation, surveiller les vulnérabilités et vérifier la provenance lorsque disponible."
+    },
+    {
+      "id": "nodejs-087",
+      "level": "Avancé",
+      "question": "Pourquoi npm audit ne suffit-il pas ?",
+      "answer": "Il détecte des avis connus dans l'arbre analysé, pas tous les bugs, comportements malveillants ou erreurs d'architecture. Une analyse de risque reste nécessaire."
+    },
+    {
+      "id": "nodejs-088",
+      "level": "Avancé",
+      "question": "Comment tester un arrêt gracieux ?",
+      "answer": "Démarrer une requête longue, envoyer SIGTERM puis vérifier sa fin, le refus de nouveau trafic et la fermeture dans le délai imposé par l'orchestrateur."
+    },
+    {
+      "id": "nodejs-089",
+      "level": "Avancé",
+      "question": "Pourquoi une readiness probe doit-elle différer de la liveness ?",
+      "answer": "La readiness décide si l'instance reçoit du trafic ; la liveness détecte un état irrécupérable nécessitant un redémarrage. Une panne transitoire de dépendance ne justifie pas toujours ce redémarrage."
+    },
+    {
+      "id": "nodejs-090",
+      "level": "Avancé",
+      "question": "Comment protéger un serveur contre les clients lents ?",
+      "answer": "Définir des délais d'en-têtes et de requête adaptés, limiter tailles et connexions, et utiliser un proxy correctement configuré. Mesurer l'effet sur les clients légitimes."
+    },
+    {
+      "id": "nodejs-091",
+      "level": "Avancé",
+      "question": "Pourquoi configurer trust proxy précisément dans Express ?",
+      "answer": "Cette option détermine quels en-têtes de proxy sont fiables pour l'IP ou le protocole. Une confiance trop large permet des valeurs forgées."
+    },
+    {
+      "id": "nodejs-092",
+      "level": "Avancé",
+      "question": "Comment prévenir la SSRF dans une API Node ?",
+      "answer": "Autoriser explicitement destinations et protocoles, contrôler résolution et redirections, bloquer les réseaux internes et ajouter des protections réseau. Une simple regex d'URL ne suffit pas."
+    },
+    {
+      "id": "nodejs-093",
+      "level": "Avancé",
+      "question": "Comment vérifier une signature de webhook ?",
+      "answer": "Calculer le MAC sur les octets bruts selon le protocole, comparer en temps constant lorsque pertinent et vérifier horodatage ou identifiant contre les rejeux."
+    },
+    {
+      "id": "nodejs-094",
+      "level": "Avancé",
+      "question": "Pourquoi préserver le corps brut d'un webhook ?",
+      "answer": "Le parsing puis la sérialisation JSON peuvent modifier les octets. Une signature calculée sur le corps original ne serait alors plus vérifiable."
+    },
+    {
+      "id": "nodejs-095",
+      "level": "Avancé",
+      "question": "Comment choisir entre processus et threads pour isoler des tâches ?",
+      "answer": "Les processus offrent une séparation mémoire plus forte ; les threads réduisent certains coûts et peuvent partager des données. Aucun des deux n'est une sandbox sûre par défaut pour du code hostile."
+    },
+    {
+      "id": "nodejs-096",
+      "level": "Avancé",
+      "question": "Quelle limite a un retry automatique ?",
+      "answer": "Il peut amplifier une panne et dupliquer des effets. Utiliser opérations idempotentes, backoff avec jitter, plafond d'essais et budget de temps."
+    },
+    {
+      "id": "nodejs-097",
+      "level": "Avancé",
+      "question": "Comment tester un problème de concurrence asynchrone ?",
+      "answer": "Contrôler les points d'attente avec des barrières ou faux services, exécuter plusieurs opérations et vérifier les invariants. Une boucle de stress seule ne garantit pas la couverture des entrelacements."
+    },
+    {
+      "id": "nodejs-098",
+      "level": "Avancé",
+      "question": "Comment déployer une évolution incompatible sans coupure ?",
+      "answer": "Introduire d'abord un contrat compatible avec anciennes et nouvelles instances, migrer les données, puis retirer l'ancien chemin après observation. Le rollback doit être prévu."
+    },
+    {
+      "id": "nodejs-099",
+      "level": "Avancé",
+      "question": "Comment choisir un format de journalisation ?",
+      "answer": "Utiliser des logs structurés avec niveau, horodatage et contexte de requête, sans secrets. Les envoyer vers un collecteur plutôt que gérer un historique illimité en mémoire."
+    },
+    {
+      "id": "nodejs-100",
+      "level": "Avancé",
+      "question": "Comment expliquer un pic de latence sans pic CPU ?",
+      "answer": "Inspecter attentes réseau, pool SQL, files de workers, DNS et saturation des dépendances. Corréler les timings par étape pour localiser l'attente."
+    }
+  ]
+}

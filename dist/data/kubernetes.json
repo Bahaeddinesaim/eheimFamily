@@ -1,0 +1,617 @@
+{
+  "id": "kubernetes",
+  "title": "Kubernetes",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "kubernetes-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Kubernetes ?",
+      "answer": "Un orchestrateur qui maintient un état désiré d'applications conteneurisées via des contrôleurs et une API déclarative."
+    },
+    {
+      "id": "kubernetes-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un cluster ?",
+      "answer": "Un ensemble de nœuds pilotés par un plan de contrôle pour exécuter des charges de travail."
+    },
+    {
+      "id": "kubernetes-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un nœud ?",
+      "answer": "Une machine physique ou virtuelle fournissant les ressources nécessaires à l'exécution des Pods."
+    },
+    {
+      "id": "kubernetes-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Pod ?",
+      "answer": "La plus petite unité déployable, regroupant des conteneurs partageant réseau et éventuellement volumes."
+    },
+    {
+      "id": "kubernetes-005",
+      "level": "Débutant",
+      "question": "Pourquoi un Pod peut-il contenir plusieurs conteneurs ?",
+      "answer": "Pour regrouper des processus étroitement couplés, comme une application et un auxiliaire de transfert."
+    },
+    {
+      "id": "kubernetes-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Deployment ?",
+      "answer": "Un contrôleur de Pods via des ReplicaSets, adapté notamment aux applications sans état."
+    },
+    {
+      "id": "kubernetes-007",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un ReplicaSet ?",
+      "answer": "Un contrôleur maintenant un nombre souhaité de Pods correspondant à un sélecteur."
+    },
+    {
+      "id": "kubernetes-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Service ?",
+      "answer": "Une abstraction réseau stable permettant d'atteindre un ensemble de Pods sélectionnés."
+    },
+    {
+      "id": "kubernetes-009",
+      "level": "Débutant",
+      "question": "À quoi sert ClusterIP ?",
+      "answer": "Il expose un Service sur une adresse interne au cluster."
+    },
+    {
+      "id": "kubernetes-010",
+      "level": "Débutant",
+      "question": "À quoi sert NodePort ?",
+      "answer": "Il expose un Service sur un port de chaque nœud, généralement derrière un mécanisme d'accès supplémentaire."
+    },
+    {
+      "id": "kubernetes-011",
+      "level": "Débutant",
+      "question": "À quoi sert LoadBalancer ?",
+      "answer": "Il demande un équilibrage externe à une intégration disponible, souvent celle du fournisseur cloud."
+    },
+    {
+      "id": "kubernetes-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un namespace ?",
+      "answer": "Un espace de noms séparant logiquement certaines ressources ; ce n'est pas à lui seul une isolation de sécurité complète."
+    },
+    {
+      "id": "kubernetes-013",
+      "level": "Débutant",
+      "question": "À quoi servent les labels ?",
+      "answer": "Ils attachent des métadonnées structurées aux ressources pour les sélectionner et les organiser."
+    },
+    {
+      "id": "kubernetes-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un selector ?",
+      "answer": "Une règle choisissant des objets selon leurs labels, utilisée par Services et contrôleurs."
+    },
+    {
+      "id": "kubernetes-015",
+      "level": "Débutant",
+      "question": "À quoi sert kubectl ?",
+      "answer": "C'est le client en ligne de commande interagissant avec l'API Kubernetes."
+    },
+    {
+      "id": "kubernetes-016",
+      "level": "Débutant",
+      "question": "Que fait kubectl apply ?",
+      "answer": "Il crée ou met à jour des ressources à partir de leur configuration déclarative."
+    },
+    {
+      "id": "kubernetes-017",
+      "level": "Débutant",
+      "question": "Comment lister les Pods ?",
+      "answer": "kubectl get pods ; ajouter -n pour un namespace ou -A pour tous les namespaces autorisés.",
+      "language": "bash",
+      "code": "kubectl get pods -n production\nkubectl get pods -A"
+    },
+    {
+      "id": "kubernetes-018",
+      "level": "Débutant",
+      "question": "Comment inspecter un Pod ?",
+      "answer": "kubectl describe pod affiche état, configuration et événements utiles au diagnostic."
+    },
+    {
+      "id": "kubernetes-019",
+      "level": "Débutant",
+      "question": "Comment consulter les logs d'un Pod ?",
+      "answer": "kubectl logs pod ; utiliser -c pour choisir un conteneur et --previous pour l'instance précédente.",
+      "language": "bash",
+      "code": "kubectl logs mon-pod -c application --tail=100\nkubectl logs mon-pod -c application --previous"
+    },
+    {
+      "id": "kubernetes-020",
+      "level": "Débutant",
+      "question": "Comment entrer dans un conteneur ?",
+      "answer": "kubectl exec -it pod -- sh si un shell existe dans l'image et si les droits l'autorisent."
+    },
+    {
+      "id": "kubernetes-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une ConfigMap ?",
+      "answer": "Une ressource stockant une configuration non secrète, consommée par variables ou fichiers montés."
+    },
+    {
+      "id": "kubernetes-022",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Secret ?",
+      "answer": "Une ressource destinée aux informations sensibles ; l'encodage base64 seul ne constitue pas un chiffrement."
+    },
+    {
+      "id": "kubernetes-023",
+      "level": "Débutant",
+      "question": "À quoi sert un volume dans un Pod ?",
+      "answer": "À partager ou conserver des fichiers indépendamment de la couche propre d'un conteneur."
+    },
+    {
+      "id": "kubernetes-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un PersistentVolumeClaim ?",
+      "answer": "Une demande de stockage satisfaisant des propriétés comme capacité et modes d'accès."
+    },
+    {
+      "id": "kubernetes-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un PersistentVolume ?",
+      "answer": "Une ressource représentant un stockage disponible dans le cluster, liée éventuellement à un PVC."
+    },
+    {
+      "id": "kubernetes-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une StorageClass ?",
+      "answer": "Une classe décrivant un provisionneur et des paramètres pour créer dynamiquement des volumes."
+    },
+    {
+      "id": "kubernetes-027",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un StatefulSet ?",
+      "answer": "Un contrôleur offrant identités stables et associations de stockage adaptées aux applications avec état."
+    },
+    {
+      "id": "kubernetes-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un DaemonSet ?",
+      "answer": "Il assure l'exécution d'un Pod sur chaque nœud éligible, utile pour agents réseau ou supervision."
+    },
+    {
+      "id": "kubernetes-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Job ?",
+      "answer": "Une charge exécutée jusqu'à un nombre attendu de terminaisons réussies."
+    },
+    {
+      "id": "kubernetes-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un CronJob ?",
+      "answer": "Un contrôleur créant des Jobs selon une planification, avec politiques de concurrence et d'historique."
+    },
+    {
+      "id": "kubernetes-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un manifeste ?",
+      "answer": "Un document décrivant une ou plusieurs ressources API, généralement en YAML ou JSON."
+    },
+    {
+      "id": "kubernetes-032",
+      "level": "Débutant",
+      "question": "Comment redimensionner un Deployment ?",
+      "answer": "Modifier replicas ou utiliser kubectl scale ; l'autoscaling peut ensuite ajuster cette valeur."
+    },
+    {
+      "id": "kubernetes-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un contexte kubectl ?",
+      "answer": "Une association de cluster, identité et namespace par défaut dans la configuration du client."
+    },
+    {
+      "id": "kubernetes-034",
+      "level": "Débutant",
+      "question": "Pourquoi vérifier le contexte avant une commande ?",
+      "answer": "Pour éviter d'appliquer un changement au mauvais cluster ou namespace, notamment en production."
+    },
+    {
+      "id": "kubernetes-035",
+      "level": "Intermédiaire",
+      "question": "Que fait le scheduler ?",
+      "answer": "Il choisit un nœud pour chaque Pod non planifié selon ressources et contraintes."
+    },
+    {
+      "id": "kubernetes-036",
+      "level": "Intermédiaire",
+      "question": "Que fait le kubelet ?",
+      "answer": "Il veille sur chaque nœud à l'exécution des conteneurs décrits dans les Pods assignés."
+    },
+    {
+      "id": "kubernetes-037",
+      "level": "Intermédiaire",
+      "question": "À quoi sert etcd ?",
+      "answer": "Il conserve l'état du cluster utilisé par le plan de contrôle ; sa disponibilité et ses sauvegardes sont critiques."
+    },
+    {
+      "id": "kubernetes-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un controller ?",
+      "answer": "Une boucle comparant état observé et état désiré puis effectuant des actions de convergence."
+    },
+    {
+      "id": "kubernetes-039",
+      "level": "Intermédiaire",
+      "question": "Requests et limits diffèrent-ils ?",
+      "answer": "Les requests servent au placement et au partage ; les limits plafonnent certaines ressources à l'exécution.",
+      "language": "yaml",
+      "code": "resources:\n  requests:\n    cpu: \"250m\"\n    memory: \"128Mi\"\n  limits:\n    cpu: \"1\"\n    memory: \"512Mi\""
+    },
+    {
+      "id": "kubernetes-040",
+      "level": "Intermédiaire",
+      "question": "Que se passe-t-il au dépassement mémoire ?",
+      "answer": "Le conteneur peut être tué par manque de mémoire ; analyser OOMKilled et les métriques avant ajustement."
+    },
+    {
+      "id": "kubernetes-041",
+      "level": "Intermédiaire",
+      "question": "Que signifie throttling CPU ?",
+      "answer": "Le processus est temporairement ralenti par sa limite CPU, même si le nœud dispose de capacité."
+    },
+    {
+      "id": "kubernetes-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une readiness probe ?",
+      "answer": "Elle indique si un conteneur doit recevoir du trafic via les endpoints de Service.",
+      "language": "yaml",
+      "code": "readinessProbe:\n  httpGet:\n    path: /ready\n    port: 8080\n  initialDelaySeconds: 5\n  periodSeconds: 10"
+    },
+    {
+      "id": "kubernetes-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une liveness probe ?",
+      "answer": "Elle détecte un état nécessitant le redémarrage du conteneur ; éviter les contrôles trop fragiles."
+    },
+    {
+      "id": "kubernetes-044",
+      "level": "Intermédiaire",
+      "question": "À quoi sert une startup probe ?",
+      "answer": "Elle protège les démarrages longs en retardant les probes de disponibilité et de vivacité jusqu'à sa réussite."
+    },
+    {
+      "id": "kubernetes-045",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas tester toutes les dépendances en liveness ?",
+      "answer": "Une panne distante pourrait déclencher des redémarrages massifs sans corriger la cause."
+    },
+    {
+      "id": "kubernetes-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un rolling update ?",
+      "answer": "Un remplacement progressif des Pods pour réduire l'interruption et permettre le contrôle de disponibilité."
+    },
+    {
+      "id": "kubernetes-047",
+      "level": "Intermédiaire",
+      "question": "Que contrôlent maxSurge et maxUnavailable ?",
+      "answer": "Le nombre de Pods supplémentaires et de Pods indisponibles autorisés pendant un déploiement progressif."
+    },
+    {
+      "id": "kubernetes-048",
+      "level": "Intermédiaire",
+      "question": "Comment suivre un déploiement ?",
+      "answer": "kubectl rollout status deployment/nom observe sa progression et signale une éventuelle absence de convergence.",
+      "language": "bash",
+      "code": "kubectl rollout status deployment/api -n production"
+    },
+    {
+      "id": "kubernetes-049",
+      "level": "Intermédiaire",
+      "question": "Comment revenir à une révision précédente ?",
+      "answer": "kubectl rollout undo restaure une ancienne configuration du template ; les données et migrations ne sont pas annulées."
+    },
+    {
+      "id": "kubernetes-050",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un Pod reste-t-il Pending ?",
+      "answer": "Ressources insuffisantes, affinités, taints ou stockage non lié peuvent empêcher sa planification ; consulter les événements."
+    },
+    {
+      "id": "kubernetes-051",
+      "level": "Intermédiaire",
+      "question": "Que signifie ImagePullBackOff ?",
+      "answer": "Le téléchargement d'image échoue ; vérifier nom, accès au registry, secrets et connectivité."
+    },
+    {
+      "id": "kubernetes-052",
+      "level": "Intermédiaire",
+      "question": "Que signifie CrashLoopBackOff ?",
+      "answer": "Le conteneur échoue répétitivement et Kubernetes espace les redémarrages ; examiner logs précédents et exit code."
+    },
+    {
+      "id": "kubernetes-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un init container ?",
+      "answer": "Un conteneur exécuté avant les conteneurs applicatifs pour préparer l'environnement ou effectuer une étape préalable."
+    },
+    {
+      "id": "kubernetes-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un sidecar ?",
+      "answer": "Un conteneur auxiliaire lié au cycle de vie du Pod, pour une fonction complémentaire à l'application."
+    },
+    {
+      "id": "kubernetes-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une NetworkPolicy ?",
+      "answer": "Une politique de flux entrants ou sortants appliquée par un plugin réseau compatible."
+    },
+    {
+      "id": "kubernetes-056",
+      "level": "Intermédiaire",
+      "question": "L'absence de NetworkPolicy bloque-t-elle le trafic ?",
+      "answer": "Généralement non : les Pods restent non isolés tant qu'une politique applicable ne les isole pas."
+    },
+    {
+      "id": "kubernetes-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que RBAC ?",
+      "answer": "Un mécanisme d'autorisation associant des permissions sur ressources à des identités via rôles et liaisons."
+    },
+    {
+      "id": "kubernetes-058",
+      "level": "Intermédiaire",
+      "question": "Role et ClusterRole diffèrent-ils ?",
+      "answer": "Role est limité à un namespace ; ClusterRole peut exprimer des permissions à portée cluster ou être lié localement."
+    },
+    {
+      "id": "kubernetes-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un ServiceAccount ?",
+      "answer": "Une identité destinée aux processus du cluster, distincte des comptes humains."
+    },
+    {
+      "id": "kubernetes-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi limiter les permissions du ServiceAccount ?",
+      "answer": "La compromission d'un Pod ne doit pas offrir un accès excessif à l'API et aux autres charges."
+    },
+    {
+      "id": "kubernetes-061",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un taint ?",
+      "answer": "Un marqueur repoussant les Pods sans tolérance correspondante sur un nœud."
+    },
+    {
+      "id": "kubernetes-062",
+      "level": "Intermédiaire",
+      "question": "Une toleration force-t-elle le placement ?",
+      "answer": "Non. Elle autorise un nœud marqué ; affinité ou sélecteur détermine les préférences et contraintes supplémentaires."
+    },
+    {
+      "id": "kubernetes-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que node affinity ?",
+      "answer": "Des règles exigées ou préférées pour choisir des nœuds selon leurs labels."
+    },
+    {
+      "id": "kubernetes-064",
+      "level": "Intermédiaire",
+      "question": "À quoi sert pod anti-affinity ?",
+      "answer": "À répartir les Pods en évitant une cohabitation sur un même domaine de défaillance."
+    },
+    {
+      "id": "kubernetes-065",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un HPA ?",
+      "answer": "Un contrôleur ajustant les réplicas selon des métriques ; la qualité des métriques conditionne son efficacité."
+    },
+    {
+      "id": "kubernetes-066",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les requests CPU comptent-elles pour le HPA ?",
+      "answer": "Une cible en pourcentage d'utilisation CPU est calculée par rapport aux requests définies."
+    },
+    {
+      "id": "kubernetes-067",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un PodDisruptionBudget ?",
+      "answer": "Une contrainte sur les évictions volontaires simultanées, destinée à préserver un minimum de disponibilité."
+    },
+    {
+      "id": "kubernetes-068",
+      "level": "Avancé",
+      "question": "Un PDB empêche-t-il une panne de nœud ?",
+      "answer": "Non. Il encadre les perturbations volontaires, pas les pannes physiques ou autres événements involontaires."
+    },
+    {
+      "id": "kubernetes-069",
+      "level": "Avancé",
+      "question": "Que fait kubectl drain ?",
+      "answer": "Il évacue les charges éligibles d'un nœud pour maintenance, en tenant compte notamment des PDB."
+    },
+    {
+      "id": "kubernetes-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une eviction ?",
+      "answer": "Une suppression contrôlée de Pod, par demande explicite ou pour protéger un nœud sous pression."
+    },
+    {
+      "id": "kubernetes-071",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une topology spread constraint ?",
+      "answer": "Une règle répartissant les Pods entre domaines tels que zones ou nœuds pour limiter les déséquilibres."
+    },
+    {
+      "id": "kubernetes-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le Cluster Autoscaler ?",
+      "answer": "Un composant ajustant le nombre de nœuds selon Pods non planifiables et capacité inutilisée, avec contraintes du fournisseur."
+    },
+    {
+      "id": "kubernetes-073",
+      "level": "Avancé",
+      "question": "HPA et autoscaling des nœuds se remplacent-ils ?",
+      "answer": "Non. Le premier ajuste les Pods ; le second ajuste la capacité physique disponible pour les héberger."
+    },
+    {
+      "id": "kubernetes-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un CRD ?",
+      "answer": "Une définition étendant l'API Kubernetes avec de nouveaux types de ressources."
+    },
+    {
+      "id": "kubernetes-075",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un Operator ?",
+      "answer": "Un contrôleur utilisant souvent des CRD pour automatiser le cycle de vie d'une application spécialisée."
+    },
+    {
+      "id": "kubernetes-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un admission controller ?",
+      "answer": "Un composant validant ou modifiant les requêtes API avant enregistrement, après authentification et autorisation."
+    },
+    {
+      "id": "kubernetes-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Pod Security Admission ?",
+      "answer": "Un mécanisme appliquant des profils de sécurité aux Pods via les labels de namespace."
+    },
+    {
+      "id": "kubernetes-078",
+      "level": "Avancé",
+      "question": "Pourquoi interdire les conteneurs privilégiés ?",
+      "answer": "Ils peuvent accéder à des fonctions sensibles de l'hôte et accroître fortement l'impact d'une compromission."
+    },
+    {
+      "id": "kubernetes-079",
+      "level": "Avancé",
+      "question": "Comment gérer les secrets cloud sans clé statique ?",
+      "answer": "Utiliser une fédération d'identité ou une identité de workload liée au ServiceAccount avec droits minimaux."
+    },
+    {
+      "id": "kubernetes-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le chiffrement des Secrets au repos ?",
+      "answer": "Le chiffrement côté stockage protège leurs valeurs dans etcd ; il complète RBAC et la protection des sauvegardes."
+    },
+    {
+      "id": "kubernetes-081",
+      "level": "Avancé",
+      "question": "Quelle différence entre Ingress et contrôleur Ingress ?",
+      "answer": "Ingress déclare des règles HTTP ; le contrôleur les traduit en configuration d'un proxy ou équilibreur."
+    },
+    {
+      "id": "kubernetes-082",
+      "level": "Avancé",
+      "question": "À quoi sert Gateway API ?",
+      "answer": "Elle propose des ressources réseau plus expressives et une séparation des responsabilités entre infrastructure et routage."
+    },
+    {
+      "id": "kubernetes-083",
+      "level": "Avancé",
+      "question": "Pourquoi un Service n'atteint-il aucun Pod ?",
+      "answer": "Vérifier selectors, labels, readiness et EndpointSlices avant de diagnostiquer les couches réseau inférieures."
+    },
+    {
+      "id": "kubernetes-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un headless Service ?",
+      "answer": "Un Service sans IP virtuelle, permettant notamment la découverte directe des adresses des Pods."
+    },
+    {
+      "id": "kubernetes-085",
+      "level": "Avancé",
+      "question": "Quelle limite présente ReadWriteOnce ?",
+      "answer": "Il autorise un montage en lecture-écriture depuis un seul nœud, pas nécessairement un seul Pod."
+    },
+    {
+      "id": "kubernetes-086",
+      "level": "Avancé",
+      "question": "Comment préparer la sauvegarde d'un cluster ?",
+      "answer": "Sauvegarder état du plan de contrôle et données applicatives, puis tester une restauration avec dépendances externes."
+    },
+    {
+      "id": "kubernetes-087",
+      "level": "Avancé",
+      "question": "Pourquoi sauvegarder etcd ne suffit-il pas ?",
+      "answer": "Les volumes persistants et services externes ne sont pas intégralement contenus dans l'état de l'API."
+    },
+    {
+      "id": "kubernetes-088",
+      "level": "Avancé",
+      "question": "Comment réussir une migration de base sans coupure ?",
+      "answer": "Utiliser des changements de schéma compatibles avec anciennes et nouvelles versions, puis retirer progressivement l'ancien usage."
+    },
+    {
+      "id": "kubernetes-089",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un déploiement canary ?",
+      "answer": "Il expose une nouvelle version à une fraction contrôlée du trafic avant extension selon les métriques."
+    },
+    {
+      "id": "kubernetes-090",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un déploiement blue-green ?",
+      "answer": "Deux environnements coexistent ; le trafic bascule vers la nouvelle version après validation."
+    },
+    {
+      "id": "kubernetes-091",
+      "level": "Avancé",
+      "question": "Comment dimensionner les ressources d'une application ?",
+      "answer": "Observer profils de charge, pics et percentiles ; choisir requests réalistes puis limites selon comportement et SLO."
+    },
+    {
+      "id": "kubernetes-092",
+      "level": "Avancé",
+      "question": "Pourquoi limiter les probes simultanées coûteuses ?",
+      "answer": "Elles peuvent surcharger l'application et transformer une hausse de charge en cascade de pannes."
+    },
+    {
+      "id": "kubernetes-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un finalizer ?",
+      "answer": "Une clé retardant la suppression définitive jusqu'à ce qu'un contrôleur termine le nettoyage requis."
+    },
+    {
+      "id": "kubernetes-094",
+      "level": "Avancé",
+      "question": "Pourquoi un namespace reste-t-il Terminating ?",
+      "answer": "Des ressources ou finalizers bloquent la suppression ; inspecter la cause avant tout retrait manuel."
+    },
+    {
+      "id": "kubernetes-095",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Server-Side Apply ?",
+      "answer": "Le serveur suit la propriété des champs par gestionnaire et détecte certains conflits d'écriture déclarative."
+    },
+    {
+      "id": "kubernetes-096",
+      "level": "Avancé",
+      "question": "Quel risque présentent deux contrôleurs sur le même champ ?",
+      "answer": "Ils peuvent s'opposer continuellement ; clarifier le propriétaire du champ, notamment pour replicas et l'autoscaling."
+    },
+    {
+      "id": "kubernetes-097",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un ResourceQuota ?",
+      "answer": "Une limite globale de consommation ou de nombre d'objets dans un namespace."
+    },
+    {
+      "id": "kubernetes-098",
+      "level": "Avancé",
+      "question": "À quoi sert LimitRange ?",
+      "answer": "Il impose des valeurs par défaut ou bornes de ressources pour certains objets d'un namespace."
+    },
+    {
+      "id": "kubernetes-099",
+      "level": "Avancé",
+      "question": "Comment déboguer une image sans shell ?",
+      "answer": "Utiliser logs, métriques et conteneurs éphémères de diagnostic si autorisés, sans modifier l'image de production."
+    },
+    {
+      "id": "kubernetes-100",
+      "level": "Avancé",
+      "question": "Comment évaluer la résilience d'un déploiement ?",
+      "answer": "Tester perte de Pod, nœud et zone ; vérifier répartition, retries, stockage, capacité restante et objectifs de récupération."
+    }
+  ]
+}

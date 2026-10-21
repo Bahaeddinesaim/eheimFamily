@@ -1,0 +1,621 @@
+{
+  "id": "power-bi",
+  "title": "Power BI",
+  "category": "Data",
+  "questions": [
+    {
+      "id": "power-bi-001",
+      "level": "Débutant",
+      "question": "À quoi sert Power BI ?",
+      "answer": "À connecter, transformer et modéliser des données pour produire des analyses et des rapports interactifs partageables."
+    },
+    {
+      "id": "power-bi-002",
+      "level": "Débutant",
+      "question": "Que contient Power BI Desktop ?",
+      "answer": "Power Query pour préparer les données, un modèle sémantique pour les relations et calculs, et un éditeur de rapports."
+    },
+    {
+      "id": "power-bi-003",
+      "level": "Débutant",
+      "question": "Quelle différence entre rapport et tableau de bord ?",
+      "answer": "Un rapport comporte plusieurs pages interactives fondées sur un modèle. Un tableau de bord du service rassemble des vignettes, éventuellement issues de plusieurs rapports."
+    },
+    {
+      "id": "power-bi-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Power Query ?",
+      "answer": "Un moteur de préparation des données qui enregistre des étapes reproductibles : connexion, nettoyage, jointure et changement de types."
+    },
+    {
+      "id": "power-bi-005",
+      "level": "Débutant",
+      "question": "Quel langage utilise Power Query ?",
+      "answer": "Le langage M, fonctionnel et sensible à la casse ; les étapes créées dans l'interface génèrent des expressions M."
+    },
+    {
+      "id": "power-bi-006",
+      "level": "Débutant",
+      "question": "À quoi sert DAX ?",
+      "answer": "À définir mesures, colonnes et tables calculées dans le modèle sémantique. Ses résultats dépendent notamment des contextes de ligne et de filtre."
+    },
+    {
+      "id": "power-bi-007",
+      "level": "Débutant",
+      "question": "Mesure ou colonne calculée ?",
+      "answer": "Une mesure est calculée selon le contexte de la requête ; une colonne calculée est évaluée au traitement du modèle et stockée en mode Import."
+    },
+    {
+      "id": "power-bi-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une table de faits ?",
+      "answer": "Une table qui décrit des événements à un grain défini, avec des mesures numériques et des clés vers les dimensions."
+    },
+    {
+      "id": "power-bi-009",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une dimension ?",
+      "answer": "Une table descriptive, par exemple Client ou Produit, utilisée pour filtrer et regrouper les faits."
+    },
+    {
+      "id": "power-bi-010",
+      "level": "Débutant",
+      "question": "Pourquoi définir le grain ?",
+      "answer": "Pour savoir ce que représente chaque ligne et éviter doubles comptages et jointures ambiguës, par exemple une ligne de commande plutôt qu'une commande."
+    },
+    {
+      "id": "power-bi-011",
+      "level": "Débutant",
+      "question": "Quelle relation utilise un schéma en étoile ?",
+      "answer": "Typiquement une relation un-à-plusieurs de chaque dimension vers la table de faits, avec filtrage à sens unique."
+    },
+    {
+      "id": "power-bi-012",
+      "level": "Débutant",
+      "question": "Pourquoi une clé unique côté dimension ?",
+      "answer": "Elle garantit qu'une ligne de fait correspond au plus à une ligne de dimension dans une relation plusieurs-à-un."
+    },
+    {
+      "id": "power-bi-013",
+      "level": "Débutant",
+      "question": "Que fait un segment ?",
+      "answer": "Il permet à l'utilisateur de sélectionner un filtre interactif, par exemple une année ou une région."
+    },
+    {
+      "id": "power-bi-014",
+      "level": "Débutant",
+      "question": "Quels types de filtres existent ?",
+      "answer": "Des filtres de visuel, de page et de rapport ; les interactions et segments ajoutent également un contexte de filtre."
+    },
+    {
+      "id": "power-bi-015",
+      "level": "Débutant",
+      "question": "Comment sommer un montant en DAX ?",
+      "answer": "Une mesure simple est CA = SUM(Ventes[Montant]). Elle agrège uniquement les lignes visibles dans le contexte courant.",
+      "code": "CA = SUM(Ventes[Montant])",
+      "language": "dax"
+    },
+    {
+      "id": "power-bi-016",
+      "level": "Débutant",
+      "question": "COUNT ou DISTINCTCOUNT ?",
+      "answer": "COUNT compte les valeurs non vides d'une colonne compatible. DISTINCTCOUNT compte les valeurs distinctes et inclut BLANK ; DISTINCTCOUNTNOBLANK l'exclut."
+    },
+    {
+      "id": "power-bi-017",
+      "level": "Débutant",
+      "question": "Comment calculer une moyenne ?",
+      "answer": "AVERAGE calcule la moyenne d'une colonne numérique en ignorant les valeurs vides. Une moyenne de ratios nécessite de vérifier la pondération métier."
+    },
+    {
+      "id": "power-bi-018",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser DIVIDE ?",
+      "answer": "DIVIDE(numérateur, dénominateur) gère zéro et BLANK au dénominateur, et retourne BLANK ou un résultat alternatif explicite.",
+      "code": "TauxMarge = DIVIDE([Marge], [CA])",
+      "language": "dax"
+    },
+    {
+      "id": "power-bi-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce que BLANK ?",
+      "answer": "La valeur vide de DAX. Elle ne doit pas être assimilée systématiquement à zéro, car elle peut signifier absence de données."
+    },
+    {
+      "id": "power-bi-020",
+      "level": "Débutant",
+      "question": "Pourquoi créer une table de dates ?",
+      "answer": "Pour disposer d'un calendrier cohérent et de périodes complètes, réutilisables entre faits et calculs temporels."
+    },
+    {
+      "id": "power-bi-021",
+      "level": "Débutant",
+      "question": "Comment choisir un graphique ?",
+      "answer": "Courbe pour une tendance, barres pour comparer des catégories, nuage pour une relation ; le choix suit la question métier."
+    },
+    {
+      "id": "power-bi-022",
+      "level": "Débutant",
+      "question": "Pourquoi limiter les camemberts ?",
+      "answer": "La comparaison de secteurs proches est difficile. Des barres permettent souvent une lecture plus précise des écarts."
+    },
+    {
+      "id": "power-bi-023",
+      "level": "Débutant",
+      "question": "Que signifie Import ?",
+      "answer": "Les données sont copiées dans le modèle compressé ; les analyses sont rapides mais reflètent la dernière actualisation réussie."
+    },
+    {
+      "id": "power-bi-024",
+      "level": "Débutant",
+      "question": "Que signifie DirectQuery ?",
+      "answer": "Le modèle envoie des requêtes à la source pendant la consultation. Les performances dépendent de la source, du modèle et des requêtes générées."
+    },
+    {
+      "id": "power-bi-025",
+      "level": "Débutant",
+      "question": "À quoi sert une passerelle ?",
+      "answer": "À permettre au service d'accéder de façon sécurisée à des sources situées dans un réseau privé, selon le connecteur et la configuration."
+    },
+    {
+      "id": "power-bi-026",
+      "level": "Débutant",
+      "question": "Pourquoi vérifier les types de colonnes ?",
+      "answer": "Des types incorrects empêchent calculs, tris et relations fiables ; une date stockée comme texte peut notamment être triée alphabétiquement."
+    },
+    {
+      "id": "power-bi-027",
+      "level": "Débutant",
+      "question": "Comment traiter les valeurs nulles ?",
+      "answer": "Déterminer leur sens métier avant remplacement. Une valeur inconnue, non applicable et réellement égale à zéro ne sont pas équivalentes."
+    },
+    {
+      "id": "power-bi-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une fusion Power Query ?",
+      "answer": "Une jointure entre deux requêtes sur une ou plusieurs clés, avec un type de jointure choisi explicitement."
+    },
+    {
+      "id": "power-bi-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un ajout Power Query ?",
+      "answer": "Une union verticale des lignes de tables, alignées par nom de colonne. Il faut harmoniser noms et types avant l'ajout."
+    },
+    {
+      "id": "power-bi-030",
+      "level": "Débutant",
+      "question": "Pourquoi supprimer des colonnes inutiles ?",
+      "answer": "Pour réduire taille du modèle, transfert de données et complexité ; éviter surtout les colonnes textuelles à très forte cardinalité inutilisées."
+    },
+    {
+      "id": "power-bi-031",
+      "level": "Débutant",
+      "question": "Comment trier les noms de mois ?",
+      "answer": "Créer un numéro de mois puis définir Trier par colonne sur ce numéro. Une analyse multiannuelle doit aussi distinguer les années."
+    },
+    {
+      "id": "power-bi-032",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une info-bulle ?",
+      "answer": "Un complément contextuel affiché au survol ; une page d'info-bulle peut présenter des détails sans encombrer le rapport."
+    },
+    {
+      "id": "power-bi-033",
+      "level": "Débutant",
+      "question": "Comment rendre un rapport accessible ?",
+      "answer": "Soigner contraste, texte alternatif, ordre de tabulation, titres explicites et ne jamais transmettre une information uniquement par la couleur."
+    },
+    {
+      "id": "power-bi-034",
+      "level": "Débutant",
+      "question": "Comment partager un rapport professionnel ?",
+      "answer": "Le publier dans un espace de travail et distribuer une application ou un accès contrôlé, en vérifiant licences et permissions applicables."
+    },
+    {
+      "id": "power-bi-035",
+      "level": "Intermédiaire",
+      "question": "Que fait CALCULATE ?",
+      "answer": "Il évalue une expression dans un contexte de filtre modifié et réalise la transition de contexte lorsqu'un contexte de ligne existe."
+    },
+    {
+      "id": "power-bi-036",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le contexte de filtre ?",
+      "answer": "L'ensemble des restrictions provenant des segments, axes, relations et expressions DAX qui déterminent les lignes visibles."
+    },
+    {
+      "id": "power-bi-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le contexte de ligne ?",
+      "answer": "La notion de ligne courante, créée notamment par une colonne calculée ou un itérateur comme SUMX."
+    },
+    {
+      "id": "power-bi-038",
+      "level": "Intermédiaire",
+      "question": "SUM ou SUMX ?",
+      "answer": "SUM agrège une colonne. SUMX parcourt une table et évalue une expression par ligne, par exemple quantité multipliée par prix.",
+      "code": "CA Calculé = SUMX(Ventes, Ventes[Quantite] * Ventes[PrixUnitaire])",
+      "language": "dax"
+    },
+    {
+      "id": "power-bi-039",
+      "level": "Intermédiaire",
+      "question": "Que fait FILTER ?",
+      "answer": "Il retourne les lignes d'une table satisfaisant une condition. Dans CALCULATE, privilégier un filtre de colonne simple lorsqu'il exprime le besoin."
+    },
+    {
+      "id": "power-bi-040",
+      "level": "Intermédiaire",
+      "question": "Que fait REMOVEFILTERS ?",
+      "answer": "Il supprime les filtres des tables ou colonnes indiquées ; utile pour calculer un total de référence avec une portée maîtrisée."
+    },
+    {
+      "id": "power-bi-041",
+      "level": "Intermédiaire",
+      "question": "ALL et ALLSELECTED sont-ils équivalents ?",
+      "answer": "Non. ALL retire des filtres sur sa cible ; ALLSELECTED conserve généralement les filtres externes à la requête visuelle et sert aux totaux visuels."
+    },
+    {
+      "id": "power-bi-042",
+      "level": "Intermédiaire",
+      "question": "Comment calculer une part du total ?",
+      "answer": "Diviser la mesure par sa version évaluée avec REMOVEFILTERS sur la dimension pertinente ; supprimer tous les filtres peut donner un mauvais dénominateur.",
+      "code": "Part Produit = DIVIDE([CA], CALCULATE([CA], REMOVEFILTERS(Produit)))",
+      "language": "dax"
+    },
+    {
+      "id": "power-bi-043",
+      "level": "Intermédiaire",
+      "question": "À quoi sert SELECTEDVALUE ?",
+      "answer": "À retourner l'unique valeur visible d'une colonne, sinon une valeur alternative. Elle évite de supposer une sélection unique.",
+      "code": "Libellé Sélection = SELECTEDVALUE(Produit[Categorie], \"Plusieurs catégories\")",
+      "language": "dax"
+    },
+    {
+      "id": "power-bi-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser des variables DAX ?",
+      "answer": "Pour nommer des résultats intermédiaires, améliorer la lisibilité et éviter certaines répétitions d'évaluation. Une variable reste fixée dans son contexte de définition."
+    },
+    {
+      "id": "power-bi-045",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une relation inactive ?",
+      "answer": "Une relation qui ne propage pas les filtres par défaut. USERELATIONSHIP peut l'activer pendant un calcul autorisé."
+    },
+    {
+      "id": "power-bi-046",
+      "level": "Intermédiaire",
+      "question": "Comment analyser date de commande et livraison ?",
+      "answer": "Utiliser des dimensions de dates distinctes ou une relation inactive avec USERELATIONSHIP selon les besoins simultanés de filtrage."
+    },
+    {
+      "id": "power-bi-047",
+      "level": "Intermédiaire",
+      "question": "Quel risque avec le bidirectionnel ?",
+      "answer": "Des chemins de filtrage ambigus, des résultats inattendus et des requêtes plus coûteuses. L'activer uniquement pour un besoin démontré."
+    },
+    {
+      "id": "power-bi-048",
+      "level": "Intermédiaire",
+      "question": "Comment traiter une relation plusieurs-à-plusieurs ?",
+      "answer": "Préférer une table de pont et un grain clair ; vérifier explicitement les totaux et la propagation des filtres."
+    },
+    {
+      "id": "power-bi-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le query folding ?",
+      "answer": "La traduction d'étapes Power Query en opérations exécutées par la source. Il réduit souvent volume transféré et coût local."
+    },
+    {
+      "id": "power-bi-050",
+      "level": "Intermédiaire",
+      "question": "Comment vérifier le folding ?",
+      "answer": "Consulter les indicateurs, le plan de requête et, quand disponible, la requête native ; une option indisponible ne prouve pas toujours son absence."
+    },
+    {
+      "id": "power-bi-051",
+      "level": "Intermédiaire",
+      "question": "Pourquoi filtrer tôt dans Power Query ?",
+      "answer": "Pour réduire les données traitées et transférées, surtout si le filtre est replié vers la source."
+    },
+    {
+      "id": "power-bi-052",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une requête de référence ?",
+      "answer": "Une requête fondée sur le résultat logique d'une autre. Elle ne garantit pas une lecture physique unique de la source."
+    },
+    {
+      "id": "power-bi-053",
+      "level": "Intermédiaire",
+      "question": "À quoi sert le profilage des colonnes ?",
+      "answer": "À repérer erreurs, valeurs manquantes et distributions inhabituelles. Vérifier si le profil porte sur l'échantillon ou tout le jeu."
+    },
+    {
+      "id": "power-bi-054",
+      "level": "Intermédiaire",
+      "question": "Comment créer un cumul annuel ?",
+      "answer": "Avec une table de dates correcte et une mesure temporelle comme TOTALYTD, en explicitant le calendrier fiscal si nécessaire."
+    },
+    {
+      "id": "power-bi-055",
+      "level": "Intermédiaire",
+      "question": "Comment calculer une variation annuelle ?",
+      "answer": "Comparer la mesure avec la même période de l'année précédente puis diviser l'écart par cette référence ; gérer les périodes incomplètes."
+    },
+    {
+      "id": "power-bi-056",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un total diffère-t-il de la somme des lignes ?",
+      "answer": "Une mesure est réévaluée dans le contexte du total. Pour ratios et comptes distincts, ce résultat n'est pas nécessairement additif."
+    },
+    {
+      "id": "power-bi-057",
+      "level": "Intermédiaire",
+      "question": "Comment obtenir une moyenne pondérée ?",
+      "answer": "Diviser la somme des valeurs multipliées par leurs poids par la somme des poids, avec SUMX et DIVIDE."
+    },
+    {
+      "id": "power-bi-058",
+      "level": "Intermédiaire",
+      "question": "À quoi sert RANKX ?",
+      "answer": "À classer une expression sur une table. Définir la population, le traitement des ex æquo et la précision numérique."
+    },
+    {
+      "id": "power-bi-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le drill-through ?",
+      "answer": "Une navigation vers une page de détail en transmettant un contexte de filtre, par exemple un client sélectionné."
+    },
+    {
+      "id": "power-bi-060",
+      "level": "Intermédiaire",
+      "question": "À quoi servent les signets ?",
+      "answer": "À mémoriser un état de présentation ou de filtre. Paramétrer ce qu'ils capturent pour éviter de réinitialiser involontairement les segments."
+    },
+    {
+      "id": "power-bi-061",
+      "level": "Intermédiaire",
+      "question": "Comment mesurer la lenteur d'un visuel ?",
+      "answer": "Utiliser l'Analyseur de performances, distinguer temps DAX, affichage et autres opérations, puis inspecter la requête problématique."
+    },
+    {
+      "id": "power-bi-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la RLS ?",
+      "answer": "Une sécurité qui filtre les lignes selon des rôles ; elle doit être testée avec les identités et droits effectifs des consommateurs."
+    },
+    {
+      "id": "power-bi-063",
+      "level": "Intermédiaire",
+      "question": "Comment construire une RLS dynamique ?",
+      "answer": "Relier une table d'habilitations à l'identité, souvent via USERPRINCIPALNAME(), puis vérifier relations, utilisateurs sans correspondance et rôles cumulés."
+    },
+    {
+      "id": "power-bi-064",
+      "level": "Intermédiaire",
+      "question": "Une page masquée sécurise-t-elle les données ?",
+      "answer": "Non. Masquer une page ou une colonne améliore l'interface mais ne remplace ni RLS, ni OLS, ni une gestion correcte des permissions."
+    },
+    {
+      "id": "power-bi-065",
+      "level": "Intermédiaire",
+      "question": "Pourquoi distinguer modèle et rapport ?",
+      "answer": "Un modèle partagé centralise mesures et règles métier ; plusieurs rapports peuvent le réutiliser sans dupliquer la logique."
+    },
+    {
+      "id": "power-bi-066",
+      "level": "Intermédiaire",
+      "question": "Que surveiller lors d'une actualisation ?",
+      "answer": "Durée, erreurs de source, changements de schéma, passerelle, identifiants et cohérence des lignes chargées."
+    },
+    {
+      "id": "power-bi-067",
+      "level": "Intermédiaire",
+      "question": "Comment tester une mesure ?",
+      "answer": "Créer des cas connus, vérifier filtres, absence de données, doublons et totaux, puis rapprocher le résultat d'une requête source indépendante."
+    },
+    {
+      "id": "power-bi-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la transition de contexte ?",
+      "answer": "La conversion du contexte de ligne en filtres par CALCULATE. Elle explique de nombreux résultats dans les colonnes calculées et itérateurs."
+    },
+    {
+      "id": "power-bi-069",
+      "level": "Avancé",
+      "question": "Pourquoi éviter un FILTER sur toute la table de faits ?",
+      "answer": "Il peut élargir inutilement le travail et les effets de filtrage ; viser les colonnes nécessaires améliore souvent sémantique et performances."
+    },
+    {
+      "id": "power-bi-070",
+      "level": "Avancé",
+      "question": "Que signifie cardinalité dans VertiPaq ?",
+      "answer": "Le nombre de valeurs distinctes d'une colonne. Une forte cardinalité réduit souvent la compression et augmente le coût mémoire."
+    },
+    {
+      "id": "power-bi-071",
+      "level": "Avancé",
+      "question": "Comment optimiser un identifiant transactionnel ?",
+      "answer": "Le conserver seulement s'il est nécessaire au modèle ; sinon l'agréger ou le retirer, après validation du grain et des besoins d'audit."
+    },
+    {
+      "id": "power-bi-072",
+      "level": "Avancé",
+      "question": "Pourquoi préférer un schéma en étoile au flocon ?",
+      "answer": "Il simplifie généralement les relations, le DAX et l'usage des dimensions ; le choix reste lié aux volumes et à la gouvernance."
+    },
+    {
+      "id": "power-bi-073",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une dimension dégénérée ?",
+      "answer": "Un attribut de dimension stocké dans le fait, comme un numéro de commande, sans table descriptive propre."
+    },
+    {
+      "id": "power-bi-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un modèle composite ?",
+      "answer": "Un modèle combinant plusieurs modes ou sources de stockage. Il faut évaluer les relations entre groupes de sources et les coûts de requête."
+    },
+    {
+      "id": "power-bi-075",
+      "level": "Avancé",
+      "question": "Quel rôle joue le mode Dual ?",
+      "answer": "Une table peut se comporter comme Import ou DirectQuery selon le chemin de requête, ce qui peut réduire certaines requêtes intersources."
+    },
+    {
+      "id": "power-bi-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'actualisation incrémentielle ?",
+      "answer": "Un chargement par partitions temporelles qui réactualise les périodes récentes plutôt que tout l'historique, selon une politique définie."
+    },
+    {
+      "id": "power-bi-077",
+      "level": "Avancé",
+      "question": "Pourquoi RangeStart et RangeEnd ?",
+      "answer": "Ils paramètrent le filtrage temporel de la politique incrémentielle. Les bornes doivent éviter le chevauchement des partitions."
+    },
+    {
+      "id": "power-bi-078",
+      "level": "Avancé",
+      "question": "Comment une table d'agrégation accélère-t-elle un modèle ?",
+      "answer": "Elle répond aux requêtes compatibles depuis un grain résumé, évitant de parcourir le détail, si les correspondances sont correctement définies."
+    },
+    {
+      "id": "power-bi-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Direct Lake ?",
+      "answer": "Un mode de modèles sémantiques Fabric lisant des tables Delta dans OneLake. Ses possibilités et mécanismes de repli dépendent de la configuration et de l'offre."
+    },
+    {
+      "id": "power-bi-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'OLS ?",
+      "answer": "Une sécurité au niveau des objets du modèle, comme certaines tables ou colonnes ; elle complète la sécurité par lignes."
+    },
+    {
+      "id": "power-bi-081",
+      "level": "Avancé",
+      "question": "Pourquoi tester la RLS avec plusieurs rôles ?",
+      "answer": "Les autorisations de rôles peuvent se cumuler. Tester chaque rôle séparément ne suffit pas à garantir l'accès effectif d'un utilisateur multirôle."
+    },
+    {
+      "id": "power-bi-082",
+      "level": "Avancé",
+      "question": "Que fait TREATAS ?",
+      "answer": "Il applique les valeurs d'une expression de table comme filtres sur des colonnes cibles, utile pour certaines relations virtuelles."
+    },
+    {
+      "id": "power-bi-083",
+      "level": "Avancé",
+      "question": "Quand utiliser KEEPFILTERS ?",
+      "answer": "Pour intersecter un filtre de CALCULATE avec les filtres existants plutôt que remplacer ceux portant sur les mêmes colonnes.",
+      "code": "CA Positif = CALCULATE([CA], KEEPFILTERS(Ventes[Montant] > 0))",
+      "language": "dax"
+    },
+    {
+      "id": "power-bi-084",
+      "level": "Avancé",
+      "question": "Que fait ISINSCOPE ?",
+      "answer": "Il indique si une colonne appartient au niveau courant de regroupement, utile pour adapter une mesure aux niveaux d'une hiérarchie.",
+      "code": "Niveau Produit = IF(ISINSCOPE(Produit[Nom]), \"Détail\", \"Total\")",
+      "language": "dax"
+    },
+    {
+      "id": "power-bi-085",
+      "level": "Avancé",
+      "question": "Pourquoi HASONEVALUE ne remplace-t-il pas ISINSCOPE ?",
+      "answer": "Une seule valeur visible peut venir d'un filtre externe sans que la colonne soit un niveau de regroupement du visuel."
+    },
+    {
+      "id": "power-bi-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une mesure semi-additive ?",
+      "answer": "Une mesure additive sur certaines dimensions mais pas sur le temps, comme un stock de fin de période."
+    },
+    {
+      "id": "power-bi-087",
+      "level": "Avancé",
+      "question": "Comment calculer un stock de fin de mois ?",
+      "answer": "Prendre la valeur au dernier instant pertinent du mois, avec une règle explicite pour les jours sans observation ; ne pas sommer les stocks quotidiens."
+    },
+    {
+      "id": "power-bi-088",
+      "level": "Avancé",
+      "question": "Pourquoi surveiller les itérations imbriquées ?",
+      "answer": "Elles peuvent multiplier les évaluations et provoquer des appels coûteux au moteur de stockage. Mesurer avant de réécrire."
+    },
+    {
+      "id": "power-bi-089",
+      "level": "Avancé",
+      "question": "Quel rôle ont Formula Engine et Storage Engine ?",
+      "answer": "Le premier orchestre et évalue des expressions ; le second réalise scans et agrégations sur les données. Les outils de diagnostic distinguent leurs coûts."
+    },
+    {
+      "id": "power-bi-090",
+      "level": "Avancé",
+      "question": "Comment optimiser une mesure lente sans changer le résultat ?",
+      "answer": "Isoler la requête, mesurer, réduire cardinalité et itérations, exploiter le modèle, puis comparer résultats et temps sur plusieurs contextes."
+    },
+    {
+      "id": "power-bi-091",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un groupe de calcul ?",
+      "answer": "Un mécanisme réutilisant des transformations de mesures, par exemple année précédente et cumul, avec une gestion attentive de la précédence et des formats."
+    },
+    {
+      "id": "power-bi-092",
+      "level": "Avancé",
+      "question": "Pourquoi utiliser des formats dynamiques ?",
+      "answer": "Pour adapter unités, devises ou pourcentages sans convertir la mesure en texte, préservant son comportement numérique."
+    },
+    {
+      "id": "power-bi-093",
+      "level": "Avancé",
+      "question": "Comment versionner un projet Power BI ?",
+      "answer": "Utiliser un format projet adapté, conserver les fichiers textuels dans Git et organiser revue, branches et environnements, sans y stocker de secrets."
+    },
+    {
+      "id": "power-bi-094",
+      "level": "Avancé",
+      "question": "Quel intérêt présente un pipeline de déploiement ?",
+      "answer": "Il structure la promotion entre environnements et permet de contrôler paramètres, connexions et validations avant production."
+    },
+    {
+      "id": "power-bi-095",
+      "level": "Avancé",
+      "question": "Comment gérer un changement de schéma source ?",
+      "answer": "Définir des contrats, détecter les ruptures, tester Power Query et les mesures puis déployer de façon coordonnée avec possibilité de retour arrière."
+    },
+    {
+      "id": "power-bi-096",
+      "level": "Avancé",
+      "question": "Comment éviter la fuite d'informations dans une exportation ?",
+      "answer": "Vérifier droits d'export, sensibilité, RLS/OLS et données sous-jacentes réellement accessibles ; un visuel agrégé ne suffit pas à protéger le détail."
+    },
+    {
+      "id": "power-bi-097",
+      "level": "Avancé",
+      "question": "Comment concevoir un modèle multidevise ?",
+      "answer": "Stocker montants et devises au grain transactionnel, disposer de taux au grain pertinent et définir date, type de taux et devise de restitution."
+    },
+    {
+      "id": "power-bi-098",
+      "level": "Avancé",
+      "question": "Que vérifier face à des chiffres divergents entre deux rapports ?",
+      "answer": "Grain, définitions, filtres, calendrier, actualisation, arrondis, relations et sécurité ; rapprocher des cas unitaires avant les totaux."
+    },
+    {
+      "id": "power-bi-099",
+      "level": "Avancé",
+      "question": "Comment gouverner les indicateurs ?",
+      "answer": "Documenter définition, propriétaire, formule, grain, source et fréquence, puis centraliser les mesures validées et surveiller leur adoption."
+    },
+    {
+      "id": "power-bi-100",
+      "level": "Avancé",
+      "question": "Comment expliquer un KPI à un dirigeant ?",
+      "answer": "Présenter sa définition, sa tendance, la référence de comparaison, les facteurs explicatifs et la décision qu'il peut éclairer, avec ses limites."
+    }
+  ]
+}

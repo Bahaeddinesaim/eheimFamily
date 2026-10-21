@@ -1,0 +1,619 @@
+{
+  "id": "laravel",
+  "title": "Laravel",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "laravel-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Laravel ?",
+      "answer": "Un framework PHP pour applications web et API. Il propose routage, injection de dépendances, ORM, validation et outils de tests."
+    },
+    {
+      "id": "laravel-002",
+      "level": "Débutant",
+      "question": "Quel est le rôle de Composer ?",
+      "answer": "Installer les dépendances PHP et générer l'autoload. composer.lock fixe leurs versions résolues."
+    },
+    {
+      "id": "laravel-003",
+      "level": "Débutant",
+      "question": "À quoi sert Artisan ?",
+      "answer": "C'est l'interface CLI de Laravel. Elle expose commandes de maintenance, génération de fichiers, migrations et commandes applicatives."
+    },
+    {
+      "id": "laravel-004",
+      "level": "Débutant",
+      "question": "Quel rôle joue public/index.php ?",
+      "answer": "C'est le point d'entrée HTTP de l'application. Le serveur doit exposer public, pas la racine contenant configuration et secrets."
+    },
+    {
+      "id": "laravel-005",
+      "level": "Débutant",
+      "question": "Où déclarer une route web ?",
+      "answer": "Dans les fichiers de routes chargés par la configuration de l'application, généralement routes/web.php pour les routes avec session et protection CSRF."
+    },
+    {
+      "id": "laravel-006",
+      "level": "Débutant",
+      "question": "Quelle différence entre route GET et POST ?",
+      "answer": "GET lit une ressource sans effet métier demandé ; POST soumet une opération ou crée une ressource. Laravel permet d'associer des handlers distincts."
+    },
+    {
+      "id": "laravel-007",
+      "level": "Débutant",
+      "question": "À quoi sert un contrôleur ?",
+      "answer": "À coordonner une requête : validation, appel métier et réponse. Éviter d'y concentrer toutes les règles de domaine."
+    },
+    {
+      "id": "laravel-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un middleware ?",
+      "answer": "Un traitement exécuté autour du handler, par exemple authentification, limitation de débit ou ajout d'en-têtes."
+    },
+    {
+      "id": "laravel-009",
+      "level": "Débutant",
+      "question": "Comment retourner du JSON ?",
+      "answer": "Retourner une structure sérialisable ou utiliser response()->json avec le statut adapté. Contrôler les champs exposés.",
+      "code": "return response()->json(['status' => 'ok'], 200);",
+      "language": "php"
+    },
+    {
+      "id": "laravel-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Blade ?",
+      "answer": "Le moteur de templates Laravel. Il compile ses directives en PHP et facilite héritage de layouts et composants."
+    },
+    {
+      "id": "laravel-011",
+      "level": "Débutant",
+      "question": "Comment Blade protège-t-il une interpolation ?",
+      "answer": "La syntaxe {{ }} échappe le HTML. La sortie non échappée doit être réservée à un contenu explicitement assaini et fiable."
+    },
+    {
+      "id": "laravel-012",
+      "level": "Débutant",
+      "question": "Comment réutiliser une vue ?",
+      "answer": "Avec layouts, inclusions ou composants Blade. Les composants permettent de définir des données et des emplacements explicites."
+    },
+    {
+      "id": "laravel-013",
+      "level": "Débutant",
+      "question": "À quoi sert Eloquent ?",
+      "answer": "C'est l'ORM de Laravel : les modèles représentent des enregistrements et exposent requêtes, relations et événements."
+    },
+    {
+      "id": "laravel-014",
+      "level": "Débutant",
+      "question": "Quelle différence entre modèle et migration ?",
+      "answer": "Le modèle décrit l'accès applicatif aux données ; la migration versionne des changements de schéma de base."
+    },
+    {
+      "id": "laravel-015",
+      "level": "Débutant",
+      "question": "Comment créer une migration ?",
+      "answer": "Utiliser une commande Artisan puis décrire le changement dans up et son éventuel inverse dans down. Relire le SQL pour les opérations risquées."
+    },
+    {
+      "id": "laravel-016",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser des seeders ?",
+      "answer": "Pour charger des données initiales ou de démonstration de façon reproductible. Ne pas injecter de mots de passe de production dans le dépôt."
+    },
+    {
+      "id": "laravel-017",
+      "level": "Débutant",
+      "question": "À quoi sert une factory ?",
+      "answer": "À produire des modèles de test ou de démonstration avec des attributs cohérents, éventuellement via des états nommés."
+    },
+    {
+      "id": "laravel-018",
+      "level": "Débutant",
+      "question": "Comment chercher un modèle par identifiant ?",
+      "answer": "Avec find pour obtenir un modèle ou null, ou findOrFail pour déclencher une exception traduite généralement en réponse 404."
+    },
+    {
+      "id": "laravel-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le route model binding ?",
+      "answer": "Laravel résout un paramètre de route en modèle. L'absence provoque généralement une 404 ; l'autorisation d'accès reste à vérifier."
+    },
+    {
+      "id": "laravel-020",
+      "level": "Débutant",
+      "question": "À quoi sert la validation ?",
+      "answer": "À vérifier forme et contraintes des données entrantes. Elle ne remplace ni l'autorisation ni les contraintes de base."
+    },
+    {
+      "id": "laravel-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une Form Request ?",
+      "answer": "Une classe regroupant validation et autorisation d'une requête. Elle évite de surcharger le contrôleur."
+    },
+    {
+      "id": "laravel-022",
+      "level": "Débutant",
+      "question": "Comment récupérer uniquement les données validées ?",
+      "answer": "Utiliser validated ou safe sur une Form Request, puis sélectionner les champs attendus par l'opération.",
+      "code": "$data = $request->safe()->only(['nom', 'email']);\n$user->update($data);",
+      "language": "php"
+    },
+    {
+      "id": "laravel-023",
+      "level": "Débutant",
+      "question": "Quelle différence entre authentification et autorisation ?",
+      "answer": "L'authentification identifie l'utilisateur ; l'autorisation décide s'il peut effectuer une action sur une ressource donnée."
+    },
+    {
+      "id": "laravel-024",
+      "level": "Débutant",
+      "question": "À quoi servent les policies ?",
+      "answer": "À centraliser les règles d'autorisation liées à un modèle. Les appeler sur toutes les routes sensibles, y compris API."
+    },
+    {
+      "id": "laravel-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un gate ?",
+      "answer": "Une règle d'autorisation nommée, souvent adaptée à une capacité globale. Une policy organise plutôt les actions autour d'une ressource."
+    },
+    {
+      "id": "laravel-026",
+      "level": "Débutant",
+      "question": "Comment hacher un mot de passe ?",
+      "answer": "Utiliser Hash::make et vérifier avec Hash::check. Ne pas employer un hash rapide généraliste comme SHA-256 seul.",
+      "code": "$hash = Hash::make($password);\n$valid = Hash::check($password, $hash);",
+      "language": "php"
+    },
+    {
+      "id": "laravel-027",
+      "level": "Débutant",
+      "question": "À quoi sert le fichier .env ?",
+      "answer": "À fournir des valeurs d'environnement au chargement de la configuration. Il ne doit pas être exposé publiquement ni versionner des secrets."
+    },
+    {
+      "id": "laravel-028",
+      "level": "Débutant",
+      "question": "Pourquoi lire config plutôt qu'env dans le code métier ?",
+      "answer": "La configuration peut être mise en cache ; les lectures env hors configuration peuvent alors produire des résultats inattendus."
+    },
+    {
+      "id": "laravel-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une collection Laravel ?",
+      "answer": "Un objet offrant des opérations de transformation et de filtrage sur des éléments. Les opérations en mémoire ne remplacent pas un filtrage SQL efficace."
+    },
+    {
+      "id": "laravel-030",
+      "level": "Débutant",
+      "question": "Comment paginer des résultats ?",
+      "answer": "Avec paginate pour obtenir aussi le total, simplePaginate sans total ou cursorPaginate pour certains parcours volumineux et ordonnés.",
+      "code": "$commandes = Commande::query()\n    ->orderBy('id')\n    ->paginate(20);",
+      "language": "php"
+    },
+    {
+      "id": "laravel-031",
+      "level": "Débutant",
+      "question": "Quelle différence entre redirect et view ?",
+      "answer": "redirect renvoie une réponse demandant une nouvelle navigation ; view rend un template dans la réponse actuelle."
+    },
+    {
+      "id": "laravel-032",
+      "level": "Débutant",
+      "question": "Comment stocker un fichier envoyé ?",
+      "answer": "Valider taille et type, choisir un disque puis utiliser le système de stockage. Ne pas faire confiance au nom fourni par le client."
+    },
+    {
+      "id": "laravel-033",
+      "level": "Débutant",
+      "question": "À quoi sert une session ?",
+      "answer": "À conserver un état entre requêtes, comme l'identité ou des messages flash. Son stockage et sa sécurité dépendent du driver et des cookies."
+    },
+    {
+      "id": "laravel-034",
+      "level": "Débutant",
+      "question": "Comment exécuter les tests Laravel ?",
+      "answer": "Avec php artisan test ou le runner configuré. Séparer les tests unitaires des tests utilisant base, HTTP et framework."
+    },
+    {
+      "id": "laravel-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'injection de dépendances ?",
+      "answer": "Le conteneur fournit les objets nécessaires à une classe. Préférer une interface lorsqu'il faut substituer plusieurs implémentations."
+    },
+    {
+      "id": "laravel-036",
+      "level": "Intermédiaire",
+      "question": "Comment associer une interface à son implémentation ?",
+      "answer": "Déclarer un binding dans un service provider. Le conteneur peut ensuite résoudre cette interface lors d'une injection."
+    },
+    {
+      "id": "laravel-037",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre bind et singleton ?",
+      "answer": "bind peut créer une nouvelle instance à chaque résolution ; singleton conserve l'instance dans le conteneur concerné. Attention aux processus durables."
+    },
+    {
+      "id": "laravel-038",
+      "level": "Intermédiaire",
+      "question": "Quel est le rôle d'un service provider ?",
+      "answer": "Enregistrer les dépendances puis initialiser les services de l'application. Éviter les traitements métier coûteux à chaque démarrage."
+    },
+    {
+      "id": "laravel-039",
+      "level": "Intermédiaire",
+      "question": "Que sont les façades Laravel ?",
+      "answer": "Des interfaces statiques vers des objets résolus par le conteneur. Elles ne signifient pas nécessairement que le service sous-jacent est statique."
+    },
+    {
+      "id": "laravel-040",
+      "level": "Intermédiaire",
+      "question": "Comment déclarer une relation hasMany ?",
+      "answer": "Une méthode du modèle renvoie hasMany vers le modèle enfant, avec clés explicites si la convention ne correspond pas au schéma.",
+      "code": "public function commandes(): HasMany\n{\n    return $this->hasMany(Commande::class);\n}",
+      "language": "php"
+    },
+    {
+      "id": "laravel-041",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser belongsTo ?",
+      "answer": "Dans le modèle portant la clé étrangère vers son parent. Par exemple une commande appartient à un client."
+    },
+    {
+      "id": "laravel-042",
+      "level": "Intermédiaire",
+      "question": "Comment modéliser une relation plusieurs-à-plusieurs ?",
+      "answer": "Avec belongsToMany et une table pivot. Définir contraintes, index et attributs pivot requis."
+    },
+    {
+      "id": "laravel-043",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre attach, detach et sync ?",
+      "answer": "attach ajoute des liens, detach en retire et sync aligne les liens sur l'ensemble donné. sync peut donc supprimer des relations absentes."
+    },
+    {
+      "id": "laravel-044",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'eager loading ?",
+      "answer": "Le préchargement des relations avec with ou load. Il réduit le nombre de requêtes provoquées par l'accès aux relations dans une boucle."
+    },
+    {
+      "id": "laravel-045",
+      "level": "Intermédiaire",
+      "question": "Comment détecter un N+1 ?",
+      "answer": "Mesurer les requêtes d'un endpoint puis chercher un accès répétitif aux relations. Les outils de développement et la prévention du lazy loading peuvent aider."
+    },
+    {
+      "id": "laravel-046",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre with et whereHas ?",
+      "answer": "with charge une relation ; whereHas filtre les parents selon l'existence d'enfants correspondant aux conditions. Les combiner si nécessaire."
+    },
+    {
+      "id": "laravel-047",
+      "level": "Intermédiaire",
+      "question": "À quoi sert withCount ?",
+      "answer": "À obtenir un décompte lié sans charger tous les enfants en mémoire. Vérifier les index et la requête pour les grands volumes."
+    },
+    {
+      "id": "laravel-048",
+      "level": "Intermédiaire",
+      "question": "Que protège fillable ?",
+      "answer": "Il limite les champs assignables en masse. Il ne valide pas les valeurs et ne remplace pas l'autorisation."
+    },
+    {
+      "id": "laravel-049",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas passer request()->all() à update ?",
+      "answer": "Des champs non prévus peuvent modifier des données sensibles. Utiliser les données validées et une liste explicite de champs autorisés."
+    },
+    {
+      "id": "laravel-050",
+      "level": "Intermédiaire",
+      "question": "À quoi servent les casts Eloquent ?",
+      "answer": "À convertir certains attributs vers des types ou objets lors de la lecture et de l'écriture. Vérifier les conversions de dates et décimaux."
+    },
+    {
+      "id": "laravel-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un accessor ?",
+      "answer": "Une logique transformant un attribut à la lecture. Éviter les requêtes cachées et les calculs coûteux répétés dans les listes."
+    },
+    {
+      "id": "laravel-052",
+      "level": "Intermédiaire",
+      "question": "À quoi sert un scope de requête ?",
+      "answer": "À réutiliser un filtre SQL métier de façon composable. Un global scope s'applique automatiquement et doit être pris en compte dans les tâches administratives."
+    },
+    {
+      "id": "laravel-053",
+      "level": "Intermédiaire",
+      "question": "Comment exécuter une transaction ?",
+      "answer": "Utiliser DB::transaction pour valider ensemble plusieurs modifications ou les annuler sur exception. Garder la transaction courte.",
+      "code": "DB::transaction(function () use ($commande) {\n    $commande->update(['statut' => 'validee']);\n    Journal::create(['commande_id' => $commande->id]);\n});",
+      "language": "php"
+    },
+    {
+      "id": "laravel-054",
+      "level": "Intermédiaire",
+      "question": "Comment protéger une ressource contre deux mises à jour concurrentes ?",
+      "answer": "Utiliser une transaction avec verrou adapté ou un contrôle optimiste via version. Choisir selon la contention et la sémantique métier."
+    },
+    {
+      "id": "laravel-055",
+      "level": "Intermédiaire",
+      "question": "Quel est le rôle de SoftDeletes ?",
+      "answer": "Marquer une suppression via deleted_at au lieu de retirer immédiatement la ligne. Cela ne satisfait pas automatiquement une obligation d'effacement."
+    },
+    {
+      "id": "laravel-056",
+      "level": "Intermédiaire",
+      "question": "Comment transformer un modèle en réponse API stable ?",
+      "answer": "Utiliser une API Resource pour exposer explicitement les champs et relations du contrat. Ne pas sérialiser aveuglément tous les attributs."
+    },
+    {
+      "id": "laravel-057",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Sanctum ?",
+      "answer": "À gérer notamment des jetons API simples et l'authentification de SPA avec cookies selon l'architecture. Ses modes exigent des configurations différentes."
+    },
+    {
+      "id": "laravel-058",
+      "level": "Intermédiaire",
+      "question": "Quand choisir Passport ?",
+      "answer": "Quand un serveur OAuth2 complet est nécessaire. Évaluer les flux et responsabilités avant de choisir une solution plus complexe."
+    },
+    {
+      "id": "laravel-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une route avec cookie nécessite-t-elle une protection CSRF ?",
+      "answer": "Le navigateur peut envoyer automatiquement les cookies d'identité depuis une page malveillante. Un jeton CSRF valide l'origine logique de l'action."
+    },
+    {
+      "id": "laravel-060",
+      "level": "Intermédiaire",
+      "question": "Comment envoyer un travail en file ?",
+      "answer": "Définir un job puis le dispatcher vers une connexion asynchrone et exécuter des workers. Le driver sync ne décale pas le travail."
+    },
+    {
+      "id": "laravel-061",
+      "level": "Intermédiaire",
+      "question": "Quelles données sérialiser dans un job ?",
+      "answer": "Des identifiants et données minimales stables. Un modèle peut être rechargé plus tard dans un état différent ; prévoir disparition et évolution."
+    },
+    {
+      "id": "laravel-062",
+      "level": "Intermédiaire",
+      "question": "Comment gérer un job qui échoue ?",
+      "answer": "Définir essais, délais et backoff, surveiller les jobs échoués et permettre une reprise sûre. Les effets doivent être idempotents."
+    },
+    {
+      "id": "laravel-063",
+      "level": "Intermédiaire",
+      "question": "Comment planifier une tâche ?",
+      "answer": "Déclarer sa fréquence dans le scheduler et déclencher celui-ci via le mécanisme de déploiement prévu. Éviter les exécutions qui se chevauchent si nécessaire."
+    },
+    {
+      "id": "laravel-064",
+      "level": "Intermédiaire",
+      "question": "À quoi sert le cache applicatif ?",
+      "answer": "À éviter de recalculer ou relire des données coûteuses. Définir durée, clé, périmètre utilisateur et stratégie d'invalidation."
+    },
+    {
+      "id": "laravel-065",
+      "level": "Intermédiaire",
+      "question": "Comment tester un email sans l'envoyer ?",
+      "answer": "Utiliser Mail::fake puis vérifier destinataire, classe et contenu attendu. Garder un test d'intégration pour le transport lorsqu'il est pertinent."
+    },
+    {
+      "id": "laravel-066",
+      "level": "Intermédiaire",
+      "question": "Comment tester une file sans worker ?",
+      "answer": "Utiliser Queue::fake ou Bus::fake pour vérifier le dispatch. Tester séparément la logique du handler et les véritables interactions du broker."
+    },
+    {
+      "id": "laravel-067",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les logs ne doivent-ils pas contenir tous les inputs ?",
+      "answer": "Ils peuvent révéler mots de passe, jetons et données personnelles. Journaliser des champs autorisés et un identifiant de corrélation."
+    },
+    {
+      "id": "laravel-068",
+      "level": "Avancé",
+      "question": "Comment publier un job après validation de transaction ?",
+      "answer": "Utiliser le mécanisme afterCommit ou la configuration correspondante. Cela évite qu'un worker lise un enregistrement non encore validé."
+    },
+    {
+      "id": "laravel-069",
+      "level": "Avancé",
+      "question": "AfterCommit garantit-il la livraison d'un message ?",
+      "answer": "Non : une panne entre commit et publication reste possible selon le mécanisme. Une outbox transactionnelle est adaptée si la livraison doit être durable."
+    },
+    {
+      "id": "laravel-070",
+      "level": "Avancé",
+      "question": "Comment rendre un paiement Laravel idempotent ?",
+      "answer": "Stocker une clé unique et le résultat de l'opération, contraindre son unicité et employer la même clé chez le prestataire si disponible."
+    },
+    {
+      "id": "laravel-071",
+      "level": "Avancé",
+      "question": "Pourquoi un observer ne s'exécute-t-il pas toujours lors d'un update massif ?",
+      "answer": "Les mises à jour via requête ne chargent pas chaque modèle et ne déclenchent pas nécessairement ses événements individuels. Placer les invariants dans une couche fiable."
+    },
+    {
+      "id": "laravel-072",
+      "level": "Avancé",
+      "question": "Comment éviter une incohérence entre cache et base ?",
+      "answer": "Définir le point d'invalidation après commit, tolérer une durée limitée d'obsolescence ou utiliser une version de clé. Préciser la cohérence réellement promise."
+    },
+    {
+      "id": "laravel-073",
+      "level": "Avancé",
+      "question": "Comment gérer une ruée sur une clé expirée ?",
+      "answer": "Utiliser un verrou partagé, réchauffer les données ou servir temporairement une valeur périmée selon le besoin. Borner l'attente et la durée du verrou."
+    },
+    {
+      "id": "laravel-074",
+      "level": "Avancé",
+      "question": "Pourquoi un verrou en mémoire ne suffit-il pas sur plusieurs instances ?",
+      "answer": "Chaque processus a son propre état. Un verrou distribué nécessite un backend partagé et un protocole tenant compte de l'expiration et des pannes."
+    },
+    {
+      "id": "laravel-075",
+      "level": "Avancé",
+      "question": "Comment rendre un job unique ?",
+      "answer": "Employer le mécanisme de jobs uniques avec un cache partagé approprié. Ne pas le confondre avec une garantie d'exécution exactement une fois."
+    },
+    {
+      "id": "laravel-076",
+      "level": "Avancé",
+      "question": "Comment dimensionner les workers ?",
+      "answer": "Mesurer durée, mémoire et débit des jobs, puis respecter les limites des services dépendants. Plus de workers peut saturer la base sans augmenter le débit."
+    },
+    {
+      "id": "laravel-077",
+      "level": "Avancé",
+      "question": "Pourquoi redémarrer les workers après déploiement ?",
+      "answer": "Les processus de longue durée conservent le code et l'état chargés. Organiser un redémarrage gracieux pour qu'ils exécutent la nouvelle version."
+    },
+    {
+      "id": "laravel-078",
+      "level": "Avancé",
+      "question": "Quel risque spécifique présente Octane ?",
+      "answer": "Le processus réutilise l'application entre requêtes. Un état mutable lié à un utilisateur dans un singleton peut contaminer une requête suivante."
+    },
+    {
+      "id": "laravel-079",
+      "level": "Avancé",
+      "question": "Comment vérifier l'isolation des utilisateurs sous Octane ?",
+      "answer": "Éviter les références persistantes à la requête, utiliser les cycles de vie adaptés et tester plusieurs requêtes d'utilisateurs différents dans le même worker."
+    },
+    {
+      "id": "laravel-080",
+      "level": "Avancé",
+      "question": "Pourquoi chunk avec offset peut-il sauter des lignes ?",
+      "answer": "Si le traitement modifie l'ensemble filtré, les offsets suivants changent. chunkById ou lazyById conviennent à certains parcours ordonnés par identifiant stable."
+    },
+    {
+      "id": "laravel-081",
+      "level": "Avancé",
+      "question": "Quand cursor n'est-il pas suffisant pour la mémoire ?",
+      "answer": "Il hydrate les modèles progressivement mais le driver peut encore bufferiser des résultats, et les relations peuvent générer du N+1. Mesurer avec le driver réel."
+    },
+    {
+      "id": "laravel-082",
+      "level": "Avancé",
+      "question": "Comment ajouter un index sur une grosse table ?",
+      "answer": "Examiner les capacités de création en ligne de la base, les verrous et la durée. Tester sur un volume réaliste et prévoir une fenêtre ou stratégie progressive."
+    },
+    {
+      "id": "laravel-083",
+      "level": "Avancé",
+      "question": "Comment déployer une migration incompatible ?",
+      "answer": "Utiliser expand/contract : ajouter une structure compatible, déployer les lectures et écritures adaptées, migrer les données, puis retirer l'ancien schéma."
+    },
+    {
+      "id": "laravel-084",
+      "level": "Avancé",
+      "question": "Pourquoi éviter les appels réseau dans une transaction SQL ?",
+      "answer": "Ils prolongent les verrous et introduisent des pannes externes pendant la transaction. Préférer une orchestration avec compensation ou événements durables."
+    },
+    {
+      "id": "laravel-085",
+      "level": "Avancé",
+      "question": "Comment gérer un deadlock ?",
+      "answer": "Réduire la durée et harmoniser l'ordre des verrous ; réessayer un nombre limité de fois une transaction sûre. Ne pas rejouer des effets externes non idempotents."
+    },
+    {
+      "id": "laravel-086",
+      "level": "Avancé",
+      "question": "Comment empêcher un dépassement de stock ?",
+      "answer": "Vérifier et décrémenter atomiquement sous contrainte ou verrou adéquat. Une lecture puis une écriture sans protection échouent sous concurrence."
+    },
+    {
+      "id": "laravel-087",
+      "level": "Avancé",
+      "question": "Pourquoi une règle unique de validation ne suffit-elle pas ?",
+      "answer": "Deux requêtes concurrentes peuvent valider avant d'insérer. Ajouter une contrainte unique en base et traiter son échec."
+    },
+    {
+      "id": "laravel-088",
+      "level": "Avancé",
+      "question": "Comment gérer les dates dans une application multizone ?",
+      "answer": "Stocker les instants dans une convention cohérente, souvent UTC, et convertir pour l'affichage. Distinguer instant, date civile et rendez-vous local."
+    },
+    {
+      "id": "laravel-089",
+      "level": "Avancé",
+      "question": "Pourquoi éviter float pour l'argent ?",
+      "answer": "Les flottants binaires introduisent des approximations. Utiliser décimaux contrôlés ou unités entières et préciser arrondi et devise."
+    },
+    {
+      "id": "laravel-090",
+      "level": "Avancé",
+      "question": "Comment sécuriser un téléchargement privé ?",
+      "answer": "Autoriser l'utilisateur avant lecture, éviter l'exposition publique du fichier et utiliser éventuellement un lien signé court. Une URL difficile à deviner n'est pas une autorisation."
+    },
+    {
+      "id": "laravel-091",
+      "level": "Avancé",
+      "question": "Une URL signée suffit-elle à autoriser son destinataire ?",
+      "answer": "Elle garantit l'intégrité et éventuellement l'expiration de l'URL, mais peut être partagée. Ajouter une autorisation d'identité si le cas l'exige."
+    },
+    {
+      "id": "laravel-092",
+      "level": "Avancé",
+      "question": "Comment limiter une API multi-tenant ?",
+      "answer": "Composer les clés de limite avec le tenant et éventuellement l'utilisateur, puis utiliser un backend partagé. Prévoir des limites globales contre la saturation."
+    },
+    {
+      "id": "laravel-093",
+      "level": "Avancé",
+      "question": "Comment éviter une fuite entre tenants dans Eloquent ?",
+      "answer": "Propager explicitement le contexte tenant, filtrer toutes les requêtes et contrôler les relations. Tester les accès croisés, y compris jobs et commandes."
+    },
+    {
+      "id": "laravel-094",
+      "level": "Avancé",
+      "question": "Quelles limites a un global scope de tenant ?",
+      "answer": "Il peut être contourné par requêtes brutes ou suppression de scopes et dépend d'un contexte correct. Il doit compléter une architecture d'isolation cohérente."
+    },
+    {
+      "id": "laravel-095",
+      "level": "Avancé",
+      "question": "Comment tester une policy sérieusement ?",
+      "answer": "Construire une matrice propriétaire, autre utilisateur, rôle privilégié et tenant différent. Vérifier aussi les endpoints, pas uniquement la méthode de policy."
+    },
+    {
+      "id": "laravel-096",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer un endpoint lent ?",
+      "answer": "Mesurer temps SQL, nombre de requêtes, appels externes, sérialisation et cache. Optimiser la cause mesurée plutôt qu'ajouter du cache partout."
+    },
+    {
+      "id": "laravel-097",
+      "level": "Avancé",
+      "question": "Comment cacher une erreur interne au client sans perdre le diagnostic ?",
+      "answer": "Désactiver le debug en production, renvoyer un message stable avec identifiant de requête et conserver la trace détaillée dans des logs protégés."
+    },
+    {
+      "id": "laravel-098",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas générer APP_KEY à chaque déploiement ?",
+      "answer": "La changer peut invalider les données chiffrées et certains états existants. La conserver comme secret et organiser toute rotation avec compatibilité prévue."
+    },
+    {
+      "id": "laravel-099",
+      "level": "Avancé",
+      "question": "Comment rendre un déploiement Laravel reproductible ?",
+      "answer": "Installer depuis le verrou, construire les assets et configurer les caches sur l'environnement cible. Exécuter migrations compatibles et redémarrer les processus durables."
+    },
+    {
+      "id": "laravel-100",
+      "level": "Avancé",
+      "question": "Comment vérifier la santé d'une application ?",
+      "answer": "Distinguer disponibilité du processus, capacité à recevoir du trafic et état des dépendances critiques. Une sonde ne doit ni exposer de secrets ni provoquer une charge excessive."
+    }
+  ]
+}

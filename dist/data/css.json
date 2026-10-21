@@ -1,0 +1,628 @@
+{
+  "id": "css",
+  "title": "CSS",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "css-001",
+      "level": "Débutant",
+      "question": "Quel est le rôle de CSS ?",
+      "answer": "CSS définit la présentation du document : couleurs, typographie, espacements et mise en page. Le contenu et sa sémantique doivent rester compréhensibles sans ces styles."
+    },
+    {
+      "id": "css-002",
+      "level": "Débutant",
+      "question": "Comment sélectionner une classe CSS ?",
+      "answer": "Le sélecteur .notice cible les éléments dont la liste de classes contient notice. Une classe peut être réutilisée sur plusieurs éléments."
+    },
+    {
+      "id": "css-003",
+      "level": "Débutant",
+      "question": "Quelle différence entre classe et identifiant ?",
+      "answer": "Une classe représente un groupe réutilisable ; un id identifie un élément unique. Un sélecteur d'id a une spécificité plus élevée et devient plus difficile à surcharger."
+    },
+    {
+      "id": "css-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le modèle de boîte ?",
+      "answer": "Chaque boîte comprend contenu, padding, bordure et marge. La largeur totale dépend aussi de box-sizing."
+    },
+    {
+      "id": "css-005",
+      "level": "Débutant",
+      "question": "Que change box-sizing: border-box ?",
+      "answer": "La largeur déclarée inclut le contenu, le padding et les bordures. Les marges restent extérieures à cette largeur.",
+      "code": "*, *::before, *::after { box-sizing: border-box; }",
+      "language": "css"
+    },
+    {
+      "id": "css-006",
+      "level": "Débutant",
+      "question": "Quelle différence entre margin et padding ?",
+      "answer": "padding espace le contenu à l'intérieur de la bordure ; margin sépare la boîte des éléments voisins. Leur comportement de fond et de fusion diffère."
+    },
+    {
+      "id": "css-007",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un élément block ?",
+      "answer": "Il participe normalement au flux en formant une boîte de niveau bloc. Sa largeur automatique occupe l'espace disponible dans son conteneur."
+    },
+    {
+      "id": "css-008",
+      "level": "Débutant",
+      "question": "Quelle différence entre inline et inline-block ?",
+      "answer": "inline participe aux lignes sans accepter largeur et hauteur comme un bloc ordinaire. inline-block reste dans la ligne tout en acceptant des dimensions de boîte."
+    },
+    {
+      "id": "css-009",
+      "level": "Débutant",
+      "question": "Comment fonctionne display: none ?",
+      "answer": "L'élément ne génère plus de boîte et est généralement absent de l'arbre d'accessibilité. Son espace disparaît de la mise en page."
+    },
+    {
+      "id": "css-010",
+      "level": "Débutant",
+      "question": "Quelle différence entre visibility: hidden et opacity: 0 ?",
+      "answer": "visibility masque le rendu tout en conservant l'espace et retire généralement l'élément de l'accessibilité. opacity rend transparent mais peut laisser l'élément interactif et exposé."
+    },
+    {
+      "id": "css-011",
+      "level": "Débutant",
+      "question": "Comment appliquer une couleur de fond ?",
+      "answer": "background-color peint le fond de la boîte. Le contraste avec le texte doit rester suffisant dans chaque état d'interaction."
+    },
+    {
+      "id": "css-012",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser rem pour la typographie ?",
+      "answer": "rem est relatif à la taille de police racine et facilite une échelle cohérente. Il respecte mieux les ajustements utilisateur qu'une conception entièrement rigide."
+    },
+    {
+      "id": "css-013",
+      "level": "Débutant",
+      "question": "Quelle différence entre em et rem ?",
+      "answer": "rem dépend de la police racine. em dépend de la taille de police de l'élément, ou de celle du parent pour sa propre propriété font-size."
+    },
+    {
+      "id": "css-014",
+      "level": "Débutant",
+      "question": "Quand utiliser un pourcentage ?",
+      "answer": "Lorsque la dimension doit dépendre d'une référence de mise en page. Cette référence varie selon la propriété ; une hauteur en pourcentage nécessite souvent une hauteur de référence déterminée."
+    },
+    {
+      "id": "css-015",
+      "level": "Débutant",
+      "question": "Que fait line-height ?",
+      "answer": "Il détermine la hauteur de ligne. Une valeur sans unité s'hérite comme un multiplicateur et s'adapte aux différentes tailles de texte."
+    },
+    {
+      "id": "css-016",
+      "level": "Débutant",
+      "question": "Comment supprimer le soulignement d'un lien avec prudence ?",
+      "answer": "text-decoration: none le retire visuellement, mais il faut conserver une distinction claire autre que la couleur seule si le lien est dans un paragraphe."
+    },
+    {
+      "id": "css-017",
+      "level": "Débutant",
+      "question": "À quoi sert max-width ?",
+      "answer": "Elle plafonne la largeur d'un élément. Associée à une largeur fluide, elle rend les colonnes lisibles sur les grands écrans."
+    },
+    {
+      "id": "css-018",
+      "level": "Débutant",
+      "question": "Comment centrer un bloc horizontalement ?",
+      "answer": "Définir une largeur ou max-width adaptée puis margin-inline: auto. Le résultat dépend du mode de mise en page et de l'espace disponible.",
+      "code": ".contenu { width: min(100% - 2rem, 70rem); margin-inline: auto; }",
+      "language": "css"
+    },
+    {
+      "id": "css-019",
+      "level": "Débutant",
+      "question": "Comment fonctionne Flexbox ?",
+      "answer": "Le conteneur organise ses enfants directs sur un axe principal et un axe transversal. Il est adapté à l'alignement et à la distribution d'éléments sur une dimension."
+    },
+    {
+      "id": "css-020",
+      "level": "Débutant",
+      "question": "Comment fonctionne CSS Grid ?",
+      "answer": "Grid répartit ses enfants dans des lignes et colonnes. Il convient aux mises en page où les deux dimensions doivent être coordonnées."
+    },
+    {
+      "id": "css-021",
+      "level": "Débutant",
+      "question": "Quelle différence entre gap et margin ?",
+      "answer": "gap définit l'espace entre pistes ou éléments dans les modes compatibles sans ajouter d'espace extérieur. Une marge appartient à chaque boîte et peut affecter ses bords externes."
+    },
+    {
+      "id": "css-022",
+      "level": "Débutant",
+      "question": "Comment inverser la direction d'un Flexbox ?",
+      "answer": "flex-direction: column empile sur l'axe vertical dans l'écriture habituelle. row-reverse inverse visuellement l'ordre, ce qui peut diverger de l'ordre clavier."
+    },
+    {
+      "id": "css-023",
+      "level": "Débutant",
+      "question": "Que fait justify-content ?",
+      "answer": "Il distribue l'espace disponible sur l'axe principal d'un conteneur flex. En Grid, il aligne l'ensemble des pistes sur l'axe en ligne."
+    },
+    {
+      "id": "css-024",
+      "level": "Débutant",
+      "question": "Que fait align-items ?",
+      "answer": "Il définit l'alignement transversal des enfants flex ou l'alignement dans leurs zones de grille. stretch est souvent le comportement initial."
+    },
+    {
+      "id": "css-025",
+      "level": "Débutant",
+      "question": "À quoi sert une media query ?",
+      "answer": "Elle applique des règles selon des caractéristiques de l'environnement, comme la largeur ou la préférence de mouvement. Elle permet d'adapter la présentation sans changer le contenu."
+    },
+    {
+      "id": "css-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une approche mobile first ?",
+      "answer": "Définir d'abord une base adaptée aux petits écrans, puis enrichir avec des conditions min-width. Les points de rupture suivent les besoins du contenu."
+    },
+    {
+      "id": "css-027",
+      "level": "Débutant",
+      "question": "Quelle différence entre position relative et absolute ?",
+      "answer": "relative conserve la place dans le flux et peut décaler visuellement la boîte. absolute sort du flux et se positionne par rapport à son bloc contenant."
+    },
+    {
+      "id": "css-028",
+      "level": "Débutant",
+      "question": "Quelle différence entre fixed et sticky ?",
+      "answer": "fixed est normalement fixé au viewport, sauf contexte particulier. sticky reste dans le flux puis se bloque à un seuil dans son conteneur de défilement.",
+      "code": ".sommaire { position: sticky; top: 1rem; align-self: start; }",
+      "language": "css"
+    },
+    {
+      "id": "css-029",
+      "level": "Débutant",
+      "question": "À quoi sert z-index ?",
+      "answer": "Il contrôle l'ordre d'empilement dans les contextes applicables. Une valeur énorme ne permet pas de sortir du contexte d'empilement d'un ancêtre."
+    },
+    {
+      "id": "css-030",
+      "level": "Débutant",
+      "question": "Comment arrondir les coins d'une boîte ?",
+      "answer": "border-radius arrondit les coins ; une valeur de 50% produit une ellipse ou un cercle selon les dimensions. Le contenu peut nécessiter un overflow adapté."
+    },
+    {
+      "id": "css-031",
+      "level": "Débutant",
+      "question": "Que fait overflow: auto ?",
+      "answer": "Il ajoute un défilement lorsque le contenu dépasse la zone. Vérifier que ce conteneur reste accessible au clavier et utilisable sur mobile."
+    },
+    {
+      "id": "css-032",
+      "level": "Débutant",
+      "question": "Comment définir une variable CSS ?",
+      "answer": "Déclarer une propriété personnalisée comme --accent: #146b52 puis l'utiliser avec var(--accent). Elle participe à la cascade et s'hérite normalement.",
+      "code": ":root { --accent: #146b52; }\na { color: var(--accent); }",
+      "language": "css"
+    },
+    {
+      "id": "css-033",
+      "level": "Débutant",
+      "question": "Quelle différence entre :hover et :focus-visible ?",
+      "answer": ":hover concerne le survol d'un dispositif de pointage. :focus-visible cible un focus que le navigateur juge utile d'indiquer, notamment lors d'une navigation clavier."
+    },
+    {
+      "id": "css-034",
+      "level": "Débutant",
+      "question": "Pourquoi ne pas supprimer outline sans remplacement ?",
+      "answer": "L'indicateur de focus montre où se trouve l'utilisateur au clavier. Fournir un contour visible et contrasté si l'apparence native est modifiée.",
+      "code": ":focus-visible { outline: 3px solid #146b52; outline-offset: 3px; }",
+      "language": "css"
+    },
+    {
+      "id": "css-035",
+      "level": "Intermédiaire",
+      "question": "Comment la cascade résout-elle les conflits ?",
+      "answer": "Elle tient compte notamment de l'origine, de l'importance et des couches, puis de la spécificité et de l'ordre source. La spécificité ne s'applique pas avant toutes les autres étapes."
+    },
+    {
+      "id": "css-036",
+      "level": "Intermédiaire",
+      "question": "Comment calculer la spécificité d'un sélecteur ?",
+      "answer": "Comparer les composantes id, classes/attributs/pseudo-classes puis types/pseudo-éléments. Ce sont des colonnes ordonnées, pas une addition décimale arbitraire."
+    },
+    {
+      "id": "css-037",
+      "level": "Intermédiaire",
+      "question": "Que fait :where() pour la spécificité ?",
+      "answer": ":where() et ses arguments contribuent une spécificité nulle. Il permet de définir des styles de base faciles à remplacer."
+    },
+    {
+      "id": "css-038",
+      "level": "Intermédiaire",
+      "question": "Comment :is() influence-t-il la spécificité ?",
+      "answer": "Sa spécificité est celle de l'argument le plus spécifique de sa liste. Cela peut renforcer un sélecteur même si un autre argument est celui qui correspond."
+    },
+    {
+      "id": "css-039",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre héritage et cascade ?",
+      "answer": "La cascade choisit une valeur parmi les déclarations applicables à un élément. L'héritage transmet certaines valeurs du parent quand leur résolution le demande."
+    },
+    {
+      "id": "css-040",
+      "level": "Intermédiaire",
+      "question": "Quand employer !important ?",
+      "answer": "Pour une exception contrôlée, par exemple une contrainte d'accessibilité ou une surcharge externe difficile. Son usage fréquent masque souvent un problème de structure de la cascade."
+    },
+    {
+      "id": "css-041",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une couche de cascade ?",
+      "answer": "@layer permet de donner un ordre explicite à des groupes de styles. L'ordre des couches compte avant la spécificité ; les déclarations importantes suivent un ordre de priorité inversé entre couches."
+    },
+    {
+      "id": "css-042",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les marges verticales fusionnent-elles ?",
+      "answer": "Dans certains contextes de blocs en flux normal, les marges adjacentes se combinent au lieu de s'additionner. Flexbox et Grid ne fusionnent pas leurs marges de cette façon."
+    },
+    {
+      "id": "css-043",
+      "level": "Intermédiaire",
+      "question": "Comment empêcher la fusion d'une marge avec le parent ?",
+      "answer": "Un nouveau contexte de formatage, par exemple display: flow-root, peut l'empêcher dans le cas concerné. Padding ou bordure peuvent aussi séparer les marges."
+    },
+    {
+      "id": "css-044",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre flex-basis et width ?",
+      "answer": "flex-basis définit la taille initiale sur l'axe principal avant distribution de l'espace. width vise la dimension physique et peut servir de base lorsque flex-basis vaut auto."
+    },
+    {
+      "id": "css-045",
+      "level": "Intermédiaire",
+      "question": "Que signifie flex: 1 ?",
+      "answer": "C'est un raccourci pour permettre la croissance et la réduction avec une base nulle dans l'usage courant. La taille minimale automatique peut néanmoins empêcher certains enfants de rétrécir."
+    },
+    {
+      "id": "css-046",
+      "level": "Intermédiaire",
+      "question": "Pourquoi min-width: 0 corrige-t-il parfois un débordement flex ?",
+      "answer": "La taille minimale automatique peut conserver la largeur intrinsèque du contenu. min-width: 0 autorise l'enfant à rétrécir et à appliquer correctement ellipsis ou le retour à la ligne."
+    },
+    {
+      "id": "css-047",
+      "level": "Intermédiaire",
+      "question": "Comment construire une grille responsive sans beaucoup de breakpoints ?",
+      "answer": "Utiliser repeat(auto-fit, minmax(min(100%, 16rem), 1fr)). Les colonnes se répartissent selon la place tout en évitant de dépasser un petit conteneur.",
+      "code": ".grille {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n  gap: 1.5rem;\n}",
+      "language": "css"
+    },
+    {
+      "id": "css-048",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre auto-fit et auto-fill ?",
+      "answer": "Les deux créent autant de pistes que possible. auto-fit peut réduire les pistes vides, tandis qu'auto-fill conserve leur place."
+    },
+    {
+      "id": "css-049",
+      "level": "Intermédiaire",
+      "question": "À quoi sert minmax() ?",
+      "answer": "Elle donne une taille minimale et maximale à une piste Grid. Une borne minimale trop grande peut néanmoins faire déborder le conteneur."
+    },
+    {
+      "id": "css-050",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser object-fit: cover ?",
+      "answer": "Pour remplir une boîte avec une image ou vidéo en conservant son ratio, au prix d'un recadrage. object-position permet de choisir le point focal."
+    },
+    {
+      "id": "css-051",
+      "level": "Intermédiaire",
+      "question": "Comment conserver un ratio sans hauteur fixe ?",
+      "answer": "aspect-ratio réserve une proportion comme 16 / 9. Une dimension automatique reste nécessaire pour que le ratio guide effectivement le calcul."
+    },
+    {
+      "id": "css-052",
+      "level": "Intermédiaire",
+      "question": "Que fait clamp() ?",
+      "answer": "Elle choisit une valeur préférée bornée par un minimum et un maximum. Elle est utile pour des espacements ou tailles fluides, à tester avec le zoom et les préférences utilisateur.",
+      "code": "h1 { font-size: clamp(2rem, 1.25rem + 3vw, 4rem); }",
+      "language": "css"
+    },
+    {
+      "id": "css-053",
+      "level": "Intermédiaire",
+      "question": "Pourquoi préférer les propriétés logiques ?",
+      "answer": "margin-inline et padding-block suivent le sens d'écriture. Elles facilitent les interfaces multilingues et évitent des hypothèses systématiques gauche/droite."
+    },
+    {
+      "id": "css-054",
+      "level": "Intermédiaire",
+      "question": "Comment prendre en compte prefers-reduced-motion ?",
+      "answer": "Réduire ou remplacer les animations non essentielles lorsque cette préférence est active. Conserver une indication claire des changements d'état.",
+      "code": "@media (prefers-reduced-motion: reduce) {\n  .panneau { animation: none; transition: none; }\n}",
+      "language": "css"
+    },
+    {
+      "id": "css-055",
+      "level": "Intermédiaire",
+      "question": "Quelles propriétés animer en priorité ?",
+      "answer": "transform et opacity peuvent souvent être compositées sans recalcul de mise en page. Vérifier les performances réelles plutôt que supposer une accélération garantie."
+    },
+    {
+      "id": "css-056",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre transition et animation ?",
+      "answer": "Une transition interpole entre des états d'une propriété. Une animation avec @keyframes peut définir plusieurs étapes et se répéter indépendamment d'un changement d'état."
+    },
+    {
+      "id": "css-057",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une transition de height: auto peut-elle être délicate ?",
+      "answer": "L'interpolation des tailles intrinsèques dépend des fonctionnalités prises en charge. Prévoir une stratégie compatible, comme une structure Grid ou une animation explicitement mesurée."
+    },
+    {
+      "id": "css-058",
+      "level": "Intermédiaire",
+      "question": "Comment gérer les polices de secours ?",
+      "answer": "Définir une pile font-family incluant une famille générique. Ajuster métriques et chargement pour limiter le changement de largeur lors de l'arrivée de la police Web."
+    },
+    {
+      "id": "css-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert font-display: swap ?",
+      "answer": "Il permet d'afficher rapidement le texte avec une police de secours puis de basculer. Le changement de métriques peut créer du décalage si les polices sont très différentes."
+    },
+    {
+      "id": "css-060",
+      "level": "Intermédiaire",
+      "question": "Comment tronquer un texte sur une ligne ?",
+      "answer": "Combiner overflow: hidden, white-space: nowrap et text-overflow: ellipsis sur une boîte contrainte. Le texte complet doit rester accessible si sa lecture est nécessaire."
+    },
+    {
+      "id": "css-061",
+      "level": "Intermédiaire",
+      "question": "Comment autoriser la coupure d'une longue URL ?",
+      "answer": "overflow-wrap: anywhere peut créer des points de coupure et éviter le débordement. Éviter word-break: break-all sur tout un texte courant si la lecture se dégrade."
+    },
+    {
+      "id": "css-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une pseudo-classe ?",
+      "answer": "Elle sélectionne un état ou une relation, par exemple :checked ou :nth-child(). Une pseudo-classe ne crée pas un nouvel élément dans le DOM."
+    },
+    {
+      "id": "css-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un pseudo-élément ?",
+      "answer": "::before ou ::after représente une partie générée de rendu. Ne pas y placer une information indispensable qui doit être fiable dans l'accessibilité et la copie."
+    },
+    {
+      "id": "css-064",
+      "level": "Intermédiaire",
+      "question": "Comment adapter l'impression ?",
+      "answer": "Utiliser @media print pour retirer la navigation superflue, assurer un contraste et contrôler les coupures. Vérifier un aperçu PDF plutôt que supposer que l'écran et le papier se ressemblent."
+    },
+    {
+      "id": "css-065",
+      "level": "Intermédiaire",
+      "question": "Comment déboguer un style qui ne s'applique pas ?",
+      "answer": "Inspecter les règles calculées, sélecteurs, conditions et valeurs invalides dans les outils navigateur. Vérifier ensuite héritage, couches et style en ligne avant d'ajouter !important."
+    },
+    {
+      "id": "css-066",
+      "level": "Intermédiaire",
+      "question": "Comment définir un thème sombre robuste ?",
+      "answer": "Centraliser les couleurs dans des propriétés personnalisées et changer leurs valeurs selon un attribut de thème ou la préférence système. Vérifier contrastes, formulaires, focus et images dans chaque thème."
+    },
+    {
+      "id": "css-067",
+      "level": "Intermédiaire",
+      "question": "Pourquoi tester à 200% ou 400% de zoom ?",
+      "answer": "Le zoom révèle les tailles rigides, débordements et pertes de contenu. Une interface doit permettre lecture et interaction sans nécessiter un défilement horizontal général injustifié."
+    },
+    {
+      "id": "css-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un contexte d'empilement ?",
+      "answer": "C'est un groupe dont les descendants sont empilés ensemble face aux autres groupes. Transform, opacity inférieure à 1 ou certaines positions avec z-index peuvent en créer."
+    },
+    {
+      "id": "css-069",
+      "level": "Avancé",
+      "question": "Pourquoi un enfant fixed bouge-t-il avec son parent transformé ?",
+      "answer": "Un ancêtre transformé peut devenir le bloc contenant de descendants fixed. La fixation n'est alors plus relative au viewport."
+    },
+    {
+      "id": "css-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le bloc contenant ?",
+      "answer": "C'est la référence de calcul des dimensions et positions d'une boîte. Sa détermination dépend du mode de positionnement et de certaines propriétés des ancêtres."
+    },
+    {
+      "id": "css-071",
+      "level": "Avancé",
+      "question": "Pourquoi position: sticky ne fonctionne-t-il pas ?",
+      "answer": "Vérifier le seuil top ou inset, la hauteur disponible et les ancêtres avec overflow. Le sticky reste contraint par son bloc contenant et son espace de défilement."
+    },
+    {
+      "id": "css-072",
+      "level": "Avancé",
+      "question": "À quoi servent les container queries ?",
+      "answer": "Elles adaptent un composant selon son conteneur plutôt que le viewport. Déclarer un contexte comme container-type: inline-size puis utiliser @container.",
+      "code": ".conteneur { container-type: inline-size; }\n@container (min-width: 35rem) {\n  .article { display: grid; grid-template-columns: 1fr 2fr; }\n}",
+      "language": "css"
+    },
+    {
+      "id": "css-073",
+      "level": "Avancé",
+      "question": "Quelle différence entre unités vw et dvh ?",
+      "answer": "vw dépend de la largeur du viewport. dvh suit sa hauteur dynamique, utile avec les barres mobiles ; svh et lvh représentent les bornes petite et grande."
+    },
+    {
+      "id": "css-074",
+      "level": "Avancé",
+      "question": "Pourquoi 100vw peut-il provoquer un débordement horizontal ?",
+      "answer": "Selon l'environnement, la largeur du viewport peut inclure une zone que la largeur disponible du document exclut. width: 100% est souvent préférable pour remplir un conteneur."
+    },
+    {
+      "id": "css-075",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la taille intrinsèque min-content ?",
+      "answer": "C'est la taille minimale liée aux possibilités de coupure du contenu. Un mot insécable peut imposer une largeur importante."
+    },
+    {
+      "id": "css-076",
+      "level": "Avancé",
+      "question": "Comment max-content diffère-t-il de min-content ?",
+      "answer": "max-content représente la taille sans coupures souples, tandis que min-content cherche les coupures maximales permises. Ces notions expliquent beaucoup de comportements Grid et Flex."
+    },
+    {
+      "id": "css-077",
+      "level": "Avancé",
+      "question": "Quel intérêt a contain ?",
+      "answer": "La propriété limite certains effets de rendu d'un sous-arbre sur le reste du document. Les types de confinement choisis peuvent aussi modifier les références de mise en page."
+    },
+    {
+      "id": "css-078",
+      "level": "Avancé",
+      "question": "Que permet content-visibility: auto ?",
+      "answer": "Le navigateur peut éviter certains travaux de rendu pour du contenu hors écran. contain-intrinsic-size aide à réserver une taille et à limiter les sauts de défilement."
+    },
+    {
+      "id": "css-079",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas appliquer will-change partout ?",
+      "answer": "Il peut consommer de la mémoire et créer des couches inutiles. L'utiliser ponctuellement sur un problème mesuré puis le retirer si possible."
+    },
+    {
+      "id": "css-080",
+      "level": "Avancé",
+      "question": "Comment éviter le layout thrashing ?",
+      "answer": "Regrouper les lectures de géométrie et les écritures de style au lieu de les alterner. Une lecture après mutation peut forcer immédiatement un recalcul coûteux."
+    },
+    {
+      "id": "css-081",
+      "level": "Avancé",
+      "question": "Comment distinguer style, layout et paint ?",
+      "answer": "Le calcul de style résout les propriétés, le layout calcule la géométrie et le paint produit les instructions de dessin. La composition assemble ensuite les couches éventuelles."
+    },
+    {
+      "id": "css-082",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un CLS provoqué par CSS ?",
+      "answer": "Un changement tardif de dimensions ou de police peut déplacer le contenu sans action attendue. Réserver l'espace et stabiliser les métriques réduit ces déplacements."
+    },
+    {
+      "id": "css-083",
+      "level": "Avancé",
+      "question": "Comment organiser les styles d'une grande application ?",
+      "answer": "Séparer tokens, bases, composants et utilitaires avec des conventions de portée claires. Les couches, CSS Modules ou une discipline de nommage réduisent les collisions."
+    },
+    {
+      "id": "css-084",
+      "level": "Avancé",
+      "question": "Quand préférer CSS Modules à une convention BEM ?",
+      "answer": "CSS Modules automatise une portée locale par génération de classes. BEM fonctionne sans outil et reste lisible ; le choix dépend de la chaîne de construction et de l'équipe."
+    },
+    {
+      "id": "css-085",
+      "level": "Avancé",
+      "question": "Comment éviter la dérive des valeurs de design ?",
+      "answer": "Définir un petit système de tokens pour espacements, couleurs et typographie. Les exceptions doivent répondre à un besoin explicite plutôt qu'être copiées au hasard."
+    },
+    {
+      "id": "css-086",
+      "level": "Avancé",
+      "question": "Quel intérêt a @supports ?",
+      "answer": "Il conditionne des règles à la reconnaissance d'une propriété ou d'un sélecteur. Une base fonctionnelle reste nécessaire pour les navigateurs qui ne prennent pas en charge l'amélioration."
+    },
+    {
+      "id": "css-087",
+      "level": "Avancé",
+      "question": "Quelle limite a la détection @supports ?",
+      "answer": "La reconnaissance syntaxique d'une fonctionnalité ne garantit pas un comportement exempt de bogues dans tous les cas. Compléter avec des tests ciblés et une dégradation acceptable."
+    },
+    {
+      "id": "css-088",
+      "level": "Avancé",
+      "question": "Comment :has() peut-il simplifier un composant ?",
+      "answer": "Il sélectionne un élément selon des descendants ou relations correspondants, par exemple un formulaire contenant un champ invalide. Limiter la portée des sélecteurs pour une intention claire."
+    },
+    {
+      "id": "css-089",
+      "level": "Avancé",
+      "question": "Pourquoi :focus-within est-il utile ?",
+      "answer": "Il sélectionne un conteneur lorsqu'il contient le focus, directement ou dans un descendant. Il permet de souligner un groupe de formulaire ou de révéler une commande de manière cohérente."
+    },
+    {
+      "id": "css-090",
+      "level": "Avancé",
+      "question": "Comment les utilisateurs en forced-colors affectent-ils le design ?",
+      "answer": "Le système peut remplacer certaines couleurs pour améliorer le contraste. Préserver bordures, focus et distinctions structurelles ; tester plutôt que désactiver globalement cette adaptation."
+    },
+    {
+      "id": "css-091",
+      "level": "Avancé",
+      "question": "Pourquoi une ombre seule ne suffit-elle pas à délimiter un bouton ?",
+      "answer": "Les ombres peuvent disparaître dans certains modes de contraste. Une bordure et un indicateur de focus assurent une distinction plus robuste."
+    },
+    {
+      "id": "css-092",
+      "level": "Avancé",
+      "question": "Comment gérer la spécificité avec des styles tiers ?",
+      "answer": "Placer si possible les styles tiers dans une couche de faible priorité, puis fournir des surcharges ciblées. Éviter une escalade permanente de sélecteurs plus longs."
+    },
+    {
+      "id": "css-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la top layer du navigateur ?",
+      "answer": "Elle accueille certains éléments comme les dialogues modaux ou popovers, au-dessus des contextes d'empilement ordinaires. Augmenter z-index n'est pas équivalent."
+    },
+    {
+      "id": "css-094",
+      "level": "Avancé",
+      "question": "Comment déboguer une animation qui saccade ?",
+      "answer": "Enregistrer une trace de performance, rechercher layout, paint et tâches JavaScript longues puis réduire le travail. Contrôler aussi la taille et le nombre des couches compositées."
+    },
+    {
+      "id": "css-095",
+      "level": "Avancé",
+      "question": "Comment mesurer le coût d'un sélecteur CSS ?",
+      "answer": "Profiler un parcours réel avec les outils du navigateur plutôt que deviner à sa longueur. La taille du DOM, la fréquence des mutations et la portée de recalcul comptent fortement."
+    },
+    {
+      "id": "css-096",
+      "level": "Avancé",
+      "question": "Pourquoi séparer ordre visuel et priorité sémantique est-il risqué ?",
+      "answer": "order ou le placement Grid peut déplacer visuellement un contrôle sans changer la lecture ou le focus. Maintenir un ordre DOM qui reste logique dans tous les formats."
+    },
+    {
+      "id": "css-097",
+      "level": "Avancé",
+      "question": "Comment gérer un thème utilisateur sans flash initial ?",
+      "answer": "Déterminer tôt le thème choisi, avec un repli sur prefers-color-scheme, puis appliquer l'attribut avant le rendu principal. Garder le script minimal et respecter la politique de sécurité."
+    },
+    {
+      "id": "css-098",
+      "level": "Avancé",
+      "question": "Comment construire une mise en page adaptée aux langues RTL ?",
+      "answer": "Utiliser les propriétés logiques et tester dir=\"rtl\" avec le vrai contenu. Les icônes directionnelles et alignements peuvent nécessiter une adaptation, tandis que les logos ne se retournent pas automatiquement."
+    },
+    {
+      "id": "css-099",
+      "level": "Avancé",
+      "question": "Quand les styles en ligne sont-ils pertinents ?",
+      "answer": "Pour une valeur réellement dynamique calculée par instance, idéalement transmise par une propriété personnalisée. Les états, media queries et règles partagées restent plus faciles dans une feuille."
+    },
+    {
+      "id": "css-100",
+      "level": "Avancé",
+      "question": "Comment évaluer une refonte CSS avant livraison ?",
+      "answer": "Tester les parcours clavier, zoom, petits écrans, textes longs et thèmes, puis comparer les performances. Une capture à une seule résolution ne valide ni l'accessibilité ni la robustesse."
+    }
+  ],
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS"
+  ]
+}

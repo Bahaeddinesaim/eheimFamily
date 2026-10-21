@@ -1,0 +1,617 @@
+{
+  "id": "bash",
+  "title": "Bash",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "bash-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Bash ?",
+      "answer": "Un interpréteur de commandes et langage de script, distinct des programmes qu'il lance."
+    },
+    {
+      "id": "bash-002",
+      "level": "Débutant",
+      "question": "À quoi sert le shebang ?",
+      "answer": "Il indique l'interpréteur utilisé lors de l'exécution directe d'un script sur les systèmes compatibles."
+    },
+    {
+      "id": "bash-003",
+      "level": "Débutant",
+      "question": "Comment définir une variable ?",
+      "answer": "Écrire nom=valeur sans espaces autour de =.",
+      "code": "nom=\"Ada\"\nprintf 'Bonjour %s\\n' \"$nom\"",
+      "language": "bash"
+    },
+    {
+      "id": "bash-004",
+      "level": "Débutant",
+      "question": "Comment lire une variable ?",
+      "answer": "Utiliser $nom ou ${nom}, généralement entre guillemets doubles pour préserver sa valeur."
+    },
+    {
+      "id": "bash-005",
+      "level": "Débutant",
+      "question": "Pourquoi mettre les variables entre guillemets ?",
+      "answer": "Cela empêche le découpage en mots et l'expansion de motifs sur leur résultat."
+    },
+    {
+      "id": "bash-006",
+      "level": "Débutant",
+      "question": "Quelle différence entre quotes simples et doubles ?",
+      "answer": "Les simples empêchent les expansions ; les doubles autorisent notamment les expansions de variables."
+    },
+    {
+      "id": "bash-007",
+      "level": "Débutant",
+      "question": "À quoi sert export ?",
+      "answer": "Il transmet une variable dans l'environnement des processus enfants."
+    },
+    {
+      "id": "bash-008",
+      "level": "Débutant",
+      "question": "Une commande enfant peut-elle modifier l'environnement du parent ?",
+      "answer": "Non directement ; le parent doit explicitement appliquer une sortie ou sourcer un fichier contrôlé."
+    },
+    {
+      "id": "bash-009",
+      "level": "Débutant",
+      "question": "Que représente $? ?",
+      "answer": "Le statut de la dernière commande exécutée, à lire avant qu'une autre ne le remplace."
+    },
+    {
+      "id": "bash-010",
+      "level": "Débutant",
+      "question": "Que signifie un statut zéro ?",
+      "answer": "Une réussite selon la convention ; un statut non nul indique une autre issue ou erreur."
+    },
+    {
+      "id": "bash-011",
+      "level": "Débutant",
+      "question": "À quoi correspondent $0 et $1 ?",
+      "answer": "$0 désigne le nom d'invocation ; $1 le premier argument positionnel."
+    },
+    {
+      "id": "bash-012",
+      "level": "Débutant",
+      "question": "Que représente $# ?",
+      "answer": "Le nombre d'arguments positionnels."
+    },
+    {
+      "id": "bash-013",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser \"$@\" ?",
+      "answer": "Il conserve chaque argument comme un mot distinct, y compris les arguments vides.",
+      "code": "traiter_arguments() {\n    printf '<%s>\\n' \"$@\"\n}\ntraiter_arguments \"deux mots\" \"\"",
+      "language": "bash"
+    },
+    {
+      "id": "bash-014",
+      "level": "Débutant",
+      "question": "Quelle différence entre \"$*\" et \"$@\" ?",
+      "answer": "\"$*\" joint les arguments ; \"$@\" les préserve séparément."
+    },
+    {
+      "id": "bash-015",
+      "level": "Débutant",
+      "question": "À quoi sert shift ?",
+      "answer": "Il retire les premiers arguments positionnels et décale les suivants."
+    },
+    {
+      "id": "bash-016",
+      "level": "Débutant",
+      "question": "Comment afficher une valeur sans surprise de portabilité ?",
+      "answer": "Utiliser printf avec un format fixe plutôt que dépendre des variantes de echo."
+    },
+    {
+      "id": "bash-017",
+      "level": "Débutant",
+      "question": "Comment lire une ligne brute ?",
+      "answer": "IFS= read -r ligne évite suppression des espaces et interprétation des antislashs."
+    },
+    {
+      "id": "bash-018",
+      "level": "Débutant",
+      "question": "Que fait pwd ?",
+      "answer": "Il affiche le répertoire de travail courant."
+    },
+    {
+      "id": "bash-019",
+      "level": "Débutant",
+      "question": "Que fait cd ?",
+      "answer": "Il change le répertoire du shell courant ; vérifier l'échec avant de poursuivre."
+    },
+    {
+      "id": "bash-020",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser mkdir -p ?",
+      "answer": "Il crée les parents manquants et accepte généralement un répertoire déjà présent."
+    },
+    {
+      "id": "bash-021",
+      "level": "Débutant",
+      "question": "Quelle différence entre > et >> ?",
+      "answer": "> remplace le contenu de destination ; >> ajoute à la fin."
+    },
+    {
+      "id": "bash-022",
+      "level": "Débutant",
+      "question": "À quoi sert 2> ?",
+      "answer": "Il redirige la sortie d'erreur standard, descripteur 2."
+    },
+    {
+      "id": "bash-023",
+      "level": "Débutant",
+      "question": "Que fait un pipeline ?",
+      "answer": "Il relie la sortie standard d'une commande à l'entrée standard de la suivante."
+    },
+    {
+      "id": "bash-024",
+      "level": "Débutant",
+      "question": "Quelle différence entre ; et && ?",
+      "answer": "; poursuit sans condition ; && exécute la suite seulement si la commande précédente réussit."
+    },
+    {
+      "id": "bash-025",
+      "level": "Débutant",
+      "question": "Comment écrire une condition ?",
+      "answer": "Utiliser if commande; then ...; fi ; le statut de commande détermine la branche.",
+      "code": "if commande; then\n    printf 'Succès\\n'\nelse\n    printf 'Échec\\n' >&2\nfi",
+      "language": "bash"
+    },
+    {
+      "id": "bash-026",
+      "level": "Débutant",
+      "question": "Quelle différence entre [ et [[ ?",
+      "answer": "[ est une commande de test ; [[ est une construction Bash avec des règles plus riches et sûres."
+    },
+    {
+      "id": "bash-027",
+      "level": "Débutant",
+      "question": "Comment tester l'existence d'un fichier ordinaire ?",
+      "answer": "Utiliser [[ -f \"$chemin\" ]] ; un lien symbolique résolu peut aussi satisfaire ce test."
+    },
+    {
+      "id": "bash-028",
+      "level": "Débutant",
+      "question": "Comment tester un répertoire ?",
+      "answer": "Utiliser [[ -d \"$chemin\" ]]."
+    },
+    {
+      "id": "bash-029",
+      "level": "Débutant",
+      "question": "Comment comparer deux chaînes ?",
+      "answer": "Dans [[ ... ]], utiliser == avec le membre droit cité pour une égalité littérale."
+    },
+    {
+      "id": "bash-030",
+      "level": "Débutant",
+      "question": "Comment comparer deux entiers ?",
+      "answer": "Utiliser un contexte arithmétique (( ... )) ou les opérateurs numériques de test."
+    },
+    {
+      "id": "bash-031",
+      "level": "Débutant",
+      "question": "À quoi sert une boucle for ?",
+      "answer": "Elle répète un bloc pour chaque mot d'une liste ou, en Bash, selon une expression arithmétique."
+    },
+    {
+      "id": "bash-032",
+      "level": "Débutant",
+      "question": "À quoi sert while ?",
+      "answer": "Il répète tant que la commande conditionnelle réussit."
+    },
+    {
+      "id": "bash-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une fonction Bash ?",
+      "answer": "Un bloc nommé exécuté dans le shell courant, avec ses propres paramètres positionnels."
+    },
+    {
+      "id": "bash-034",
+      "level": "Débutant",
+      "question": "À quoi sert local ?",
+      "answer": "Il limite une variable au contexte dynamique d'une fonction, évitant une modification globale involontaire."
+    },
+    {
+      "id": "bash-035",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre source et exécution d'un script ?",
+      "answer": "source exécute dans le shell courant ; un script exécuté normalement utilise un processus distinct."
+    },
+    {
+      "id": "bash-036",
+      "level": "Intermédiaire",
+      "question": "Que fait $(commande) ?",
+      "answer": "Il substitue la sortie standard de la commande en retirant les retours à la ligne finaux."
+    },
+    {
+      "id": "bash-037",
+      "level": "Intermédiaire",
+      "question": "Pourquoi citer une substitution de commande ?",
+      "answer": "Sans guillemets, son résultat subit découpage en mots et expansion de motifs."
+    },
+    {
+      "id": "bash-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un glob ?",
+      "answer": "Un motif de noms de fichiers comme *.txt, développé par le shell avant l'appel de commande."
+    },
+    {
+      "id": "bash-039",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ls ne doit-il pas servir à parcourir des fichiers ?",
+      "answer": "Ses sorties sont destinées à l'affichage et deviennent ambiguës avec espaces ou retours à la ligne."
+    },
+    {
+      "id": "bash-040",
+      "level": "Intermédiaire",
+      "question": "Comment parcourir les fichiers .txt du répertoire ?",
+      "answer": "Utiliser un glob avec gestion du cas sans correspondance, par exemple nullglob."
+    },
+    {
+      "id": "bash-041",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que nullglob ?",
+      "answer": "Une option Bash qui supprime un motif sans correspondance au lieu de le conserver littéralement."
+    },
+    {
+      "id": "bash-042",
+      "level": "Intermédiaire",
+      "question": "À quoi sert -- dans une commande ?",
+      "answer": "Quand le programme le supporte, il termine les options pour traiter les arguments suivants comme opérandes."
+    },
+    {
+      "id": "bash-043",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un fichier nommé -rf pose-t-il problème ?",
+      "answer": "Sans protection, certaines commandes l'interprètent comme une option ; utiliser -- ou un chemin préfixé."
+    },
+    {
+      "id": "bash-044",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un tableau indexé Bash ?",
+      "answer": "Une collection d'éléments référencés par indices, capable de préserver des arguments séparés."
+    },
+    {
+      "id": "bash-045",
+      "level": "Intermédiaire",
+      "question": "Comment transmettre un tableau à une commande ?",
+      "answer": "Utiliser \"${tableau[@]}\" pour conserver chaque élément comme argument distinct.",
+      "code": "arguments=(--format json \"fichier avec espaces.txt\")\nprogramme \"${arguments[@]}\"",
+      "language": "bash"
+    },
+    {
+      "id": "bash-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un tableau associatif ?",
+      "answer": "Avec declare -A, Bash associe des clés chaînes à des valeurs ; vérifier la version disponible."
+    },
+    {
+      "id": "bash-047",
+      "level": "Intermédiaire",
+      "question": "Comment obtenir le nombre d'éléments d'un tableau ?",
+      "answer": "Utiliser ${#tableau[@]}, distinct de la longueur d'une chaîne."
+    },
+    {
+      "id": "bash-048",
+      "level": "Intermédiaire",
+      "question": "Comment remplacer une sous-chaîne ?",
+      "answer": "Les expansions ${valeur/motif/remplacement} ou leur variante globale évitent parfois une commande externe."
+    },
+    {
+      "id": "bash-049",
+      "level": "Intermédiaire",
+      "question": "Comment retirer un préfixe ou suffixe ?",
+      "answer": "Utiliser # ou ## pour un préfixe, % ou %% pour un suffixe, avec motifs shell."
+    },
+    {
+      "id": "bash-050",
+      "level": "Intermédiaire",
+      "question": "Que fait ${nom:-defaut} ?",
+      "answer": "Il utilise le défaut si la variable est absente ou vide, sans l'affecter."
+    },
+    {
+      "id": "bash-051",
+      "level": "Intermédiaire",
+      "question": "Que fait ${nom:=defaut} ?",
+      "answer": "Il affecte le défaut si la variable est absente ou vide, puis retourne la valeur."
+    },
+    {
+      "id": "bash-052",
+      "level": "Intermédiaire",
+      "question": "Que fait ${nom:?message} ?",
+      "answer": "Il signale une valeur absente ou vide avec une erreur, utile pour un paramètre obligatoire."
+    },
+    {
+      "id": "bash-053",
+      "level": "Intermédiaire",
+      "question": "À quoi sert getopts ?",
+      "answer": "Il analyse des options courtes dans les paramètres positionnels, avec une gestion structurée des arguments."
+    },
+    {
+      "id": "bash-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un here-document ?",
+      "answer": "Un bloc de texte transmis à l'entrée standard d'une commande."
+    },
+    {
+      "id": "bash-055",
+      "level": "Intermédiaire",
+      "question": "Comment empêcher les expansions d'un here-document ?",
+      "answer": "Citer son délimiteur, par exemple <<'EOF'."
+    },
+    {
+      "id": "bash-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un here-string ?",
+      "answer": "La construction <<< transmet une chaîne développée avec un retour à la ligne ajouté."
+    },
+    {
+      "id": "bash-057",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un while après pipeline peut-il perdre ses variables ?",
+      "answer": "Le bloc peut s'exécuter dans un sous-shell ; ses affectations ne reviennent pas dans le parent."
+    },
+    {
+      "id": "bash-058",
+      "level": "Intermédiaire",
+      "question": "Comment éviter ce sous-shell dans une lecture ?",
+      "answer": "Rediriger un fichier vers la boucle ou utiliser une substitution de processus si Bash convient."
+    },
+    {
+      "id": "bash-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert <(commande) ?",
+      "answer": "La substitution de processus expose une sortie sous forme de chemin ou descripteur exploitable par une autre commande."
+    },
+    {
+      "id": "bash-060",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre () et {} ?",
+      "answer": "() crée un sous-shell ; {} groupe dans le shell courant et exige la syntaxe appropriée."
+    },
+    {
+      "id": "bash-061",
+      "level": "Intermédiaire",
+      "question": "À quoi sert trap ?",
+      "answer": "Il enregistre un traitement pour certains signaux ou événements comme EXIT."
+    },
+    {
+      "id": "bash-062",
+      "level": "Intermédiaire",
+      "question": "Comment nettoyer un fichier temporaire ?",
+      "answer": "Le créer avec mktemp puis enregistrer un trap de nettoyage citant correctement son chemin.",
+      "code": "temporaire=$(mktemp) || exit 1\ntrap 'rm -f -- \"$temporaire\"' EXIT",
+      "language": "bash"
+    },
+    {
+      "id": "bash-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter /tmp/fichier-fixe ?",
+      "answer": "Un nom prévisible peut provoquer collisions ou attaques par lien ; utiliser une création temporaire sûre."
+    },
+    {
+      "id": "bash-064",
+      "level": "Intermédiaire",
+      "question": "À quoi sert umask ?",
+      "answer": "Il retire des permissions lors de la création, sans ajouter des permissions absentes du mode demandé."
+    },
+    {
+      "id": "bash-065",
+      "level": "Intermédiaire",
+      "question": "Que signifie chmod 700 ?",
+      "answer": "Le propriétaire possède lecture, écriture et exécution ; groupe et autres n'ont aucun droit."
+    },
+    {
+      "id": "bash-066",
+      "level": "Intermédiaire",
+      "question": "Comment lancer une tâche en arrière-plan ?",
+      "answer": "Ajouter & ; récupérer ensuite son PID avec $! si nécessaire."
+    },
+    {
+      "id": "bash-067",
+      "level": "Intermédiaire",
+      "question": "À quoi sert wait ?",
+      "answer": "Il attend des processus enfants et fournit leur statut selon la forme d'appel."
+    },
+    {
+      "id": "bash-068",
+      "level": "Avancé",
+      "question": "Pourquoi set -e n'est-il pas une gestion complète d'erreurs ?",
+      "answer": "Ses exceptions dépendent du contexte syntaxique ; contrôler explicitement les opérations critiques."
+    },
+    {
+      "id": "bash-069",
+      "level": "Avancé",
+      "question": "À quoi sert set -u ?",
+      "answer": "Il signale certaines expansions de variables non définies ; prévoir les valeurs optionnelles explicitement."
+    },
+    {
+      "id": "bash-070",
+      "level": "Avancé",
+      "question": "À quoi sert set -o pipefail ?",
+      "answer": "Le pipeline échoue si une commande échoue, avec le statut du dernier élément non nul."
+    },
+    {
+      "id": "bash-071",
+      "level": "Avancé",
+      "question": "Pourquoi pipefail peut-il révéler SIGPIPE ?",
+      "answer": "Un consommateur qui s'arrête tôt peut fermer le tube et faire échouer le producteur."
+    },
+    {
+      "id": "bash-072",
+      "level": "Avancé",
+      "question": "Comment récupérer tous les statuts d'un pipeline ?",
+      "answer": "Copier immédiatement le tableau PIPESTATUS avant qu'une autre commande ne le remplace."
+    },
+    {
+      "id": "bash-073",
+      "level": "Avancé",
+      "question": "Pourquoi eval est-il dangereux ?",
+      "answer": "Il réinterprète une chaîne comme code ; une donnée externe peut devenir une commande."
+    },
+    {
+      "id": "bash-074",
+      "level": "Avancé",
+      "question": "Comment construire une commande sans eval ?",
+      "answer": "Conserver le programme et ses arguments dans un tableau puis développer ce tableau avec guillemets."
+    },
+    {
+      "id": "bash-075",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas mettre toute une commande dans une chaîne ?",
+      "answer": "Les frontières d'arguments deviennent ambiguës ; un tableau représente directement la structure voulue."
+    },
+    {
+      "id": "bash-076",
+      "level": "Avancé",
+      "question": "Comment préserver des noms contenant des retours à la ligne ?",
+      "answer": "Utiliser des séparateurs NUL avec find -print0 et des consommateurs compatibles."
+    },
+    {
+      "id": "bash-077",
+      "level": "Avancé",
+      "question": "Quand préférer find -exec à xargs ?",
+      "answer": "find -exec ... {} + transmet directement des noms sans sérialisation textuelle intermédiaire."
+    },
+    {
+      "id": "bash-078",
+      "level": "Avancé",
+      "question": "Pourquoi xargs sans -0 peut-il être dangereux ?",
+      "answer": "Il interprète espaces, quotes et antislashs ; des noms valides deviennent plusieurs arguments."
+    },
+    {
+      "id": "bash-079",
+      "level": "Avancé",
+      "question": "Comment lire un fichier sans perdre sa dernière ligne non terminée ?",
+      "answer": "Combiner read et un test de contenu restant, en maîtrisant le statut de fin."
+    },
+    {
+      "id": "bash-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une race condition de fichier ?",
+      "answer": "L'objet peut changer entre vérification et utilisation ; réduire cette fenêtre ou utiliser des primitives atomiques."
+    },
+    {
+      "id": "bash-081",
+      "level": "Avancé",
+      "question": "Comment publier un fichier de configuration de manière atomique ?",
+      "answer": "Écrire un temporaire sur le même système de fichiers puis effectuer un renommage adapté."
+    },
+    {
+      "id": "bash-082",
+      "level": "Avancé",
+      "question": "Pourquoi un mv inter-filesystem n'est-il pas atomique ?",
+      "answer": "Il peut nécessiter copie puis suppression ; le renommage atomique exige généralement le même système de fichiers."
+    },
+    {
+      "id": "bash-083",
+      "level": "Avancé",
+      "question": "À quoi sert flock ?",
+      "answer": "Sur les systèmes qui le fournissent, il coordonne des accès via un verrou associé à un descripteur."
+    },
+    {
+      "id": "bash-084",
+      "level": "Avancé",
+      "question": "Comment éviter deux exécutions simultanées d'une tâche cron ?",
+      "answer": "Utiliser un verrou fiable et prévoir le comportement en cas de concurrence, délai ou abandon."
+    },
+    {
+      "id": "bash-085",
+      "level": "Avancé",
+      "question": "Pourquoi un script cron fonctionne-t-il différemment du terminal ?",
+      "answer": "Environnement, PATH et répertoire peuvent différer ; définir explicitement les dépendances nécessaires."
+    },
+    {
+      "id": "bash-086",
+      "level": "Avancé",
+      "question": "Comment améliorer la portabilité d'un script ?",
+      "answer": "Déclarer l'interpréteur et choisir soit POSIX sh, soit les fonctionnalités Bash avec version requise."
+    },
+    {
+      "id": "bash-087",
+      "level": "Avancé",
+      "question": "Pourquoi un script Bash échoue-t-il lancé avec sh ?",
+      "answer": "sh peut être un autre shell ne comprenant ni tableaux ni [[ ni autres extensions Bash."
+    },
+    {
+      "id": "bash-088",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le quoting shell réellement ?",
+      "answer": "Une gestion de syntaxe et d'expansion ; ajouter des guillemets textuels dans une variable ne les rend pas syntaxiques."
+    },
+    {
+      "id": "bash-089",
+      "level": "Avancé",
+      "question": "Pourquoi printf \"$entree\" est-il dangereux ?",
+      "answer": "L'entrée devient un format ; utiliser printf '%s' \"$entree\" pour la traiter comme donnée."
+    },
+    {
+      "id": "bash-090",
+      "level": "Avancé",
+      "question": "Comment éviter d'exposer un secret dans les logs ?",
+      "answer": "Désactiver la trace autour des opérations sensibles et limiter arguments, sorties et diagnostics."
+    },
+    {
+      "id": "bash-091",
+      "level": "Avancé",
+      "question": "Pourquoi set -x peut-il divulguer des données ?",
+      "answer": "Il affiche les commandes après expansions, y compris potentiellement tokens et mots de passe."
+    },
+    {
+      "id": "bash-092",
+      "level": "Avancé",
+      "question": "Comment transmettre un secret sans argument visible ?",
+      "answer": "Utiliser un canal prévu par l'outil, comme stdin ou un descripteur, avec une durée de vie maîtrisée."
+    },
+    {
+      "id": "bash-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un signal TERM ?",
+      "answer": "Une demande de terminaison interceptable ; le traitement doit nettoyer puis terminer correctement."
+    },
+    {
+      "id": "bash-094",
+      "level": "Avancé",
+      "question": "Pourquoi KILL ne permet-il pas un nettoyage ?",
+      "answer": "SIGKILL ne peut pas être intercepté ; prévoir la récupération des ressources au prochain démarrage."
+    },
+    {
+      "id": "bash-095",
+      "level": "Avancé",
+      "question": "Comment imposer un délai à une commande ?",
+      "answer": "Utiliser une primitive disponible comme timeout, puis interpréter ses statuts et signaux selon son contrat."
+    },
+    {
+      "id": "bash-096",
+      "level": "Avancé",
+      "question": "Pourquoi une relance automatique doit-elle être limitée ?",
+      "answer": "Elle peut répéter des effets et saturer un service ; borner les essais et vérifier l'idempotence."
+    },
+    {
+      "id": "bash-097",
+      "level": "Avancé",
+      "question": "À quoi sert ShellCheck ?",
+      "answer": "Il détecte des erreurs fréquentes de quoting, de portée et de portabilité sans exécuter le script."
+    },
+    {
+      "id": "bash-098",
+      "level": "Avancé",
+      "question": "Comment tester un script Bash utilement ?",
+      "answer": "Tester entrées contenant espaces, échecs de commandes, signaux et statuts, dans un répertoire temporaire isolé."
+    },
+    {
+      "id": "bash-099",
+      "level": "Avancé",
+      "question": "Comment rendre un script observable ?",
+      "answer": "Émettre des messages contextualisés vers stderr et des statuts fiables, sans mélanger diagnostics et données de sortie."
+    },
+    {
+      "id": "bash-100",
+      "level": "Avancé",
+      "question": "Pourquoi préférer un autre langage pour une logique complexe ?",
+      "answer": "Structures riches, validation et erreurs deviennent plus sûres ; Bash reste excellent pour orchestrer des commandes."
+    }
+  ]
+}

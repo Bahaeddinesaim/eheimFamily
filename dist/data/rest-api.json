@@ -1,0 +1,619 @@
+{
+  "id": "rest-api",
+  "title": "REST API",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "rest-api-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que REST ?",
+      "answer": "Un style architectural pour systèmes distribués défini par des contraintes, dont client-serveur, absence d'état de session serveur entre requêtes, cache et interface uniforme."
+    },
+    {
+      "id": "rest-api-002",
+      "level": "Débutant",
+      "question": "Une API JSON est-elle forcément REST ?",
+      "answer": "Non. JSON est un format de représentation ; REST concerne l'architecture et les interactions. Une API HTTP peut être utile sans respecter toutes ses contraintes."
+    },
+    {
+      "id": "rest-api-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une ressource ?",
+      "answer": "Une entité conceptuelle identifiable, comme une commande ou une collection. Sa représentation transmise peut évoluer sans changer son identité."
+    },
+    {
+      "id": "rest-api-004",
+      "level": "Débutant",
+      "question": "À quoi sert une URI ?",
+      "answer": "À identifier une ressource. Une URL est une URI qui indique aussi un moyen de localisation."
+    },
+    {
+      "id": "rest-api-005",
+      "level": "Débutant",
+      "question": "Pourquoi préférer des noms de ressources dans les chemins ?",
+      "answer": "Ils expriment l'objet manipulé tandis que la méthode HTTP exprime l'intention. Par exemple GET /commandes/42 est plus cohérent que /lireCommande."
+    },
+    {
+      "id": "rest-api-006",
+      "level": "Débutant",
+      "question": "Quel est le rôle de GET ?",
+      "answer": "Récupérer une représentation. GET est sûr au sens HTTP : le client ne demande pas une modification d'état métier.",
+      "code": "GET /commandes/42 HTTP/1.1\nHost: api.example.com\nAccept: application/json",
+      "language": "http"
+    },
+    {
+      "id": "rest-api-007",
+      "level": "Débutant",
+      "question": "Quel est le rôle de POST ?",
+      "answer": "Demander à la ressource cible de traiter une représentation selon sa sémantique. Il sert souvent à créer un enfant ou déclencher une opération."
+    },
+    {
+      "id": "rest-api-008",
+      "level": "Débutant",
+      "question": "Quel est le rôle de PUT ?",
+      "answer": "Créer ou remplacer l'état de la ressource ciblée selon le contrat. PUT est idempotent, mais ne signifie pas une mise à jour partielle."
+    },
+    {
+      "id": "rest-api-009",
+      "level": "Débutant",
+      "question": "Quel est le rôle de PATCH ?",
+      "answer": "Appliquer des modifications partielles selon un format et un contrat définis. PATCH n'est pas automatiquement idempotent."
+    },
+    {
+      "id": "rest-api-010",
+      "level": "Débutant",
+      "question": "Quel est le rôle de DELETE ?",
+      "answer": "Demander la suppression du lien entre l'URI et sa fonctionnalité actuelle. L'opération est idempotente même si les réponses successives diffèrent."
+    },
+    {
+      "id": "rest-api-011",
+      "level": "Débutant",
+      "question": "Que signifie une méthode sûre ?",
+      "answer": "Le client ne demande pas un changement d'état du serveur. Des effets annexes comme les logs peuvent exister."
+    },
+    {
+      "id": "rest-api-012",
+      "level": "Débutant",
+      "question": "Que signifie idempotent ?",
+      "answer": "Répéter une même requête a le même effet intentionnel sur l'état qu'une seule exécution. Les statuts et corps de réponse peuvent différer."
+    },
+    {
+      "id": "rest-api-013",
+      "level": "Débutant",
+      "question": "À quoi sert HEAD ?",
+      "answer": "Obtenir les métadonnées qui accompagneraient GET sans recevoir de contenu. Cela peut servir à vérifier un statut ou des en-têtes."
+    },
+    {
+      "id": "rest-api-014",
+      "level": "Débutant",
+      "question": "À quoi sert OPTIONS ?",
+      "answer": "Demander des informations sur les options de communication de la ressource. Les navigateurs l'utilisent notamment pour certaines prérequêtes CORS."
+    },
+    {
+      "id": "rest-api-015",
+      "level": "Débutant",
+      "question": "Que signifie 200 OK ?",
+      "answer": "La requête a réussi. Le sens de la représentation dépend de la méthode et du contrat de l'endpoint."
+    },
+    {
+      "id": "rest-api-016",
+      "level": "Débutant",
+      "question": "Quand renvoyer 201 Created ?",
+      "answer": "Lorsqu'une requête a créé une ou plusieurs ressources. Fournir Location lorsque pertinent pour identifier la ressource principale créée.",
+      "code": "HTTP/1.1 201 Created\nLocation: /commandes/42\nContent-Type: application/json\n\n{\"id\": 42, \"statut\": \"creee\"}",
+      "language": "http"
+    },
+    {
+      "id": "rest-api-017",
+      "level": "Débutant",
+      "question": "Que signifie 202 Accepted ?",
+      "answer": "Le traitement a été accepté mais n'est pas terminé. Le contrat doit expliquer comment suivre son état et ses éventuels échecs."
+    },
+    {
+      "id": "rest-api-018",
+      "level": "Débutant",
+      "question": "Quand employer 204 No Content ?",
+      "answer": "Lorsque l'opération réussit sans contenu de réponse. Ne pas joindre un corps JSON à cette réponse."
+    },
+    {
+      "id": "rest-api-019",
+      "level": "Débutant",
+      "question": "Que signifie 400 Bad Request ?",
+      "answer": "Le serveur refuse une requête à cause d'un problème côté client, par exemple une syntaxe malformée. Décrire l'erreur sans exposer d'informations internes."
+    },
+    {
+      "id": "rest-api-020",
+      "level": "Débutant",
+      "question": "Quelle différence entre 401 et 403 ?",
+      "answer": "401 indique un besoin d'authentification valide et s'accompagne du challenge approprié ; 403 signifie que le serveur refuse l'accès malgré le contexte reçu."
+    },
+    {
+      "id": "rest-api-021",
+      "level": "Débutant",
+      "question": "Que signifie 404 Not Found ?",
+      "answer": "La ressource n'est pas trouvée ou le serveur ne souhaite pas révéler son existence. Ce statut ne garantit pas qu'elle n'a jamais existé."
+    },
+    {
+      "id": "rest-api-022",
+      "level": "Débutant",
+      "question": "Quand renvoyer 409 Conflict ?",
+      "answer": "Quand l'opération entre en conflit avec l'état actuel de la ressource, par exemple une transition métier devenue impossible."
+    },
+    {
+      "id": "rest-api-023",
+      "level": "Débutant",
+      "question": "Que signifie 422 Unprocessable Content ?",
+      "answer": "Le contenu a un type et une syntaxe compris mais ses instructions ne peuvent pas être traitées. Il peut servir aux erreurs de validation selon le contrat."
+    },
+    {
+      "id": "rest-api-024",
+      "level": "Débutant",
+      "question": "Quand utiliser 429 Too Many Requests ?",
+      "answer": "Lorsqu'une limite de requêtes est dépassée. Indiquer une stratégie de reprise et éventuellement Retry-After."
+    },
+    {
+      "id": "rest-api-025",
+      "level": "Débutant",
+      "question": "Quelle différence entre 500 et 503 ?",
+      "answer": "500 indique une erreur interne inattendue ; 503 une incapacité généralement temporaire à traiter, telle une surcharge ou maintenance."
+    },
+    {
+      "id": "rest-api-026",
+      "level": "Débutant",
+      "question": "À quoi sert Content-Type ?",
+      "answer": "À décrire le type de la représentation envoyée. Il ne doit pas être confondu avec le type de réponse préféré par le client."
+    },
+    {
+      "id": "rest-api-027",
+      "level": "Débutant",
+      "question": "À quoi sert Accept ?",
+      "answer": "À indiquer les types de représentation acceptés par le client. Le serveur choisit selon sa négociation ou renvoie une erreur appropriée."
+    },
+    {
+      "id": "rest-api-028",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser HTTPS ?",
+      "answer": "Pour chiffrer et protéger l'intégrité du transport tout en authentifiant le serveur. Cela ne remplace pas les contrôles d'accès applicatifs."
+    },
+    {
+      "id": "rest-api-029",
+      "level": "Débutant",
+      "question": "Où placer un paramètre de filtre ?",
+      "answer": "Généralement dans la query string d'une collection, par exemple ?statut=ouvert. Le chemin identifie plutôt la ressource."
+    },
+    {
+      "id": "rest-api-030",
+      "level": "Débutant",
+      "question": "Pourquoi limiter la taille d'une page ?",
+      "answer": "Pour borner mémoire, temps SQL et taille des réponses. Définir une valeur maximale côté serveur, même si le client demande plus."
+    },
+    {
+      "id": "rest-api-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'OpenAPI ?",
+      "answer": "Une spécification décrivant une API HTTP : opérations, paramètres, schémas et réponses. Elle facilite documentation, validation et génération d'outils."
+    },
+    {
+      "id": "rest-api-032",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un endpoint ?",
+      "answer": "Un point d'accès exposé par l'API. Pour être précis, on considère souvent le couple méthode et chemin."
+    },
+    {
+      "id": "rest-api-033",
+      "level": "Débutant",
+      "question": "Comment appeler une API depuis JavaScript ?",
+      "answer": "Utiliser fetch ou un client HTTP, vérifier le statut et traiter les erreurs réseau et de décodage. fetch ne rejette pas automatiquement sur un statut 404.",
+      "code": "const response = await fetch('/api/commandes');\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nconst commandes = await response.json();",
+      "language": "javascript"
+    },
+    {
+      "id": "rest-api-034",
+      "level": "Débutant",
+      "question": "Pourquoi valider les entrées côté serveur ?",
+      "answer": "Le client peut être modifié ou contourné. Vérifier formats, tailles, valeurs, droits et invariants avant l'opération."
+    },
+    {
+      "id": "rest-api-035",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre authentification et autorisation ?",
+      "answer": "L'authentification établit une identité ; l'autorisation décide si cette identité peut agir sur une ressource précise."
+    },
+    {
+      "id": "rest-api-036",
+      "level": "Intermédiaire",
+      "question": "Que signifie stateless en REST ?",
+      "answer": "Chaque requête contient le contexte nécessaire à son traitement ; le serveur ne doit pas dépendre d'un état de session conversationnelle caché. Il peut conserver des ressources métier."
+    },
+    {
+      "id": "rest-api-037",
+      "level": "Intermédiaire",
+      "question": "Un JWT rend-il automatiquement une API REST ?",
+      "answer": "Non. JWT est un format de jeton ; il n'impose ni interface uniforme, ni cache, ni hypermédia, ni bonnes règles d'autorisation."
+    },
+    {
+      "id": "rest-api-038",
+      "level": "Intermédiaire",
+      "question": "Comment transmettre un bearer token ?",
+      "answer": "Dans Authorization selon le schéma Bearer, sur HTTPS. Éviter les paramètres d'URL qui peuvent fuiter dans historiques et logs."
+    },
+    {
+      "id": "rest-api-039",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre OAuth2 et OpenID Connect ?",
+      "answer": "OAuth2 délègue l'autorisation ; OpenID Connect ajoute une couche d'identité et des informations d'authentification. Un access token n'est pas toujours un jeton d'identité."
+    },
+    {
+      "id": "rest-api-040",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une clé API ne suffit-elle pas toujours ?",
+      "answer": "Elle identifie souvent une application ou un contrat, sans représenter les droits d'un utilisateur. Son périmètre, stockage, rotation et révocation doivent être définis."
+    },
+    {
+      "id": "rest-api-041",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que CORS ?",
+      "answer": "Une politique contrôlée par le navigateur sur l'accès JavaScript aux réponses entre origines. Elle n'empêche pas un client serveur d'appeler l'API."
+    },
+    {
+      "id": "rest-api-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une prérequête CORS ?",
+      "answer": "Une requête OPTIONS par laquelle le navigateur vérifie certaines méthodes et certains en-têtes avant l'appel réel. Son succès n'autorise pas l'utilisateur au niveau métier."
+    },
+    {
+      "id": "rest-api-043",
+      "level": "Intermédiaire",
+      "question": "Pourquoi CORS ne protège-t-il pas contre toutes les CSRF ?",
+      "answer": "Certaines requêtes peuvent être envoyées sans que le script ait le droit de lire la réponse. Les opérations avec cookies nécessitent une protection adaptée."
+    },
+    {
+      "id": "rest-api-044",
+      "level": "Intermédiaire",
+      "question": "Comment concevoir un contrat d'erreur ?",
+      "answer": "Fournir statut, code stable, explication utile et erreurs de champs éventuelles. Ne pas exposer stack trace, SQL ou secrets."
+    },
+    {
+      "id": "rest-api-045",
+      "level": "Intermédiaire",
+      "question": "À quoi sert application/problem+json ?",
+      "answer": "À représenter des problèmes HTTP de façon standardisée, notamment avec type, title, status et detail. Des extensions peuvent préciser les erreurs métier.",
+      "code": "{\n  \"type\": \"https://api.example.com/problems/stock\",\n  \"title\": \"Stock insuffisant\",\n  \"status\": 409,\n  \"detail\": \"La quantité demandée dépasse le stock disponible.\"\n}",
+      "language": "json"
+    },
+    {
+      "id": "rest-api-046",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre offset et pagination par curseur ?",
+      "answer": "L'offset indique une position dans le résultat ; le curseur encode un point de reprise dans un ordre stable. Le curseur résiste mieux à certains changements et gros volumes."
+    },
+    {
+      "id": "rest-api-047",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'ordre d'une pagination doit-il être déterministe ?",
+      "answer": "Sans ordre stable, une ligne peut apparaître deux fois ou être omise. Ajouter une clé unique comme départage lorsqu'un champ de tri n'est pas unique."
+    },
+    {
+      "id": "rest-api-048",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un ETag ?",
+      "answer": "Un validateur représentant une version de la représentation. Il permet revalidation du cache et, avec les préconditions adaptées, contrôle de concurrence."
+    },
+    {
+      "id": "rest-api-049",
+      "level": "Intermédiaire",
+      "question": "À quoi sert If-None-Match ?",
+      "answer": "À conditionner la requête à une différence d'ETag. Pour GET ou HEAD, une représentation inchangée peut produire une réponse 304."
+    },
+    {
+      "id": "rest-api-050",
+      "level": "Intermédiaire",
+      "question": "Que signifie 304 Not Modified ?",
+      "answer": "Le client peut réutiliser sa représentation stockée selon la validation effectuée. La réponse ne transporte pas un nouveau corps de représentation."
+    },
+    {
+      "id": "rest-api-051",
+      "level": "Intermédiaire",
+      "question": "À quoi sert If-Match ?",
+      "answer": "À n'appliquer l'opération que si le validateur correspond. Cela permet d'éviter d'écraser une modification concurrente.",
+      "code": "PUT /documents/42 HTTP/1.1\nIf-Match: \"version-7\"\nContent-Type: application/json\n\n{\"titre\": \"Titre modifié\"}",
+      "language": "http"
+    },
+    {
+      "id": "rest-api-052",
+      "level": "Intermédiaire",
+      "question": "Que signifie 412 Precondition Failed ?",
+      "answer": "Une condition fournie dans les en-têtes de requête n'est pas satisfaite. Par exemple l'ETag de If-Match est devenu obsolète."
+    },
+    {
+      "id": "rest-api-053",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre no-cache et no-store ?",
+      "answer": "no-cache autorise le stockage mais impose une validation avant réutilisation ; no-store demande de ne pas stocker la réponse."
+    },
+    {
+      "id": "rest-api-054",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Cache-Control: private ?",
+      "answer": "À empêcher le stockage par un cache partagé tout en permettant un cache privé selon les autres directives. Cela ne chiffre pas le contenu."
+    },
+    {
+      "id": "rest-api-055",
+      "level": "Intermédiaire",
+      "question": "Quel est le rôle de Vary ?",
+      "answer": "Indiquer quelles valeurs d'en-têtes de requête participent au choix de la représentation. Un mauvais Vary peut mélanger versions ou utilisateurs dans les caches."
+    },
+    {
+      "id": "rest-api-056",
+      "level": "Intermédiaire",
+      "question": "Quand versionner une API ?",
+      "answer": "Lorsqu'un changement incompatible doit coexister avec des clients existants. Définir la politique de compatibilité et de retrait avant de multiplier les versions."
+    },
+    {
+      "id": "rest-api-057",
+      "level": "Intermédiaire",
+      "question": "Un ajout de champ JSON est-il toujours compatible ?",
+      "answer": "Pas pour tous les clients : certains rejettent les champs inconnus ou traitent les enums exhaustivement. Définir les règles de tolérance et les tester."
+    },
+    {
+      "id": "rest-api-058",
+      "level": "Intermédiaire",
+      "question": "Comment documenter un champ optionnel ?",
+      "answer": "Préciser la différence entre absent, null et vide, ainsi que valeurs par défaut et contraintes. Ces états peuvent avoir des sens métier différents."
+    },
+    {
+      "id": "rest-api-059",
+      "level": "Intermédiaire",
+      "question": "Comment concevoir un PATCH JSON ?",
+      "answer": "Choisir explicitement JSON Patch, Merge Patch ou un contrat dédié. Définir tableaux, null, champs absents et restrictions d'accès."
+    },
+    {
+      "id": "rest-api-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas réessayer tous les POST automatiquement ?",
+      "answer": "La réponse peut être perdue après un effet réussi ; une répétition peut créer un doublon. Employer une clé d'idempotence ou une vérification de résultat."
+    },
+    {
+      "id": "rest-api-061",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne une clé d'idempotence ?",
+      "answer": "Le serveur associe une clé à une opération et à son résultat. Il doit gérer atomiquement les accès concurrents et refuser sa réutilisation avec un autre contenu.",
+      "code": "POST /paiements HTTP/1.1\nIdempotency-Key: op-unique-123\nContent-Type: application/json\n\n{\"montant_centimes\": 2500, \"devise\": \"EUR\"}",
+      "language": "http"
+    },
+    {
+      "id": "rest-api-062",
+      "level": "Intermédiaire",
+      "question": "Que renvoyer après un traitement asynchrone ?",
+      "answer": "Souvent 202 avec un lien vers une ressource de suivi. Définir les états, erreurs, délais et politique de conservation du résultat."
+    },
+    {
+      "id": "rest-api-063",
+      "level": "Intermédiaire",
+      "question": "Comment sécuriser un webhook ?",
+      "answer": "Vérifier sa signature sur le corps brut, contrôler la fraîcheur selon le protocole et dédupliquer les événements. Le filtrage d'IP seul est insuffisant."
+    },
+    {
+      "id": "rest-api-064",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre webhook et polling ?",
+      "answer": "Le webhook pousse un événement vers le destinataire ; le polling consulte périodiquement l'état. Le choix dépend de la latence, fiabilité et capacité d'exposition réseau."
+    },
+    {
+      "id": "rest-api-065",
+      "level": "Intermédiaire",
+      "question": "Comment tester le contrat d'une API ?",
+      "answer": "Valider requêtes et réponses contre le schéma, puis tester les comportements métier et la compatibilité des consommateurs. Un schéma valide ne prouve pas l'autorisation correcte."
+    },
+    {
+      "id": "rest-api-066",
+      "level": "Intermédiaire",
+      "question": "Comment éviter une IDOR ?",
+      "answer": "Vérifier les droits sur chaque objet et limiter les requêtes au périmètre autorisé. Remplacer un identifiant entier par un UUID ne suffit pas."
+    },
+    {
+      "id": "rest-api-067",
+      "level": "Intermédiaire",
+      "question": "Pourquoi limiter les champs de réponse ?",
+      "answer": "Pour éviter les fuites de données et stabiliser le contrat. Exposer un DTO explicite plutôt qu'un objet interne complet."
+    },
+    {
+      "id": "rest-api-068",
+      "level": "Avancé",
+      "question": "Comment concevoir un rate limiter distribué ?",
+      "answer": "Définir l'identité limitée, l'algorithme, les quotas et une source d'état partagée ou une stratégie distribuée. Préciser le comportement en cas de panne de ce stockage."
+    },
+    {
+      "id": "rest-api-069",
+      "level": "Avancé",
+      "question": "Quelle différence entre token bucket et fenêtre fixe ?",
+      "answer": "Le token bucket accumule un budget de rafales selon un débit ; la fenêtre fixe compte par période et peut autoriser un pic aux frontières de fenêtres."
+    },
+    {
+      "id": "rest-api-070",
+      "level": "Avancé",
+      "question": "Pourquoi borner retries et timeouts ensemble ?",
+      "answer": "Plusieurs tentatives peuvent dépasser le délai utilisateur et amplifier la charge. Allouer un budget global, ajouter backoff avec jitter et respecter l'idempotence."
+    },
+    {
+      "id": "rest-api-071",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un circuit breaker ?",
+      "answer": "Un mécanisme cessant temporairement certains appels après des échecs répétés, puis testant la reprise. Il complète les timeouts et ne remplace pas la capacité de la dépendance."
+    },
+    {
+      "id": "rest-api-072",
+      "level": "Avancé",
+      "question": "Comment éviter les effets d'une retry storm ?",
+      "answer": "Limiter tentatives et concurrence, employer jitter et budgets, respecter Retry-After et dégrader proprement. Les retries doivent aussi être coordonnés entre couches."
+    },
+    {
+      "id": "rest-api-073",
+      "level": "Avancé",
+      "question": "Qu'est-ce que HATEOAS ?",
+      "answer": "L'utilisation de liens et contrôles hypermédia dans les représentations pour guider les transitions. Cette contrainte distingue REST de nombreuses API HTTP simplement orientées ressources."
+    },
+    {
+      "id": "rest-api-074",
+      "level": "Avancé",
+      "question": "Comment représenter une transition métier comme annuler une commande ?",
+      "answer": "Modéliser par exemple une ressource annulation ou une opération explicitement documentée. Privilégier cohérence, autorisation et idempotence plutôt qu'un dogme sur les noms."
+    },
+    {
+      "id": "rest-api-075",
+      "level": "Avancé",
+      "question": "Comment garantir l'unicité lors de créations concurrentes ?",
+      "answer": "Ajouter une contrainte en base, traiter les conflits et éventuellement une clé d'idempotence. Un test préalable d'existence seul présente une course."
+    },
+    {
+      "id": "rest-api-076",
+      "level": "Avancé",
+      "question": "Comment gérer deux modifications simultanées ?",
+      "answer": "Employer des préconditions avec ETag ou un numéro de version, ou des verrous adaptés. Retourner un conflit exploitable plutôt qu'écraser silencieusement."
+    },
+    {
+      "id": "rest-api-077",
+      "level": "Avancé",
+      "question": "Une API peut-elle promettre exactement une fois ?",
+      "answer": "Cette promesse est difficile de bout en bout face aux pannes. Définir précisément le périmètre et construire des effets idempotents avec déduplication durable."
+    },
+    {
+      "id": "rest-api-078",
+      "level": "Avancé",
+      "question": "Comment éviter une incohérence entre écriture et événement ?",
+      "answer": "Enregistrer changement et événement dans une même transaction via outbox, puis publier avec reprise. Les consommateurs doivent rester idempotents."
+    },
+    {
+      "id": "rest-api-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une saga ?",
+      "answer": "Une suite d'opérations distribuées avec compensations en cas d'échec. Une compensation n'est pas nécessairement un rollback exact ni immédiat."
+    },
+    {
+      "id": "rest-api-080",
+      "level": "Avancé",
+      "question": "Comment gérer une suppression longue ?",
+      "answer": "Créer un état ou une tâche de suppression, répondre de façon cohérente et documenter la visibilité pendant le traitement. Distinguer suppression logique et effacement physique."
+    },
+    {
+      "id": "rest-api-081",
+      "level": "Avancé",
+      "question": "Comment concevoir un endpoint batch ?",
+      "answer": "Borner la taille, préciser atomicité totale ou succès partiel et corréler chaque résultat à son entrée. Les autorisations restent requises pour chaque élément."
+    },
+    {
+      "id": "rest-api-082",
+      "level": "Avancé",
+      "question": "Quels risques présente une recherche très flexible ?",
+      "answer": "Des filtres arbitraires peuvent créer des requêtes coûteuses ou révéler des champs internes. Autoriser une grammaire bornée, indexer et appliquer quotas et délais."
+    },
+    {
+      "id": "rest-api-083",
+      "level": "Avancé",
+      "question": "Comment empêcher une attaque par décompression ?",
+      "answer": "Limiter taille compressée et décompressée, ratio et temps de traitement. Vérifier que les limites s'appliquent après décodage dans la pile réelle."
+    },
+    {
+      "id": "rest-api-084",
+      "level": "Avancé",
+      "question": "Comment prévenir une SSRF sur une URL fournie par le client ?",
+      "answer": "Limiter protocoles et destinations, contrôler DNS et redirections, bloquer réseaux internes et appliquer une politique de sortie réseau."
+    },
+    {
+      "id": "rest-api-085",
+      "level": "Avancé",
+      "question": "Comment gérer les montants financiers dans un contrat JSON ?",
+      "answer": "Définir devise, unité et arrondi ; transmettre par exemple des unités entières ou une chaîne décimale. Éviter une précision implicite dépendant des flottants des clients."
+    },
+    {
+      "id": "rest-api-086",
+      "level": "Avancé",
+      "question": "Comment représenter un instant dans une API ?",
+      "answer": "Employer un format explicite avec fuseau ou décalage, souvent UTC. Distinguer une date civile, un instant et un horaire récurrent local."
+    },
+    {
+      "id": "rest-api-087",
+      "level": "Avancé",
+      "question": "Comment éviter de casser les clients avec un enum ?",
+      "answer": "Documenter son extensibilité, encourager un cas inconnu et tester les SDK. Un nouvel élément peut être incompatible avec des clients exhaustifs."
+    },
+    {
+      "id": "rest-api-088",
+      "level": "Avancé",
+      "question": "Pourquoi les curseurs doivent-ils être opaques ?",
+      "answer": "Pour éviter que les clients dépendent du schéma interne et permettre son évolution. Les signer si une modification pourrait altérer le périmètre ou la logique de requête."
+    },
+    {
+      "id": "rest-api-089",
+      "level": "Avancé",
+      "question": "Comment exporter un grand volume de données ?",
+      "answer": "Créer un traitement asynchrone avec résultat téléchargeable à durée limitée, ou un flux adapté. Contrôler droits, taille, expiration et cohérence du snapshot."
+    },
+    {
+      "id": "rest-api-090",
+      "level": "Avancé",
+      "question": "Comment assurer la cohérence entre pages d'un export ?",
+      "answer": "Choisir une isolation ou un snapshot stable, ou préciser les garanties plus faibles. Un curseur seul ne fige pas nécessairement les données modifiées en cours de parcours."
+    },
+    {
+      "id": "rest-api-091",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une latence p99 élevée ?",
+      "answer": "Décomposer les temps par étape et corréler traces, files d'attente, pools et dépendances. Les moyennes peuvent masquer une minorité de requêtes très lentes."
+    },
+    {
+      "id": "rest-api-092",
+      "level": "Avancé",
+      "question": "Pourquoi éviter les données personnelles dans les chemins ?",
+      "answer": "Les URL circulent dans logs, historiques et outils de supervision. Employer des identifiants appropriés et réduire la collecte tout au long de la chaîne."
+    },
+    {
+      "id": "rest-api-093",
+      "level": "Avancé",
+      "question": "Comment déprécier un endpoint ?",
+      "answer": "Identifier consommateurs, publier une échéance et un chemin de migration, suivre l'usage et maintenir une compatibilité temporaire. Une annonce seule ne prouve pas la migration."
+    },
+    {
+      "id": "rest-api-094",
+      "level": "Avancé",
+      "question": "Comment tester les autorisations d'une API ?",
+      "answer": "Construire une matrice de rôles, propriétaires et tenants, puis tester chaque opération et chaque champ sensible. Inclure accès directs aux identifiants d'un autre utilisateur."
+    },
+    {
+      "id": "rest-api-095",
+      "level": "Avancé",
+      "question": "Comment sécuriser les messages d'erreur d'authentification ?",
+      "answer": "Éviter les détails permettant l'énumération de comptes, limiter les tentatives et conserver un diagnostic interne. La réponse doit rester utile sans divulguer l'existence d'une identité."
+    },
+    {
+      "id": "rest-api-096",
+      "level": "Avancé",
+      "question": "Comment choisir entre REST et GraphQL ?",
+      "answer": "Comparer besoins de requêtes, cache, gouvernance, coût d'exploitation et clients. REST simplifie souvent les ressources stables ; GraphQL offre une sélection de champs mais exige des limites de coût."
+    },
+    {
+      "id": "rest-api-097",
+      "level": "Avancé",
+      "question": "Comment choisir entre REST et gRPC ?",
+      "answer": "Comparer interopérabilité web, contrats typés, streaming et infrastructure. Le meilleur choix dépend des clients et contraintes opérationnelles, pas d'un classement universel."
+    },
+    {
+      "id": "rest-api-098",
+      "level": "Avancé",
+      "question": "Comment faire évoluer une API pendant un déploiement progressif ?",
+      "answer": "Assurer la compatibilité entre anciennes et nouvelles instances et entre schémas de données. Déployer les ajouts avant les consommateurs puis retirer les anciens contrats après observation."
+    },
+    {
+      "id": "rest-api-099",
+      "level": "Avancé",
+      "question": "Pourquoi documenter les limites de taille et de débit ?",
+      "answer": "Le client peut adapter pagination, regroupement et reprises. Des limites explicites évitent de dépendre d'un comportement implicite qui change avec la charge."
+    },
+    {
+      "id": "rest-api-100",
+      "level": "Avancé",
+      "question": "Comment rendre un incident API exploitable pour le support ?",
+      "answer": "Renvoyer un identifiant de corrélation, conserver des logs structurés sans secrets et relier requêtes, traces et dépendances. Définir des métriques de disponibilité et latence alignées sur l'usage."
+    }
+  ]
+}

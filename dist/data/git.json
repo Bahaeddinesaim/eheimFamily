@@ -1,0 +1,619 @@
+{
+  "id": "git",
+  "title": "Git",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "git-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Git ?",
+      "answer": "Un système distribué de gestion de versions : chaque clone contient l'historique et permet de travailler localement."
+    },
+    {
+      "id": "git-002",
+      "level": "Débutant",
+      "question": "Git et GitHub sont-ils équivalents ?",
+      "answer": "Git gère les versions ; GitHub héberge des dépôts et ajoute revues, tickets et automatisation."
+    },
+    {
+      "id": "git-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un dépôt ?",
+      "answer": "Un ensemble de fichiers suivis et de métadonnées Git stockant objets, références et configuration."
+    },
+    {
+      "id": "git-004",
+      "level": "Débutant",
+      "question": "Que contient un commit ?",
+      "answer": "Un instantané des fichiers suivis, les parents, un auteur, un message et des métadonnées."
+    },
+    {
+      "id": "git-005",
+      "level": "Débutant",
+      "question": "À quoi sert git init ?",
+      "answer": "Il initialise les métadonnées Git dans le dossier courant sans créer automatiquement de commit."
+    },
+    {
+      "id": "git-006",
+      "level": "Débutant",
+      "question": "Que fait git clone ?",
+      "answer": "Il copie un dépôt, configure généralement origin et crée une branche locale suivant la branche distante par défaut."
+    },
+    {
+      "id": "git-007",
+      "level": "Débutant",
+      "question": "Que montre git status ?",
+      "answer": "La branche courante et les différences entre répertoire de travail, index et dernier commit."
+    },
+    {
+      "id": "git-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'index ?",
+      "answer": "La zone de préparation définit précisément le contenu du prochain commit."
+    },
+    {
+      "id": "git-009",
+      "level": "Débutant",
+      "question": "Que fait git add ?",
+      "answer": "Il place dans l'index l'état courant des chemins sélectionnés, y compris leurs suppressions."
+    },
+    {
+      "id": "git-010",
+      "level": "Débutant",
+      "question": "Que fait git commit ?",
+      "answer": "Il enregistre le contenu de l'index comme nouvel instantané de la branche courante."
+    },
+    {
+      "id": "git-011",
+      "level": "Débutant",
+      "question": "Comment lire l'historique ?",
+      "answer": "Utiliser git log ; --oneline condense les commits et --graph visualise les relations entre branches.",
+      "language": "bash",
+      "code": "git log --oneline --graph --all"
+    },
+    {
+      "id": "git-012",
+      "level": "Débutant",
+      "question": "À quoi sert git diff ?",
+      "answer": "Sans option, il compare travail et index ; --staged compare index et dernier commit."
+    },
+    {
+      "id": "git-013",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une branche ?",
+      "answer": "Une référence mobile vers un commit, permettant une ligne de développement indépendante."
+    },
+    {
+      "id": "git-014",
+      "level": "Débutant",
+      "question": "Comment créer et rejoindre une branche ?",
+      "answer": "git switch -c fonctionnalite crée la branche à partir du commit courant et s'y positionne.",
+      "language": "bash",
+      "code": "git switch -c fonctionnalite"
+    },
+    {
+      "id": "git-015",
+      "level": "Débutant",
+      "question": "Que représente HEAD ?",
+      "answer": "Habituellement une référence symbolique vers la branche courante ; parfois une référence directe vers un commit."
+    },
+    {
+      "id": "git-016",
+      "level": "Débutant",
+      "question": "Que fait git switch ?",
+      "answer": "Il change de branche ou détache HEAD ; les changements locaux incompatibles peuvent empêcher l'opération."
+    },
+    {
+      "id": "git-017",
+      "level": "Débutant",
+      "question": "À quoi sert git merge ?",
+      "answer": "Il intègre les historiques ; selon leur relation, par avance rapide ou par un commit de fusion."
+    },
+    {
+      "id": "git-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un conflit ?",
+      "answer": "Git ne peut pas combiner automatiquement certaines modifications concurrentes et demande une résolution explicite."
+    },
+    {
+      "id": "git-019",
+      "level": "Débutant",
+      "question": "Comment résoudre un conflit ?",
+      "answer": "Inspecter les marqueurs, produire le résultat voulu, tester, ajouter les fichiers puis poursuivre merge ou rebase."
+    },
+    {
+      "id": "git-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un remote ?",
+      "answer": "Une configuration nommant un dépôt accessible par URL, avec des règles de récupération et d'envoi."
+    },
+    {
+      "id": "git-021",
+      "level": "Débutant",
+      "question": "Que signifie origin ?",
+      "answer": "Le nom conventionnel du remote créé par clone ; il n'a aucun privilège intrinsèque."
+    },
+    {
+      "id": "git-022",
+      "level": "Débutant",
+      "question": "Que fait git fetch ?",
+      "answer": "Il récupère objets et références distantes sans intégrer automatiquement ces changements à la branche courante."
+    },
+    {
+      "id": "git-023",
+      "level": "Débutant",
+      "question": "Que fait git pull ?",
+      "answer": "Il récupère les changements puis les intègre selon la configuration, par merge ou rebase."
+    },
+    {
+      "id": "git-024",
+      "level": "Débutant",
+      "question": "Que fait git push ?",
+      "answer": "Il transmet des objets et demande la mise à jour de références sur un dépôt distant."
+    },
+    {
+      "id": "git-025",
+      "level": "Débutant",
+      "question": "À quoi sert .gitignore ?",
+      "answer": "Il évite de suivre des fichiers non suivis correspondant aux motifs ; il ne retire pas les fichiers déjà suivis."
+    },
+    {
+      "id": "git-026",
+      "level": "Débutant",
+      "question": "Comment ne plus suivre un fichier local ?",
+      "answer": "git rm --cached fichier le retire de l'index ; l'ignorer ensuite évite son ajout accidentel."
+    },
+    {
+      "id": "git-027",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un tag ?",
+      "answer": "Une référence nommée généralement stable vers un objet, souvent utilisée pour identifier une version publiée."
+    },
+    {
+      "id": "git-028",
+      "level": "Débutant",
+      "question": "Tag léger ou annoté ?",
+      "answer": "Un tag annoté contient auteur, date, message et éventuellement signature ; un tag léger est une simple référence."
+    },
+    {
+      "id": "git-029",
+      "level": "Débutant",
+      "question": "Comment retirer un fichier de l'index ?",
+      "answer": "git restore --staged fichier rétablit son état d'index depuis HEAD sans supprimer ses modifications locales."
+    },
+    {
+      "id": "git-030",
+      "level": "Débutant",
+      "question": "Comment annuler des changements non indexés ?",
+      "answer": "git restore fichier remplace le fichier par sa version de l'index ; sauvegarder d'abord tout travail utile."
+    },
+    {
+      "id": "git-031",
+      "level": "Débutant",
+      "question": "À quoi sert git stash ?",
+      "answer": "Il range temporairement les modifications suivies ; -u inclut les fichiers non suivis."
+    },
+    {
+      "id": "git-032",
+      "level": "Débutant",
+      "question": "Comment récupérer un stash ?",
+      "answer": "git stash apply applique sans supprimer l'entrée ; pop la supprime seulement si l'application réussit."
+    },
+    {
+      "id": "git-033",
+      "level": "Débutant",
+      "question": "Pourquoi écrire des commits ciblés ?",
+      "answer": "Ils facilitent revue, diagnostic, annulation et compréhension de l'intention d'un changement."
+    },
+    {
+      "id": "git-034",
+      "level": "Débutant",
+      "question": "Faut-il versionner les secrets ?",
+      "answer": "Non. Utiliser un gestionnaire de secrets ; si un secret est commité, le révoquer immédiatement."
+    },
+    {
+      "id": "git-035",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre revert et reset ?",
+      "answer": "revert ajoute un commit inverse ; reset déplace une référence et peut modifier index et fichiers."
+    },
+    {
+      "id": "git-036",
+      "level": "Intermédiaire",
+      "question": "Quand préférer git revert ?",
+      "answer": "Sur un historique partagé, pour annuler un changement sans réécrire les commits des collègues."
+    },
+    {
+      "id": "git-037",
+      "level": "Intermédiaire",
+      "question": "Que fait reset --soft ?",
+      "answer": "Il déplace HEAD tout en conservant index et répertoire de travail."
+    },
+    {
+      "id": "git-038",
+      "level": "Intermédiaire",
+      "question": "Que fait reset --mixed ?",
+      "answer": "Il déplace HEAD et réinitialise l'index, mais conserve les modifications dans les fichiers."
+    },
+    {
+      "id": "git-039",
+      "level": "Intermédiaire",
+      "question": "Pourquoi reset --hard est-il risqué ?",
+      "answer": "Il remplace index et fichiers suivis ; les modifications locales non enregistrées peuvent être perdues."
+    },
+    {
+      "id": "git-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un rebase ?",
+      "answer": "Il rejoue des commits sur une nouvelle base, créant généralement de nouveaux identifiants de commit."
+    },
+    {
+      "id": "git-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter le rebase d'une branche partagée ?",
+      "answer": "La réécriture oblige les autres contributeurs à réconcilier des historiques divergents."
+    },
+    {
+      "id": "git-042",
+      "level": "Intermédiaire",
+      "question": "Que fait git cherry-pick ?",
+      "answer": "Il applique les modifications d'un commit choisi et crée un nouveau commit sur la branche courante."
+    },
+    {
+      "id": "git-043",
+      "level": "Intermédiaire",
+      "question": "Comment abandonner une fusion en conflit ?",
+      "answer": "git merge --abort tente de restaurer l'état précédant la fusion."
+    },
+    {
+      "id": "git-044",
+      "level": "Intermédiaire",
+      "question": "Comment continuer un rebase après résolution ?",
+      "answer": "Indexer les fichiers corrigés puis lancer git rebase --continue ; --abort revient à l'état initial."
+    },
+    {
+      "id": "git-045",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un fast-forward ?",
+      "answer": "La branche avance vers un descendant sans créer de commit de fusion."
+    },
+    {
+      "id": "git-046",
+      "level": "Intermédiaire",
+      "question": "Que garantit git pull --ff-only ?",
+      "answer": "Il refuse une intégration nécessitant une fusion et évite un commit de merge involontaire.",
+      "language": "bash",
+      "code": "git fetch origin\ngit pull --ff-only"
+    },
+    {
+      "id": "git-047",
+      "level": "Intermédiaire",
+      "question": "À quoi sert git reflog ?",
+      "answer": "Il enregistre localement les déplacements de références et aide à retrouver des commits récemment délaissés.",
+      "language": "bash",
+      "code": "git reflog\n# Après avoir identifié le commit à conserver :\ngit branch recuperation <commit>"
+    },
+    {
+      "id": "git-048",
+      "level": "Intermédiaire",
+      "question": "Comment récupérer une branche supprimée ?",
+      "answer": "Retrouver son commit via reflog ou log puis créer une branche pointant vers cet identifiant."
+    },
+    {
+      "id": "git-049",
+      "level": "Intermédiaire",
+      "question": "Comment modifier le dernier commit ?",
+      "answer": "git commit --amend remplace le dernier commit ; éviter sur un historique déjà partagé sans coordination."
+    },
+    {
+      "id": "git-050",
+      "level": "Intermédiaire",
+      "question": "Que fait un squash ?",
+      "answer": "Il regroupe plusieurs changements en un commit, simplifiant l'historique au prix de la granularité initiale."
+    },
+    {
+      "id": "git-051",
+      "level": "Intermédiaire",
+      "question": "À quoi sert le rebase interactif ?",
+      "answer": "Réordonner, fusionner, renommer ou supprimer des commits avant partage."
+    },
+    {
+      "id": "git-052",
+      "level": "Intermédiaire",
+      "question": "Comment sélectionner des morceaux de fichier ?",
+      "answer": "git add -p permet d'indexer des fragments plutôt que le fichier entier.",
+      "language": "bash",
+      "code": "git add -p\ngit diff --staged"
+    },
+    {
+      "id": "git-053",
+      "level": "Intermédiaire",
+      "question": "Pourquoi git diff semble-t-il vide après git add ?",
+      "answer": "La différence est désormais dans l'index ; utiliser git diff --staged."
+    },
+    {
+      "id": "git-054",
+      "level": "Intermédiaire",
+      "question": "Comment comparer deux branches ?",
+      "answer": "git diff brancheA..brancheB compare leurs extrémités ; trois points compare avec leur base commune."
+    },
+    {
+      "id": "git-055",
+      "level": "Intermédiaire",
+      "question": "Que signifie une branche upstream ?",
+      "answer": "C'est la branche distante suivie par une branche locale, utilisée notamment par status, pull et push."
+    },
+    {
+      "id": "git-056",
+      "level": "Intermédiaire",
+      "question": "Comment définir l'upstream ?",
+      "answer": "git push -u origin ma-branche associe la branche locale à la branche distante après l'envoi."
+    },
+    {
+      "id": "git-057",
+      "level": "Intermédiaire",
+      "question": "Comment renommer une branche locale ?",
+      "answer": "git branch -m nouveau-nom ; ajuster séparément les références distantes si nécessaire."
+    },
+    {
+      "id": "git-058",
+      "level": "Intermédiaire",
+      "question": "Comment supprimer les références distantes obsolètes ?",
+      "answer": "git fetch --prune supprime les références de suivi dont les branches distantes ont disparu."
+    },
+    {
+      "id": "git-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert git blame ?",
+      "answer": "Il attribue les lignes aux commits les ayant modifiées ; l'attribution ne remplace pas l'analyse de contexte."
+    },
+    {
+      "id": "git-060",
+      "level": "Intermédiaire",
+      "question": "Comment retrouver l'introduction d'un bug ?",
+      "answer": "git bisect teste des commits entre un bon et un mauvais état par recherche dichotomique.",
+      "language": "bash",
+      "code": "git bisect start\ngit bisect bad\ngit bisect good v1.0.0\n# Tester chaque commit proposé, puis marquer good ou bad.\ngit bisect reset"
+    },
+    {
+      "id": "git-061",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un hook Git ?",
+      "answer": "Un programme exécuté lors d'événements Git ; les hooks locaux ne sont pas transférés automatiquement par clone."
+    },
+    {
+      "id": "git-062",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un hook local ne suffit-il pas à protéger main ?",
+      "answer": "Il peut être absent ou contourné ; appliquer aussi les contrôles côté plateforme et CI."
+    },
+    {
+      "id": "git-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une pull request ?",
+      "answer": "Une proposition de changements accompagnée de discussion, revue et contrôles avant intégration."
+    },
+    {
+      "id": "git-064",
+      "level": "Intermédiaire",
+      "question": "Comment limiter les conflits ?",
+      "answer": "Faire de petits changements, intégrer régulièrement la branche de référence et coordonner les fichiers sensibles."
+    },
+    {
+      "id": "git-065",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Git LFS ?",
+      "answer": "Une extension stockant de gros fichiers ailleurs et conservant des pointeurs dans l'historique Git."
+    },
+    {
+      "id": "git-066",
+      "level": "Intermédiaire",
+      "question": "Que sont les sous-modules ?",
+      "answer": "Des dépôts imbriqués référencés par un commit précis ; leur initialisation et mise à jour sont explicites."
+    },
+    {
+      "id": "git-067",
+      "level": "Intermédiaire",
+      "question": "Comment cloner avec des sous-modules ?",
+      "answer": "git clone --recurse-submodules récupère aussi les sous-modules configurés."
+    },
+    {
+      "id": "git-068",
+      "level": "Avancé",
+      "question": "Que protège --force-with-lease ?",
+      "answer": "Il refuse l'écrasement distant si la référence observée ne correspond plus à la valeur attendue."
+    },
+    {
+      "id": "git-069",
+      "level": "Avancé",
+      "question": "Pourquoi --force-with-lease n'est-il pas une permission de réécrire ?",
+      "answer": "Il réduit un risque de concurrence, mais ne remplace pas l'accord des contributeurs concernés."
+    },
+    {
+      "id": "git-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un detached HEAD ?",
+      "answer": "HEAD pointe directement vers un commit ; créer une branche conserve les nouveaux commits facilement accessibles."
+    },
+    {
+      "id": "git-071",
+      "level": "Avancé",
+      "question": "Comment une fusion à trois voies fonctionne-t-elle ?",
+      "answer": "Git compare les deux extrémités à leur ancêtre commun pour combiner leurs modifications."
+    },
+    {
+      "id": "git-072",
+      "level": "Avancé",
+      "question": "À quoi sert git merge-base ?",
+      "answer": "Il trouve les meilleurs ancêtres communs utilisés notamment pour analyser une divergence."
+    },
+    {
+      "id": "git-073",
+      "level": "Avancé",
+      "question": "Pourquoi les identifiants changent-ils après rebase ?",
+      "answer": "Un commit inclut ses parents ; changer la base change le contenu de l'objet et son identifiant."
+    },
+    {
+      "id": "git-074",
+      "level": "Avancé",
+      "question": "Comment annuler une fusion déjà publiée ?",
+      "answer": "git revert -m choisit le parent principal et inverse la fusion ; vérifier les implications d'une future refusion."
+    },
+    {
+      "id": "git-075",
+      "level": "Avancé",
+      "question": "Que fait git rerere ?",
+      "answer": "Il mémorise des résolutions de conflits et tente de les réutiliser sur des conflits équivalents."
+    },
+    {
+      "id": "git-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un worktree ?",
+      "answer": "Un répertoire de travail supplémentaire partageant les objets du dépôt pour travailler sur plusieurs branches."
+    },
+    {
+      "id": "git-077",
+      "level": "Avancé",
+      "question": "Pourquoi utiliser un clone partiel ?",
+      "answer": "Réduire les objets téléchargés initialement, par exemple avec --filter=blob:none, puis récupérer à la demande."
+    },
+    {
+      "id": "git-078",
+      "level": "Avancé",
+      "question": "Clone superficiel et partiel diffèrent-ils ?",
+      "answer": "Le superficiel limite l'historique ; le partiel filtre certains objets tout en conservant davantage de structure historique."
+    },
+    {
+      "id": "git-079",
+      "level": "Avancé",
+      "question": "À quoi sert sparse-checkout ?",
+      "answer": "Il réduit les chemins matérialisés dans le répertoire de travail, utile dans un monorepo."
+    },
+    {
+      "id": "git-080",
+      "level": "Avancé",
+      "question": "Comment chercher un changement de chaîne ?",
+      "answer": "git log -S texte recherche les commits changeant son nombre d'occurrences ; -G cherche un motif dans les diff."
+    },
+    {
+      "id": "git-081",
+      "level": "Avancé",
+      "question": "Que représente un objet blob ?",
+      "answer": "Le contenu d'un fichier, sans son nom ; les arbres relient noms, modes et objets."
+    },
+    {
+      "id": "git-082",
+      "level": "Avancé",
+      "question": "Que représente un objet tree ?",
+      "answer": "Un instantané de répertoire associant noms et modes aux blobs et sous-arbres."
+    },
+    {
+      "id": "git-083",
+      "level": "Avancé",
+      "question": "Git détecte-t-il les renommages à l'enregistrement ?",
+      "answer": "Il stocke des instantanés ; la détection de renommage est calculée lors des comparaisons."
+    },
+    {
+      "id": "git-084",
+      "level": "Avancé",
+      "question": "Que fait git fsck ?",
+      "answer": "Il vérifie l'intégrité et la connectivité des objets du dépôt."
+    },
+    {
+      "id": "git-085",
+      "level": "Avancé",
+      "question": "À quoi sert git gc ?",
+      "answer": "Il optimise le stockage et nettoie des objets inaccessibles selon les politiques d'expiration."
+    },
+    {
+      "id": "git-086",
+      "level": "Avancé",
+      "question": "Peut-on compter sur reflog comme sauvegarde ?",
+      "answer": "Non. Il est local, expire et peut être nettoyé ; conserver des sauvegardes indépendantes."
+    },
+    {
+      "id": "git-087",
+      "level": "Avancé",
+      "question": "Comment retirer un secret de tout l'historique ?",
+      "answer": "Révoquer d'abord le secret, réécrire avec un outil adapté puis coordonner clones, caches et références distantes."
+    },
+    {
+      "id": "git-088",
+      "level": "Avancé",
+      "question": "Pourquoi signer des commits ?",
+      "answer": "Pour vérifier leur provenance cryptographique ; cela ne garantit ni qualité ni innocuité du code."
+    },
+    {
+      "id": "git-089",
+      "level": "Avancé",
+      "question": "Comment sécuriser une branche principale ?",
+      "answer": "Imposer revues, contrôles CI, restrictions de push et règles adaptées à l'équipe."
+    },
+    {
+      "id": "git-090",
+      "level": "Avancé",
+      "question": "Trunk-based ou Gitflow ?",
+      "answer": "Trunk-based favorise petites branches courtes ; Gitflow structure plusieurs branches longues avec davantage de coordination."
+    },
+    {
+      "id": "git-091",
+      "level": "Avancé",
+      "question": "Quand utiliser un feature flag ?",
+      "answer": "Pour intégrer du code sans activer sa fonctionnalité, permettant petites livraisons et activation contrôlée."
+    },
+    {
+      "id": "git-092",
+      "level": "Avancé",
+      "question": "Comment traiter un correctif sur plusieurs versions ?",
+      "answer": "Corriger sur la ligne pertinente puis reporter explicitement par cherry-pick ou branche dédiée avec tests."
+    },
+    {
+      "id": "git-093",
+      "level": "Avancé",
+      "question": "Quel risque présente un cherry-pick répété ?",
+      "answer": "Des doublons logiques et conflits peuvent apparaître lors de fusions ultérieures ; documenter les reports."
+    },
+    {
+      "id": "git-094",
+      "level": "Avancé",
+      "question": "Comment choisir merge ou squash dans une équipe ?",
+      "answer": "Préserver la topologie si elle est utile ; squash offre une unité de changement par proposition."
+    },
+    {
+      "id": "git-095",
+      "level": "Avancé",
+      "question": "Que fait git bundle ?",
+      "answer": "Il exporte des références et objets dans un fichier transportable, utile hors ligne ou pour sauvegarde."
+    },
+    {
+      "id": "git-096",
+      "level": "Avancé",
+      "question": "Pourquoi .gitattributes est-il utile ?",
+      "answer": "Il définit comportements par chemin : fins de ligne, filtres, attributs de diff ou de fusion."
+    },
+    {
+      "id": "git-097",
+      "level": "Avancé",
+      "question": "Comment gérer les fins de ligne entre systèmes ?",
+      "answer": "Définir une politique text/eol dans .gitattributes et éviter les normalisations massives non intentionnelles."
+    },
+    {
+      "id": "git-098",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un conflit modify/delete ?",
+      "answer": "Une branche modifie un fichier supprimé dans l'autre ; décider explicitement s'il doit exister."
+    },
+    {
+      "id": "git-099",
+      "level": "Avancé",
+      "question": "Comment évaluer une stratégie de monorepo ?",
+      "answer": "Examiner volume, autonomie des équipes, CI sélective, contrôle d'accès et outils avant de choisir."
+    },
+    {
+      "id": "git-100",
+      "level": "Avancé",
+      "question": "Pourquoi vérifier le diff final avant push ?",
+      "answer": "Il révèle secrets, fichiers générés et changements hors périmètre que les tests peuvent ne pas détecter."
+    }
+  ]
+}

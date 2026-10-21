@@ -1,0 +1,619 @@
+{
+  "id": "data-engineering",
+  "title": "Data Engineering",
+  "category": "Data",
+  "questions": [
+    {
+      "id": "data-engineering-001",
+      "level": "Débutant",
+      "question": "Quel est le rôle d'un data engineer ?",
+      "answer": "Construire des flux et plateformes de données fiables, exploitables et gouvernés pour les usages analytiques et opérationnels."
+    },
+    {
+      "id": "data-engineering-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un pipeline de données ?",
+      "answer": "Une suite d'étapes d'ingestion, transformation, validation et livraison, avec dépendances et gestion des erreurs."
+    },
+    {
+      "id": "data-engineering-003",
+      "level": "Débutant",
+      "question": "ETL ou ELT ?",
+      "answer": "ETL transforme avant le chargement cible ; ELT charge puis transforme dans la plateforme. Le choix dépend des moteurs, contraintes et volumes."
+    },
+    {
+      "id": "data-engineering-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un data warehouse ?",
+      "answer": "Une plateforme organisée pour l'analyse et les requêtes structurées, avec des modèles et règles de qualité gouvernés."
+    },
+    {
+      "id": "data-engineering-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un data lake ?",
+      "answer": "Un stockage de données variées à différents niveaux de préparation ; sans catalogue et gouvernance, il devient difficile à exploiter."
+    },
+    {
+      "id": "data-engineering-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un lakehouse ?",
+      "answer": "Une architecture cherchant à combiner stockage de type lac et capacités de gestion de tables, transactions et analyses."
+    },
+    {
+      "id": "data-engineering-007",
+      "level": "Débutant",
+      "question": "Batch ou streaming ?",
+      "answer": "Le batch traite des ensembles périodiques ; le streaming traite un flux continu ou en micro-lots, avec des contraintes de latence et d'état."
+    },
+    {
+      "id": "data-engineering-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une source de données ?",
+      "answer": "Un système produisant ou exposant les données : application, base, fichier, API ou événement. Son contrat et ses limites doivent être connus."
+    },
+    {
+      "id": "data-engineering-009",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'ingestion ?",
+      "answer": "Le transfert contrôlé des données depuis les sources vers une zone de traitement ou stockage, avec traçabilité et contrôles."
+    },
+    {
+      "id": "data-engineering-010",
+      "level": "Débutant",
+      "question": "Pourquoi définir un schéma ?",
+      "answer": "Pour préciser champs, types et contraintes et détecter les changements qui peuvent casser les usages en aval."
+    },
+    {
+      "id": "data-engineering-011",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un format colonnaire ?",
+      "answer": "Un format stockant ensemble les valeurs d'une colonne, favorisant compression et lectures analytiques sélectives."
+    },
+    {
+      "id": "data-engineering-012",
+      "level": "Débutant",
+      "question": "CSV ou Parquet ?",
+      "answer": "CSV est textuel et largement lisible mais peu typé ; Parquet conserve types et métadonnées et facilite les lectures par colonnes."
+    },
+    {
+      "id": "data-engineering-013",
+      "level": "Débutant",
+      "question": "Pourquoi compresser les données ?",
+      "answer": "Pour réduire stockage et transfert, au prix d'un coût de calcul ; choisir un codec adapté au moteur et aux usages."
+    },
+    {
+      "id": "data-engineering-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une partition de table ?",
+      "answer": "Une division logique ou physique des données selon des clés, permettant d'éviter certaines lectures et de gérer les volumes."
+    },
+    {
+      "id": "data-engineering-015",
+      "level": "Débutant",
+      "question": "Comment choisir une clé de partition ?",
+      "answer": "Selon les filtres fréquents, volumes et cardinalité ; une date est souvent utile, un identifiant quasi unique produit trop de petites partitions."
+    },
+    {
+      "id": "data-engineering-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un orchestrateur ?",
+      "answer": "Un outil qui gère dépendances, planification, exécution et suivi des tâches ; il n'est pas nécessairement le moteur qui transforme les données."
+    },
+    {
+      "id": "data-engineering-017",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un DAG ?",
+      "answer": "Un graphe orienté acyclique représentant les dépendances entre tâches ; une tâche devient exécutable quand ses prérequis sont satisfaits."
+    },
+    {
+      "id": "data-engineering-018",
+      "level": "Débutant",
+      "question": "Pourquoi conserver une zone brute ?",
+      "answer": "Pour pouvoir auditer, rejouer et corriger les transformations à partir d'une source conservée, selon les règles de rétention et confidentialité."
+    },
+    {
+      "id": "data-engineering-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une clé métier ?",
+      "answer": "Un identifiant interprétable dans le domaine, comme un numéro client, dont stabilité et unicité doivent être vérifiées."
+    },
+    {
+      "id": "data-engineering-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une clé de substitution ?",
+      "answer": "Un identifiant technique indépendant de la clé métier, utile notamment pour les dimensions et leur historique."
+    },
+    {
+      "id": "data-engineering-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un grain de table ?",
+      "answer": "La signification d'une ligne, par exemple un événement ou une commande ; il conditionne clés, jointures et agrégations correctes."
+    },
+    {
+      "id": "data-engineering-022",
+      "level": "Débutant",
+      "question": "Pourquoi contrôler l'unicité ?",
+      "answer": "Des doublons inattendus peuvent multiplier les jointures et fausser les agrégations. Le contrôle doit porter sur une clé adaptée au grain.",
+      "code": "SELECT commande_id, COUNT(*) AS occurrences\nFROM commandes\nGROUP BY commande_id\nHAVING COUNT(*) > 1;",
+      "language": "sql"
+    },
+    {
+      "id": "data-engineering-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un contrôle de complétude ?",
+      "answer": "Une vérification des données attendues : partitions, colonnes, lignes ou champs nécessaires, pas seulement un compte global de valeurs nulles.",
+      "code": "SELECT COUNT(*) AS lignes,\n       COUNT(*) - COUNT(client_id) AS clients_manquants\nFROM ventes;",
+      "language": "sql"
+    },
+    {
+      "id": "data-engineering-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un contrôle de fraîcheur ?",
+      "answer": "Une mesure du retard entre disponibilité ou événement source et données utilisables ; son seuil doit correspondre au besoin métier.",
+      "code": "SELECT MAX(ingestion_at) AS derniere_ingestion,\n       CURRENT_TIMESTAMP - MAX(ingestion_at) AS retard\nFROM evenements;",
+      "language": "sql"
+    },
+    {
+      "id": "data-engineering-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un catalogue de données ?",
+      "answer": "Un inventaire des jeux de données avec descriptions, schémas, propriétaires, règles d'accès et informations de découverte."
+    },
+    {
+      "id": "data-engineering-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la lineage ?",
+      "answer": "La traçabilité des origines, transformations et dépendances, permettant d'analyser l'impact d'un changement ou la cause d'un chiffre."
+    },
+    {
+      "id": "data-engineering-027",
+      "level": "Débutant",
+      "question": "Pourquoi séparer développement et production ?",
+      "answer": "Pour tester sans compromettre les flux et données utilisées ; les permissions, sources et configurations doivent être maîtrisées."
+    },
+    {
+      "id": "data-engineering-028",
+      "level": "Débutant",
+      "question": "Comment gérer les secrets d'un pipeline ?",
+      "answer": "Utiliser un gestionnaire de secrets et des identités à privilèges limités ; ne pas les stocker dans le code, les fichiers livrés ou les journaux.",
+      "code": "import os\n# Variable injectée par l'environnement ou le gestionnaire de secrets.\nconnexion = os.environ['DATABASE_URL']\n# Ne jamais journaliser connexion.",
+      "language": "python"
+    },
+    {
+      "id": "data-engineering-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un chargement complet ?",
+      "answer": "Le rechargement de toute la population cible. Il est simple mais peut être coûteux et exige une stratégie pour l'atomicité et la disponibilité."
+    },
+    {
+      "id": "data-engineering-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un chargement incrémental ?",
+      "answer": "Le traitement des changements depuis un point de contrôle, avec une stratégie pour mises à jour, suppressions et retards."
+    },
+    {
+      "id": "data-engineering-031",
+      "level": "Débutant",
+      "question": "Pourquoi journaliser un pipeline ?",
+      "answer": "Pour comprendre exécutions, volumes et erreurs. Les journaux doivent être corrélables et éviter les données sensibles inutiles."
+    },
+    {
+      "id": "data-engineering-032",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une reprise sur erreur ?",
+      "answer": "Une procédure qui permet de relancer après échec sans pertes ni duplications, en s'appuyant sur des points de contrôle et opérations rejouables."
+    },
+    {
+      "id": "data-engineering-033",
+      "level": "Débutant",
+      "question": "Comment documenter une table ?",
+      "answer": "Décrire grain, colonnes, source, propriétaire, fréquence, règles métier, contraintes et limites connues."
+    },
+    {
+      "id": "data-engineering-034",
+      "level": "Débutant",
+      "question": "Pourquoi tester les données en plus du code ?",
+      "answer": "Un code correct peut recevoir des données invalides ou un schéma modifié ; les invariants métier et contrats doivent aussi être vérifiés."
+    },
+    {
+      "id": "data-engineering-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'idempotence ?",
+      "answer": "Une opération qui produit le même état lorsqu'elle est répétée avec la même entrée, essentielle pour les reprises et livraisons au moins une fois."
+    },
+    {
+      "id": "data-engineering-036",
+      "level": "Intermédiaire",
+      "question": "Comment rendre un chargement idempotent ?",
+      "answer": "Utiliser une clé stable et un upsert contrôlé, ou remplacer atomiquement une partition déterministe, avec gestion des doublons et transactions.",
+      "code": "BEGIN;\nDELETE FROM ventes WHERE date_vente = DATE '2026-10-01';\nINSERT INTO ventes SELECT * FROM staging_ventes\nWHERE date_vente = DATE '2026-10-01';\nCOMMIT;\n-- Le staging doit être validé ; utiliser des colonnes explicites en production.",
+      "language": "sql"
+    },
+    {
+      "id": "data-engineering-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que CDC ?",
+      "answer": "La capture des insertions, mises à jour et suppressions d'une source, souvent depuis son journal transactionnel plutôt que par lecture complète."
+    },
+    {
+      "id": "data-engineering-038",
+      "level": "Intermédiaire",
+      "question": "Timestamp incrémental ou journal CDC ?",
+      "answer": "Le timestamp est simple mais peut manquer suppressions et modifications tardives ; le CDC suit les changements plus finement au prix d'une infrastructure plus complexe."
+    },
+    {
+      "id": "data-engineering-039",
+      "level": "Intermédiaire",
+      "question": "Comment gérer les suppressions source ?",
+      "answer": "Transmettre des événements de suppression, utiliser des tombstones ou des rapprochements périodiques, avec règles explicites de conservation en cible."
+    },
+    {
+      "id": "data-engineering-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un watermark ?",
+      "answer": "Un repère de progression ou de retard temporel qui détermine ce qui est considéré suffisamment complet ; sa signification dépend du moteur."
+    },
+    {
+      "id": "data-engineering-041",
+      "level": "Intermédiaire",
+      "question": "Temps événement ou temps de traitement ?",
+      "answer": "Le premier décrit quand l'événement s'est produit ; le second quand il est traité. Les confondre fausse les fenêtres et retards."
+    },
+    {
+      "id": "data-engineering-042",
+      "level": "Intermédiaire",
+      "question": "Comment traiter les événements tardifs ?",
+      "answer": "Définir tolérance, mises à jour des fenêtres et procédure de correction ou de rejeu, selon le coût et le besoin de précision."
+    },
+    {
+      "id": "data-engineering-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une fenêtre de streaming ?",
+      "answer": "Un regroupement temporel ou logique des événements, par exemple fixe, glissant ou par session, avec règles de fermeture."
+    },
+    {
+      "id": "data-engineering-044",
+      "level": "Intermédiaire",
+      "question": "At-least-once ou at-most-once ?",
+      "answer": "Le premier peut produire des doublons mais vise à éviter les pertes ; le second peut perdre des messages mais évite leur retraitement."
+    },
+    {
+      "id": "data-engineering-045",
+      "level": "Intermédiaire",
+      "question": "Que signifie exactly-once de bout en bout ?",
+      "answer": "Chaque effet métier doit être appliqué une fois malgré les reprises ; cela exige des garanties coordonnées entre source, traitement et destination."
+    },
+    {
+      "id": "data-engineering-046",
+      "level": "Intermédiaire",
+      "question": "Pourquoi exactly-once n'est-il pas une simple option universelle ?",
+      "answer": "Les garanties d'un moteur ne couvrent pas forcément un appel HTTP ou un système externe ; les effets doivent être transactionnels ou idempotents."
+    },
+    {
+      "id": "data-engineering-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une dead-letter queue ?",
+      "answer": "Une destination pour les messages non traitables, avec motif, traçabilité et procédure de correction et de réinjection."
+    },
+    {
+      "id": "data-engineering-048",
+      "level": "Intermédiaire",
+      "question": "Comment choisir une politique de retry ?",
+      "answer": "Distinguer erreurs transitoires et permanentes, limiter les essais et utiliser backoff avec jitter ; surveiller l'accumulation et les effets répétés."
+    },
+    {
+      "id": "data-engineering-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la backpressure ?",
+      "answer": "Un mécanisme ralentissant la production ou lecture quand l'aval ne suit pas, pour éviter une saturation non contrôlée."
+    },
+    {
+      "id": "data-engineering-050",
+      "level": "Intermédiaire",
+      "question": "Comment dimensionner une ingestion API ?",
+      "answer": "Prendre en compte quotas, pagination, latence, reprise, concurrence et fréquence des changements, sans dépasser les limites de la source."
+    },
+    {
+      "id": "data-engineering-051",
+      "level": "Intermédiaire",
+      "question": "Comment garantir une pagination fiable ?",
+      "answer": "Préférer un curseur ou un ordre stable, gérer les changements concurrents et conserver le point de reprise ; un offset peut sauter ou répéter des lignes."
+    },
+    {
+      "id": "data-engineering-052",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un data contract ?",
+      "answer": "Un accord explicite sur schéma, sémantique, qualité, disponibilité et responsabilité entre producteurs et consommateurs."
+    },
+    {
+      "id": "data-engineering-053",
+      "level": "Intermédiaire",
+      "question": "Comment gérer une évolution de schéma ?",
+      "answer": "Classer les changements compatibles ou cassants, versionner le contrat, tester les consommateurs et organiser une transition contrôlée."
+    },
+    {
+      "id": "data-engineering-054",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une colonne ajoutée peut-elle casser un flux ?",
+      "answer": "Un SELECT *, une sérialisation positionnelle ou un schéma strict peut propager le changement de manière inattendue."
+    },
+    {
+      "id": "data-engineering-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une dimension à évolution lente type 1 ?",
+      "answer": "Une dimension où les nouvelles valeurs remplacent les anciennes sans historique complet des changements d'attributs."
+    },
+    {
+      "id": "data-engineering-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une dimension à évolution lente type 2 ?",
+      "answer": "Une dimension conservant plusieurs versions avec périodes de validité, permettant d'analyser les faits selon leur contexte historique."
+    },
+    {
+      "id": "data-engineering-057",
+      "level": "Intermédiaire",
+      "question": "Comment joindre un fait à une dimension historisée ?",
+      "answer": "Utiliser clé métier et intervalle de validité correspondant à la date du fait, en contrôlant absence de chevauchement et versions manquantes."
+    },
+    {
+      "id": "data-engineering-058",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un fait tardif ?",
+      "answer": "Un événement reçu après son temps métier, pouvant nécessiter de rouvrir une partition ou de retrouver une ancienne version de dimension."
+    },
+    {
+      "id": "data-engineering-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une dimension inconnue ?",
+      "answer": "Un membre de substitution pour les faits dont la dimension n'est pas encore connue, avec une règle de résolution ultérieure."
+    },
+    {
+      "id": "data-engineering-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le partition pruning ?",
+      "answer": "L'exclusion des partitions non pertinentes grâce aux prédicats et métadonnées, réduisant les volumes lus."
+    },
+    {
+      "id": "data-engineering-061",
+      "level": "Intermédiaire",
+      "question": "Pourquoi trop de petits fichiers posent-ils problème ?",
+      "answer": "Ils augmentent les opérations de métadonnées et ouvertures, ralentissant lectures et planification ; une compaction peut améliorer l'efficacité."
+    },
+    {
+      "id": "data-engineering-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le shuffle ?",
+      "answer": "Une redistribution des données entre workers pour joindre ou agréger, souvent coûteuse en réseau, disque et sérialisation."
+    },
+    {
+      "id": "data-engineering-063",
+      "level": "Intermédiaire",
+      "question": "Comment réduire un shuffle ?",
+      "answer": "Filtrer et projeter tôt, choisir les bonnes clés et exploiter un broadcast approprié ; mesurer le plan et les volumes réels."
+    },
+    {
+      "id": "data-engineering-064",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un skew de données ?",
+      "answer": "Une répartition déséquilibrée où quelques clés concentrent le travail et ralentissent certains workers."
+    },
+    {
+      "id": "data-engineering-065",
+      "level": "Intermédiaire",
+      "question": "Comment traiter un skew ?",
+      "answer": "Isoler les clés fréquentes, préagréger ou saler certaines clés de façon contrôlée ; vérifier que la transformation conserve les résultats.",
+      "code": "-- Identifier les clés concentrant les données avant optimisation.\nSELECT client_id, COUNT(*) AS volume\nFROM evenements\nGROUP BY client_id\nORDER BY volume DESC\nLIMIT 20;",
+      "language": "sql"
+    },
+    {
+      "id": "data-engineering-066",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser une broadcast join ?",
+      "answer": "Quand une table est suffisamment petite pour être copiée sur les workers sans pression mémoire excessive, évitant une redistribution de la grande table."
+    },
+    {
+      "id": "data-engineering-067",
+      "level": "Intermédiaire",
+      "question": "Comment choisir des tests de pipeline ?",
+      "answer": "Combiner tests unitaires de règles, intégration avec sources simulées ou dédiées, contrats de schéma et contrôles de données de bout en bout."
+    },
+    {
+      "id": "data-engineering-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un backfill ?",
+      "answer": "Le recalcul d'un historique pour compléter ou corriger les données, avec un périmètre, une version et des contrôles de coexistence avec le flux courant."
+    },
+    {
+      "id": "data-engineering-069",
+      "level": "Avancé",
+      "question": "Comment sécuriser un backfill ?",
+      "answer": "Définir plages et version des règles, isoler les écritures, contrôler quotas et rapprochements, puis publier atomiquement ou par étapes maîtrisées."
+    },
+    {
+      "id": "data-engineering-070",
+      "level": "Avancé",
+      "question": "Comment rendre une publication atomique ?",
+      "answer": "Préparer un nouveau jeu cohérent puis basculer une référence ou utiliser une transaction supportée, afin d'éviter un état partiellement visible."
+    },
+    {
+      "id": "data-engineering-071",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un format de table transactionnel ?",
+      "answer": "Une couche comme Delta, Iceberg ou Hudi qui ajoute métadonnées et garanties de gestion de tables sur des fichiers, selon le moteur et la configuration."
+    },
+    {
+      "id": "data-engineering-072",
+      "level": "Avancé",
+      "question": "À quoi sert le time travel ?",
+      "answer": "À lire une version historique d'une table pour audit ou reproduction, dans les limites de l'historique et des fichiers conservés."
+    },
+    {
+      "id": "data-engineering-073",
+      "level": "Avancé",
+      "question": "Pourquoi nettoyer les fichiers avec prudence ?",
+      "answer": "Une suppression peut rendre des versions historiques ou lectures concurrentes impossibles ; respecter rétention, transactions et procédures du format."
+    },
+    {
+      "id": "data-engineering-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la compaction ?",
+      "answer": "La réécriture de nombreux petits fichiers en fichiers plus adaptés à la lecture, sans modifier le résultat logique attendu."
+    },
+    {
+      "id": "data-engineering-075",
+      "level": "Avancé",
+      "question": "Comment gérer concurrence entre écritures ?",
+      "answer": "Connaître l'isolation et la détection de conflits du moteur, définir les zones de responsabilité et relancer les conflits de manière idempotente."
+    },
+    {
+      "id": "data-engineering-076",
+      "level": "Avancé",
+      "question": "Comment concevoir un pipeline reproductible ?",
+      "answer": "Versionner code, dépendances, contrats et paramètres, identifier les entrées et éliminer les sources de non-déterminisme non contrôlées."
+    },
+    {
+      "id": "data-engineering-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un SLO de données ?",
+      "answer": "Un objectif mesurable de service comme fraîcheur, disponibilité ou complétude, relié à un usage et une période d'évaluation."
+    },
+    {
+      "id": "data-engineering-078",
+      "level": "Avancé",
+      "question": "Comment éviter les alertes inutiles ?",
+      "answer": "Définir des seuils actionnables, propriétaires et procédures, corréler les alertes en cascade et surveiller les périodes normales d'absence de données."
+    },
+    {
+      "id": "data-engineering-079",
+      "level": "Avancé",
+      "question": "Quelle différence entre observabilité et monitoring ?",
+      "answer": "Le monitoring vérifie des états et seuils connus ; l'observabilité aide à comprendre les comportements à partir de signaux et de contexte."
+    },
+    {
+      "id": "data-engineering-080",
+      "level": "Avancé",
+      "question": "Comment contrôler les coûts cloud ?",
+      "answer": "Attribuer coûts aux usages, suivre volumes lus et stockés, optimiser partitions et ressources, puis appliquer budgets et politiques de rétention."
+    },
+    {
+      "id": "data-engineering-081",
+      "level": "Avancé",
+      "question": "Comment gérer des données personnelles ?",
+      "answer": "Minimiser les données, limiter accès et durée de conservation, sécuriser les transferts et intégrer les procédures applicables de suppression et d'audit."
+    },
+    {
+      "id": "data-engineering-082",
+      "level": "Avancé",
+      "question": "Pseudonymisation et anonymisation : différence ?",
+      "answer": "La pseudonymisation conserve une possibilité de réidentification sous conditions ; l'anonymisation cherche à rendre cette réidentification non raisonnablement possible."
+    },
+    {
+      "id": "data-engineering-083",
+      "level": "Avancé",
+      "question": "Comment propager une demande de suppression ?",
+      "answer": "Identifier les copies et dépendances via catalogue et lineage, appliquer les règles aux systèmes concernés et vérifier l'exécution selon les politiques applicables."
+    },
+    {
+      "id": "data-engineering-084",
+      "level": "Avancé",
+      "question": "Pourquoi les environnements de test nécessitent-ils une protection ?",
+      "answer": "Ils peuvent contenir des copies sensibles avec des contrôles moins stricts ; utiliser des données synthétiques ou minimisées et des accès adaptés."
+    },
+    {
+      "id": "data-engineering-085",
+      "level": "Avancé",
+      "question": "Comment gérer le multi-tenant ?",
+      "answer": "Isoler logiquement ou physiquement les données, vérifier toutes les clés et permissions et tester explicitement les accès interclients."
+    },
+    {
+      "id": "data-engineering-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une architecture médaillon ?",
+      "answer": "Une organisation en couches de qualité croissante, souvent brute, nettoyée et métier ; les noms ne garantissent pas à eux seuls la qualité."
+    },
+    {
+      "id": "data-engineering-087",
+      "level": "Avancé",
+      "question": "Quand ne pas multiplier les couches ?",
+      "answer": "Quand elles n'apportent ni réutilisation, ni contrôle, ni responsabilité claire et ajoutent seulement stockage, latence et maintenance."
+    },
+    {
+      "id": "data-engineering-088",
+      "level": "Avancé",
+      "question": "Comment décider entre transformation SQL et Python ?",
+      "answer": "Selon localisation des données, capacités du moteur, complexité, compétences et testabilité ; éviter les transferts inutiles pour des transformations simples."
+    },
+    {
+      "id": "data-engineering-089",
+      "level": "Avancé",
+      "question": "Comment intégrer dbt dans une plateforme ?",
+      "answer": "Pour organiser et tester des transformations déclaratives compatibles avec le moteur, en l'intégrant à l'orchestration, au versionnement et aux contrôles de déploiement."
+    },
+    {
+      "id": "data-engineering-090",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un modèle incrémental mal défini ?",
+      "answer": "Un modèle dont la fenêtre ou clé ne capture pas toutes les modifications, produisant un écart croissant avec un recalcul complet."
+    },
+    {
+      "id": "data-engineering-091",
+      "level": "Avancé",
+      "question": "Comment vérifier un incrémental ?",
+      "answer": "Comparer périodiquement à un recalcul sur un périmètre contrôlé, tester mises à jour tardives, suppressions, doublons et reprises."
+    },
+    {
+      "id": "data-engineering-092",
+      "level": "Avancé",
+      "question": "Comment assurer la cohérence entre plusieurs tables sources ?",
+      "answer": "Utiliser un snapshot ou des points de journal cohérents lorsque possible ; sinon documenter les décalages et gérer une fenêtre de consolidation."
+    },
+    {
+      "id": "data-engineering-093",
+      "level": "Avancé",
+      "question": "Pourquoi l'ordre global est-il difficile en streaming ?",
+      "answer": "Le partitionnement et les retards rendent l'ordre entre partitions coûteux à garantir ; définir l'ordre réellement nécessaire, souvent par clé."
+    },
+    {
+      "id": "data-engineering-094",
+      "level": "Avancé",
+      "question": "Comment choisir une clé Kafka ?",
+      "answer": "Selon l'ordre requis et la répartition de charge ; une clé trop concentrée crée une partition chaude."
+    },
+    {
+      "id": "data-engineering-095",
+      "level": "Avancé",
+      "question": "Quelle différence entre partition Kafka et partition de table ?",
+      "answer": "La première organise journal, parallélisme et ordre des messages ; la seconde organise des données stockées pour lecture et gestion."
+    },
+    {
+      "id": "data-engineering-096",
+      "level": "Avancé",
+      "question": "Comment gérer un événement rejoué avec une logique nouvelle ?",
+      "answer": "Identifier version et temps métier, définir si le rejeu doit reproduire l'ancien résultat ou recalculer selon les nouvelles règles."
+    },
+    {
+      "id": "data-engineering-097",
+      "level": "Avancé",
+      "question": "Comment éviter une rupture lors d'une migration de plateforme ?",
+      "answer": "Faire fonctionner un périmètre en parallèle, rapprocher résultats et performances, migrer les consommateurs progressivement et conserver un retour arrière."
+    },
+    {
+      "id": "data-engineering-098",
+      "level": "Avancé",
+      "question": "Comment traiter une erreur de qualité sans bloquer tout le flux ?",
+      "answer": "Définir des seuils et une quarantaine traçable pour les lignes invalides ; ne pas livrer silencieusement une table incomplète si l'usage l'interdit."
+    },
+    {
+      "id": "data-engineering-099",
+      "level": "Avancé",
+      "question": "Comment choisir entre cohérence et disponibilité des données ?",
+      "answer": "Exprimer le besoin métier et les coûts d'un retard ou d'une incohérence, puis choisir des garanties explicites plutôt qu'une promesse universelle."
+    },
+    {
+      "id": "data-engineering-100",
+      "level": "Avancé",
+      "question": "Comment expliquer une plateforme réussie ?",
+      "answer": "Elle livre des données fiables et compréhensibles dans les délais et coûts attendus, avec responsabilités claires, exploitation soutenable et usages effectifs."
+    }
+  ]
+}

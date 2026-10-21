@@ -1,0 +1,626 @@
+{
+  "id": "html",
+  "title": "HTML",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "html-001",
+      "level": "Débutant",
+      "question": "Quel est le rôle de HTML ?",
+      "answer": "HTML décrit la structure et le sens du contenu. CSS contrôle sa présentation et JavaScript son comportement ; ces responsabilités restent distinctes même dans un composant."
+    },
+    {
+      "id": "html-002",
+      "level": "Débutant",
+      "question": "À quoi sert le doctype HTML ?",
+      "answer": "<!doctype html> demande au navigateur le mode de rendu standard. L'omettre peut déclencher un mode de compatibilité historique."
+    },
+    {
+      "id": "html-003",
+      "level": "Débutant",
+      "question": "Quelle différence entre head et body ?",
+      "answer": "head contient les métadonnées, liens vers ressources et titre du document. body contient le contenu destiné à être présenté et utilisé."
+    },
+    {
+      "id": "html-004",
+      "level": "Débutant",
+      "question": "Pourquoi déclarer lang sur html ?",
+      "answer": "lang=\"fr\" indique la langue principale aux lecteurs d'écran, moteurs de recherche et outils de traduction. On peut changer la langue localement avec un autre attribut lang."
+    },
+    {
+      "id": "html-005",
+      "level": "Débutant",
+      "question": "Que fait meta charset ?",
+      "answer": "<meta charset=\"utf-8\"> indique l'encodage du document. Le déclarer tôt évite une mauvaise interprétation des caractères accentués.",
+      "code": "<meta charset=\"utf-8\">",
+      "language": "html"
+    },
+    {
+      "id": "html-006",
+      "level": "Débutant",
+      "question": "Pourquoi ajouter une meta viewport ?",
+      "answer": "width=device-width, initial-scale=1 adapte la fenêtre de mise en page aux appareils mobiles. Il faut conserver le zoom pour l'accessibilité.",
+      "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "language": "html"
+    },
+    {
+      "id": "html-007",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un élément sémantique ?",
+      "answer": "C'est un élément exprimant une fonction, comme nav pour une navigation ou main pour le contenu principal. Il apporte du sens au-delà de son apparence."
+    },
+    {
+      "id": "html-008",
+      "level": "Débutant",
+      "question": "Quand utiliser div ou span ?",
+      "answer": "div sert de conteneur générique en flux bloc, span de conteneur générique dans une ligne. Utiliser un élément plus précis lorsqu'il existe."
+    },
+    {
+      "id": "html-009",
+      "level": "Débutant",
+      "question": "Quelle différence entre article et section ?",
+      "answer": "article regroupe un contenu autonome susceptible d'être réutilisé indépendamment. section organise une partie thématique d'un document, généralement avec un titre."
+    },
+    {
+      "id": "html-010",
+      "level": "Débutant",
+      "question": "Comment organiser les niveaux de titres ?",
+      "answer": "Employer h1 à h6 selon la hiérarchie réelle des sections, sans choisir un niveau pour sa taille visuelle. Une page doit avoir un titre principal clair."
+    },
+    {
+      "id": "html-011",
+      "level": "Débutant",
+      "question": "Quelle différence entre lien et bouton ?",
+      "answer": "Un lien a avec href mène à une ressource ou une destination. button déclenche une action ; remplacer l'un par l'autre nuit aux attentes clavier et aux technologies d'assistance."
+    },
+    {
+      "id": "html-012",
+      "level": "Débutant",
+      "question": "À quoi sert l'attribut alt d'une image ?",
+      "answer": "Il fournit une alternative textuelle correspondant à la fonction de l'image. Une image purement décorative doit généralement avoir alt=\"\".",
+      "code": "<img src=\"schema.png\" alt=\"Les commandes passent du panier au paiement.\">\n<img src=\"ornement.svg\" alt=\"\">",
+      "language": "html"
+    },
+    {
+      "id": "html-013",
+      "level": "Débutant",
+      "question": "Comment créer une liste ordonnée ?",
+      "answer": "Utiliser ol avec des éléments li lorsque l'ordre est significatif. Pour une collection sans ordre, employer ul."
+    },
+    {
+      "id": "html-014",
+      "level": "Débutant",
+      "question": "Quand utiliser une liste de descriptions ?",
+      "answer": "dl, dt et dd conviennent à des associations terme-description, par exemple des propriétés et leurs valeurs."
+    },
+    {
+      "id": "html-015",
+      "level": "Débutant",
+      "question": "Comment relier un label à un champ ?",
+      "answer": "L'attribut for du label doit correspondre à l'id du champ. Cette association donne un nom accessible et rend le texte cliquable."
+    },
+    {
+      "id": "html-016",
+      "level": "Débutant",
+      "question": "Pourquoi placeholder ne remplace-t-il pas label ?",
+      "answer": "Le placeholder disparaît lors de la saisie et peut être peu contrasté. Le label reste visible et fournit une identification durable du champ.",
+      "code": "<label for=\"email\">Adresse email</label>\n<input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>",
+      "language": "html"
+    },
+    {
+      "id": "html-017",
+      "level": "Débutant",
+      "question": "À quoi sert name dans un formulaire ?",
+      "answer": "name définit la clé envoyée lors de la soumission. Un champ sans name n'est généralement pas inclus dans les données soumises."
+    },
+    {
+      "id": "html-018",
+      "level": "Débutant",
+      "question": "Quelle différence entre GET et POST pour un formulaire ?",
+      "answer": "GET place les paramètres dans l'URL et convient à une recherche sans effet de bord. POST transmet les données dans le corps ; HTTPS reste nécessaire pour leur confidentialité."
+    },
+    {
+      "id": "html-019",
+      "level": "Débutant",
+      "question": "Quel est le type implicite d'un bouton dans un formulaire ?",
+      "answer": "Un button sans type est généralement un bouton submit. Définir type=\"button\" pour une action locale évite une soumission accidentelle."
+    },
+    {
+      "id": "html-020",
+      "level": "Débutant",
+      "question": "Comment rendre un champ obligatoire ?",
+      "answer": "Ajouter required sur un contrôle compatible. La validation navigateur aide l'utilisateur mais le serveur doit toujours vérifier les données.",
+      "code": "<input name=\"nom\" required>",
+      "language": "html"
+    },
+    {
+      "id": "html-021",
+      "level": "Débutant",
+      "question": "À quoi servent fieldset et legend ?",
+      "answer": "fieldset regroupe des champs liés, legend leur donne un intitulé commun. C'est particulièrement utile pour des groupes de boutons radio.",
+      "code": "<fieldset>\n  <legend>Mode de contact</legend>\n  <label><input type=\"radio\" name=\"contact\" value=\"email\"> Email</label>\n  <label><input type=\"radio\" name=\"contact\" value=\"telephone\"> Téléphone</label>\n</fieldset>",
+      "language": "html"
+    },
+    {
+      "id": "html-022",
+      "level": "Débutant",
+      "question": "Comment regrouper des boutons radio ?",
+      "answer": "Leur donner le même name et des values distinctes. Un seul bouton de ce groupe pourra être sélectionné à la fois."
+    },
+    {
+      "id": "html-023",
+      "level": "Débutant",
+      "question": "Quelle différence entre checkbox et radio ?",
+      "answer": "Une checkbox représente un choix indépendant, éventuellement multiple. Un groupe de radios représente un choix unique parmi plusieurs possibilités."
+    },
+    {
+      "id": "html-024",
+      "level": "Débutant",
+      "question": "Comment créer un tableau accessible simple ?",
+      "answer": "Utiliser table, caption, tr, th et td. Des en-têtes avec scope=\"col\" ou scope=\"row\" rendent les associations explicites.",
+      "code": "<table>\n  <caption>Commandes par mois</caption>\n  <tr><th scope=\"col\">Mois</th><th scope=\"col\">Nombre</th></tr>\n  <tr><th scope=\"row\">Janvier</th><td>42</td></tr>\n</table>",
+      "language": "html"
+    },
+    {
+      "id": "html-025",
+      "level": "Débutant",
+      "question": "Pourquoi éviter les tableaux pour la mise en page ?",
+      "answer": "Ils imposent une structure de données tabulaires aux technologies d'assistance. Flexbox ou Grid sont mieux adaptés à l'organisation visuelle."
+    },
+    {
+      "id": "html-026",
+      "level": "Débutant",
+      "question": "Comment commenter du HTML ?",
+      "answer": "Utiliser <!-- commentaire -->. Le commentaire reste visible dans la source et ne doit donc contenir aucun secret."
+    },
+    {
+      "id": "html-027",
+      "level": "Débutant",
+      "question": "À quoi sert l'attribut title du document ?",
+      "answer": "L'élément title donne un nom à l'onglet et aide à identifier la page dans l'historique et les résultats de recherche. Il doit être descriptif et propre à la page."
+    },
+    {
+      "id": "html-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un attribut booléen ?",
+      "answer": "Sa présence active la propriété, par exemple disabled ou required. Écrire disabled=\"false\" laisse le contrôle désactivé car l'attribut est présent."
+    },
+    {
+      "id": "html-029",
+      "level": "Débutant",
+      "question": "Comment charger une feuille CSS ?",
+      "answer": "Placer <link rel=\"stylesheet\" href=\"style.css\"> dans head. Le navigateur peut ainsi découvrir rapidement la ressource."
+    },
+    {
+      "id": "html-030",
+      "level": "Débutant",
+      "question": "Comment charger un fichier JavaScript ?",
+      "answer": "Employer script avec src. Pour un script classique dépendant du DOM, defer permet de télécharger pendant l'analyse puis d'exécuter après celle-ci."
+    },
+    {
+      "id": "html-031",
+      "level": "Débutant",
+      "question": "Quel est le rôle de main ?",
+      "answer": "main identifie le contenu dominant de la page. En général un seul main non masqué doit être présent pour faciliter les repères de navigation."
+    },
+    {
+      "id": "html-032",
+      "level": "Débutant",
+      "question": "Quand utiliser strong et em ?",
+      "answer": "strong marque l'importance et em une emphase qui influe sur le sens. Le gras ou l'italique purement visuel relève de CSS."
+    },
+    {
+      "id": "html-033",
+      "level": "Débutant",
+      "question": "Pourquoi encoder certains caractères en HTML ?",
+      "answer": "Des caractères comme < ou & peuvent être interprétés comme du balisage. Employer &lt; et &amp; lorsqu'ils doivent être affichés comme texte."
+    },
+    {
+      "id": "html-034",
+      "level": "Débutant",
+      "question": "Comment créer une ancre vers une section ?",
+      "answer": "Donner un id unique à la section puis utiliser href=\"#cet-id\". Le navigateur gère la destination et son historique sans JavaScript."
+    },
+    {
+      "id": "html-035",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre defer et async ?",
+      "answer": "Les scripts classiques defer s'exécutent après l'analyse HTML, dans l'ordre du document. async exécute dès que le téléchargement est prêt, sans garantir cet ordre."
+    },
+    {
+      "id": "html-036",
+      "level": "Intermédiaire",
+      "question": "Quel comportement a script type=\"module\" ?",
+      "answer": "Le script est un module avec portée propre et mode strict. Il est différé par défaut et peut importer d'autres modules."
+    },
+    {
+      "id": "html-037",
+      "level": "Intermédiaire",
+      "question": "Comment utiliser picture et source ?",
+      "answer": "picture permet de proposer des variantes selon les médias ou formats. Le navigateur choisit une source compatible ; img fournit l'image finale et son alternative."
+    },
+    {
+      "id": "html-038",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre srcset et sizes ?",
+      "answer": "srcset énumère les images candidates et leur largeur ou densité. sizes décrit la largeur d'affichage attendue pour aider le navigateur à choisir une ressource adaptée."
+    },
+    {
+      "id": "html-039",
+      "level": "Intermédiaire",
+      "question": "Comment réduire le décalage provoqué par une image ?",
+      "answer": "Déclarer width et height selon son ratio permet de réserver l'espace avant le téléchargement. CSS peut ensuite rendre l'image responsive."
+    },
+    {
+      "id": "html-040",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser loading=\"lazy\" ?",
+      "answer": "Pour les images ou iframes hors écran. Éviter généralement de retarder l'image principale visible immédiatement, car cela peut dégrader son affichage initial."
+    },
+    {
+      "id": "html-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi autocomplete est-il utile ?",
+      "answer": "Il indique le sens attendu d'un champ, comme email ou current-password. Il facilite la saisie, les gestionnaires de mots de passe et l'accessibilité."
+    },
+    {
+      "id": "html-042",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre disabled et readonly ?",
+      "answer": "disabled empêche l'interaction et exclut normalement le contrôle de la soumission. readonly conserve généralement sa soumission et son focus sur les types compatibles."
+    },
+    {
+      "id": "html-043",
+      "level": "Intermédiaire",
+      "question": "À quoi sert inputmode ?",
+      "answer": "Il suggère un clavier adapté, par exemple numeric pour un code. Il ne change pas le type de valeur et ne constitue pas une validation."
+    },
+    {
+      "id": "html-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un code postal ne devrait-il pas toujours être type number ?",
+      "answer": "Un code postal est un identifiant pouvant contenir des zéros initiaux ou des lettres. Un champ texte avec autocomplete et inputmode adaptés préserve son sens."
+    },
+    {
+      "id": "html-045",
+      "level": "Intermédiaire",
+      "question": "Comment accepter des fichiers dans un formulaire ?",
+      "answer": "Utiliser input type=\"file\" et un formulaire POST avec enctype=\"multipart/form-data\". accept guide le choix mais le serveur doit contrôler le contenu reçu."
+    },
+    {
+      "id": "html-046",
+      "level": "Intermédiaire",
+      "question": "Que fait l'attribut multiple ?",
+      "answer": "Sur les éléments compatibles, il autorise plusieurs valeurs, comme plusieurs fichiers ou options. Le traitement côté serveur doit aussi accepter cette multiplicité."
+    },
+    {
+      "id": "html-047",
+      "level": "Intermédiaire",
+      "question": "Comment rendre un select compréhensible ?",
+      "answer": "L'associer à un label, fournir des options explicites et utiliser optgroup pour regrouper des choix complexes. Ne pas déclencher une navigation surprise au changement."
+    },
+    {
+      "id": "html-048",
+      "level": "Intermédiaire",
+      "question": "Quand employer details et summary ?",
+      "answer": "Ils créent une divulgation native au clavier, adaptée à une FAQ ou à une explication secondaire. summary nomme le panneau qui peut s'ouvrir et se fermer.",
+      "code": "<details>\n  <summary>Comment modifier mon mot de passe ?</summary>\n  <p>Ouvrez les paramètres de sécurité.</p>\n</details>",
+      "language": "html"
+    },
+    {
+      "id": "html-049",
+      "level": "Intermédiaire",
+      "question": "À quoi sert dialog ?",
+      "answer": "dialog représente une boîte de dialogue. showModal() ouvre une modale native ; son libellé, le focus et une fermeture accessible restent à soigner."
+    },
+    {
+      "id": "html-050",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un attribut data-* ?",
+      "answer": "C'est un attribut personnalisé destiné à stocker des données liées à un élément. JavaScript y accède via dataset ; ne pas y placer de secrets."
+    },
+    {
+      "id": "html-051",
+      "level": "Intermédiaire",
+      "question": "Comment intégrer une vidéo accessible ?",
+      "answer": "Utiliser video avec controls et des pistes track pertinentes pour les sous-titres. Fournir aussi une transcription lorsque le contenu l'exige."
+    },
+    {
+      "id": "html-052",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre HTML source et DOM ?",
+      "answer": "La source est le texte reçu ; le DOM est l'arbre construit et corrigé par le navigateur, puis éventuellement modifié par JavaScript. Ils peuvent donc différer."
+    },
+    {
+      "id": "html-053",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter les id en double ?",
+      "answer": "Ils rendent ambiguës les ancres, associations label et sélections DOM. Chaque id doit identifier un seul élément dans le document."
+    },
+    {
+      "id": "html-054",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser aria-label ?",
+      "answer": "Lorsque le nom accessible ne peut pas provenir d'un texte visible adapté, par exemple un bouton icône. Préférer un texte visible ou aria-labelledby lorsqu'il est disponible."
+    },
+    {
+      "id": "html-055",
+      "level": "Intermédiaire",
+      "question": "Que signifie la première règle d'ARIA ?",
+      "answer": "Privilégier un élément HTML natif qui porte déjà le comportement et la sémantique voulus. Un rôle seul ne fournit pas la gestion du clavier."
+    },
+    {
+      "id": "html-056",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre hidden et aria-hidden ?",
+      "answer": "hidden masque normalement l'élément visuellement et aux technologies d'assistance. aria-hidden retire seulement son exposition accessible et ne doit pas masquer un élément focalisable actif."
+    },
+    {
+      "id": "html-057",
+      "level": "Intermédiaire",
+      "question": "Comment utiliser tabindex sans casser la navigation ?",
+      "answer": "tabindex=\"0\" rend un élément focalisable selon l'ordre du document, -1 permet un focus programmatique. Éviter les valeurs positives qui créent un ordre artificiel."
+    },
+    {
+      "id": "html-058",
+      "level": "Intermédiaire",
+      "question": "Comment proposer un lien d'évitement ?",
+      "answer": "Placer au début un lien vers main, visible au focus. Il permet de passer directement au contenu principal sans parcourir toute la navigation."
+    },
+    {
+      "id": "html-059",
+      "level": "Intermédiaire",
+      "question": "Quel rôle joue noscript ?",
+      "answer": "Il contient un message ou une solution alternative lorsque JavaScript est désactivé ou indisponible dans le contexte approprié. Il ne remplace pas une conception progressivement améliorée."
+    },
+    {
+      "id": "html-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi fermer correctement les éléments ?",
+      "answer": "Un balisage valide limite les corrections inattendues du parseur et facilite la maintenance. Les éléments vides comme img n'ont toutefois pas de balise fermante."
+    },
+    {
+      "id": "html-061",
+      "level": "Intermédiaire",
+      "question": "Quelles limites a la validation HTML des formulaires ?",
+      "answer": "Elle améliore l'expérience mais se contourne facilement. Le serveur doit appliquer validation métier, autorisation et contrôle des types indépendamment du navigateur."
+    },
+    {
+      "id": "html-062",
+      "level": "Intermédiaire",
+      "question": "Comment empêcher l'envoi d'un formulaire invalide accessible ?",
+      "answer": "Afficher des erreurs textuelles associées aux champs, garder les valeurs et placer le focus sur une synthèse ou le premier problème. Ne pas utiliser uniquement une couleur."
+    },
+    {
+      "id": "html-063",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'ordre du DOM doit-il rester logique ?",
+      "answer": "Les lecteurs d'écran et le parcours clavier suivent surtout cet ordre. Une réorganisation purement visuelle par CSS peut créer une incohérence difficile à utiliser."
+    },
+    {
+      "id": "html-064",
+      "level": "Intermédiaire",
+      "question": "Comment ouvrir un lien dans un nouvel onglet avec prudence ?",
+      "answer": "Employer target=\"_blank\" seulement si c'est utile et prévenir l'utilisateur. rel=\"noopener\" explicite l'isolement du contexte ouvert ; noreferrer masque aussi le référent."
+    },
+    {
+      "id": "html-065",
+      "level": "Intermédiaire",
+      "question": "À quoi sert un lien canonique ?",
+      "answer": "link rel=\"canonical\" indique aux moteurs une URL préférée pour des contenus équivalents. C'est un signal d'indexation, pas une redirection ni une garantie."
+    },
+    {
+      "id": "html-066",
+      "level": "Intermédiaire",
+      "question": "Pourquoi limiter la profondeur de l'arbre HTML ?",
+      "answer": "Un DOM excessif augmente le coût de style, mise en page et manipulation. Des composants plus simples et une liste virtualisée peuvent réduire ce coût."
+    },
+    {
+      "id": "html-067",
+      "level": "Intermédiaire",
+      "question": "Comment vérifier la sémantique d'une page ?",
+      "answer": "Inspecter l'arbre d'accessibilité, les titres et repères puis tester au clavier et avec un lecteur d'écran. Un validateur HTML complète ces vérifications mais ne suffit pas."
+    },
+    {
+      "id": "html-068",
+      "level": "Avancé",
+      "question": "Comment le parseur gère-t-il un HTML mal imbriqué ?",
+      "answer": "Il applique des règles de récupération normalisées qui peuvent fermer ou déplacer implicitement des éléments. Examiner le DOM obtenu plutôt que supposer qu'il reproduit la source."
+    },
+    {
+      "id": "html-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le preload scanner ?",
+      "answer": "Le navigateur peut anticiper la découverte de ressources pendant l'analyse HTML. Une ressource référencée directement est souvent trouvée plus tôt qu'une ressource injectée tardivement par JavaScript."
+    },
+    {
+      "id": "html-070",
+      "level": "Avancé",
+      "question": "Quand utiliser rel=\"preload\" ?",
+      "answer": "Pour une ressource indispensable dont la découverte serait tardive, avec un attribut as correct. Un préchargement inutile consomme de la bande passante et concurrence les ressources critiques."
+    },
+    {
+      "id": "html-071",
+      "level": "Avancé",
+      "question": "Quelle différence entre preload et prefetch ?",
+      "answer": "preload vise une ressource nécessaire à la navigation courante. prefetch suggère une ressource potentiellement utile plus tard, avec une priorité et une exécution dépendantes du navigateur."
+    },
+    {
+      "id": "html-072",
+      "level": "Avancé",
+      "question": "À quoi sert preconnect ?",
+      "answer": "Il anticipe certaines étapes de connexion à une origine, comme DNS et TLS. Le réserver aux origines réellement critiques pour éviter des connexions inutiles."
+    },
+    {
+      "id": "html-073",
+      "level": "Avancé",
+      "question": "Pourquoi appliquer sandbox à une iframe non fiable ?",
+      "answer": "sandbox réduit ses capacités, par exemple scripts ou navigation, selon les permissions accordées. La liste d'exceptions doit être minimale et analysée avec l'origine du contenu."
+    },
+    {
+      "id": "html-074",
+      "level": "Avancé",
+      "question": "Quel est le risque de combiner allow-scripts et allow-same-origin ?",
+      "answer": "Pour un contenu de même origine, cette combinaison peut permettre de contourner certaines restrictions du sandbox. Héberger le contenu non fiable sur une origine séparée renforce l'isolation."
+    },
+    {
+      "id": "html-075",
+      "level": "Avancé",
+      "question": "À quoi sert l'attribut title d'une iframe ?",
+      "answer": "Il décrit brièvement son contenu aux utilisateurs de technologies d'assistance. Le document intégré doit aussi être accessible et disposer de son propre titre."
+    },
+    {
+      "id": "html-076",
+      "level": "Avancé",
+      "question": "Pourquoi innerHTML peut-il être dangereux ?",
+      "answer": "Il interprète une chaîne comme du balisage. Une valeur non fiable peut introduire une injection ; préférer textContent ou une stratégie de nettoyage robuste adaptée au contexte."
+    },
+    {
+      "id": "html-077",
+      "level": "Avancé",
+      "question": "Comment la sémantique aide-t-elle les tests automatisés ?",
+      "answer": "Des rôles et noms accessibles corrects permettent des sélecteurs proches de l'usage réel. Ces tests résistent mieux aux changements de style que des sélecteurs CSS arbitraires."
+    },
+    {
+      "id": "html-078",
+      "level": "Avancé",
+      "question": "Comment concevoir une liste de résultats annoncée dynamiquement ?",
+      "answer": "Mettre à jour une petite zone de statut avec aria-live=\"polite\" pour le nombre de résultats. Éviter de faire relire toute la liste à chaque frappe."
+    },
+    {
+      "id": "html-079",
+      "level": "Avancé",
+      "question": "Quelle différence entre role=\"status\" et role=\"alert\" ?",
+      "answer": "status annonce normalement une mise à jour non urgente avec une priorité polie. alert vise une information urgente susceptible d'interrompre ; l'utiliser avec parcimonie."
+    },
+    {
+      "id": "html-080",
+      "level": "Avancé",
+      "question": "Comment rendre un tableau complexe accessible ?",
+      "answer": "Associer explicitement les en-têtes avec id et headers si les relations dépassent une simple ligne ou colonne. Vérifier aussi qu'une structure plus simple ne serait pas préférable."
+    },
+    {
+      "id": "html-081",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas imbriquer des contrôles interactifs ?",
+      "answer": "Un bouton dans un lien ou un lien dans un bouton produit un modèle d'interaction ambigu et souvent invalide. Séparer les actions avec des noms distincts."
+    },
+    {
+      "id": "html-082",
+      "level": "Avancé",
+      "question": "Comment traiter une image qui contient du texte essentiel ?",
+      "answer": "Restituer l'information dans une alternative textuelle adaptée ou dans le texte adjacent. Éviter de dépendre d'une image pour un texte qui pourrait rester du HTML lisible."
+    },
+    {
+      "id": "html-083",
+      "level": "Avancé",
+      "question": "Pourquoi le texte de lien « cliquez ici » est-il faible ?",
+      "answer": "Il décrit mal la destination, notamment dans une liste de liens lue hors contexte. Préférer un intitulé comme « Télécharger le rapport annuel »."
+    },
+    {
+      "id": "html-084",
+      "level": "Avancé",
+      "question": "Comment éviter de bloquer le zoom sur mobile ?",
+      "answer": "Ne pas imposer user-scalable=no ou maximum-scale=1 dans viewport. La mise en page doit rester utilisable lorsque l'utilisateur agrandit le contenu."
+    },
+    {
+      "id": "html-085",
+      "level": "Avancé",
+      "question": "Quand aria-describedby est-il utile ?",
+      "answer": "Il associe une description ou une erreur complémentaire à un contrôle sans remplacer son nom accessible. Plusieurs identifiants peuvent être fournis pour cumuler les explications."
+    },
+    {
+      "id": "html-086",
+      "level": "Avancé",
+      "question": "Comment gérer le focus après suppression d'un élément ?",
+      "answer": "Le déplacer vers une cible logique restante, par exemple l'élément suivant ou le contrôle d'ajout. Sinon il peut retomber sur body et désorienter l'utilisateur."
+    },
+    {
+      "id": "html-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'amélioration progressive en HTML ?",
+      "answer": "Livrer d'abord un contenu et des interactions essentiels utilisables nativement, puis enrichir avec CSS et JavaScript. Une panne de script ne doit pas rendre la page vide."
+    },
+    {
+      "id": "html-088",
+      "level": "Avancé",
+      "question": "Pourquoi un formulaire natif est-il utile dans une application JavaScript ?",
+      "answer": "Il fournit soumission par Entrée, validation, nommage des contrôles et intégration navigateur. JavaScript peut intercepter submit tout en conservant cette base sémantique."
+    },
+    {
+      "id": "html-089",
+      "level": "Avancé",
+      "question": "Comment expliquer un échec d'hydratation lié au HTML ?",
+      "answer": "Une imbrication invalide peut être corrigée par le navigateur avant l'hydratation. L'arbre réel ne correspond alors plus à celui attendu par le framework."
+    },
+    {
+      "id": "html-090",
+      "level": "Avancé",
+      "question": "Qu'est-ce que template ?",
+      "answer": "template stocke un fragment HTML inerte dont le contenu n'est pas rendu immédiatement. JavaScript peut cloner template.content pour créer des éléments réutilisables."
+    },
+    {
+      "id": "html-091",
+      "level": "Avancé",
+      "question": "À quoi sert slot dans un composant Web ?",
+      "answer": "slot définit un emplacement de projection pour le contenu fourni au composant. Cela permet de composer du contenu léger avec une structure interne de Shadow DOM."
+    },
+    {
+      "id": "html-092",
+      "level": "Avancé",
+      "question": "Le Shadow DOM est-il une frontière de sécurité ?",
+      "answer": "Non. Il fournit surtout une encapsulation de structure et de styles. Il ne faut pas y stocker de données sensibles ni le considérer comme une isolation contre du code hostile."
+    },
+    {
+      "id": "html-093",
+      "level": "Avancé",
+      "question": "Comment choisir entre canvas et HTML pour une interface ?",
+      "answer": "HTML fournit structure, sélection, focus et sémantique natifs. canvas convient au dessin mais exige de recréer les interactions et alternatives accessibles nécessaires."
+    },
+    {
+      "id": "html-094",
+      "level": "Avancé",
+      "question": "Comment décrire un graphique complexe ?",
+      "answer": "Fournir un résumé de sa conclusion, des libellés et si possible les données sous forme de tableau. Une courte alternative « graphique » ne transmet pas son information."
+    },
+    {
+      "id": "html-095",
+      "level": "Avancé",
+      "question": "Comment éviter une annonce répétitive des chargements ?",
+      "answer": "Réserver les annonces aux changements utiles, temporiser les recherches rapides et distinguer chargement, succès et erreur. Une région live ne doit pas devenir un flux de bruit."
+    },
+    {
+      "id": "html-096",
+      "level": "Avancé",
+      "question": "Quel rôle joue inert dans une modale personnalisée ?",
+      "answer": "inert rend une sous-arborescence indisponible au focus et à l'interaction. Il aide à neutraliser l'arrière-plan, mais le cycle de focus et le nom de la modale restent à gérer."
+    },
+    {
+      "id": "html-097",
+      "level": "Avancé",
+      "question": "Comment tester un composant de divulgation sans souris ?",
+      "answer": "Atteindre son déclencheur avec Tab, l'activer avec les touches prévues et vérifier l'état ouvert annoncé. Vérifier aussi que le contenu masqué ne reste pas focalisable."
+    },
+    {
+      "id": "html-098",
+      "level": "Avancé",
+      "question": "Pourquoi distinguer les erreurs de syntaxe et d'accessibilité ?",
+      "answer": "Un HTML valide peut avoir des libellés absents ou un ordre de lecture incohérent. La conformité syntaxique est une base technique, pas une preuve d'utilisabilité."
+    },
+    {
+      "id": "html-099",
+      "level": "Avancé",
+      "question": "Comment prioriser la correction d'un document HTML existant ?",
+      "answer": "Corriger d'abord les parcours bloqués : formulaires, navigation clavier, titres et noms des contrôles. Mesurer ensuite le DOM, les images et les ressources critiques pour améliorer performance et maintenance."
+    },
+    {
+      "id": "html-100",
+      "level": "Avancé",
+      "question": "Comment expliquer le rôle d'HTML dans le référencement ?",
+      "answer": "Il expose un contenu structuré, des liens explorables, des titres et métadonnées cohérents. Le référencement dépend aussi du contenu, de l'accès serveur et d'autres signaux ; aucune balise ne garantit un classement."
+    }
+  ],
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTML"
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "id": "reseaux",
+  "title": "Réseaux",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "reseaux-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un réseau informatique ?",
+      "answer": "Un ensemble d'équipements échangeant des données selon des protocoles et une infrastructure de communication."
+    },
+    {
+      "id": "reseaux-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un protocole ?",
+      "answer": "Un ensemble de règles définissant format, ordre et interprétation des échanges entre participants."
+    },
+    {
+      "id": "reseaux-003",
+      "level": "Débutant",
+      "question": "À quoi sert le modèle OSI ?",
+      "answer": "Il sépare les fonctions réseau en sept couches pour raisonner sur communication et diagnostic."
+    },
+    {
+      "id": "reseaux-004",
+      "level": "Débutant",
+      "question": "Quelles sont les couches TCP/IP ?",
+      "answer": "Une représentation courante distingue accès réseau, Internet, transport et application."
+    },
+    {
+      "id": "reseaux-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une adresse IP ?",
+      "answer": "Un identifiant logique d'interface utilisé pour acheminer les paquets dans un réseau IP."
+    },
+    {
+      "id": "reseaux-006",
+      "level": "Débutant",
+      "question": "IPv4 et IPv6 diffèrent-ils ?",
+      "answer": "IPv4 utilise 32 bits d'adresse ; IPv6 en utilise 128 et modifie plusieurs mécanismes réseau."
+    },
+    {
+      "id": "reseaux-007",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un masque de sous-réseau ?",
+      "answer": "Il distingue la partie réseau de la partie hôte d'une adresse IPv4."
+    },
+    {
+      "id": "reseaux-008",
+      "level": "Débutant",
+      "question": "Que signifie /24 en CIDR ?",
+      "answer": "Les 24 premiers bits identifient le réseau ; en IPv4, il reste 8 bits pour les adresses du bloc."
+    },
+    {
+      "id": "reseaux-009",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une adresse privée ?",
+      "answer": "Une adresse réservée à un usage interne, non routable directement sur l'Internet public."
+    },
+    {
+      "id": "reseaux-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une adresse publique ?",
+      "answer": "Une adresse utilisable pour le routage Internet selon attribution, annonces et filtrage."
+    },
+    {
+      "id": "reseaux-011",
+      "level": "Débutant",
+      "question": "À quoi sert une passerelle par défaut ?",
+      "answer": "Elle reçoit les paquets destinés à des réseaux sans route plus spécifique."
+    },
+    {
+      "id": "reseaux-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un routeur ?",
+      "answer": "Un équipement acheminant des paquets entre réseaux selon sa table de routage."
+    },
+    {
+      "id": "reseaux-013",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un switch ?",
+      "answer": "Un équipement reliant des interfaces au niveau liaison, généralement en transmettant selon les adresses MAC."
+    },
+    {
+      "id": "reseaux-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une adresse MAC ?",
+      "answer": "Une adresse de couche liaison utilisée notamment sur Ethernet ; elle n'est pas une identité de sécurité fiable."
+    },
+    {
+      "id": "reseaux-015",
+      "level": "Débutant",
+      "question": "À quoi sert ARP ?",
+      "answer": "En IPv4, il découvre l'adresse MAC correspondant à une adresse IP locale."
+    },
+    {
+      "id": "reseaux-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un port réseau ?",
+      "answer": "Un numéro utilisé par les protocoles de transport pour distinguer les services ou conversations sur une adresse."
+    },
+    {
+      "id": "reseaux-017",
+      "level": "Débutant",
+      "question": "Qu'est-ce que TCP ?",
+      "answer": "Un transport connecté fournissant un flux d'octets fiable et ordonné avec contrôle de flux et congestion."
+    },
+    {
+      "id": "reseaux-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'UDP ?",
+      "answer": "Un transport de datagrammes sans garantie intégrée de livraison, d'ordre ou de retransmission."
+    },
+    {
+      "id": "reseaux-019",
+      "level": "Débutant",
+      "question": "Quand choisir UDP ?",
+      "answer": "Lorsque l'application gère les pertes ou privilégie la latence, comme certains usages temps réel ou protocoles spécialisés."
+    },
+    {
+      "id": "reseaux-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une connexion TCP ?",
+      "answer": "Un état partagé entre extrémités, identifié par adresses et ports source et destination."
+    },
+    {
+      "id": "reseaux-021",
+      "level": "Débutant",
+      "question": "À quoi sert DNS ?",
+      "answer": "Il résout des noms vers des données comme adresses IP, serveurs de courrier ou alias."
+    },
+    {
+      "id": "reseaux-022",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un enregistrement A ?",
+      "answer": "Un enregistrement DNS associant un nom à une adresse IPv4."
+    },
+    {
+      "id": "reseaux-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un enregistrement AAAA ?",
+      "answer": "Un enregistrement DNS associant un nom à une adresse IPv6."
+    },
+    {
+      "id": "reseaux-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un CNAME ?",
+      "answer": "Un alias DNS vers un autre nom ; il est soumis à des contraintes de coexistence d'enregistrements."
+    },
+    {
+      "id": "reseaux-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce que DHCP ?",
+      "answer": "Un protocole distribuant automatiquement des paramètres comme adresse IP, passerelle et serveurs DNS."
+    },
+    {
+      "id": "reseaux-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce que HTTP ?",
+      "answer": "Un protocole applicatif de requêtes et réponses utilisé notamment pour le Web et les API."
+    },
+    {
+      "id": "reseaux-027",
+      "level": "Débutant",
+      "question": "Qu'est-ce que HTTPS ?",
+      "answer": "HTTP transporté dans une connexion sécurisée par TLS, protégeant confidentialité et intégrité des échanges."
+    },
+    {
+      "id": "reseaux-028",
+      "level": "Débutant",
+      "question": "À quoi sert TLS ?",
+      "answer": "À protéger une communication et authentifier les parties selon les certificats et modes configurés."
+    },
+    {
+      "id": "reseaux-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un pare-feu ?",
+      "answer": "Un dispositif filtrant les flux selon des règles de réseau, transport ou application."
+    },
+    {
+      "id": "reseaux-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un VPN ?",
+      "answer": "Un tunnel reliant des équipements ou réseaux avec protections et routage dépendant de la technologie choisie."
+    },
+    {
+      "id": "reseaux-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la bande passante ?",
+      "answer": "La capacité de transmission d'un lien, distincte du débit réellement obtenu par une application."
+    },
+    {
+      "id": "reseaux-032",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la latence ?",
+      "answer": "Le délai de transmission et de traitement ; le RTT mesure un aller-retour."
+    },
+    {
+      "id": "reseaux-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la gigue ?",
+      "answer": "La variation de latence entre paquets, gênante notamment pour l'audio et la vidéo temps réel."
+    },
+    {
+      "id": "reseaux-034",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une perte de paquets ?",
+      "answer": "Des paquets n'atteignent pas leur destination, par congestion, erreurs ou filtrage notamment."
+    },
+    {
+      "id": "reseaux-035",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne le handshake TCP ?",
+      "answer": "Le client envoie SYN, le serveur SYN-ACK et le client ACK pour établir la connexion."
+    },
+    {
+      "id": "reseaux-036",
+      "level": "Intermédiaire",
+      "question": "Pourquoi TCP retransmet-il ?",
+      "answer": "Pour récupérer des données perdues détectées par délais ou accusés de réception."
+    },
+    {
+      "id": "reseaux-037",
+      "level": "Intermédiaire",
+      "question": "Contrôle de flux et congestion diffèrent-ils ?",
+      "answer": "Le premier protège le récepteur ; le second adapte l'envoi aux capacités du réseau."
+    },
+    {
+      "id": "reseaux-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le MTU ?",
+      "answer": "La taille maximale d'un paquet transportable sans fragmentation sur un lien donné."
+    },
+    {
+      "id": "reseaux-039",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un MTU incorrect pose-t-il problème ?",
+      "answer": "Certains paquets sont fragmentés ou perdus, pouvant provoquer des connexions qui démarrent puis se bloquent."
+    },
+    {
+      "id": "reseaux-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Path MTU Discovery ?",
+      "answer": "Un mécanisme cherchant la taille de paquet acceptable sur tout le chemin, selon la version IP et le protocole."
+    },
+    {
+      "id": "reseaux-041",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que NAT ?",
+      "answer": "La traduction d'adresses et parfois de ports entre espaces réseau, fréquemment utilisée pour la sortie IPv4 privée."
+    },
+    {
+      "id": "reseaux-042",
+      "level": "Intermédiaire",
+      "question": "NAT est-il un pare-feu ?",
+      "answer": "Non. Son effet sur la joignabilité ne remplace pas une politique de filtrage explicite."
+    },
+    {
+      "id": "reseaux-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un VLAN ?",
+      "answer": "Une séparation logique de domaines de couche liaison sur une infrastructure commutée."
+    },
+    {
+      "id": "reseaux-044",
+      "level": "Intermédiaire",
+      "question": "Comment deux VLAN communiquent-ils ?",
+      "answer": "Par routage entre leurs réseaux, soumis aux règles de filtrage configurées."
+    },
+    {
+      "id": "reseaux-045",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un trunk VLAN ?",
+      "answer": "Un lien transportant plusieurs VLAN, généralement identifiés par des étiquettes 802.1Q."
+    },
+    {
+      "id": "reseaux-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une boucle de couche 2 ?",
+      "answer": "Des chemins redondants peuvent faire circuler indéfiniment des trames ; des mécanismes comme STP limitent ce risque."
+    },
+    {
+      "id": "reseaux-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une table de routage ?",
+      "answer": "Un ensemble de préfixes associés à des sorties ou prochains sauts pour choisir le chemin des paquets."
+    },
+    {
+      "id": "reseaux-048",
+      "level": "Intermédiaire",
+      "question": "Quelle route gagne entre /16 et /24 ?",
+      "answer": "La route /24, plus spécifique, pour une destination qui correspond aux deux préfixes."
+    },
+    {
+      "id": "reseaux-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un routage statique ?",
+      "answer": "Des routes définies explicitement, simples mais nécessitant gestion manuelle lors des changements."
+    },
+    {
+      "id": "reseaux-050",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un routage dynamique ?",
+      "answer": "Des routeurs échangent des informations via un protocole pour adapter leurs routes."
+    },
+    {
+      "id": "reseaux-051",
+      "level": "Intermédiaire",
+      "question": "À quoi sert OSPF ?",
+      "answer": "Un protocole de routage interne à état de liens, calculant des chemins selon une métrique de coût."
+    },
+    {
+      "id": "reseaux-052",
+      "level": "Intermédiaire",
+      "question": "À quoi sert BGP ?",
+      "answer": "Il échange des routes entre systèmes autonomes et applique des politiques plutôt qu'une simple distance physique."
+    },
+    {
+      "id": "reseaux-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un proxy ?",
+      "answer": "Un intermédiaire effectuant des communications pour un client ou un service selon son rôle."
+    },
+    {
+      "id": "reseaux-054",
+      "level": "Intermédiaire",
+      "question": "Proxy direct et reverse proxy diffèrent-ils ?",
+      "answer": "Le direct représente les clients ; le reverse proxy représente les serveurs et peut répartir leurs requêtes."
+    },
+    {
+      "id": "reseaux-055",
+      "level": "Intermédiaire",
+      "question": "Équilibrage L4 et L7 diffèrent-ils ?",
+      "answer": "L4 utilise les informations transport ; L7 peut router selon contenu applicatif comme hôte ou chemin HTTP."
+    },
+    {
+      "id": "reseaux-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la terminaison TLS ?",
+      "answer": "Le déchiffrement TLS sur un intermédiaire ; décider ensuite de chiffrer aussi la liaison vers l'origine."
+    },
+    {
+      "id": "reseaux-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que SNI ?",
+      "answer": "Une extension TLS indiquant le nom demandé, permettant de choisir un certificat parmi plusieurs services."
+    },
+    {
+      "id": "reseaux-058",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un certificat TLS ?",
+      "answer": "Une structure signée associant notamment une identité à une clé publique, valide selon une chaîne de confiance."
+    },
+    {
+      "id": "reseaux-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un certificat peut-il être rejeté ?",
+      "answer": "Expiration, nom incorrect, chaîne incomplète, autorité non approuvée ou politiques de validation incompatibles.",
+      "language": "bash",
+      "code": "openssl s_client -connect exemple.com:443 -servername exemple.com -verify_return_error </dev/null"
+    },
+    {
+      "id": "reseaux-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le TTL DNS ?",
+      "answer": "La durée indiquant combien de temps une réponse peut être conservée en cache selon le type de donnée."
+    },
+    {
+      "id": "reseaux-061",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un changement DNS n'est-il pas visible partout immédiatement ?",
+      "answer": "Des caches conservent les anciennes réponses jusqu'à expiration ; d'autres résolutions peuvent aussi suivre des chemins distincts."
+    },
+    {
+      "id": "reseaux-062",
+      "level": "Intermédiaire",
+      "question": "Résolution récursive et autoritaire diffèrent-elles ?",
+      "answer": "Le résolveur cherche la réponse pour le client ; le serveur autoritaire répond pour sa zone."
+    },
+    {
+      "id": "reseaux-063",
+      "level": "Intermédiaire",
+      "question": "À quoi sert un enregistrement MX ?",
+      "answer": "Il indique les serveurs recevant les courriels pour un domaine, avec une priorité relative."
+    },
+    {
+      "id": "reseaux-064",
+      "level": "Intermédiaire",
+      "question": "À quoi sert un enregistrement TXT ?",
+      "answer": "Il porte des textes utilisés notamment pour vérification de domaine et politiques de messagerie."
+    },
+    {
+      "id": "reseaux-065",
+      "level": "Intermédiaire",
+      "question": "À quoi sert dig ?",
+      "answer": "Il interroge DNS et affiche les réponses ; choisir explicitement le serveur aide à comparer les résultats.",
+      "language": "bash",
+      "code": "dig exemple.com A\ndig @1.1.1.1 exemple.com A"
+    },
+    {
+      "id": "reseaux-066",
+      "level": "Intermédiaire",
+      "question": "À quoi sert ping ?",
+      "answer": "Il teste généralement la réponse ICMP et le délai ; un échec ne prouve pas l'indisponibilité applicative.",
+      "language": "bash",
+      "code": "ping -c 4 192.0.2.1"
+    },
+    {
+      "id": "reseaux-067",
+      "level": "Intermédiaire",
+      "question": "À quoi sert traceroute ?",
+      "answer": "Il estime les sauts réseau via des réponses à expiration de TTL ; certains équipements ne répondent pas."
+    },
+    {
+      "id": "reseaux-068",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une panne réseau méthodiquement ?",
+      "answer": "Vérifier interface et adresse, route, résolution DNS, connexion transport puis comportement applicatif.",
+      "language": "bash",
+      "code": "ip addr\nip route\ngetent hosts exemple.com\ncurl --connect-timeout 5 -I https://exemple.com"
+    },
+    {
+      "id": "reseaux-069",
+      "level": "Avancé",
+      "question": "Comment distinguer erreur DNS et refus de connexion ?",
+      "answer": "DNS échoue avant l'obtention d'adresse ; le refus survient au transport lorsqu'une cible rejette l'ouverture."
+    },
+    {
+      "id": "reseaux-070",
+      "level": "Avancé",
+      "question": "Que signifie un timeout de connexion ?",
+      "answer": "Aucune réponse exploitable n'arrive avant le délai ; filtrage, perte ou indisponibilité sont des causes possibles."
+    },
+    {
+      "id": "reseaux-071",
+      "level": "Avancé",
+      "question": "À quoi sert tcpdump ?",
+      "answer": "Il capture des paquets selon un filtre pour examiner échanges, retransmissions et anomalies.",
+      "language": "bash",
+      "code": "# À exécuter uniquement sur un réseau autorisé\nsudo tcpdump -i eth0 -nn -c 50 \"tcp port 443\""
+    },
+    {
+      "id": "reseaux-072",
+      "level": "Avancé",
+      "question": "Pourquoi limiter une capture réseau ?",
+      "answer": "Elle peut contenir des données sensibles et consommer beaucoup de stockage ; cadrer interface, filtre et durée."
+    },
+    {
+      "id": "reseaux-073",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un socket ?",
+      "answer": "Une interface logicielle représentant une extrémité de communication, selon famille d'adresses et protocole."
+    },
+    {
+      "id": "reseaux-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un port éphémère ?",
+      "answer": "Un port temporaire choisi généralement pour la source d'une connexion cliente."
+    },
+    {
+      "id": "reseaux-075",
+      "level": "Avancé",
+      "question": "Comment survient l'épuisement de ports NAT ?",
+      "answer": "Trop de connexions partagent une capacité limitée de traductions ; observer concurrence, réutilisation et destinations."
+    },
+    {
+      "id": "reseaux-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce que TIME_WAIT ?",
+      "answer": "Un état TCP conservant temporairement des informations après fermeture pour gérer d'anciens paquets et retransmissions."
+    },
+    {
+      "id": "reseaux-077",
+      "level": "Avancé",
+      "question": "Pourquoi la latence limite-t-elle le débit TCP ?",
+      "answer": "La quantité de données en vol doit couvrir le produit bande passante-délai ; fenêtre et congestion influencent le débit."
+    },
+    {
+      "id": "reseaux-078",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le head-of-line blocking ?",
+      "answer": "Un élément manquant retarde des éléments suivants dépendant du même ordre de livraison."
+    },
+    {
+      "id": "reseaux-079",
+      "level": "Avancé",
+      "question": "Qu'apporte HTTP/2 au transport HTTP ?",
+      "answer": "Le multiplexage de flux et une compression d'en-têtes, généralement sur une connexion TCP."
+    },
+    {
+      "id": "reseaux-080",
+      "level": "Avancé",
+      "question": "Qu'apporte HTTP/3 ?",
+      "answer": "HTTP sur QUIC, avec flux indépendants au transport et mécanismes intégrés de sécurité et de connexion."
+    },
+    {
+      "id": "reseaux-081",
+      "level": "Avancé",
+      "question": "Pourquoi QUIC utilise-t-il UDP ?",
+      "answer": "Pour implémenter dans les extrémités ses propres mécanismes de transport sans dépendre des modifications du noyau TCP."
+    },
+    {
+      "id": "reseaux-082",
+      "level": "Avancé",
+      "question": "Qu'est-ce que mTLS ?",
+      "answer": "Une authentification TLS mutuelle où client et serveur présentent et valident leurs certificats."
+    },
+    {
+      "id": "reseaux-083",
+      "level": "Avancé",
+      "question": "Pourquoi le chiffrement ne supprime-t-il pas le besoin de segmentation ?",
+      "answer": "Une identité compromise peut établir des flux chiffrés malveillants ; limiter les communications reste nécessaire."
+    },
+    {
+      "id": "reseaux-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une architecture zero trust réseau ?",
+      "answer": "Une approche vérifiant explicitement identité et contexte, accordant des accès minimaux sans confiance automatique liée au réseau."
+    },
+    {
+      "id": "reseaux-085",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le split tunneling ?",
+      "answer": "Seul un sous-ensemble du trafic passe par le VPN ; évaluer impacts de sécurité et de routage."
+    },
+    {
+      "id": "reseaux-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un réseau overlay ?",
+      "answer": "Un réseau logique encapsulé sur un réseau sous-jacent, utilisé notamment dans les environnements virtualisés."
+    },
+    {
+      "id": "reseaux-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce que VXLAN ?",
+      "answer": "Une encapsulation transportant des segments de couche 2 sur un réseau IP, avec un identifiant de segment étendu."
+    },
+    {
+      "id": "reseaux-088",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un service mesh ?",
+      "answer": "Une couche gérant certains échanges entre services, comme chiffrement, observabilité ou routage, avec coût opérationnel associé."
+    },
+    {
+      "id": "reseaux-089",
+      "level": "Avancé",
+      "question": "Pourquoi les retries peuvent-ils amplifier une panne réseau ?",
+      "answer": "Ils augmentent la charge sur un service déjà saturé ; utiliser bornes, backoff, jitter et budgets."
+    },
+    {
+      "id": "reseaux-090",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un circuit breaker ?",
+      "answer": "Un mécanisme interrompant temporairement les appels vers une dépendance défaillante pour limiter les cascades."
+    },
+    {
+      "id": "reseaux-091",
+      "level": "Avancé",
+      "question": "Comment choisir les timeouts d'une chaîne de services ?",
+      "answer": "Les dériver du budget global, en réservant du temps pour traitement, retries et réponse au client."
+    },
+    {
+      "id": "reseaux-092",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'anycast ?",
+      "answer": "Plusieurs sites annoncent la même adresse ; le routage dirige vers une instance selon ses politiques."
+    },
+    {
+      "id": "reseaux-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un réseau asymétrique ?",
+      "answer": "Les chemins aller et retour diffèrent ; certains dispositifs à état ou filtres peuvent alors poser problème."
+    },
+    {
+      "id": "reseaux-094",
+      "level": "Avancé",
+      "question": "Pourquoi ICMP est-il utile au diagnostic ?",
+      "answer": "Il signale notamment certaines erreurs réseau et informations de chemin ; le bloquer entièrement peut casser des mécanismes utiles."
+    },
+    {
+      "id": "reseaux-095",
+      "level": "Avancé",
+      "question": "Comment concevoir une segmentation réseau ?",
+      "answer": "Partir des flux nécessaires, séparer domaines de confiance et appliquer règles minimales, observables et testées."
+    },
+    {
+      "id": "reseaux-096",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un plan d'adressage ?",
+      "answer": "Une allocation documentée de préfixes évitant les chevauchements et facilitant croissance, routage et connexions intersites."
+    },
+    {
+      "id": "reseaux-097",
+      "level": "Avancé",
+      "question": "Pourquoi les plages qui se chevauchent compliquent-elles un VPN ?",
+      "answer": "Une destination peut correspondre à plusieurs réseaux ; il faut renumérotation, traduction ou architecture adaptée."
+    },
+    {
+      "id": "reseaux-098",
+      "level": "Avancé",
+      "question": "Comment traiter une saturation de lien ?",
+      "answer": "Mesurer trafic et files, identifier les sources, ajuster capacité ou priorisation et réduire les transferts inutiles."
+    },
+    {
+      "id": "reseaux-099",
+      "level": "Avancé",
+      "question": "Qu'est-ce que QoS ?",
+      "answer": "Un ensemble de mécanismes classant et priorisant le trafic ; elle ne crée pas de bande passante supplémentaire."
+    },
+    {
+      "id": "reseaux-100",
+      "level": "Avancé",
+      "question": "Pourquoi tester un basculement réseau ?",
+      "answer": "Une liaison de secours peut échouer à cause de routes, sessions, DNS ou capacité non vérifiés en situation réelle."
+    }
+  ]
+}

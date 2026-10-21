@@ -1,0 +1,16 @@
+{
+  "campus": "Source fournie, dimensions et architecture conservées, retrait de 9 pixels de bord inférieur seulement. WebP optimisé sans reconstitution.",
+  "club_logos": [
+    "aura-events",
+    "bde",
+    "rotaract",
+    "ai-club",
+    "nexus",
+    "cpm",
+    "club-sportif"
+  ],
+  "missing": [
+    "beyond-engineering.webp"
+  ],
+  "logo": "Logo fourni intact, uniquement redimensionné."
+}

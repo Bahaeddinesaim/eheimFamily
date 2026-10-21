@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+Sitemap: https://atelier-entretien-it.bahaeddine4info.chatgpt.site/sitemap.xml

@@ -1,0 +1,617 @@
+{
+  "id": "ci-cd",
+  "title": "CI/CD",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "ci-cd-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'intégration continue ?",
+      "answer": "L'intégration fréquente de petits changements, vérifiés automatiquement par construction et tests."
+    },
+    {
+      "id": "ci-cd-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la livraison continue ?",
+      "answer": "Le maintien d'une version déployable ; la mise en production peut nécessiter une décision explicite."
+    },
+    {
+      "id": "ci-cd-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le déploiement continu ?",
+      "answer": "Chaque changement satisfaisant les contrôles est automatiquement déployé en production."
+    },
+    {
+      "id": "ci-cd-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un pipeline ?",
+      "answer": "Un ensemble ordonné ou dépendant d'étapes automatisant validation, construction et livraison."
+    },
+    {
+      "id": "ci-cd-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un job ?",
+      "answer": "Une unité d'exécution du pipeline, composée de commandes et d'un environnement défini."
+    },
+    {
+      "id": "ci-cd-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un stage ?",
+      "answer": "Un regroupement logique de jobs, souvent utilisé pour structurer les étapes et leurs dépendances."
+    },
+    {
+      "id": "ci-cd-007",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un runner ?",
+      "answer": "Un agent exécutant les jobs avec un environnement et des droits déterminés."
+    },
+    {
+      "id": "ci-cd-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un artefact ?",
+      "answer": "Un résultat conservé d'un job, comme binaire, rapport de tests ou paquet publiable."
+    },
+    {
+      "id": "ci-cd-009",
+      "level": "Débutant",
+      "question": "Cache et artefact sont-ils équivalents ?",
+      "answer": "Le cache accélère des tâches et peut manquer ; l'artefact transporte un résultat identifié entre étapes."
+    },
+    {
+      "id": "ci-cd-010",
+      "level": "Débutant",
+      "question": "Pourquoi automatiser les tests en CI ?",
+      "answer": "Pour détecter rapidement des régressions de façon répétable avant intégration et livraison."
+    },
+    {
+      "id": "ci-cd-011",
+      "level": "Débutant",
+      "question": "À quoi servent les tests unitaires ?",
+      "answer": "À vérifier des composants isolés rapidement, sans remplacer les validations d'intégration et de parcours."
+    },
+    {
+      "id": "ci-cd-012",
+      "level": "Débutant",
+      "question": "À quoi servent les tests d'intégration ?",
+      "answer": "À vérifier les interactions entre composants, services ou bases dans un environnement contrôlé."
+    },
+    {
+      "id": "ci-cd-013",
+      "level": "Débutant",
+      "question": "À quoi servent les tests end-to-end ?",
+      "answer": "À valider des parcours complets dans un système proche de l'usage réel."
+    },
+    {
+      "id": "ci-cd-014",
+      "level": "Débutant",
+      "question": "Pourquoi éviter uniquement les tests end-to-end ?",
+      "answer": "Ils sont coûteux, plus lents et souvent moins précis pour localiser une erreur."
+    },
+    {
+      "id": "ci-cd-015",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un lint ?",
+      "answer": "Une analyse statique détectant des problèmes de style, constructions suspectes ou règles propres au projet."
+    },
+    {
+      "id": "ci-cd-016",
+      "level": "Débutant",
+      "question": "À quoi sert un type-check ?",
+      "answer": "À vérifier les contraintes de types avant exécution, sans garantir à lui seul le comportement fonctionnel."
+    },
+    {
+      "id": "ci-cd-017",
+      "level": "Débutant",
+      "question": "Pourquoi conserver les rapports de tests ?",
+      "answer": "Ils rendent les échecs exploitables et permettent d'identifier tendances et instabilités."
+    },
+    {
+      "id": "ci-cd-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une variable CI ?",
+      "answer": "Une valeur de configuration fournie au pipeline ; elle peut être publique ou sensible selon son usage."
+    },
+    {
+      "id": "ci-cd-019",
+      "level": "Débutant",
+      "question": "Comment stocker un secret CI ?",
+      "answer": "Dans le coffre ou magasin sécurisé de la plateforme avec accès limité et rotation adaptée."
+    },
+    {
+      "id": "ci-cd-020",
+      "level": "Débutant",
+      "question": "Pourquoi masquer un secret dans les logs ?",
+      "answer": "Pour limiter les fuites accidentelles ; le masquage ne protège pas contre un job malveillant autorisé."
+    },
+    {
+      "id": "ci-cd-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un environnement de staging ?",
+      "answer": "Un environnement de validation proche de la production, utilisé avant déploiement final."
+    },
+    {
+      "id": "ci-cd-022",
+      "level": "Débutant",
+      "question": "Pourquoi séparer staging et production ?",
+      "answer": "Pour limiter l'impact des essais et contrôler indépendamment identités, données et accès."
+    },
+    {
+      "id": "ci-cd-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un déclencheur de pipeline ?",
+      "answer": "Un événement comme push, demande de fusion, tag, planning ou appel API."
+    },
+    {
+      "id": "ci-cd-024",
+      "level": "Débutant",
+      "question": "Pourquoi exécuter des contrôles sur une demande de fusion ?",
+      "answer": "Pour vérifier le changement avant intégration et fournir des retours directement dans la revue."
+    },
+    {
+      "id": "ci-cd-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une branche protégée ?",
+      "answer": "Une branche soumise à des règles supplémentaires sur les push, revues et contrôles requis."
+    },
+    {
+      "id": "ci-cd-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un déploiement manuel ?",
+      "answer": "Une étape nécessitant une action autorisée explicite, souvent utilisée pour contrôler une livraison sensible."
+    },
+    {
+      "id": "ci-cd-027",
+      "level": "Débutant",
+      "question": "À quoi sert un numéro de version ?",
+      "answer": "À identifier une livraison et relier code, artefacts, notes et déploiements."
+    },
+    {
+      "id": "ci-cd-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Semantic Versioning ?",
+      "answer": "Une convention majeur.mineur.correctif liée aux changements de compatibilité d'une API publique définie."
+    },
+    {
+      "id": "ci-cd-029",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser un lockfile ?",
+      "answer": "Il stabilise la résolution des dépendances et améliore la reproductibilité des installations.",
+      "language": "bash",
+      "code": "# Projet Node.js avec package-lock.json versionné\nnpm ci\nnpm test\nnpm run build"
+    },
+    {
+      "id": "ci-cd-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un build reproductible ?",
+      "answer": "Un build produisant les mêmes artefacts à partir des mêmes entrées et conditions définies."
+    },
+    {
+      "id": "ci-cd-031",
+      "level": "Débutant",
+      "question": "Pourquoi limiter la durée des jobs ?",
+      "answer": "Un timeout empêche qu'un blocage monopolise indéfiniment les ressources et masque un incident."
+    },
+    {
+      "id": "ci-cd-032",
+      "level": "Débutant",
+      "question": "Pourquoi un pipeline doit-il échouer clairement ?",
+      "answer": "Un statut réussi trompeur permet la livraison d'un artefact invalide ; propager les codes d'erreur."
+    },
+    {
+      "id": "ci-cd-033",
+      "level": "Débutant",
+      "question": "À quoi sert une notification de pipeline ?",
+      "answer": "À informer les responsables d'un échec ou événement utile sans générer un bruit excessif."
+    },
+    {
+      "id": "ci-cd-034",
+      "level": "Débutant",
+      "question": "Pourquoi documenter les commandes locales équivalentes ?",
+      "answer": "Les développeurs peuvent reproduire et corriger rapidement les erreurs avant une nouvelle exécution CI."
+    },
+    {
+      "id": "ci-cd-035",
+      "level": "Intermédiaire",
+      "question": "Comment ordonner les contrôles ?",
+      "answer": "Exécuter les vérifications rapides et discriminantes tôt, puis les validations plus coûteuses."
+    },
+    {
+      "id": "ci-cd-036",
+      "level": "Intermédiaire",
+      "question": "Comment paralléliser les tests ?",
+      "answer": "Répartir des ensembles indépendants et agréger leurs résultats, sans partager un état mutable non isolé."
+    },
+    {
+      "id": "ci-cd-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une matrice de tests ?",
+      "answer": "L'exécution d'un même scénario sur plusieurs versions, systèmes ou configurations pertinentes."
+    },
+    {
+      "id": "ci-cd-038",
+      "level": "Intermédiaire",
+      "question": "Comment construire une clé de cache ?",
+      "answer": "Inclure les entrées influençant le résultat : lockfile, plateforme et version d'outil ; éviter les collisions inutiles."
+    },
+    {
+      "id": "ci-cd-039",
+      "level": "Intermédiaire",
+      "question": "Pourquoi le cache doit-il être optionnel ?",
+      "answer": "Un pipeline doit rester correct sans lui ; son contenu peut expirer ou devenir indisponible."
+    },
+    {
+      "id": "ci-cd-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un test flaky ?",
+      "answer": "Un test dont le résultat varie sans changement pertinent, souvent à cause du temps, de l'ordre ou de dépendances."
+    },
+    {
+      "id": "ci-cd-041",
+      "level": "Intermédiaire",
+      "question": "Comment traiter les tests instables ?",
+      "answer": "Identifier et corriger la cause ; une quarantaine temporaire doit avoir propriétaire et échéance."
+    },
+    {
+      "id": "ci-cd-042",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les retries ne suffisent-ils pas ?",
+      "answer": "Ils peuvent cacher une instabilité réelle et augmenter les délais sans résoudre la cause."
+    },
+    {
+      "id": "ci-cd-043",
+      "level": "Intermédiaire",
+      "question": "Comment gérer une base de tests en CI ?",
+      "answer": "Créer un état isolé et reproductible, appliquer migrations puis nettoyer sans toucher à des données partagées."
+    },
+    {
+      "id": "ci-cd-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter les données de production brutes ?",
+      "answer": "Elles peuvent contenir des informations personnelles ; préférer des données synthétiques ou correctement anonymisées."
+    },
+    {
+      "id": "ci-cd-045",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un quality gate ?",
+      "answer": "Un ensemble de critères bloquant l'intégration ou la livraison si les exigences définies ne sont pas satisfaites."
+    },
+    {
+      "id": "ci-cd-046",
+      "level": "Intermédiaire",
+      "question": "La couverture de code prouve-t-elle la qualité ?",
+      "answer": "Non. Elle mesure du code exercé ; assertions et scénarios déterminent la pertinence des tests."
+    },
+    {
+      "id": "ci-cd-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un environnement éphémère ?",
+      "answer": "Un environnement créé pour une branche ou revue puis supprimé, favorisant l'isolation et réduisant les coûts persistants."
+    },
+    {
+      "id": "ci-cd-048",
+      "level": "Intermédiaire",
+      "question": "Comment nettoyer les environnements éphémères ?",
+      "answer": "Associer suppression automatique à la fermeture et prévoir une expiration pour les ressources orphelines."
+    },
+    {
+      "id": "ci-cd-049",
+      "level": "Intermédiaire",
+      "question": "Pourquoi construire une seule fois ?",
+      "answer": "Promouvoir le même artefact évite de déployer une reconstruction différente de celle validée."
+    },
+    {
+      "id": "ci-cd-050",
+      "level": "Intermédiaire",
+      "question": "Comment identifier un artefact sans ambiguïté ?",
+      "answer": "Associer digest, version et commit source, avec métadonnées de provenance.",
+      "language": "bash",
+      "code": "git rev-parse HEAD\nsha256sum dist/application.tar.gz"
+    },
+    {
+      "id": "ci-cd-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un rollback ?",
+      "answer": "Le retour à une version précédemment validée ; sa faisabilité dépend aussi des données et dépendances."
+    },
+    {
+      "id": "ci-cd-052",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une migration peut-elle empêcher un rollback ?",
+      "answer": "Un schéma ou format incompatible peut rendre l'ancienne application incapable de lire les nouvelles données."
+    },
+    {
+      "id": "ci-cd-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la stratégie expand-contract ?",
+      "answer": "Ajouter des structures compatibles, migrer les usages et données, puis retirer l'ancien schéma après stabilisation."
+    },
+    {
+      "id": "ci-cd-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un smoke test ?",
+      "answer": "Une validation rapide des fonctions vitales après construction ou déploiement."
+    },
+    {
+      "id": "ci-cd-055",
+      "level": "Intermédiaire",
+      "question": "Pourquoi tester après déploiement ?",
+      "answer": "Des erreurs de configuration, réseau et permissions n'apparaissent que dans l'environnement cible.",
+      "language": "bash",
+      "code": "curl --fail --silent --show-error --max-time 10 https://exemple.test/health"
+    },
+    {
+      "id": "ci-cd-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un feature flag ?",
+      "answer": "Un mécanisme activant un comportement indépendamment de la livraison du code."
+    },
+    {
+      "id": "ci-cd-057",
+      "level": "Intermédiaire",
+      "question": "Pourquoi retirer les anciens flags ?",
+      "answer": "Leur accumulation complexifie les chemins d'exécution, tests et décisions opérationnelles."
+    },
+    {
+      "id": "ci-cd-058",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un déploiement canary ?",
+      "answer": "Une diffusion limitée de la nouvelle version, étendue seulement si les indicateurs restent acceptables."
+    },
+    {
+      "id": "ci-cd-059",
+      "level": "Intermédiaire",
+      "question": "Comment choisir les métriques de canary ?",
+      "answer": "Mesurer erreurs, latence, saturation et métriques métier représentatives, comparées à une référence."
+    },
+    {
+      "id": "ci-cd-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un déploiement blue-green ?",
+      "answer": "Deux ensembles de ressources coexistent et le trafic bascule vers la nouvelle version après validation."
+    },
+    {
+      "id": "ci-cd-061",
+      "level": "Intermédiaire",
+      "question": "Comment éviter deux déploiements concurrents ?",
+      "answer": "Utiliser un verrou ou groupe de concurrence par environnement, et annuler les versions devenues obsolètes si pertinent."
+    },
+    {
+      "id": "ci-cd-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un pipeline DAG ?",
+      "answer": "Un graphe orienté acyclique où chaque job dépend seulement de ses prérequis, optimisant le chemin critique."
+    },
+    {
+      "id": "ci-cd-063",
+      "level": "Intermédiaire",
+      "question": "Comment réduire le temps d'attente en CI ?",
+      "answer": "Analyser files et jobs critiques, dimensionner les runners et supprimer les tâches redondantes avant d'ajouter du matériel."
+    },
+    {
+      "id": "ci-cd-064",
+      "level": "Intermédiaire",
+      "question": "Pourquoi protéger les runners de production ?",
+      "answer": "Leur accès au code et aux secrets de déploiement en fait une cible à fort impact."
+    },
+    {
+      "id": "ci-cd-065",
+      "level": "Intermédiaire",
+      "question": "Quel risque présentent les contributions externes ?",
+      "answer": "Leur code peut être exécuté par la CI ; ne pas leur exposer secrets ou runners privilégiés."
+    },
+    {
+      "id": "ci-cd-066",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que SAST ?",
+      "answer": "Une analyse du code ou de ses représentations pour repérer des faiblesses sans exécuter l'application finale."
+    },
+    {
+      "id": "ci-cd-067",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que DAST ?",
+      "answer": "Des tests de sécurité sur une application en fonctionnement, réalisés dans un périmètre autorisé et contrôlé."
+    },
+    {
+      "id": "ci-cd-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que SCA ?",
+      "answer": "Une analyse des composants et dépendances pour identifier vulnérabilités, versions et parfois licences."
+    },
+    {
+      "id": "ci-cd-069",
+      "level": "Avancé",
+      "question": "Pourquoi épingler les actions tierces ?",
+      "answer": "Une référence immuable réduit les changements inattendus de code exécuté dans le pipeline."
+    },
+    {
+      "id": "ci-cd-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une attaque de supply chain ?",
+      "answer": "La compromission d'un composant, outil ou processus de livraison afin d'atteindre les consommateurs en aval."
+    },
+    {
+      "id": "ci-cd-071",
+      "level": "Avancé",
+      "question": "Comment utiliser OIDC pour déployer ?",
+      "answer": "La CI échange une identité vérifiable contre des droits temporaires cloud, selon des conditions de branche et d'environnement."
+    },
+    {
+      "id": "ci-cd-072",
+      "level": "Avancé",
+      "question": "Pourquoi préférer les identifiants temporaires ?",
+      "answer": "Ils réduisent la durée d'exploitation et le besoin de distribuer des secrets persistants."
+    },
+    {
+      "id": "ci-cd-073",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une attestation de provenance ?",
+      "answer": "Un document reliant un artefact à ses sources, entrées et processus de construction."
+    },
+    {
+      "id": "ci-cd-074",
+      "level": "Avancé",
+      "question": "Comment protéger un registre d'artefacts ?",
+      "answer": "Limiter écriture et lecture, imposer identités distinctes, journaliser les accès et vérifier l'intégrité."
+    },
+    {
+      "id": "ci-cd-075",
+      "level": "Avancé",
+      "question": "Pourquoi signer les artefacts ?",
+      "answer": "La signature permet de vérifier l'origine et l'intégrité, à condition de protéger la clé et la politique de vérification."
+    },
+    {
+      "id": "ci-cd-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une SBOM ?",
+      "answer": "Un inventaire exploitable des composants d'un artefact pour suivi de vulnérabilités et analyse d'impact."
+    },
+    {
+      "id": "ci-cd-077",
+      "level": "Avancé",
+      "question": "À quoi sert une policy as code ?",
+      "answer": "À rendre des règles de conformité ou sécurité versionnées, testables et exécutables automatiquement."
+    },
+    {
+      "id": "ci-cd-078",
+      "level": "Avancé",
+      "question": "Qu'est-ce que GitOps ?",
+      "answer": "Un modèle où un contrôleur réconcilie l'environnement avec un état désiré déclaré et versionné."
+    },
+    {
+      "id": "ci-cd-079",
+      "level": "Avancé",
+      "question": "Push et pull pour les déploiements diffèrent-ils ?",
+      "answer": "Le modèle push agit depuis la CI ; le modèle pull fait récupérer l'état désiré par un contrôleur dans la cible."
+    },
+    {
+      "id": "ci-cd-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une dérive de configuration ?",
+      "answer": "Un écart entre état réel et état déclaré ; le détecter puis corriger sans écraser aveuglément les changements légitimes."
+    },
+    {
+      "id": "ci-cd-081",
+      "level": "Avancé",
+      "question": "Quelles métriques DORA sont utiles ?",
+      "answer": "Fréquence de déploiement, délai de livraison, taux d'échec des changements et délai de rétablissement, selon les définitions retenues."
+    },
+    {
+      "id": "ci-cd-082",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas comparer les équipes sur une métrique unique ?",
+      "answer": "Contexte, risques et architecture diffèrent ; les métriques doivent guider l'amélioration plutôt qu'inciter aux contournements."
+    },
+    {
+      "id": "ci-cd-083",
+      "level": "Avancé",
+      "question": "Comment tester le pipeline lui-même ?",
+      "answer": "Valider syntaxe et règles, tester scripts critiques et observer scénarios d'échec sur un environnement isolé."
+    },
+    {
+      "id": "ci-cd-084",
+      "level": "Avancé",
+      "question": "Comment éviter qu'un job ignore une erreur de pipe ?",
+      "answer": "Configurer le shell et vérifier les statuts, par exemple avec pipefail dans Bash quand adapté.",
+      "language": "bash",
+      "code": "set -o pipefail\n./tests.sh 2>&1 | tee rapport.log"
+    },
+    {
+      "id": "ci-cd-085",
+      "level": "Avancé",
+      "question": "Pourquoi set -e n'est-il pas une garantie absolue ?",
+      "answer": "Son comportement dépend du contexte syntaxique ; vérifier explicitement les opérations critiques et les erreurs attendues."
+    },
+    {
+      "id": "ci-cd-086",
+      "level": "Avancé",
+      "question": "Comment sécuriser les scripts utilisant des paramètres ?",
+      "answer": "Valider les valeurs, citer correctement les arguments et éviter de construire des commandes avec des entrées non fiables.",
+      "language": "bash",
+      "code": "case \"$ENVIRONNEMENT\" in\n  staging|production) ;;\n  *) echo \"Environnement refusé\" >&2; exit 1 ;;\nesac\n./deploy.sh \"$ENVIRONNEMENT\""
+    },
+    {
+      "id": "ci-cd-087",
+      "level": "Avancé",
+      "question": "Comment gérer une panne du service CI ?",
+      "answer": "Prévoir procédure d'urgence contrôlée et auditée, sauvegarder configuration et limiter les dépendances critiques."
+    },
+    {
+      "id": "ci-cd-088",
+      "level": "Avancé",
+      "question": "Quand utiliser un runner auto-hébergé ?",
+      "answer": "Pour contraintes réseau, matériel ou conformité, en assumant isolation, mises à jour et nettoyage."
+    },
+    {
+      "id": "ci-cd-089",
+      "level": "Avancé",
+      "question": "Pourquoi préférer un runner éphémère ?",
+      "answer": "Il limite la persistance de fichiers, secrets et compromissions entre jobs."
+    },
+    {
+      "id": "ci-cd-090",
+      "level": "Avancé",
+      "question": "Comment éviter la contamination entre jobs ?",
+      "answer": "Isoler les espaces de travail, identités et caches ; reconstruire l'environnement quand la confiance change."
+    },
+    {
+      "id": "ci-cd-091",
+      "level": "Avancé",
+      "question": "Comment gérer les approbations de production ?",
+      "answer": "Associer approbateurs légitimes et contexte de changement à des règles d'environnement, sans exposer les secrets avant validation."
+    },
+    {
+      "id": "ci-cd-092",
+      "level": "Avancé",
+      "question": "Pourquoi une validation manuelle ne remplace-t-elle pas les contrôles ?",
+      "answer": "L'humain ne peut pas reproduire systématiquement toutes les vérifications techniques et répétitives."
+    },
+    {
+      "id": "ci-cd-093",
+      "level": "Avancé",
+      "question": "Comment livrer un monorepo efficacement ?",
+      "answer": "Déterminer les composants réellement impactés avec leurs dépendances, puis conserver des validations transverses pertinentes."
+    },
+    {
+      "id": "ci-cd-094",
+      "level": "Avancé",
+      "question": "Quel piège présente le filtrage par chemins ?",
+      "answer": "Un changement de dépendance partagée ou d'outil peut affecter des composants dont les fichiers n'ont pas changé."
+    },
+    {
+      "id": "ci-cd-095",
+      "level": "Avancé",
+      "question": "Comment gérer un correctif urgent ?",
+      "answer": "Utiliser un parcours accéléré documenté conservant contrôles essentiels, traçabilité et validation après livraison."
+    },
+    {
+      "id": "ci-cd-096",
+      "level": "Avancé",
+      "question": "Comment choisir une rétention d'artefacts ?",
+      "answer": "Équilibrer coûts, besoins de rollback, audit et durée de support, avec règles différentes par type de résultat."
+    },
+    {
+      "id": "ci-cd-097",
+      "level": "Avancé",
+      "question": "Pourquoi journaliser chaque déploiement ?",
+      "answer": "Relier version, auteur, configuration et heure permet diagnostic, audit et retour arrière fiable."
+    },
+    {
+      "id": "ci-cd-098",
+      "level": "Avancé",
+      "question": "Comment distinguer échec de build et échec d'infrastructure ?",
+      "answer": "Analyser logs et classification des erreurs ; un retry ciblé convient à une panne transitoire, pas à un défaut déterministe."
+    },
+    {
+      "id": "ci-cd-099",
+      "level": "Avancé",
+      "question": "Comment évaluer la maturité d'une CI/CD ?",
+      "answer": "Observer fiabilité, vitesse de retour, reproductibilité, sécurité, traçabilité et capacité réelle de restauration."
+    },
+    {
+      "id": "ci-cd-100",
+      "level": "Avancé",
+      "question": "Quel est le rôle d'un exercice de rollback ?",
+      "answer": "Vérifier que procédures, droits et données permettent réellement de rétablir le service dans le délai attendu."
+    }
+  ]
+}

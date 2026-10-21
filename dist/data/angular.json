@@ -1,0 +1,619 @@
+{
+  "id": "angular",
+  "title": "Angular",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "angular-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'Angular ?",
+      "answer": "Un framework de développement d'applications web basé sur des composants, avec injection de dépendances, routage, formulaires et outils de compilation intégrés."
+    },
+    {
+      "id": "angular-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un composant Angular ?",
+      "answer": "Une classe associée à un template et à des métadonnées via @Component. Elle contrôle une partie de l'interface."
+    },
+    {
+      "id": "angular-003",
+      "level": "Débutant",
+      "question": "À quoi sert le sélecteur d'un composant ?",
+      "answer": "Il indique comment utiliser le composant dans un template, par exemple <app-profile>. Les sélecteurs doivent être cohérents et éviter les collisions."
+    },
+    {
+      "id": "angular-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un template ?",
+      "answer": "Une description HTML enrichie de liaisons, directives et expressions Angular. Le compilateur le transforme pour produire et mettre à jour la vue."
+    },
+    {
+      "id": "angular-005",
+      "level": "Débutant",
+      "question": "Comment afficher une valeur dans un template ?",
+      "answer": "L'interpolation {{ user.name }} convertit la valeur en texte et la met à jour lorsque la vue est vérifiée.",
+      "language": "html",
+      "code": "<h1>Bonjour {{ user.name }}</h1>"
+    },
+    {
+      "id": "angular-006",
+      "level": "Débutant",
+      "question": "Comment lier une propriété DOM ?",
+      "answer": "Utiliser [property]=\"expression\", par exemple [disabled]=\"isSaving\". La liaison vise la propriété DOM plutôt qu'une simple chaîne d'attribut.",
+      "language": "html",
+      "code": "<button [disabled]=\"isSaving\" (click)=\"save()\">Enregistrer</button>"
+    },
+    {
+      "id": "angular-007",
+      "level": "Débutant",
+      "question": "Comment écouter un événement ?",
+      "answer": "Écrire (click)=\"save()\". L'objet $event permet de consulter les informations de l'événement transmis."
+    },
+    {
+      "id": "angular-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une liaison bidirectionnelle ?",
+      "answer": "Une liaison qui combine transmission d'une valeur et notification de ses changements. La syntaxe [()] exprime ce contrat, par exemple avec ngModel."
+    },
+    {
+      "id": "angular-009",
+      "level": "Débutant",
+      "question": "À quoi sert @Component ?",
+      "answer": "Ce décorateur déclare les métadonnées de composant, notamment son sélecteur, son template, ses imports et ses styles."
+    },
+    {
+      "id": "angular-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un composant standalone ?",
+      "answer": "Un composant utilisable sans déclaration dans un NgModule. Il déclare directement les dépendances de template nécessaires dans ses imports."
+    },
+    {
+      "id": "angular-011",
+      "level": "Débutant",
+      "question": "À quoi servent les NgModules dans une application existante ?",
+      "answer": "Ils organisent déclarations, imports, exports et fournisseurs. Leur compréhension reste utile pour maintenir les applications organisées selon cette architecture."
+    },
+    {
+      "id": "angular-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un service ?",
+      "answer": "Une classe qui encapsule une responsabilité réutilisable, comme l'accès à une API ou une règle métier, généralement fournie via l'injection de dépendances."
+    },
+    {
+      "id": "angular-013",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser l'injection de dépendances ?",
+      "answer": "Elle sépare création et consommation des objets, facilite les tests et permet de choisir la portée ou l'implémentation d'une dépendance."
+    },
+    {
+      "id": "angular-014",
+      "level": "Débutant",
+      "question": "À quoi sert @Injectable ?",
+      "answer": "À fournir les métadonnées nécessaires à l'injection d'une classe. providedIn peut aussi enregistrer automatiquement un fournisseur dans une portée."
+    },
+    {
+      "id": "angular-015",
+      "level": "Débutant",
+      "question": "Comment injecter un service ?",
+      "answer": "Utiliser inject(Service) dans un contexte d'injection ou une injection par constructeur selon le style du projet."
+    },
+    {
+      "id": "angular-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une directive ?",
+      "answer": "Une classe qui ajoute un comportement aux éléments ou composants. Une directive peut agir sur leurs propriétés, événements ou structure de vue."
+    },
+    {
+      "id": "angular-017",
+      "level": "Débutant",
+      "question": "À quoi sert une pipe ?",
+      "answer": "À transformer une valeur pour l'affichage, par exemple une date ou une devise, en conservant le template lisible."
+    },
+    {
+      "id": "angular-018",
+      "level": "Débutant",
+      "question": "Comment créer une condition de template moderne ?",
+      "answer": "Utiliser @if avec une expression, puis éventuellement @else. Le bloc déclare clairement les branches affichées."
+    },
+    {
+      "id": "angular-019",
+      "level": "Débutant",
+      "question": "Comment parcourir une liste dans un template moderne ?",
+      "answer": "Utiliser @for et une expression track stable, par exemple track item.id, afin de réutiliser correctement les vues.",
+      "language": "html",
+      "code": "@for (user of users; track user.id) {\n  <p>{{ user.name }}</p>\n} @empty {\n  <p>Aucun utilisateur</p>\n}"
+    },
+    {
+      "id": "angular-020",
+      "level": "Débutant",
+      "question": "Pourquoi suivre les éléments par identifiant ?",
+      "answer": "Un identifiant stable évite les recréations inutiles et préserve mieux l'état des champs lorsqu'une liste est triée ou modifiée."
+    },
+    {
+      "id": "angular-021",
+      "level": "Débutant",
+      "question": "À quoi sert le routeur Angular ?",
+      "answer": "À associer des URL à des composants, gérer navigation et paramètres, et organiser des chargements différés."
+    },
+    {
+      "id": "angular-022",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un router-outlet ?",
+      "answer": "Un point d'insertion dans le template où le routeur affiche le composant correspondant à la route active."
+    },
+    {
+      "id": "angular-023",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser routerLink ?",
+      "answer": "Pour créer une navigation interne gérée par le routeur sans imposer un rechargement complet du document."
+    },
+    {
+      "id": "angular-024",
+      "level": "Débutant",
+      "question": "Quelle différence entre paramètre de route et query parameter ?",
+      "answer": "Le premier fait partie du chemin, comme /users/42 ; le second complète l'URL, comme ?sort=name, et convient aux filtres partageables."
+    },
+    {
+      "id": "angular-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'HttpClient ?",
+      "answer": "Le service Angular pour effectuer des requêtes HTTP avec typage, intercepteurs et intégration Observable."
+    },
+    {
+      "id": "angular-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un Observable ?",
+      "answer": "Une abstraction d'un flux de valeurs dans le temps, avec notifications de valeur, d'erreur et de fin, et un mécanisme de désabonnement."
+    },
+    {
+      "id": "angular-027",
+      "level": "Débutant",
+      "question": "Comment consommer un Observable dans le template ?",
+      "answer": "Utiliser la pipe async, qui s'abonne et déclenche les mises à jour de vue, puis se désabonne lorsque sa vue est détruite."
+    },
+    {
+      "id": "angular-028",
+      "level": "Débutant",
+      "question": "Quelle différence entre subscribe et async dans un template ?",
+      "answer": "subscribe implique de gérer explicitement les effets et la durée de vie ; async gère l'abonnement lié à la vue pour l'affichage."
+    },
+    {
+      "id": "angular-029",
+      "level": "Débutant",
+      "question": "Quels sont les deux grands modèles de formulaires Angular ?",
+      "answer": "Les formulaires pilotés par template et les formulaires réactifs. Les seconds rendent le modèle de validation et de contrôle explicite en TypeScript."
+    },
+    {
+      "id": "angular-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un FormControl ?",
+      "answer": "Un objet représentant la valeur, la validation et l'état d'un champ, notamment touched, dirty, valid et disabled."
+    },
+    {
+      "id": "angular-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un FormGroup ?",
+      "answer": "Un ensemble nommé de contrôles dont la valeur et la validité sont agrégées, utile pour modéliser un formulaire structuré."
+    },
+    {
+      "id": "angular-032",
+      "level": "Débutant",
+      "question": "Comment rendre un champ obligatoire ?",
+      "answer": "Ajouter Validators.required à un contrôle réactif ou l'attribut required dans un formulaire piloté par template, puis afficher un message au bon moment.",
+      "code": "const form = new FormGroup({\n  email: new FormControl('', {\n    nonNullable: true,\n    validators: [Validators.required, Validators.email]\n  })\n});",
+      "language": "typescript"
+    },
+    {
+      "id": "angular-033",
+      "level": "Débutant",
+      "question": "À quoi sert ngOnInit ?",
+      "answer": "À exécuter une initialisation après la première définition des entrées du composant. Le constructeur reste principalement destiné à l'injection et à l'initialisation locale."
+    },
+    {
+      "id": "angular-034",
+      "level": "Débutant",
+      "question": "À quoi sert ngOnDestroy ?",
+      "answer": "À libérer les ressources liées à une instance, comme les abonnements ou écouteurs non gérés automatiquement."
+    },
+    {
+      "id": "angular-035",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre ngOnChanges et ngOnInit ?",
+      "answer": "ngOnChanges réagit aux changements d'entrées suivis par Angular ; ngOnInit s'exécute une fois après leur initialisation initiale."
+    },
+    {
+      "id": "angular-036",
+      "level": "Intermédiaire",
+      "question": "À quoi servent les entrées et sorties d'un composant ?",
+      "answer": "Les entrées transmettent des valeurs du parent à l'enfant ; les sorties émettent des événements métier vers le parent sans dépendre de son implémentation."
+    },
+    {
+      "id": "angular-037",
+      "level": "Intermédiaire",
+      "question": "Comment concevoir un composant réutilisable ?",
+      "answer": "Définir des entrées et événements clairs, garder la présentation indépendante des services métier et exposer une composition adaptée au contenu."
+    },
+    {
+      "id": "angular-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la projection de contenu ?",
+      "answer": "L'insertion du contenu fourni par le parent à travers ng-content. Elle permet des conteneurs et composants composables."
+    },
+    {
+      "id": "angular-039",
+      "level": "Intermédiaire",
+      "question": "Comment différencier contenu projeté et vue propre ?",
+      "answer": "Le contenu projeté appartient au template du parent ; la vue propre est définie par le template du composant. Les requêtes de contenu et de vue ciblent ces espaces distincts."
+    },
+    {
+      "id": "angular-040",
+      "level": "Intermédiaire",
+      "question": "À quoi sert ViewChild ou son équivalent signal ?",
+      "answer": "À obtenir une référence à un élément, une directive ou un composant présent dans la vue, après sa disponibilité."
+    },
+    {
+      "id": "angular-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter de modifier directement le DOM ?",
+      "answer": "Cela contourne le modèle de rendu, complique le SSR et les tests. Utiliser d'abord bindings et directives, puis une API adaptée aux besoins impératifs réels."
+    },
+    {
+      "id": "angular-042",
+      "level": "Intermédiaire",
+      "question": "Que fait la détection des changements ?",
+      "answer": "Elle vérifie les expressions des vues et synchronise les changements observés avec le DOM, en tenant compte de la stratégie de détection."
+    },
+    {
+      "id": "angular-043",
+      "level": "Intermédiaire",
+      "question": "Quel intérêt présente OnPush ?",
+      "answer": "Il permet d'éviter certaines vérifications de sous-arbres lorsqu'ils ne sont pas marqués à vérifier. Les nouvelles entrées, événements et notifications réactives restent des déclencheurs importants."
+    },
+    {
+      "id": "angular-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi muter un objet d'entrée peut-il poser problème avec OnPush ?",
+      "answer": "La référence peut rester identique, empêchant un déclenchement attendu depuis le parent. Préférer une nouvelle valeur et un flux de données explicite."
+    },
+    {
+      "id": "angular-045",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un signal Angular ?",
+      "answer": "Un conteneur réactif lu comme une fonction, dont les consommateurs sont suivis. set et update modifient sa valeur lorsqu'il est inscriptible.",
+      "language": "typescript",
+      "code": "import { signal, computed } from '@angular/core';\nconst count = signal(0);\nconst doubled = computed(() => count() * 2);\ncount.update(value => value + 1);"
+    },
+    {
+      "id": "angular-046",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser computed ?",
+      "answer": "Pour une valeur dérivée de signaux. Le calcul est mémorisé et invalidé lorsque les dépendances effectivement lues changent."
+    },
+    {
+      "id": "angular-047",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser effect ?",
+      "answer": "Pour synchroniser un changement réactif avec une action externe. Préférer computed pour dériver des données plutôt que recopier un état dans un autre."
+    },
+    {
+      "id": "angular-048",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un computed doit-il rester sans effet de bord ?",
+      "answer": "Il peut être évalué selon les besoins de lecture et la mise en cache. Une requête ou mutation externe y rendrait l'exécution imprévisible."
+    },
+    {
+      "id": "angular-049",
+      "level": "Intermédiaire",
+      "question": "Comment passer d'un Observable à un signal ?",
+      "answer": "Utiliser l'interopérabilité toSignal dans une portée adaptée et définir le comportement avant la première valeur. Éviter de recréer la conversion à chaque lecture."
+    },
+    {
+      "id": "angular-050",
+      "level": "Intermédiaire",
+      "question": "Comment passer d'un signal à un Observable ?",
+      "answer": "Utiliser toObservable dans un contexte adapté, puis appliquer les opérateurs RxJS nécessaires au flux."
+    },
+    {
+      "id": "angular-051",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre map et switchMap dans RxJS ?",
+      "answer": "map transforme une valeur ; switchMap bascule vers un Observable interne et abandonne l'abonnement précédent lorsqu'une nouvelle valeur arrive."
+    },
+    {
+      "id": "angular-052",
+      "level": "Intermédiaire",
+      "question": "Quand switchMap convient-il à une recherche ?",
+      "answer": "Lorsque seule la dernière saisie doit produire un résultat affiché. Il annule l'abonnement précédent et empêche les anciennes réponses de rester actives dans le flux."
+    },
+    {
+      "id": "angular-053",
+      "level": "Intermédiaire",
+      "question": "Quand choisir concatMap ?",
+      "answer": "Pour traiter les opérations internes séquentiellement sans en perdre, par exemple des écritures dont l'ordre doit être préservé."
+    },
+    {
+      "id": "angular-054",
+      "level": "Intermédiaire",
+      "question": "Quand choisir exhaustMap ?",
+      "answer": "Pour ignorer les nouveaux déclenchements pendant une opération active, par exemple un bouton de soumission qui ne doit pas lancer deux requêtes simultanées."
+    },
+    {
+      "id": "angular-055",
+      "level": "Intermédiaire",
+      "question": "Quand choisir mergeMap ?",
+      "answer": "Pour exécuter plusieurs opérations internes concurrentes, en bornant la concurrence si nécessaire et en acceptant un ordre de retour différent."
+    },
+    {
+      "id": "angular-056",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser debounceTime et distinctUntilChanged ?",
+      "answer": "Pour réduire les requêtes de recherche : attendre une pause de saisie puis éviter de retraiter une valeur identique à la précédente.",
+      "code": "search$.pipe(\n  debounceTime(300),\n  distinctUntilChanged(),\n  switchMap(term => http.get('/api/search', { params: { q: term } }))\n);",
+      "language": "typescript"
+    },
+    {
+      "id": "angular-057",
+      "level": "Intermédiaire",
+      "question": "Où placer catchError dans un flux de recherche ?",
+      "answer": "Souvent dans le flux interne de switchMap pour transformer l'échec d'une requête sans terminer l'écoute des recherches suivantes."
+    },
+    {
+      "id": "angular-058",
+      "level": "Intermédiaire",
+      "question": "Comment éviter des abonnements persistants après destruction ?",
+      "answer": "Utiliser async pour l'affichage, takeUntilDestroyed dans une portée adaptée ou un nettoyage explicite. Ne pas supposer que tous les flux terminent seuls."
+    },
+    {
+      "id": "angular-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un intercepteur HTTP ?",
+      "answer": "Une couche qui peut observer ou transformer requêtes et réponses, utile pour authentification, journalisation ou politiques communes de transport."
+    },
+    {
+      "id": "angular-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas ajouter un jeton à toutes les URL sans filtre ?",
+      "answer": "Une requête vers un domaine tiers pourrait recevoir un secret. Restreindre l'injection du jeton aux origines et chemins de confiance."
+    },
+    {
+      "id": "angular-061",
+      "level": "Intermédiaire",
+      "question": "Comment charger une route à la demande ?",
+      "answer": "Utiliser loadComponent ou loadChildren selon l'organisation. Le code concerné peut alors être chargé au moment de la navigation."
+    },
+    {
+      "id": "angular-062",
+      "level": "Intermédiaire",
+      "question": "À quoi sert un guard de navigation ?",
+      "answer": "À décider si une navigation ou correspondance de route est permise. La sécurité des données doit toujours être appliquée côté serveur."
+    },
+    {
+      "id": "angular-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un resolver ?",
+      "answer": "Une fonction ou un service qui prépare des données nécessaires à une route avant son activation, avec une stratégie d'erreur et de latence explicite."
+    },
+    {
+      "id": "angular-064",
+      "level": "Intermédiaire",
+      "question": "Comment créer une validation interchamps ?",
+      "answer": "Placer un validateur sur le FormGroup, comparer les contrôles concernés et retourner une erreur structurée ou null."
+    },
+    {
+      "id": "angular-065",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un validateur asynchrone ?",
+      "answer": "Un validateur produisant un résultat asynchrone, souvent pour une vérification serveur. Il faut gérer les requêtes fréquentes et les réponses devenues obsolètes."
+    },
+    {
+      "id": "angular-066",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre setValue et patchValue ?",
+      "answer": "setValue attend la structure complète du contrôle ou groupe ; patchValue accepte une mise à jour partielle pour un groupe."
+    },
+    {
+      "id": "angular-067",
+      "level": "Intermédiaire",
+      "question": "À quoi sert FormArray ?",
+      "answer": "À modéliser une collection dynamique de contrôles, comme plusieurs adresses ou lignes de commande, tout en conservant validation et état de formulaire."
+    },
+    {
+      "id": "angular-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un ControlValueAccessor ?",
+      "answer": "Un adaptateur entre un composant de saisie personnalisé et l'API des formulaires. Il gère lecture, écriture, état touched et désactivation."
+    },
+    {
+      "id": "angular-069",
+      "level": "Avancé",
+      "question": "Comment tester un service HTTP ?",
+      "answer": "Fournir l'outil de test HTTP, déclencher l'appel, vérifier méthode et URL, simuler une réponse et s'assurer qu'aucune requête inattendue ne reste en attente."
+    },
+    {
+      "id": "angular-070",
+      "level": "Avancé",
+      "question": "Comment tester un composant standalone ?",
+      "answer": "L'importer dans l'environnement de test, fournir ses dépendances, rendre sa vue puis vérifier les comportements observables et les interactions."
+    },
+    {
+      "id": "angular-071",
+      "level": "Avancé",
+      "question": "Pourquoi éviter les tests limités aux méthodes privées ?",
+      "answer": "Ils couplent le test à l'implémentation. Vérifier les entrées, événements et effets visibles donne une meilleure protection lors d'une refonte."
+    },
+    {
+      "id": "angular-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une InjectionToken ?",
+      "answer": "Un jeton typé pour injecter une valeur ou un contrat qui n'existe pas comme classe à l'exécution, par exemple une configuration ou une interface."
+    },
+    {
+      "id": "angular-073",
+      "level": "Avancé",
+      "question": "Comment fonctionne la portée hiérarchique des fournisseurs ?",
+      "answer": "La résolution cherche un fournisseur dans la hiérarchie applicable. Un fournisseur local peut créer une instance distincte de celle de l'injecteur racine."
+    },
+    {
+      "id": "angular-074",
+      "level": "Avancé",
+      "question": "Quel risque présente un service supposé singleton fourni dans chaque composant ?",
+      "answer": "Chaque composant peut recevoir sa propre instance, avec caches ou états divergents. Choisir volontairement la portée du fournisseur."
+    },
+    {
+      "id": "angular-075",
+      "level": "Avancé",
+      "question": "À quoi sert un multi-provider ?",
+      "answer": "À associer plusieurs valeurs au même jeton, par exemple une collection d'extensions. Le consommateur reçoit alors la collection plutôt qu'un unique remplacement."
+    },
+    {
+      "id": "angular-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un contexte d'injection ?",
+      "answer": "Une portée d'exécution où inject peut résoudre les dépendances. Une fonction JavaScript quelconque appelée plus tard n'est pas automatiquement dans ce contexte."
+    },
+    {
+      "id": "angular-077",
+      "level": "Avancé",
+      "question": "Que signifie exécuter Angular sans Zone.js ?",
+      "answer": "La planification des mises à jour repose sur des notifications Angular explicites, comme les signaux et autres API prises en charge, plutôt que sur l'interception générale des tâches par Zone.js."
+    },
+    {
+      "id": "angular-078",
+      "level": "Avancé",
+      "question": "Pourquoi un callback externe peut-il ne pas actualiser la vue ?",
+      "answer": "Il peut modifier une donnée sans notifier Angular selon la configuration. Utiliser une mise à jour de signal ou un mécanisme explicite approprié de marquage."
+    },
+    {
+      "id": "angular-079",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer ExpressionChangedAfterItHasBeenCheckedError ?",
+      "answer": "Chercher une valeur modifiée après sa vérification dans le même cycle, souvent dans un hook tardif. Corriger le flux de données plutôt qu'ajouter un délai arbitraire."
+    },
+    {
+      "id": "angular-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le SSR Angular ?",
+      "answer": "Le rendu initial de HTML côté serveur pour améliorer le premier affichage et l'indexation, suivi d'une reprise interactive côté client selon la configuration."
+    },
+    {
+      "id": "angular-081",
+      "level": "Avancé",
+      "question": "À quoi sert l'hydratation ?",
+      "answer": "À réutiliser le DOM produit côté serveur plutôt que le recréer intégralement, en connectant les comportements clients à une structure compatible."
+    },
+    {
+      "id": "angular-082",
+      "level": "Avancé",
+      "question": "Quelles pratiques évitent les erreurs d'hydratation ?",
+      "answer": "Garder une structure HTML valide et un rendu initial déterministe ; éviter les mutations directes du DOM et les divergences serveur-client non contrôlées."
+    },
+    {
+      "id": "angular-083",
+      "level": "Avancé",
+      "question": "Comment traiter window dans une application SSR ?",
+      "answer": "Ne pas y accéder lors du rendu serveur. Isoler le code navigateur avec les mécanismes de plateforme ou les hooks adaptés et prévoir un rendu initial cohérent."
+    },
+    {
+      "id": "angular-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un bloc @defer ?",
+      "answer": "Un bloc qui diffère le chargement et le rendu de dépendances éligibles selon des déclencheurs, avec possibilité d'états placeholder, loading et error."
+    },
+    {
+      "id": "angular-085",
+      "level": "Avancé",
+      "question": "Comment choisir un déclencheur de chargement différé ?",
+      "answer": "Selon le besoin utilisateur : visibilité, interaction ou période inactive. Vérifier que les éléments essentiels et accessibles ne deviennent pas inutilement indisponibles."
+    },
+    {
+      "id": "angular-086",
+      "level": "Avancé",
+      "question": "Comment rendre une table de milliers de lignes fluide ?",
+      "answer": "Mesurer, virtualiser les lignes si adapté, limiter les calculs de template et paginer les données. Conserver une solution accessible de navigation et de lecture."
+    },
+    {
+      "id": "angular-087",
+      "level": "Avancé",
+      "question": "Pourquoi éviter les appels coûteux directement dans un template ?",
+      "answer": "Ils peuvent être réévalués fréquemment. Préférer un computed, une pipe pure ou un calcul déclenché uniquement lorsque ses données changent."
+    },
+    {
+      "id": "angular-088",
+      "level": "Avancé",
+      "question": "Quelle différence entre pipe pure et impure ?",
+      "answer": "Une pipe pure est recalculée selon les changements pertinents de ses entrées ; une pipe impure peut s'exécuter à chaque vérification et coûter beaucoup plus cher."
+    },
+    {
+      "id": "angular-089",
+      "level": "Avancé",
+      "question": "Comment sécuriser l'affichage de HTML dynamique ?",
+      "answer": "Limiter le HTML à des sources maîtrisées et appliquer une désinfection appropriée. Contourner le sanitizer avec une API de confiance ne rend pas une entrée sûre."
+    },
+    {
+      "id": "angular-090",
+      "level": "Avancé",
+      "question": "Pourquoi un guard ne suffit-il pas pour l'autorisation ?",
+      "answer": "Le client peut être modifié ou contourné. L'API doit vérifier l'identité et les droits pour chaque ressource et chaque action."
+    },
+    {
+      "id": "angular-091",
+      "level": "Avancé",
+      "question": "Comment structurer un état applicatif complexe ?",
+      "answer": "Séparer état UI local, données distantes et état partagé. Centraliser seulement les transitions réellement transversales, avec des flux identifiables et testables."
+    },
+    {
+      "id": "angular-092",
+      "level": "Avancé",
+      "question": "Quand introduire un store dédié ?",
+      "answer": "Lorsque coordination, historique ou transitions complexes justifient son coût. Un service avec signaux peut suffire à un état partagé simple."
+    },
+    {
+      "id": "angular-093",
+      "level": "Avancé",
+      "question": "Comment gérer une invalidation de cache après mutation ?",
+      "answer": "Identifier les données impactées, mettre à jour ou recharger les vues concernées et traiter les échecs sans afficher durablement une version incohérente."
+    },
+    {
+      "id": "angular-094",
+      "level": "Avancé",
+      "question": "Comment concevoir une bibliothèque Angular interne ?",
+      "answer": "Définir une API publique stable, limiter les dépendances, documenter les contrats accessibles et tester l'intégration dans plusieurs consommateurs représentatifs."
+    },
+    {
+      "id": "angular-095",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une directive structurelle personnalisée doit maîtriser ?",
+      "answer": "TemplateRef et ViewContainerRef pour créer et retirer des vues embarquées, avec un contrat clair pour le contexte exposé au template."
+    },
+    {
+      "id": "angular-096",
+      "level": "Avancé",
+      "question": "Comment améliorer les performances d'un formulaire volumineux ?",
+      "answer": "Éviter les validations coûteuses à chaque frappe si inutiles, choisir updateOn selon l'UX, découper les sections et mesurer le coût du rendu."
+    },
+    {
+      "id": "angular-097",
+      "level": "Avancé",
+      "question": "Comment rendre la navigation accessible ?",
+      "answer": "Utiliser des liens sémantiques, des titres de page et un déplacement de focus pertinent après changement de route ; annoncer les changements importants si nécessaire."
+    },
+    {
+      "id": "angular-098",
+      "level": "Avancé",
+      "question": "Comment éviter une fuite de données entre utilisateurs en SSR ?",
+      "answer": "Ne pas stocker les données de requête dans un singleton global au processus ; isoler les caches et fournisseurs dépendant de l'utilisateur."
+    },
+    {
+      "id": "angular-099",
+      "level": "Avancé",
+      "question": "Que vérifier lors d'une montée de version Angular ?",
+      "answer": "Consulter le guide officiel de migration, vérifier compatibilités TypeScript et bibliothèques, appliquer les migrations puis tester routes, formulaires, rendu et construction de production."
+    },
+    {
+      "id": "angular-100",
+      "level": "Avancé",
+      "question": "Comment justifier Angular pour une équipe ?",
+      "answer": "Relier ses conventions et outils intégrés aux besoins de cohérence, de typage et de maintenance, tout en évaluant apprentissage, poids et contraintes de l'écosystème."
+    }
+  ]
+}

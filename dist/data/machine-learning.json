@@ -1,0 +1,619 @@
+{
+  "id": "machine-learning",
+  "title": "Machine Learning",
+  "category": "Data",
+  "questions": [
+    {
+      "id": "machine-learning-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'apprentissage supervisé ?",
+      "answer": "Apprendre une relation entre variables d'entrée et cible à partir d'exemples étiquetés, puis évaluer la généralisation sur des données non utilisées pour ajuster le modèle."
+    },
+    {
+      "id": "machine-learning-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'apprentissage non supervisé ?",
+      "answer": "Chercher une structure sans cible fournie, par exemple des groupes ou une représentation réduite ; la pertinence exige une validation adaptée au besoin."
+    },
+    {
+      "id": "machine-learning-003",
+      "level": "Débutant",
+      "question": "Régression ou classification ?",
+      "answer": "La régression prédit une quantité ; la classification prédit une catégorie ou sa probabilité. Le choix dépend de la nature de la cible."
+    },
+    {
+      "id": "machine-learning-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une feature ?",
+      "answer": "Une variable utilisée en entrée du modèle, dont la disponibilité et la définition doivent correspondre au moment réel de prédiction."
+    },
+    {
+      "id": "machine-learning-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une cible ?",
+      "answer": "La variable à prédire. Sa qualité, son délai de disponibilité et son lien avec la décision sont déterminants."
+    },
+    {
+      "id": "machine-learning-006",
+      "level": "Débutant",
+      "question": "Pourquoi séparer entraînement et test ?",
+      "answer": "Pour mesurer sur des observations non utilisées pour apprendre, afin d'estimer la généralisation plutôt que la mémorisation."
+    },
+    {
+      "id": "machine-learning-007",
+      "level": "Débutant",
+      "question": "À quoi sert un jeu de validation ?",
+      "answer": "À choisir modèle et hyperparamètres sans utiliser le test final. Le test doit rester une évaluation de fin de processus."
+    },
+    {
+      "id": "machine-learning-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le surapprentissage ?",
+      "answer": "Un modèle apprend aussi le bruit ou les particularités de l'entraînement et fonctionne moins bien sur de nouvelles observations."
+    },
+    {
+      "id": "machine-learning-009",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le sous-apprentissage ?",
+      "answer": "Le modèle est trop contraint ou les variables trop pauvres pour représenter la relation, avec des erreurs élevées même sur l'entraînement."
+    },
+    {
+      "id": "machine-learning-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un hyperparamètre ?",
+      "answer": "Un choix de configuration défini avant l'ajustement, comme profondeur d'arbre ou force de régularisation, sélectionné avec une validation appropriée."
+    },
+    {
+      "id": "machine-learning-011",
+      "level": "Débutant",
+      "question": "Paramètre et hyperparamètre : différence ?",
+      "answer": "Un paramètre est appris à partir des données, comme un coefficient ; un hyperparamètre gouverne l'algorithme ou l'espace de modèles."
+    },
+    {
+      "id": "machine-learning-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une baseline ?",
+      "answer": "Une référence simple, comme une prédiction constante ou une règle métier, que le modèle doit battre sur des critères utiles."
+    },
+    {
+      "id": "machine-learning-013",
+      "level": "Débutant",
+      "question": "Pourquoi regarder la distribution de la cible ?",
+      "answer": "Pour repérer déséquilibre, valeurs extrêmes, erreurs d'étiquetage et choix de métriques inadaptés."
+    },
+    {
+      "id": "machine-learning-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une matrice de confusion ?",
+      "answer": "Un tableau croisant classes réelles et prédites, permettant de distinguer faux positifs et faux négatifs."
+    },
+    {
+      "id": "machine-learning-015",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la précision positive ?",
+      "answer": "La proportion de vrais positifs parmi les prédictions positives : VP / (VP + FP).",
+      "code": "from sklearn.metrics import precision_score, recall_score\nprint(precision_score(y_test, predictions, zero_division=0))\nprint(recall_score(y_test, predictions, zero_division=0))",
+      "language": "python"
+    },
+    {
+      "id": "machine-learning-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le rappel ?",
+      "answer": "La proportion de positifs réels détectés : VP / (VP + FN). Il mesure les cas positifs manqués."
+    },
+    {
+      "id": "machine-learning-017",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le F1 ?",
+      "answer": "La moyenne harmonique de précision et rappel. Il ne tient pas compte directement des vrais négatifs et impose un compromis particulier."
+    },
+    {
+      "id": "machine-learning-018",
+      "level": "Débutant",
+      "question": "Pourquoi l'accuracy peut-elle tromper ?",
+      "answer": "Sur une population très déséquilibrée, prédire toujours la classe majoritaire peut donner une forte exactitude sans détecter les cas importants."
+    },
+    {
+      "id": "machine-learning-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la MAE ?",
+      "answer": "La moyenne des erreurs absolues, exprimée dans l'unité de la cible et moins sensible aux fortes erreurs que l'erreur quadratique.",
+      "code": "from sklearn.metrics import mean_absolute_error\nmae = mean_absolute_error(y_test, predictions)\nprint(mae)",
+      "language": "python"
+    },
+    {
+      "id": "machine-learning-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la RMSE ?",
+      "answer": "La racine de l'erreur quadratique moyenne ; elle pénalise davantage les grandes erreurs et s'exprime dans l'unité de la cible."
+    },
+    {
+      "id": "machine-learning-021",
+      "level": "Débutant",
+      "question": "Que mesure R² ?",
+      "answer": "L'amélioration de l'erreur quadratique par rapport à une référence constante moyenne, selon la convention d'évaluation ; il peut être négatif hors entraînement."
+    },
+    {
+      "id": "machine-learning-022",
+      "level": "Débutant",
+      "question": "Pourquoi normaliser les variables ?",
+      "answer": "Pour les algorithmes sensibles aux échelles, comme voisins, modèles régularisés et méthodes à distance. Ce n'est pas nécessaire pour tous les modèles."
+    },
+    {
+      "id": "machine-learning-023",
+      "level": "Débutant",
+      "question": "Comment encoder une catégorie nominale ?",
+      "answer": "One-hot encoding est une option classique ; l'encodage doit traiter les catégories inconnues sans imposer un ordre fictif."
+    },
+    {
+      "id": "machine-learning-024",
+      "level": "Débutant",
+      "question": "Comment gérer les valeurs manquantes ?",
+      "answer": "Utiliser un modèle compatible ou une imputation justifiée, apprise uniquement sur l'entraînement, avec éventuellement un indicateur d'absence."
+    },
+    {
+      "id": "machine-learning-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une régression linéaire ?",
+      "answer": "Un modèle exprimant la cible comme combinaison linéaire de variables et coefficients ; des transformations peuvent représenter certaines non-linéarités."
+    },
+    {
+      "id": "machine-learning-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une régression logistique ?",
+      "answer": "Un modèle de classification qui relie un score linéaire à une probabilité via une fonction logistique dans le cas binaire."
+    },
+    {
+      "id": "machine-learning-027",
+      "level": "Débutant",
+      "question": "Comment fonctionne un arbre de décision ?",
+      "answer": "Il partitionne successivement les données selon des conditions sur les variables pour produire des prédictions par région."
+    },
+    {
+      "id": "machine-learning-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une forêt aléatoire ?",
+      "answer": "Un ensemble d'arbres entraînés sur des échantillons et sous-ensembles aléatoires de variables, dont les prédictions sont agrégées."
+    },
+    {
+      "id": "machine-learning-029",
+      "level": "Débutant",
+      "question": "Comment fonctionne k plus proches voisins ?",
+      "answer": "Il prédit à partir des observations proches selon une distance ; échelle, dimension et choix de k influencent fortement le résultat."
+    },
+    {
+      "id": "machine-learning-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le clustering ?",
+      "answer": "Un regroupement d'observations selon une notion de similarité ; les groupes obtenus ne correspondent pas automatiquement à des catégories métier."
+    },
+    {
+      "id": "machine-learning-031",
+      "level": "Débutant",
+      "question": "Comment fonctionne k-means ?",
+      "answer": "Il cherche des centres minimisant les distances quadratiques internes ; il est sensible à l'échelle, aux valeurs extrêmes et à l'initialisation."
+    },
+    {
+      "id": "machine-learning-032",
+      "level": "Débutant",
+      "question": "À quoi sert la PCA ?",
+      "answer": "À projeter les données sur des axes orthogonaux maximisant la variance, souvent pour compresser ou explorer les variables numériques."
+    },
+    {
+      "id": "machine-learning-033",
+      "level": "Débutant",
+      "question": "Pourquoi fixer une graine aléatoire ?",
+      "answer": "Pour faciliter la reproduction d'une expérience. Cela ne garantit pas à lui seul l'identité des résultats sur tout matériel et toute bibliothèque."
+    },
+    {
+      "id": "machine-learning-034",
+      "level": "Débutant",
+      "question": "Comment documenter une expérience ?",
+      "answer": "Conserver version des données, séparation, code, paramètres, métriques et environnement, ainsi que les hypothèses et décisions importantes."
+    },
+    {
+      "id": "machine-learning-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la validation croisée ?",
+      "answer": "Une évaluation répétée sur plusieurs séparations entraînement-validation ; la stratégie doit respecter groupes, temps et dépendances.",
+      "code": "from sklearn.model_selection import cross_val_score\nscores = cross_val_score(modele, X_train, y_train, cv=5, scoring='f1')\nprint(scores.mean(), scores.std())\n# cv=5 convient seulement si les observations sont indépendantes.",
+      "language": "python"
+    },
+    {
+      "id": "machine-learning-036",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un découpage aléatoire peut-il fuir ?",
+      "answer": "Des observations liées, comme plusieurs lignes d'un client, peuvent apparaître dans les deux ensembles et rendre l'évaluation trop optimiste."
+    },
+    {
+      "id": "machine-learning-037",
+      "level": "Intermédiaire",
+      "question": "Comment valider une série temporelle ?",
+      "answer": "En entraînant sur le passé et validant sur des périodes futures, avec des horizons et un éventuel intervalle de sécurité cohérents.",
+      "code": "from sklearn.model_selection import TimeSeriesSplit\ncv = TimeSeriesSplit(n_splits=5, gap=7)\nfor train_idx, valid_idx in cv.split(X):\n    print(train_idx[-1], valid_idx[0])\n# Adapter gap et l'horizon au problème métier.",
+      "language": "python"
+    },
+    {
+      "id": "machine-learning-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une fuite de données ?",
+      "answer": "L'utilisation d'informations indisponibles au moment de la prédiction ou provenant de la validation pendant l'apprentissage."
+    },
+    {
+      "id": "machine-learning-039",
+      "level": "Intermédiaire",
+      "question": "Pourquoi mettre le prétraitement dans un pipeline ?",
+      "answer": "Pour ajuster transformations uniquement sur les plis d'entraînement et appliquer exactement la même logique en validation et en production.",
+      "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nmodele = make_pipeline(\n    SimpleImputer(strategy='median'),\n    StandardScaler(),\n    LogisticRegression(max_iter=1000),\n)",
+      "language": "python"
+    },
+    {
+      "id": "machine-learning-040",
+      "level": "Intermédiaire",
+      "question": "Comment choisir un seuil de classification ?",
+      "answer": "Selon les coûts d'erreurs, contraintes de capacité et probabilités validées ; 0,5 n'est pas un optimum universel.",
+      "code": "# Choisir le seuil sur validation, jamais sur le test final.\np = modele.predict_proba(X_valid)[:, 1]\npredictions = (p >= 0.35).astype(int)",
+      "language": "python"
+    },
+    {
+      "id": "machine-learning-041",
+      "level": "Intermédiaire",
+      "question": "ROC-AUC ou PR-AUC ?",
+      "answer": "ROC-AUC décrit le classement via taux de faux positifs et rappel ; une courbe précision-rappel est souvent plus informative pour une classe positive rare."
+    },
+    {
+      "id": "machine-learning-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une probabilité calibrée ?",
+      "answer": "Une probabilité dont la fréquence observée correspond à la valeur annoncée, sur des données représentatives."
+    },
+    {
+      "id": "machine-learning-043",
+      "level": "Intermédiaire",
+      "question": "Comment vérifier la calibration ?",
+      "answer": "Comparer probabilités et fréquences par groupes, regarder courbe de fiabilité et score de Brier, avec des volumes suffisants."
+    },
+    {
+      "id": "machine-learning-044",
+      "level": "Intermédiaire",
+      "question": "Comment traiter une classe rare ?",
+      "answer": "Choisir métriques et seuils adaptés, pondérer les classes ou rééchantillonner uniquement l'entraînement, puis évaluer sur la prévalence réelle."
+    },
+    {
+      "id": "machine-learning-045",
+      "level": "Intermédiaire",
+      "question": "Pourquoi SMOTE doit-il rester dans les plis d'entraînement ?",
+      "answer": "L'appliquer avant le découpage peut créer des observations synthétiques liées au jeu de validation et contaminer l'évaluation."
+    },
+    {
+      "id": "machine-learning-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la régularisation L1 ?",
+      "answer": "Une pénalisation de la somme des valeurs absolues des coefficients, pouvant rendre certains coefficients nuls selon le modèle."
+    },
+    {
+      "id": "machine-learning-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la régularisation L2 ?",
+      "answer": "Une pénalisation quadratique qui réduit l'amplitude des coefficients sans les rendre généralement exactement nuls."
+    },
+    {
+      "id": "machine-learning-048",
+      "level": "Intermédiaire",
+      "question": "Comment gérer la multicolinéarité ?",
+      "answer": "Examiner variables redondantes, stabilité des coefficients et régularisation ; son effet sur l'interprétation diffère de son effet sur la prédiction."
+    },
+    {
+      "id": "machine-learning-049",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le compromis biais-variance ?",
+      "answer": "Des modèles plus flexibles réduisent parfois le biais mais deviennent plus sensibles aux données d'entraînement ; validation et régularisation aident à équilibrer."
+    },
+    {
+      "id": "machine-learning-050",
+      "level": "Intermédiaire",
+      "question": "Bagging et boosting : différence ?",
+      "answer": "Le bagging agrège des modèles souvent indépendants ; le boosting construit une séquence où chaque étape corrige les erreurs de l'ensemble courant."
+    },
+    {
+      "id": "machine-learning-051",
+      "level": "Intermédiaire",
+      "question": "Pourquoi limiter la profondeur d'un arbre ?",
+      "answer": "Pour réduire complexité et variance ; le bon niveau est choisi sur validation et dépend du volume et du signal."
+    },
+    {
+      "id": "machine-learning-052",
+      "level": "Intermédiaire",
+      "question": "Quel rôle joue le learning rate en boosting ?",
+      "answer": "Il réduit la contribution de chaque étape ; il doit être considéré avec le nombre d'arbres et la régularisation."
+    },
+    {
+      "id": "machine-learning-053",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'early stopping ?",
+      "answer": "L'arrêt de l'apprentissage quand une métrique de validation cesse de progresser selon une règle explicite, sans consulter le test final."
+    },
+    {
+      "id": "machine-learning-054",
+      "level": "Intermédiaire",
+      "question": "Grid search ou random search ?",
+      "answer": "La grille teste des combinaisons prédéfinies ; l'aléatoire explore un budget dans des distributions choisies et peut être plus efficace en grande dimension."
+    },
+    {
+      "id": "machine-learning-055",
+      "level": "Intermédiaire",
+      "question": "Pourquoi analyser les résidus ?",
+      "answer": "Pour repérer biais, non-linéarité, hétéroscédasticité et populations mal prédites, au-delà d'une métrique globale."
+    },
+    {
+      "id": "machine-learning-056",
+      "level": "Intermédiaire",
+      "question": "Comment comparer deux modèles honnêtement ?",
+      "answer": "Utiliser les mêmes séparations et métriques, estimer l'incertitude et considérer coût, latence, robustesse et maintenance."
+    },
+    {
+      "id": "machine-learning-057",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une feature importance par permutation ?",
+      "answer": "La baisse de performance lorsque l'on perturbe une variable, mesurée sur un jeu d'évaluation ; les variables corrélées compliquent l'interprétation."
+    },
+    {
+      "id": "machine-learning-058",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'importance d'un arbre peut-elle être biaisée ?",
+      "answer": "Les importances basées sur les gains peuvent favoriser certaines variables à forte cardinalité ; les confirmer avec d'autres méthodes."
+    },
+    {
+      "id": "machine-learning-059",
+      "level": "Intermédiaire",
+      "question": "SHAP prouve-t-il une causalité ?",
+      "answer": "Non. Il attribue une prédiction selon un modèle et une référence ; il ne montre pas l'effet causal d'une intervention."
+    },
+    {
+      "id": "machine-learning-060",
+      "level": "Intermédiaire",
+      "question": "Que sont les courbes d'apprentissage ?",
+      "answer": "Des courbes de performance en fonction du volume d'entraînement, utiles pour diagnostiquer limites de données ou de capacité."
+    },
+    {
+      "id": "machine-learning-061",
+      "level": "Intermédiaire",
+      "question": "Comment gérer des variables très asymétriques ?",
+      "answer": "Tester transformations et modèles robustes selon le besoin, sans appliquer automatiquement un logarithme aux valeurs nulles ou négatives."
+    },
+    {
+      "id": "machine-learning-062",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une mise à l'échelle ne corrige-t-elle pas les anomalies ?",
+      "answer": "Elle change l'unité, pas l'origine ni la validité des observations ; il faut un contrôle des valeurs et du processus de collecte."
+    },
+    {
+      "id": "machine-learning-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une validation imbriquée ?",
+      "answer": "Une boucle interne sélectionne les hyperparamètres ; une boucle externe estime la performance du processus de sélection."
+    },
+    {
+      "id": "machine-learning-064",
+      "level": "Intermédiaire",
+      "question": "Comment choisir k dans k-means ?",
+      "answer": "Combiner critères internes, stabilité et utilité métier ; le coude seul n'établit pas une structure objective unique."
+    },
+    {
+      "id": "machine-learning-065",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le score de silhouette ?",
+      "answer": "Une mesure de séparation comparant distances intragroupe et au groupe voisin ; elle dépend de la distance et de la forme des groupes."
+    },
+    {
+      "id": "machine-learning-066",
+      "level": "Intermédiaire",
+      "question": "PCA maximise-t-elle la prédiction de la cible ?",
+      "answer": "Non, elle maximise la variance des entrées sans utiliser la cible ; des composantes de faible variance peuvent être prédictives."
+    },
+    {
+      "id": "machine-learning-067",
+      "level": "Intermédiaire",
+      "question": "Comment servir un modèle en production ?",
+      "answer": "Définir contrat d'entrée, version, prétraitement, latence et stratégie de retour arrière, puis surveiller qualité et disponibilité."
+    },
+    {
+      "id": "machine-learning-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le data drift ?",
+      "answer": "Un changement de distribution des entrées. Il ne prouve pas automatiquement une baisse de performance mais justifie une investigation."
+    },
+    {
+      "id": "machine-learning-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le concept drift ?",
+      "answer": "Un changement de relation entre entrées et cible, pouvant dégrader un modèle même si les distributions marginales restent stables."
+    },
+    {
+      "id": "machine-learning-070",
+      "level": "Avancé",
+      "question": "Comment surveiller sans cible immédiate ?",
+      "answer": "Suivre qualité des entrées, distributions, volumes, probabilités et indicateurs opérationnels ; compléter plus tard avec la performance sur labels disponibles."
+    },
+    {
+      "id": "machine-learning-071",
+      "level": "Avancé",
+      "question": "Pourquoi éviter un réentraînement automatique aveugle ?",
+      "answer": "De nouvelles données peuvent être erronées ou biaisées ; il faut contrôles, validation, comparaison et critères de promotion."
+    },
+    {
+      "id": "machine-learning-072",
+      "level": "Avancé",
+      "question": "Comment définir un objectif métier pour un modèle ?",
+      "answer": "Relier la prédiction à une décision, un coût ou un gain, avec des contraintes explicites ; une meilleure métrique statistique n'assure pas une meilleure décision."
+    },
+    {
+      "id": "machine-learning-073",
+      "level": "Avancé",
+      "question": "Comment évaluer une politique de recommandation ?",
+      "answer": "Combiner métriques hors ligne adaptées et expérimentation en conditions réelles ; les données historiques reflètent la politique qui les a générées."
+    },
+    {
+      "id": "machine-learning-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le biais de sélection ?",
+      "answer": "La population observée ne représente pas celle où l'on veut agir, ce qui peut rendre l'entraînement et l'évaluation trompeurs."
+    },
+    {
+      "id": "machine-learning-075",
+      "level": "Avancé",
+      "question": "Comment un label peut-il être biaisé ?",
+      "answer": "Il peut refléter une décision humaine passée, une mesure incomplète ou une disponibilité conditionnelle plutôt que le phénomène réel recherché."
+    },
+    {
+      "id": "machine-learning-076",
+      "level": "Avancé",
+      "question": "Pourquoi distinguer corrélation et causalité ?",
+      "answer": "Une association prédictive peut venir de facteurs confondants et disparaître après intervention ; l'effet causal demande des hypothèses et un protocole spécifiques."
+    },
+    {
+      "id": "machine-learning-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un intervalle de prédiction ?",
+      "answer": "Un intervalle visant à couvrir une future observation ; il est plus large qu'un intervalle sur la moyenne estimée sous des hypothèses comparables."
+    },
+    {
+      "id": "machine-learning-078",
+      "level": "Avancé",
+      "question": "Comment quantifier l'incertitude de performance ?",
+      "answer": "Utiliser des méthodes adaptées au plan de données, comme bootstrap par groupes, répétitions ou intervalles ; ne pas supposer des observations indépendantes à tort."
+    },
+    {
+      "id": "machine-learning-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'apprentissage conforme ?",
+      "answer": "Une méthode construisant des ensembles ou intervalles avec des garanties de couverture sous des hypothèses d'échangeabilité, qui peuvent échouer sous dérive."
+    },
+    {
+      "id": "machine-learning-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la malédiction de la dimension ?",
+      "answer": "Dans de grandes dimensions, les données deviennent clairsemées et les distances peuvent perdre leur pouvoir discriminant ; le besoin en données augmente."
+    },
+    {
+      "id": "machine-learning-081",
+      "level": "Avancé",
+      "question": "Comment gérer une très forte cardinalité catégorielle ?",
+      "answer": "Évaluer regroupement, hachage ou encodage supervisé avec validation sans fuite et traitement des catégories inédites."
+    },
+    {
+      "id": "machine-learning-082",
+      "level": "Avancé",
+      "question": "Quel risque présente le target encoding ?",
+      "answer": "Il peut transférer la cible vers les features ; le calcul doit être hors pli pour l'entraînement et appris sans utiliser les labels de validation."
+    },
+    {
+      "id": "machine-learning-083",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un embedding ?",
+      "answer": "Une représentation vectorielle apprise où certaines relations utiles sont encodées ; sa qualité dépend de l'objectif et des données d'apprentissage."
+    },
+    {
+      "id": "machine-learning-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le transfert d'apprentissage ?",
+      "answer": "Réutiliser une représentation ou un modèle préentraîné pour une nouvelle tâche, avec adaptation et évaluation sur le domaine cible."
+    },
+    {
+      "id": "machine-learning-085",
+      "level": "Avancé",
+      "question": "Pourquoi le fine-tuning peut-il dégrader un modèle ?",
+      "answer": "Peu de données, bruit, taux d'apprentissage inadapté ou oubli des compétences initiales peuvent réduire sa généralisation."
+    },
+    {
+      "id": "machine-learning-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une ablation ?",
+      "answer": "Une expérience retirant un composant ou une variable pour mesurer sa contribution, avec le reste du protocole aussi stable que possible."
+    },
+    {
+      "id": "machine-learning-087",
+      "level": "Avancé",
+      "question": "Comment évaluer la robustesse ?",
+      "answer": "Tester perturbations réalistes, sous-populations, valeurs hors domaine et périodes différentes, puis définir les limites d'utilisation."
+    },
+    {
+      "id": "machine-learning-088",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une donnée hors distribution ?",
+      "answer": "Une entrée suffisamment différente des données connues pour rendre la performance incertaine ; sa détection reste imparfaite."
+    },
+    {
+      "id": "machine-learning-089",
+      "level": "Avancé",
+      "question": "Comment rendre un modèle contestable ?",
+      "answer": "Documenter ses limites, fournir des explications adaptées et prévoir un processus humain de révision ou de recours selon le contexte."
+    },
+    {
+      "id": "machine-learning-090",
+      "level": "Avancé",
+      "question": "Comment analyser l'équité ?",
+      "answer": "Choisir des groupes et métriques pertinents, mesurer l'incertitude et discuter les compromis ; plusieurs définitions d'équité peuvent être incompatibles."
+    },
+    {
+      "id": "machine-learning-091",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un feature store ?",
+      "answer": "Une infrastructure de gestion et réutilisation des variables avec historique et règles de disponibilité, visant notamment la cohérence entraînement-production."
+    },
+    {
+      "id": "machine-learning-092",
+      "level": "Avancé",
+      "question": "Pourquoi la disponibilité point-in-time est-elle cruciale ?",
+      "answer": "Une feature doit refléter ce qui était réellement connu au moment de la décision, pas une correction ou information ajoutée ultérieurement."
+    },
+    {
+      "id": "machine-learning-093",
+      "level": "Avancé",
+      "question": "Comment gérer les labels retardés ?",
+      "answer": "Construire des fenêtres d'observation complètes, suivre le délai de maturation et éviter de traiter les cas encore inconnus comme des négatifs."
+    },
+    {
+      "id": "machine-learning-094",
+      "level": "Avancé",
+      "question": "Batch ou inférence en ligne ?",
+      "answer": "Le batch convient à des décisions périodiques ; le temps réel répond à une entrée immédiate avec contraintes de latence, disponibilité et coût."
+    },
+    {
+      "id": "machine-learning-095",
+      "level": "Avancé",
+      "question": "Comment organiser un test A/B de modèle ?",
+      "answer": "Définir unité de randomisation, métrique primaire, garde-fous et durée ; vérifier puissance, biais de sélection et interactions entre utilisateurs."
+    },
+    {
+      "id": "machine-learning-096",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un déploiement shadow ?",
+      "answer": "Le modèle reçoit des entrées réelles sans influencer la décision, permettant de comparer performances opérationnelles et sorties avant activation."
+    },
+    {
+      "id": "machine-learning-097",
+      "level": "Avancé",
+      "question": "Comment éviter une boucle de rétroaction ?",
+      "answer": "Suivre comment les décisions du modèle influencent les données futures et prévoir exploration, audits ou sources complémentaires lorsque nécessaire."
+    },
+    {
+      "id": "machine-learning-098",
+      "level": "Avancé",
+      "question": "Que contient une model card ?",
+      "answer": "Usage prévu, données, performances, limites, sous-populations, risques et modalités de suivi, avec version et responsabilités explicites."
+    },
+    {
+      "id": "machine-learning-099",
+      "level": "Avancé",
+      "question": "Comment décider de ne pas utiliser de ML ?",
+      "answer": "Si une règle simple suffit, si les labels sont insuffisants ou si le coût d'erreur n'est pas maîtrisable, préférer une solution plus fiable et explicable."
+    },
+    {
+      "id": "machine-learning-100",
+      "level": "Avancé",
+      "question": "Comment expliquer un modèle dégradé après déploiement ?",
+      "answer": "Comparer données, prétraitement, versions, disponibilité des features et contexte métier ; distinguer panne technique, dérive et erreur d'évaluation initiale."
+    }
+  ]
+}

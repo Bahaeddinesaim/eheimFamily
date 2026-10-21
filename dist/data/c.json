@@ -1,0 +1,617 @@
+{
+  "id": "c",
+  "title": "C",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "c-001",
+      "level": "Débutant",
+      "question": "Que produit le préprocesseur C ?",
+      "answer": "Il développe les macros, traite les directives conditionnelles et inclut les en-têtes avant la compilation."
+    },
+    {
+      "id": "c-002",
+      "level": "Débutant",
+      "question": "À quoi sert un fichier .h ?",
+      "answer": "Il expose des déclarations partagées : types, fonctions et constantes. Les définitions non inline restent généralement dans un .c."
+    },
+    {
+      "id": "c-003",
+      "level": "Débutant",
+      "question": "Quelle différence entre déclaration et définition ?",
+      "answer": "Une déclaration décrit un symbole ; une définition crée son stockage ou son corps. extern int total; déclare, int total = 0; définit."
+    },
+    {
+      "id": "c-004",
+      "level": "Débutant",
+      "question": "Quel est le rôle de main ?",
+      "answer": "C'est le point d'entrée d'un programme hébergé. int main(void) renvoie un statut à l'environnement.",
+      "code": "int main(void) {\n    return 0;\n}",
+      "language": "c"
+    },
+    {
+      "id": "c-005",
+      "level": "Débutant",
+      "question": "Que signifie retourner zéro depuis main ?",
+      "answer": "Cela indique une terminaison réussie. EXIT_SUCCESS et EXIT_FAILURE rendent l'intention explicite."
+    },
+    {
+      "id": "c-006",
+      "level": "Débutant",
+      "question": "Pourquoi initialiser une variable locale ?",
+      "answer": "Une variable automatique non initialisée peut avoir une valeur indéterminée ; la lire peut provoquer un comportement indéfini."
+    },
+    {
+      "id": "c-007",
+      "level": "Débutant",
+      "question": "Quelle différence entre char et chaîne ?",
+      "answer": "char représente un caractère entier ; une chaîne C est une suite de char terminée par un octet nul."
+    },
+    {
+      "id": "c-008",
+      "level": "Débutant",
+      "question": "À quoi sert sizeof ?",
+      "answer": "Il donne une taille en octets de type size_t. sizeof(char) vaut toujours 1, sans garantir qu'un octet comporte exactement huit bits."
+    },
+    {
+      "id": "c-009",
+      "level": "Débutant",
+      "question": "Que désigne un pointeur ?",
+      "answer": "Une valeur permettant de référencer un objet ou une fonction. Son type détermine les opérations et les accès valides."
+    },
+    {
+      "id": "c-010",
+      "level": "Débutant",
+      "question": "Comment obtenir l'adresse d'une variable ?",
+      "answer": "Avec l'opérateur &, par exemple int *p = &x;. L'opérateur * permet ensuite d'accéder à l'objet pointé.",
+      "code": "int x = 42;\nint *p = &x;\n*p = 7;",
+      "language": "c"
+    },
+    {
+      "id": "c-011",
+      "level": "Débutant",
+      "question": "Que signifie NULL ?",
+      "answer": "C'est une constante de pointeur nul : elle ne désigne aucun objet utilisable. La déréférencer est invalide."
+    },
+    {
+      "id": "c-012",
+      "level": "Débutant",
+      "question": "Différence entre tableau et pointeur ?",
+      "answer": "Un tableau contient ses éléments ; un pointeur contient une référence. Un tableau se convertit souvent en pointeur vers son premier élément."
+    },
+    {
+      "id": "c-013",
+      "level": "Débutant",
+      "question": "Comment parcourir un tableau sans dépasser ses bornes ?",
+      "answer": "Conserver sa longueur et utiliser des indices de 0 à longueur exclue. Le C ne vérifie pas automatiquement les bornes.",
+      "code": "for (size_t i = 0; i < n; ++i) {\n    printf(\"%d\\n\", values[i]);\n}",
+      "language": "c"
+    },
+    {
+      "id": "c-014",
+      "level": "Débutant",
+      "question": "Pourquoi scanf exige souvent & ?",
+      "answer": "La fonction doit écrire dans les variables ; elle reçoit donc leurs adresses. Un tableau de caractères fournit déjà l'adresse de ses éléments."
+    },
+    {
+      "id": "c-015",
+      "level": "Débutant",
+      "question": "Pourquoi préférer fgets pour lire une ligne ?",
+      "answer": "fgets borne la lecture selon la capacité fournie et conserve éventuellement le retour à la ligne. Il faut vérifier son résultat.",
+      "code": "char ligne[128];\nif (fgets(ligne, sizeof ligne, stdin) != NULL) {\n    puts(ligne);\n}",
+      "language": "c"
+    },
+    {
+      "id": "c-016",
+      "level": "Débutant",
+      "question": "Quelle différence entre = et == ?",
+      "answer": "= effectue une affectation ; == compare deux valeurs et produit 0 ou 1."
+    },
+    {
+      "id": "c-017",
+      "level": "Débutant",
+      "question": "Que font les opérateurs logiques ET et OU ?",
+      "answer": "Ils combinent des conditions avec court-circuit : le second opérande n'est évalué que si nécessaire."
+    },
+    {
+      "id": "c-018",
+      "level": "Débutant",
+      "question": "À quoi sert const ?",
+      "answer": "Il interdit la modification par cette expression qualifiée. Il ne garantit pas que l'objet sous-jacent soit une constante de compilation."
+    },
+    {
+      "id": "c-019",
+      "level": "Débutant",
+      "question": "Quelle différence entre i++ et ++i ?",
+      "answer": "Les deux incrémentent i ; le premier produit l'ancienne valeur, le second la nouvelle."
+    },
+    {
+      "id": "c-020",
+      "level": "Débutant",
+      "question": "Quand utiliser une boucle do while ?",
+      "answer": "Lorsque le corps doit s'exécuter au moins une fois, par exemple pour demander puis vérifier une saisie."
+    },
+    {
+      "id": "c-021",
+      "level": "Débutant",
+      "question": "Que fait break ?",
+      "answer": "Il quitte la boucle ou le switch le plus proche. Il ne quitte pas automatiquement toutes les boucles imbriquées."
+    },
+    {
+      "id": "c-022",
+      "level": "Débutant",
+      "question": "Que fait continue ?",
+      "answer": "Il passe à l'itération suivante de la boucle ; dans un for, l'expression d'incrémentation reste exécutée."
+    },
+    {
+      "id": "c-023",
+      "level": "Débutant",
+      "question": "Pourquoi terminer un case par break ?",
+      "answer": "Sans break ou autre sortie, l'exécution continue dans le case suivant : c'est le fallthrough."
+    },
+    {
+      "id": "c-024",
+      "level": "Débutant",
+      "question": "Comment passer une variable à une fonction ?",
+      "answer": "Le C passe les arguments par valeur. Pour modifier l'objet appelant, transmettre un pointeur vers cet objet."
+    },
+    {
+      "id": "c-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un prototype de fonction ?",
+      "answer": "Une déclaration précisant le type de retour et les paramètres ; elle permet au compilateur de contrôler les appels."
+    },
+    {
+      "id": "c-026",
+      "level": "Débutant",
+      "question": "À quoi sert void comme retour ?",
+      "answer": "Il indique que la fonction ne fournit pas de valeur de retour."
+    },
+    {
+      "id": "c-027",
+      "level": "Débutant",
+      "question": "Que représente une struct ?",
+      "answer": "Un type regroupant plusieurs membres, chacun avec son propre stockage. Leur ordre est conservé, avec un padding éventuel."
+    },
+    {
+      "id": "c-028",
+      "level": "Débutant",
+      "question": "Quelle différence entre . et -> ?",
+      "answer": ". accède à un membre d'objet ; -> accède au membre de l'objet désigné par un pointeur."
+    },
+    {
+      "id": "c-029",
+      "level": "Débutant",
+      "question": "À quoi sert typedef ?",
+      "answer": "Il crée un alias de nom pour un type existant, sans nécessairement créer un nouveau type distinct."
+    },
+    {
+      "id": "c-030",
+      "level": "Débutant",
+      "question": "Comment ouvrir puis fermer un fichier ?",
+      "answer": "Utiliser fopen, vérifier le pointeur retourné, puis fclose sur tous les chemins pertinents."
+    },
+    {
+      "id": "c-031",
+      "level": "Débutant",
+      "question": "Comment détecter la fin d'un fichier ?",
+      "answer": "Tester le résultat de la lecture : fgetc renvoie EOF en fin de fichier ou sur erreur. feof distingue ensuite la fin."
+    },
+    {
+      "id": "c-032",
+      "level": "Débutant",
+      "question": "Pourquoi fgetc renvoie int ?",
+      "answer": "Il doit représenter tous les caractères unsigned char et la valeur spéciale EOF sans ambiguïté."
+    },
+    {
+      "id": "c-033",
+      "level": "Débutant",
+      "question": "À quoi sert malloc ?",
+      "answer": "Il réserve un bloc de stockage de la taille demandée. Il retourne NULL en cas d'échec et n'initialise pas les octets.",
+      "code": "int *p = malloc(n * sizeof *p);\nif (p == NULL) {\n    return EXIT_FAILURE;\n}\n/* Utilisation de p, puis : */\nfree(p);",
+      "language": "c"
+    },
+    {
+      "id": "c-034",
+      "level": "Débutant",
+      "question": "Quand appeler free ?",
+      "answer": "Quand un bloc obtenu par allocation dynamique n'est plus utilisé. Chaque allocation réussie doit avoir une libération appropriée."
+    },
+    {
+      "id": "c-035",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre pile et tas ?",
+      "answer": "Les objets automatiques ont généralement une durée liée au bloc ; les allocations dynamiques restent valides jusqu'à leur libération."
+    },
+    {
+      "id": "c-036",
+      "level": "Intermédiaire",
+      "question": "Que fait calloc ?",
+      "answer": "Il alloue un tableau et met tous ses bits à zéro. Cela ne garantit pas la représentation universelle d'un pointeur nul ou de tout flottant."
+    },
+    {
+      "id": "c-037",
+      "level": "Intermédiaire",
+      "question": "Pourquoi vérifier realloc avant d'écraser le pointeur initial ?",
+      "answer": "Sur échec avec une taille non nulle, le bloc initial reste alloué. Utiliser un pointeur temporaire évite de le perdre."
+    },
+    {
+      "id": "c-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un pointeur pendant ?",
+      "answer": "Un pointeur vers un objet dont la durée de vie a terminé. Son déréférencement provoque un comportement indéfini."
+    },
+    {
+      "id": "c-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une fuite mémoire ?",
+      "answer": "Une allocation qui n'est plus accessible alors qu'elle n'a pas été libérée ; des répétitions peuvent épuiser la mémoire."
+    },
+    {
+      "id": "c-040",
+      "level": "Intermédiaire",
+      "question": "Que risque une double libération ?",
+      "answer": "free deux fois le même bloc provoque un comportement indéfini, potentiellement exploitable."
+    },
+    {
+      "id": "c-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi strlen diffère de sizeof ?",
+      "answer": "strlen compte jusqu'au premier nul ; sizeof donne la taille du type ou de l'objet. Sur un pointeur, sizeof ne donne pas la taille du tampon."
+    },
+    {
+      "id": "c-042",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre memcpy et memmove ?",
+      "answer": "memcpy exige des zones sans chevauchement ; memmove autorise le chevauchement en préservant le résultat attendu."
+    },
+    {
+      "id": "c-043",
+      "level": "Intermédiaire",
+      "question": "Pourquoi strcpy est difficile à sécuriser ?",
+      "answer": "Il ne connaît pas la capacité de destination. Préférer une copie explicitement bornée et vérifier la terminaison nulle."
+    },
+    {
+      "id": "c-044",
+      "level": "Intermédiaire",
+      "question": "strncpy garantit-elle une chaîne terminée ?",
+      "answer": "Non, si la source atteint la limite, aucun nul final n'est ajouté. Elle peut aussi remplir le reste du tampon de zéros."
+    },
+    {
+      "id": "c-045",
+      "level": "Intermédiaire",
+      "question": "À quoi sert snprintf ?",
+      "answer": "Il écrit selon une capacité, avec terminaison si la capacité est positive. Sa valeur de retour permet de détecter une troncature."
+    },
+    {
+      "id": "c-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'arithmétique des pointeurs ?",
+      "answer": "Ajouter 1 avance d'un élément du type pointé. Les opérations doivent rester dans le même tableau ou juste après sa fin."
+    },
+    {
+      "id": "c-047",
+      "level": "Intermédiaire",
+      "question": "Peut-on déréférencer le pointeur après le dernier élément ?",
+      "answer": "Non. Ce pointeur sert de borne de parcours mais ne désigne pas un élément accessible."
+    },
+    {
+      "id": "c-048",
+      "level": "Intermédiaire",
+      "question": "Que signifie static pour une variable locale ?",
+      "answer": "Elle possède une durée de stockage statique, conserve sa valeur entre les appels et est initialisée une seule fois."
+    },
+    {
+      "id": "c-049",
+      "level": "Intermédiaire",
+      "question": "Que signifie static pour une fonction de fichier ?",
+      "answer": "Elle a une liaison interne : son nom n'est visible pour l'édition de liens que dans cette unité de traduction."
+    },
+    {
+      "id": "c-050",
+      "level": "Intermédiaire",
+      "question": "Quel rôle joue extern ?",
+      "answer": "Il déclare généralement un objet défini ailleurs ; il ne constitue pas à lui seul une stratégie de synchronisation."
+    },
+    {
+      "id": "c-051",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre const int * et int * const ?",
+      "answer": "Le premier interdit la modification de l'entier par le pointeur ; le second interdit de réaffecter le pointeur."
+    },
+    {
+      "id": "c-052",
+      "level": "Intermédiaire",
+      "question": "À quoi sert un pointeur de fonction ?",
+      "answer": "Il permet de sélectionner un comportement à l'exécution, par exemple un comparateur pour qsort ou un callback."
+    },
+    {
+      "id": "c-053",
+      "level": "Intermédiaire",
+      "question": "Pourquoi le comparateur qsort ne doit-il pas soustraire aveuglément deux int ?",
+      "answer": "La soustraction peut déborder. Une comparaison relationnelle explicite permet de renvoyer négatif, nul ou positif sans débordement."
+    },
+    {
+      "id": "c-054",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre union et struct ?",
+      "answer": "Les membres d'une union partagent le même stockage ; la struct réserve du stockage à chacun. Le membre actif doit être suivi."
+    },
+    {
+      "id": "c-055",
+      "level": "Intermédiaire",
+      "question": "À quoi sert enum ?",
+      "answer": "Il donne des noms à des constantes entières et facilite la représentation d'états. Il ne valide pas automatiquement toute valeur reçue."
+    },
+    {
+      "id": "c-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une compilation séparée ?",
+      "answer": "Chaque .c devient un fichier objet ; l'éditeur de liens résout ensuite les références entre les unités."
+    },
+    {
+      "id": "c-057",
+      "level": "Intermédiaire",
+      "question": "Que provoque une définition globale placée dans un en-tête inclus partout ?",
+      "answer": "Des définitions multiples peuvent casser l'édition de liens. Déclarer extern dans l'en-tête et définir dans un seul .c."
+    },
+    {
+      "id": "c-058",
+      "level": "Intermédiaire",
+      "question": "Comment éviter les inclusions multiples ?",
+      "answer": "Entourer l'en-tête de gardes #ifndef/#define/#endif ; #pragma once est aussi très répandu mais non standard."
+    },
+    {
+      "id": "c-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi parenthéser les macros de calcul ?",
+      "answer": "Le remplacement est textuel ; sans parenthèses les priorités changent. Même parenthésée, une macro peut évaluer un argument plusieurs fois."
+    },
+    {
+      "id": "c-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi une fonction inline peut être préférable à une macro ?",
+      "answer": "Elle bénéficie du typage et d'une évaluation normale des arguments ; inline ne garantit pas une substitution du code à l'appel."
+    },
+    {
+      "id": "c-061",
+      "level": "Intermédiaire",
+      "question": "Comment convertir une chaîne en entier avec validation ?",
+      "answer": "Utiliser strtol, vérifier errno, le pointeur de fin et la plage avant conversion vers le type cible."
+    },
+    {
+      "id": "c-062",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter atoi pour une saisie utilisateur ?",
+      "answer": "Il ne fournit pas un diagnostic pratique d'échec ou de dépassement ; zéro peut aussi bien être un résultat valide qu'une conversion ratée."
+    },
+    {
+      "id": "c-063",
+      "level": "Intermédiaire",
+      "question": "Comment représenter une taille de tampon ?",
+      "answer": "Utiliser size_t, le type de sizeof. Pour l'afficher avec printf, utiliser le spécificateur %zu."
+    },
+    {
+      "id": "c-064",
+      "level": "Intermédiaire",
+      "question": "Pourquoi comparer signed et unsigned peut surprendre ?",
+      "answer": "Les conversions arithmétiques peuvent convertir une valeur négative en un grand entier non signé."
+    },
+    {
+      "id": "c-065",
+      "level": "Intermédiaire",
+      "question": "Que se passe-t-il lors d'un dépassement unsigned ?",
+      "answer": "Le calcul est effectué modulo une puissance de deux correspondant à la largeur du type ; le débordement signé est différent."
+    },
+    {
+      "id": "c-066",
+      "level": "Intermédiaire",
+      "question": "Comment traiter proprement les erreurs de ressources ?",
+      "answer": "Vérifier chaque opération, conserver un état cohérent et centraliser le nettoyage ; un goto de nettoyage peut être pertinent en C."
+    },
+    {
+      "id": "c-067",
+      "level": "Intermédiaire",
+      "question": "À quoi servent AddressSanitizer et UndefinedBehaviorSanitizer ?",
+      "answer": "Ils détectent à l'exécution des accès invalides et diverses opérations indéfinies. Ils complètent, sans remplacer, revue et tests."
+    },
+    {
+      "id": "c-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un comportement indéfini ?",
+      "answer": "Le standard n'impose aucune exigence sur le résultat. Le compilateur peut optimiser en supposant que ce cas n'arrive jamais."
+    },
+    {
+      "id": "c-069",
+      "level": "Avancé",
+      "question": "Pourquoi volatile ne rend-il pas un compteur thread-safe ?",
+      "answer": "Il concerne certains accès observables, pas l'atomicité ni l'ordre inter-thread. Utiliser les atomiques ou un verrou."
+    },
+    {
+      "id": "c-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une data race en C ?",
+      "answer": "Deux accès concurrents incompatibles à un même objet non atomique, dont au moins une écriture, sans synchronisation ; le comportement est indéfini."
+    },
+    {
+      "id": "c-071",
+      "level": "Avancé",
+      "question": "Que fournit stdatomic.h ?",
+      "answer": "Des objets et opérations atomiques avec différents ordres mémoire pour construire une synchronisation correctement définie."
+    },
+    {
+      "id": "c-072",
+      "level": "Avancé",
+      "question": "À quoi correspond memory_order_relaxed ?",
+      "answer": "Il garantit l'atomicité de l'opération mais pas la publication ordonnée d'autres écritures. Il convient à certains compteurs indépendants."
+    },
+    {
+      "id": "c-073",
+      "level": "Avancé",
+      "question": "Pourquoi l'alignement d'un pointeur est-il important ?",
+      "answer": "Un accès à travers un pointeur insuffisamment aligné peut être indéfini ou échouer matériellement. Respecter les exigences du type."
+    },
+    {
+      "id": "c-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le padding d'une structure ?",
+      "answer": "Des octets ajoutés pour l'alignement. Ils rendent dangereux le stockage réseau brut et les comparaisons de structures par memcmp."
+    },
+    {
+      "id": "c-075",
+      "level": "Avancé",
+      "question": "Pourquoi sérialiser explicitement une structure ?",
+      "answer": "L'alignement, les tailles et l'ordre des octets varient. Un format défini champ par champ rend les données portables."
+    },
+    {
+      "id": "c-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce que l'endianness ?",
+      "answer": "L'ordre des octets d'une valeur multioctet en mémoire. Les protocoles imposent généralement un ordre à convertir explicitement."
+    },
+    {
+      "id": "c-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la règle de strict aliasing ?",
+      "answer": "Elle restreint les types utilisés pour accéder à un objet. Un cast de pointeur ne rend pas automatiquement un accès compatible."
+    },
+    {
+      "id": "c-078",
+      "level": "Avancé",
+      "question": "Comment réinterpréter les bits d'un flottant de façon portable ?",
+      "answer": "Copier vers un entier de taille compatible avec memcpy puis traiter explicitement la représentation ciblée."
+    },
+    {
+      "id": "c-079",
+      "level": "Avancé",
+      "question": "Quel est l'intérêt de restrict ?",
+      "answer": "Il exprime une promesse d'absence de certains alias pendant un accès ; violer cette promesse peut rendre le comportement indéfini."
+    },
+    {
+      "id": "c-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un flexible array member ?",
+      "answer": "Un tableau sans taille en dernier membre de structure, permettant une allocation contiguë structure plus données variables."
+    },
+    {
+      "id": "c-081",
+      "level": "Avancé",
+      "question": "Pourquoi vérifier une multiplication avant malloc ?",
+      "answer": "n * sizeof(element) peut déborder et allouer trop peu. Vérifier n <= SIZE_MAX / sizeof(element) avant le calcul."
+    },
+    {
+      "id": "c-082",
+      "level": "Avancé",
+      "question": "Comment concevoir une API de tampon robuste ?",
+      "answer": "Passer pointeur et capacité, documenter la propriété mémoire et la terminaison, renvoyer longueur nécessaire ou erreur explicite."
+    },
+    {
+      "id": "c-083",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un double pointeur dans une API ?",
+      "answer": "Il permet notamment de modifier un pointeur détenu par l'appelant, comme pour retourner une allocation via un paramètre de sortie."
+    },
+    {
+      "id": "c-084",
+      "level": "Avancé",
+      "question": "Pourquoi retourner l'adresse d'une variable locale est-il incorrect ?",
+      "answer": "Sa durée de vie se termine au retour ; le pointeur retourné ne désigne plus un objet valide."
+    },
+    {
+      "id": "c-085",
+      "level": "Avancé",
+      "question": "Que faut-il savoir avant d'utiliser setjmp et longjmp ?",
+      "answer": "Ils effectuent un saut non local ; certaines variables automatiques modifiées deviennent indéterminées et le nettoyage doit être conçu explicitement."
+    },
+    {
+      "id": "c-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qui est sûr dans un gestionnaire de signal ?",
+      "answer": "Seulement des opérations très limitées ; sous POSIX, utiliser des fonctions async-signal-safe. Un drapeau volatile sig_atomic_t est un schéma classique."
+    },
+    {
+      "id": "c-087",
+      "level": "Avancé",
+      "question": "Pourquoi printf dans un signal est-il problématique ?",
+      "answer": "La bibliothèque peut avoir un état interne ou des verrous interrompus ; printf n'est pas async-signal-safe sous POSIX."
+    },
+    {
+      "id": "c-088",
+      "level": "Avancé",
+      "question": "Comment éviter une erreur de format string ?",
+      "answer": "Ne jamais utiliser une entrée externe comme format : printf(\"%s\", entree) sépare données et format."
+    },
+    {
+      "id": "c-089",
+      "level": "Avancé",
+      "question": "Que faut-il respecter avec les fonctions variadiques ?",
+      "answer": "Les types réellement passés doivent correspondre au protocole attendu après promotions ; les discordances peuvent être indéfinies."
+    },
+    {
+      "id": "c-090",
+      "level": "Avancé",
+      "question": "Quelles promotions s'appliquent aux arguments variadiques ?",
+      "answer": "float devient double ; les petits types entiers subissent les promotions entières. Le format doit refléter le type promu."
+    },
+    {
+      "id": "c-091",
+      "level": "Avancé",
+      "question": "Pourquoi errno doit-il être lu au bon moment ?",
+      "answer": "Sa valeur est pertinente seulement quand une fonction documente un échec via errno. Une réussite ne le remet pas nécessairement à zéro."
+    },
+    {
+      "id": "c-092",
+      "level": "Avancé",
+      "question": "Quelle différence entre thread-safety et réentrance ?",
+      "answer": "Thread-safe signifie utilisable concurremment selon le contrat ; réentrant signifie utilisable à nouveau avant la fin d'un appel, notamment sans état partagé dangereux."
+    },
+    {
+      "id": "c-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une unité de traduction ?",
+      "answer": "Le fichier source après traitement de ses inclusions et directives ; c'est une unité de compilation du langage."
+    },
+    {
+      "id": "c-094",
+      "level": "Avancé",
+      "question": "Pourquoi l'ordre d'évaluation des arguments est-il délicat ?",
+      "answer": "Le C ne fixe pas un ordre général gauche-droite. Des effets de bord non séquencés sur le même objet peuvent être indéfinis."
+    },
+    {
+      "id": "c-095",
+      "level": "Avancé",
+      "question": "Pourquoi x = x++ est-il à éviter en C ?",
+      "answer": "Les modifications peuvent être non séquencées selon les règles applicables ; écrire des instructions séparées élimine ce piège."
+    },
+    {
+      "id": "c-096",
+      "level": "Avancé",
+      "question": "Comment tester une bibliothèque C sans dépendre du système ?",
+      "answer": "Injecter les fonctions d'E/S, tester les contrats sur petits cas et erreurs, puis compléter avec sanitizers et tests d'intégration."
+    },
+    {
+      "id": "c-097",
+      "level": "Avancé",
+      "question": "Comment exposer une bibliothèque C à C++ ?",
+      "answer": "Entourer ses déclarations de extern \"C\" sous #ifdef __cplusplus pour demander une liaison compatible C."
+    },
+    {
+      "id": "c-098",
+      "level": "Avancé",
+      "question": "Comment concevoir la propriété d'une allocation partagée entre bibliothèques ?",
+      "answer": "Documenter qui alloue et qui libère ; fournir une fonction de libération de la même bibliothèque évite les incompatibilités d'allocateur."
+    },
+    {
+      "id": "c-099",
+      "level": "Avancé",
+      "question": "Pourquoi optimiser après mesure ?",
+      "answer": "Les coûts réels dépendent des accès mémoire, du compilateur et des données. Profiler puis comparer des versions représentatives évite les micro-optimisations inutiles."
+    },
+    {
+      "id": "c-100",
+      "level": "Avancé",
+      "question": "Quelle différence entre portabilité ISO C et POSIX ?",
+      "answer": "ISO C définit le langage et sa bibliothèque ; POSIX ajoute des interfaces système comme fork et pthreads, absentes de certains environnements."
+    }
+  ]
+}

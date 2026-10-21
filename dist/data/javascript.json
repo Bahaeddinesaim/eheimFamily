@@ -1,0 +1,617 @@
+{
+  "id": "javascript",
+  "title": "JavaScript",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "javascript-001",
+      "level": "Débutant",
+      "question": "Quels sont les types primitifs ?",
+      "answer": "undefined, null, boolean, number, bigint, string et symbol ; les autres valeurs sont des objets."
+    },
+    {
+      "id": "javascript-002",
+      "level": "Débutant",
+      "question": "Quelle différence entre let et const ?",
+      "answer": "let permet la réaffectation ; const l'interdit sans rendre les objets profondément immuables.",
+      "code": "let compteur = 0;\ncompteur += 1;\nconst config = { theme: \"clair\" };\nconfig.theme = \"sombre\";",
+      "language": "javascript"
+    },
+    {
+      "id": "javascript-003",
+      "level": "Débutant",
+      "question": "Pourquoi éviter var dans du code moderne ?",
+      "answer": "Sa portée de fonction et son hoisting diffèrent des blocs, ce qui favorise les erreurs involontaires."
+    },
+    {
+      "id": "javascript-004",
+      "level": "Débutant",
+      "question": "Quelle différence entre null et undefined ?",
+      "answer": "null représente une absence choisie ; undefined apparaît notamment pour une valeur non fournie."
+    },
+    {
+      "id": "javascript-005",
+      "level": "Débutant",
+      "question": "Pourquoi préférer === à == ?",
+      "answer": "=== évite les conversions implicites de type pendant la comparaison."
+    },
+    {
+      "id": "javascript-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une valeur truthy ?",
+      "answer": "Une valeur convertie en true dans un contexte booléen ; les tableaux vides sont truthy."
+    },
+    {
+      "id": "javascript-007",
+      "level": "Débutant",
+      "question": "Quelles valeurs courantes sont falsy ?",
+      "answer": "false, 0, -0, 0n, chaîne vide, null, undefined et NaN."
+    },
+    {
+      "id": "javascript-008",
+      "level": "Débutant",
+      "question": "Comment vérifier NaN ?",
+      "answer": "Utiliser Number.isNaN ; NaN n'est égal à aucune valeur, y compris lui-même."
+    },
+    {
+      "id": "javascript-009",
+      "level": "Débutant",
+      "question": "Quelle différence entre const objet et objet gelé ?",
+      "answer": "const protège la liaison ; Object.freeze bloque les modifications superficielles de propriétés."
+    },
+    {
+      "id": "javascript-010",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un tableau ?",
+      "answer": "Un objet ordonné indexé dont la longueur peut évoluer et qui peut avoir des trous."
+    },
+    {
+      "id": "javascript-011",
+      "level": "Débutant",
+      "question": "Quelle différence entre push et concat ?",
+      "answer": "push modifie le tableau ; concat produit un nouveau tableau par assemblage."
+    },
+    {
+      "id": "javascript-012",
+      "level": "Débutant",
+      "question": "À quoi sert map ?",
+      "answer": "Il construit un tableau des résultats d'une transformation élément par élément.",
+      "code": "const doubles = [1, 2, 3].map(n => n * 2);",
+      "language": "javascript"
+    },
+    {
+      "id": "javascript-013",
+      "level": "Débutant",
+      "question": "À quoi sert filter ?",
+      "answer": "Il construit un tableau des éléments dont le prédicat est vrai."
+    },
+    {
+      "id": "javascript-014",
+      "level": "Débutant",
+      "question": "À quoi sert reduce ?",
+      "answer": "Il accumule une valeur en parcourant les éléments ; fournir un état initial rend les cas vides explicites."
+    },
+    {
+      "id": "javascript-015",
+      "level": "Débutant",
+      "question": "Quelle différence entre find et filter ?",
+      "answer": "find retourne le premier élément correspondant ou undefined ; filter retourne tous les éléments correspondants."
+    },
+    {
+      "id": "javascript-016",
+      "level": "Débutant",
+      "question": "Que fait includes ?",
+      "answer": "Il teste la présence avec SameValueZero, qui reconnaît notamment NaN."
+    },
+    {
+      "id": "javascript-017",
+      "level": "Débutant",
+      "question": "Comment copier superficiellement un objet ?",
+      "answer": "Utiliser le spread ou Object.assign ; les objets imbriqués restent partagés."
+    },
+    {
+      "id": "javascript-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la déstructuration ?",
+      "answer": "Une syntaxe d'extraction de propriétés ou d'éléments vers des variables.",
+      "code": "const utilisateur = { nom: \"Ada\", role: \"dev\" };\nconst { nom, role } = utilisateur;",
+      "language": "javascript"
+    },
+    {
+      "id": "javascript-019",
+      "level": "Débutant",
+      "question": "À quoi servent les paramètres rest ?",
+      "answer": "Ils regroupent les arguments restants dans un tableau."
+    },
+    {
+      "id": "javascript-020",
+      "level": "Débutant",
+      "question": "À quoi sert le spread ?",
+      "answer": "Il développe un itérable dans certains contextes ou copie les propriétés propres énumérables d'un objet."
+    },
+    {
+      "id": "javascript-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une template literal ?",
+      "answer": "Une chaîne délimitée par des accents graves, avec interpolation et support multiligne."
+    },
+    {
+      "id": "javascript-022",
+      "level": "Débutant",
+      "question": "Comment définir une valeur par défaut de paramètre ?",
+      "answer": "Avec parametre = valeur ; elle s'applique quand l'argument vaut undefined, pas null."
+    },
+    {
+      "id": "javascript-023",
+      "level": "Débutant",
+      "question": "Quelle différence entre boucle for...of et for...in ?",
+      "answer": "for...of parcourt les valeurs d'un itérable ; for...in parcourt des clés énumérables, y compris héritées."
+    },
+    {
+      "id": "javascript-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une fonction fléchée ?",
+      "answer": "Une syntaxe de fonction avec this lexical, sans son propre arguments et non constructible."
+    },
+    {
+      "id": "javascript-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un callback ?",
+      "answer": "Une fonction passée à une autre pour être appelée à un moment défini par son contrat."
+    },
+    {
+      "id": "javascript-026",
+      "level": "Débutant",
+      "question": "Comment lancer une erreur ?",
+      "answer": "Utiliser throw, de préférence avec un objet Error fournissant message et trace."
+    },
+    {
+      "id": "javascript-027",
+      "level": "Débutant",
+      "question": "À quoi sert try...catch ?",
+      "answer": "Il intercepte les exceptions synchrones du bloc ; un rejet asynchrone doit être attendu ou traité séparément."
+    },
+    {
+      "id": "javascript-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce que JSON ?",
+      "answer": "Un format texte de données ; il ne représente pas directement fonctions, undefined ou références cycliques."
+    },
+    {
+      "id": "javascript-029",
+      "level": "Débutant",
+      "question": "Comment parser une chaîne JSON ?",
+      "answer": "JSON.parse peut échouer ; gérer l'erreur puis valider la structure obtenue."
+    },
+    {
+      "id": "javascript-030",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le DOM ?",
+      "answer": "Le modèle objet des documents web, manipulable avec les API du navigateur."
+    },
+    {
+      "id": "javascript-031",
+      "level": "Débutant",
+      "question": "Comment écouter un clic ?",
+      "answer": "Utiliser addEventListener avec une fonction, et prévoir le retrait lorsque nécessaire."
+    },
+    {
+      "id": "javascript-032",
+      "level": "Débutant",
+      "question": "Quelle différence entre textContent et innerHTML ?",
+      "answer": "textContent traite du texte ; innerHTML parse du HTML et exige une vigilance contre les injections."
+    },
+    {
+      "id": "javascript-033",
+      "level": "Débutant",
+      "question": "Comment exporter une fonction dans un module ?",
+      "answer": "Utiliser export puis import côté consommateur ; les modules ont leur propre portée."
+    },
+    {
+      "id": "javascript-034",
+      "level": "Débutant",
+      "question": "Que signifie mode strict ?",
+      "answer": "Un mode renforçant certaines règles et diagnostics ; les modules ECMAScript l'activent automatiquement."
+    },
+    {
+      "id": "javascript-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une closure ?",
+      "answer": "Une fonction conserve l'accès à son environnement lexical, même après la fin de l'appel englobant."
+    },
+    {
+      "id": "javascript-036",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le hoisting ?",
+      "answer": "Les déclarations sont préparées avant exécution ; leur disponibilité dépend du type de déclaration."
+    },
+    {
+      "id": "javascript-037",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la temporal dead zone ?",
+      "answer": "La période avant initialisation d'une liaison let ou const où son accès provoque une erreur."
+    },
+    {
+      "id": "javascript-038",
+      "level": "Intermédiaire",
+      "question": "Comment this est-il déterminé ?",
+      "answer": "Pour une fonction ordinaire, par la forme d'appel ; pour une flèche, par son environnement lexical."
+    },
+    {
+      "id": "javascript-039",
+      "level": "Intermédiaire",
+      "question": "À quoi servent call, apply et bind ?",
+      "answer": "Ils contrôlent this ; call et apply exécutent, bind produit une nouvelle fonction liée."
+    },
+    {
+      "id": "javascript-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un prototype ?",
+      "answer": "Un objet utilisé pour la délégation lors de la recherche d'une propriété absente sur l'objet lui-même."
+    },
+    {
+      "id": "javascript-041",
+      "level": "Intermédiaire",
+      "question": "Que fait class en JavaScript ?",
+      "answer": "Il fournit une syntaxe de construction et de méthodes reposant sur les prototypes."
+    },
+    {
+      "id": "javascript-042",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre propriété propre et héritée ?",
+      "answer": "Une propriété propre appartient directement à l'objet ; Object.hasOwn permet de la tester."
+    },
+    {
+      "id": "javascript-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une Promise ?",
+      "answer": "Un objet représentant l'issue future d'une opération : résolution ou rejet."
+    },
+    {
+      "id": "javascript-044",
+      "level": "Intermédiaire",
+      "question": "Que retourne une fonction async ?",
+      "answer": "Toujours une Promise, même si son return fournit une valeur simple."
+    },
+    {
+      "id": "javascript-045",
+      "level": "Intermédiaire",
+      "question": "Que fait await ?",
+      "answer": "Il suspend la fonction asynchrone jusqu'à résolution, sans bloquer tout le thread."
+    },
+    {
+      "id": "javascript-046",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un await dans une boucle peut-il ralentir ?",
+      "answer": "Il peut sérialiser des opérations indépendantes ; une concurrence bornée est parfois préférable.",
+      "code": "const resultats = await Promise.all([chargerA(), chargerB()]);",
+      "language": "javascript"
+    },
+    {
+      "id": "javascript-047",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre Promise.all et allSettled ?",
+      "answer": "all rejette dès un rejet ; allSettled attend les issues de toutes les promesses."
+    },
+    {
+      "id": "javascript-048",
+      "level": "Intermédiaire",
+      "question": "Que fait Promise.race ?",
+      "answer": "Il adopte la première promesse réglée, réussie ou rejetée ; les autres ne sont pas annulées automatiquement."
+    },
+    {
+      "id": "javascript-049",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Promise.any ?",
+      "answer": "Il adopte la première réussite et rejette si toutes les promesses échouent."
+    },
+    {
+      "id": "javascript-050",
+      "level": "Intermédiaire",
+      "question": "Pourquoi forEach avec async est-il piégeux ?",
+      "answer": "forEach n'attend pas les promesses des callbacks ; utiliser for...of ou une composition explicite."
+    },
+    {
+      "id": "javascript-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'event loop ?",
+      "answer": "Le mécanisme qui coordonne tâches et microtâches autour de l'exécution JavaScript."
+    },
+    {
+      "id": "javascript-052",
+      "level": "Intermédiaire",
+      "question": "Quel ordre entre Promise.then et setTimeout zéro ?",
+      "answer": "Après la pile courante, les microtâches de promesse passent normalement avant la prochaine tâche timer."
+    },
+    {
+      "id": "javascript-053",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un timer zéro n'est-il pas immédiat ?",
+      "answer": "Il planifie une tâche après un délai minimal et selon la disponibilité de la boucle."
+    },
+    {
+      "id": "javascript-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le debounce ?",
+      "answer": "Il retarde un appel jusqu'à une pause, utile pour une recherche après la saisie."
+    },
+    {
+      "id": "javascript-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le throttle ?",
+      "answer": "Il borne la fréquence d'exécution, utile pour certains événements très fréquents."
+    },
+    {
+      "id": "javascript-056",
+      "level": "Intermédiaire",
+      "question": "Comment annuler un fetch ?",
+      "answer": "Passer un AbortSignal provenant d'un AbortController puis appeler abort."
+    },
+    {
+      "id": "javascript-057",
+      "level": "Intermédiaire",
+      "question": "fetch rejette-t-il automatiquement sur HTTP 404 ?",
+      "answer": "Non ; vérifier response.ok ou le statut, puis traiter les réponses d'erreur.",
+      "code": "const reponse = await fetch(\"/api/questions\");\nif (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);\nconst donnees = await reponse.json();",
+      "language": "javascript"
+    },
+    {
+      "id": "javascript-058",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre localStorage et sessionStorage ?",
+      "answer": "localStorage persiste entre sessions ; sessionStorage est lié à la session du contexte d'onglet."
+    },
+    {
+      "id": "javascript-059",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter les gros traitements dans le thread principal ?",
+      "answer": "Ils bloquent les interactions et le rendu ; découper le travail ou utiliser un Worker."
+    },
+    {
+      "id": "javascript-060",
+      "level": "Intermédiaire",
+      "question": "À quoi sert un Web Worker ?",
+      "answer": "Il exécute du code hors du thread principal et échange des messages sans accès direct au DOM."
+    },
+    {
+      "id": "javascript-061",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une fuite mémoire JavaScript ?",
+      "answer": "Des références inutiles restent accessibles, par exemple via listeners, caches ou timers."
+    },
+    {
+      "id": "javascript-062",
+      "level": "Intermédiaire",
+      "question": "Pourquoi enlever un écouteur correctement ?",
+      "answer": "Le type, la référence du callback et l'option capture doivent correspondre à l'abonnement."
+    },
+    {
+      "id": "javascript-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la délégation d'événements ?",
+      "answer": "Un ancêtre traite les événements remontants de ses descendants, ce qui simplifie les listes dynamiques."
+    },
+    {
+      "id": "javascript-064",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre preventDefault et stopPropagation ?",
+      "answer": "Le premier annule une action par défaut annulable ; le second arrête la propagation de l'événement."
+    },
+    {
+      "id": "javascript-065",
+      "level": "Intermédiaire",
+      "question": "Pourquoi Array.sort peut-il mal trier des nombres ?",
+      "answer": "Son ordre par défaut est lexicographique ; fournir un comparateur numérique adapté."
+    },
+    {
+      "id": "javascript-066",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre opérateurs ?? et OU logique ?",
+      "answer": "?? prend le défaut seulement pour null ou undefined ; OU le prend pour toute valeur falsy."
+    },
+    {
+      "id": "javascript-067",
+      "level": "Intermédiaire",
+      "question": "À quoi sert optional chaining ?",
+      "answer": "Il interrompt un accès lorsque la cible vaut null ou undefined, sans masquer toutes les erreurs."
+    },
+    {
+      "id": "javascript-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que SameValueZero ?",
+      "answer": "Une comparaison assimilant NaN à NaN et +0 à -0, utilisée notamment par Set et Map."
+    },
+    {
+      "id": "javascript-069",
+      "level": "Avancé",
+      "question": "Pourquoi Object.is peut-il être utile ?",
+      "answer": "Il reconnaît NaN et distingue +0 de -0, contrairement à === sur ces cas."
+    },
+    {
+      "id": "javascript-070",
+      "level": "Avancé",
+      "question": "Quelle différence entre Map et objet ordinaire ?",
+      "answer": "Map accepte toute valeur comme clé et fournit une API dédiée ; un objet possède aussi un prototype."
+    },
+    {
+      "id": "javascript-071",
+      "level": "Avancé",
+      "question": "Quand utiliser WeakMap ?",
+      "answer": "Pour associer des métadonnées à des objets sans les maintenir vivants uniquement par les clés."
+    },
+    {
+      "id": "javascript-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un Symbol ?",
+      "answer": "Un primitif unique utilisable notamment comme clé sans collision de nom ordinaire."
+    },
+    {
+      "id": "javascript-073",
+      "level": "Avancé",
+      "question": "À quoi sert Symbol.iterator ?",
+      "answer": "Il définit la méthode produisant un itérateur pour rendre un objet itérable."
+    },
+    {
+      "id": "javascript-074",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un générateur ?",
+      "answer": "Une fonction function* produisant un itérateur suspendu par yield."
+    },
+    {
+      "id": "javascript-075",
+      "level": "Avancé",
+      "question": "À quoi sert un async iterator ?",
+      "answer": "Il fournit des éléments asynchrones consommables avec for await...of."
+    },
+    {
+      "id": "javascript-076",
+      "level": "Avancé",
+      "question": "Comment éviter une course entre réponses de recherche ?",
+      "answer": "Annuler les requêtes dépassées ou ignorer les réponses dont l'identifiant n'est plus courant."
+    },
+    {
+      "id": "javascript-077",
+      "level": "Avancé",
+      "question": "Pourquoi une copie JSON n'est-elle pas une copie universelle ?",
+      "answer": "Elle perd certains types et valeurs, échoue sur cycles et ne conserve pas les prototypes."
+    },
+    {
+      "id": "javascript-078",
+      "level": "Avancé",
+      "question": "À quoi sert structuredClone ?",
+      "answer": "Il clone de nombreux types structurés et cycles, avec des limites sur fonctions et certains objets."
+    },
+    {
+      "id": "javascript-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la pollution de prototype ?",
+      "answer": "Une écriture non contrôlée dans des propriétés de prototype peut altérer le comportement d'autres objets."
+    },
+    {
+      "id": "javascript-080",
+      "level": "Avancé",
+      "question": "Comment réduire la pollution de prototype ?",
+      "answer": "Valider les clés externes, éviter les fusions dangereuses et choisir Map ou des objets sans prototype si adapté."
+    },
+    {
+      "id": "javascript-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une XSS basée DOM ?",
+      "answer": "Une donnée non fiable atteint un point d'injection interprété comme code ou HTML dans le navigateur."
+    },
+    {
+      "id": "javascript-082",
+      "level": "Avancé",
+      "question": "Pourquoi encoder une donnée dépend-il du contexte ?",
+      "answer": "HTML, attribut, URL et JavaScript ont des règles distinctes ; préférer les API sûres de manipulation."
+    },
+    {
+      "id": "javascript-083",
+      "level": "Avancé",
+      "question": "À quoi sert Content Security Policy ?",
+      "answer": "Elle restreint notamment les sources de scripts et limite certains impacts d'injection, sans remplacer la validation."
+    },
+    {
+      "id": "javascript-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une importation dynamique ?",
+      "answer": "import() charge un module de manière asynchrone, utile pour découper les fonctionnalités."
+    },
+    {
+      "id": "javascript-085",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le tree shaking ?",
+      "answer": "L'élimination de code inutilisé par les outils, facilitée par les modules statiques et des effets de bord maîtrisés."
+    },
+    {
+      "id": "javascript-086",
+      "level": "Avancé",
+      "question": "Pourquoi les effets de bord d'un module compliquent-ils l'optimisation ?",
+      "answer": "Supprimer un import pourrait alors changer le comportement global du programme."
+    },
+    {
+      "id": "javascript-087",
+      "level": "Avancé",
+      "question": "Que signifie mutation pendant un rendu d'interface ?",
+      "answer": "Un calcul supposé reproductible modifie un état externe, ce qui peut produire des résultats incohérents."
+    },
+    {
+      "id": "javascript-088",
+      "level": "Avancé",
+      "question": "Comment traiter une division monétaire précise ?",
+      "answer": "Définir une stratégie décimale ou des unités entières ; Number possède une représentation binaire approximative."
+    },
+    {
+      "id": "javascript-089",
+      "level": "Avancé",
+      "question": "Quand utiliser BigInt ?",
+      "answer": "Pour des entiers au-delà de la précision sûre de Number, sans mélange arithmétique implicite des deux types."
+    },
+    {
+      "id": "javascript-090",
+      "level": "Avancé",
+      "question": "Quelle est la limite entière sûre de Number ?",
+      "answer": "Les entiers sont exactement représentables jusqu'à Number.MAX_SAFE_INTEGER en valeur absolue."
+    },
+    {
+      "id": "javascript-091",
+      "level": "Avancé",
+      "question": "Pourquoi mesurer les performances dans les outils du navigateur ?",
+      "answer": "Ils révèlent tâches longues, rendu, allocations et réseau sur le parcours réel."
+    },
+    {
+      "id": "javascript-092",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un layout thrashing ?",
+      "answer": "Une alternance d'écritures et lectures de mise en page force des recalculs synchrones coûteux."
+    },
+    {
+      "id": "javascript-093",
+      "level": "Avancé",
+      "question": "Comment limiter les recalculs de layout ?",
+      "answer": "Regrouper lectures puis écritures et réduire les changements invalidant de grandes zones."
+    },
+    {
+      "id": "javascript-094",
+      "level": "Avancé",
+      "question": "À quoi sert requestAnimationFrame ?",
+      "answer": "Il planifie un travail proche du prochain rendu ; adapter l'animation au temps réellement écoulé."
+    },
+    {
+      "id": "javascript-095",
+      "level": "Avancé",
+      "question": "Comment rendre un module testable ?",
+      "answer": "Séparer logique et effets, injecter horloge et transport, puis tester les contrats et erreurs."
+    },
+    {
+      "id": "javascript-096",
+      "level": "Avancé",
+      "question": "Pourquoi ne pas stocker un secret dans le JavaScript client ?",
+      "answer": "Le code et ses données sont accessibles à l'utilisateur ; les secrets doivent rester côté serveur."
+    },
+    {
+      "id": "javascript-097",
+      "level": "Avancé",
+      "question": "Comment détecter une promesse rejetée oubliée ?",
+      "answer": "Activer les diagnostics et journaliser unhandledrejection, tout en corrigeant le chemin d'erreur à sa source."
+    },
+    {
+      "id": "javascript-098",
+      "level": "Avancé",
+      "question": "Pourquoi une limite de concurrence doit-elle être explicite ?",
+      "answer": "Lancer toutes les tâches peut saturer réseau, mémoire ou service distant, même avec Promise.all."
+    },
+    {
+      "id": "javascript-099",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un transfert de buffer vers un Worker ?",
+      "answer": "La propriété d'un objet transférable change de contexte, évitant une copie mais détachant la source."
+    },
+    {
+      "id": "javascript-100",
+      "level": "Avancé",
+      "question": "Pourquoi préférer une API asynchrone cohérente ?",
+      "answer": "Un contrat uniforme évite les surprises d'ordre entre résultats parfois synchrones et parfois différés."
+    }
+  ]
+}

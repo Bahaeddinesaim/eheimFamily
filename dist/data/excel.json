@@ -1,0 +1,621 @@
+{
+  "id": "excel",
+  "title": "Excel",
+  "category": "Data",
+  "questions": [
+    {
+      "id": "excel-001",
+      "level": "Débutant",
+      "question": "Quelle différence entre classeur et feuille ?",
+      "answer": "Le classeur est le fichier ; il contient des feuilles, des tableaux, des graphiques et éventuellement un modèle de données."
+    },
+    {
+      "id": "excel-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une référence relative ?",
+      "answer": "Une référence comme A1 qui se décale lors de la copie d'une formule selon la position de destination."
+    },
+    {
+      "id": "excel-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une référence absolue ?",
+      "answer": "Une référence comme $A$1 dont la ligne et la colonne restent fixes lors d'une copie."
+    },
+    {
+      "id": "excel-004",
+      "level": "Débutant",
+      "question": "Quand utiliser une référence mixte ?",
+      "answer": "Pour fixer une seule dimension : $A1 conserve la colonne, A$1 conserve la ligne, utile dans un tableau de calcul à deux axes."
+    },
+    {
+      "id": "excel-005",
+      "level": "Débutant",
+      "question": "Comment commence une formule ?",
+      "answer": "Par le signe égal. Excel évalue ensuite les références, fonctions et opérateurs selon leur priorité."
+    },
+    {
+      "id": "excel-006",
+      "level": "Débutant",
+      "question": "À quoi sert SOMME ?",
+      "answer": "À additionner des valeurs numériques ; les textes dans les cellules référencées ne sont pas additionnés comme des nombres."
+    },
+    {
+      "id": "excel-007",
+      "level": "Débutant",
+      "question": "MOYENNE inclut-elle les cellules vides ?",
+      "answer": "Non, elle ignore les cellules vides et les textes référencés, mais inclut les zéros numériques."
+    },
+    {
+      "id": "excel-008",
+      "level": "Débutant",
+      "question": "NB ou NBVAL ?",
+      "answer": "NB compte les cellules numériques ; NBVAL compte les cellules non vides, y compris certains résultats de formule qui semblent visuellement vides."
+    },
+    {
+      "id": "excel-009",
+      "level": "Débutant",
+      "question": "Comment tester une condition ?",
+      "answer": "Avec SI(test; valeur_si_vrai; valeur_si_faux). Choisir des branches dont le sens métier est clair.",
+      "code": "=SI(B2>=100;\"Objectif atteint\";\"À suivre\")",
+      "language": "excel"
+    },
+    {
+      "id": "excel-010",
+      "level": "Débutant",
+      "question": "À quoi servent ET et OU ?",
+      "answer": "ET exige que toutes les conditions soient vraies ; OU exige qu'au moins une condition soit vraie."
+    },
+    {
+      "id": "excel-011",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une plage nommée ?",
+      "answer": "Une référence identifiée par un nom lisible, utilisable dans les formules pour réduire les références opaques."
+    },
+    {
+      "id": "excel-012",
+      "level": "Débutant",
+      "question": "Pourquoi convertir une plage en tableau ?",
+      "answer": "Pour obtenir des références structurées, des filtres et une extension automatique des formules et des plages associées."
+    },
+    {
+      "id": "excel-013",
+      "level": "Débutant",
+      "question": "Comment filtrer un tableau ?",
+      "answer": "Activer les filtres puis choisir les critères. Les lignes masquées restent présentes et certaines agrégations continuent de les inclure."
+    },
+    {
+      "id": "excel-014",
+      "level": "Débutant",
+      "question": "Comment trier sans désaligner les données ?",
+      "answer": "Trier tout le tableau et identifier correctement les en-têtes ; trier une seule colonne peut rompre la correspondance entre les lignes."
+    },
+    {
+      "id": "excel-015",
+      "level": "Débutant",
+      "question": "À quoi sert la validation des données ?",
+      "answer": "À guider ou restreindre les saisies selon une liste ou une règle. Elle ne constitue pas une sécurité absolue contre les imports incorrects."
+    },
+    {
+      "id": "excel-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la mise en forme conditionnelle ?",
+      "answer": "Une règle visuelle dépendant d'une valeur ou d'une formule, utile pour repérer écarts et anomalies sans modifier les données."
+    },
+    {
+      "id": "excel-017",
+      "level": "Débutant",
+      "question": "Comment figer les en-têtes ?",
+      "answer": "Utiliser Figer les volets à partir de la cellule appropriée pour garder visibles lignes ou colonnes pendant le défilement."
+    },
+    {
+      "id": "excel-018",
+      "level": "Débutant",
+      "question": "Pourquoi un nombre est-il stocké comme texte ?",
+      "answer": "Un import, une apostrophe ou un séparateur local peut provoquer ce type. Vérifier puis convertir explicitement avant les calculs."
+    },
+    {
+      "id": "excel-019",
+      "level": "Débutant",
+      "question": "Comment concaténer des textes ?",
+      "answer": "Utiliser l'opérateur & ou une fonction adaptée comme JOINDRE.TEXTE pour inclure un séparateur et gérer les cellules vides."
+    },
+    {
+      "id": "excel-020",
+      "level": "Débutant",
+      "question": "À quoi sert SUPPRESPACE ?",
+      "answer": "À supprimer les espaces superflus ordinaires. Les espaces insécables provenant du web peuvent nécessiter un remplacement supplémentaire."
+    },
+    {
+      "id": "excel-021",
+      "level": "Débutant",
+      "question": "Comment extraire le début d'un texte ?",
+      "answer": "GAUCHE retourne un nombre de caractères depuis le début ; STXT extrait une portion à partir d'une position donnée."
+    },
+    {
+      "id": "excel-022",
+      "level": "Débutant",
+      "question": "Comment Excel stocke-t-il les dates ?",
+      "answer": "Comme des numéros de série avec une partie décimale pour l'heure. Le format affiche une date sans changer cette valeur sous-jacente."
+    },
+    {
+      "id": "excel-023",
+      "level": "Débutant",
+      "question": "Comment afficher une date sans la convertir en texte ?",
+      "answer": "Appliquer un format de cellule. TEXTE produit une chaîne et peut compliquer les calculs et tris ultérieurs."
+    },
+    {
+      "id": "excel-024",
+      "level": "Débutant",
+      "question": "Comment calculer une durée entre deux dates ?",
+      "answer": "Soustraire les valeurs de dates puis choisir un format adapté. Pour les heures cumulées, un format comme [h]:mm évite un retour après 24 heures."
+    },
+    {
+      "id": "excel-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un tableau croisé dynamique ?",
+      "answer": "Un outil qui regroupe et agrège des données par dimensions, sans modifier les lignes sources."
+    },
+    {
+      "id": "excel-026",
+      "level": "Débutant",
+      "question": "Pourquoi actualiser un tableau croisé ?",
+      "answer": "Son cache ne reflète pas automatiquement toutes les modifications de la source. Une actualisation recharge les données utilisées."
+    },
+    {
+      "id": "excel-027",
+      "level": "Débutant",
+      "question": "Comment choisir un graphique lisible ?",
+      "answer": "Barres pour comparer, courbe pour une tendance, nuage pour une relation ; conserver titres, unités et axes compréhensibles."
+    },
+    {
+      "id": "excel-028",
+      "level": "Débutant",
+      "question": "Que signifie #DIV/0! ?",
+      "answer": "Une division par zéro ou par une référence considérée comme nulle. Corriger la logique ou gérer explicitement ce cas."
+    },
+    {
+      "id": "excel-029",
+      "level": "Débutant",
+      "question": "Que signifie #N/A ?",
+      "answer": "Une valeur recherchée n'a pas été trouvée ou est indisponible ; vérifier clés, types et espaces avant de masquer l'erreur."
+    },
+    {
+      "id": "excel-030",
+      "level": "Débutant",
+      "question": "Que signifie #REF! ?",
+      "answer": "Une formule contient une référence devenue invalide, souvent après une suppression de cellules ou de feuilles."
+    },
+    {
+      "id": "excel-031",
+      "level": "Débutant",
+      "question": "Comment copier seulement les valeurs ?",
+      "answer": "Utiliser Collage spécial puis Valeurs. Cela remplace les formules par leurs résultats actuels et supprime leur recalcul."
+    },
+    {
+      "id": "excel-032",
+      "level": "Débutant",
+      "question": "Pourquoi éviter les cellules fusionnées dans les données ?",
+      "answer": "Elles gênent tri, filtres, copier-coller et analyse tabulaire. Réserver les effets de présentation aux zones de titre."
+    },
+    {
+      "id": "excel-033",
+      "level": "Débutant",
+      "question": "Comment préparer une table analysable ?",
+      "answer": "Une ligne par observation, une colonne par variable, un seul en-tête, aucun sous-total intercalé et des types cohérents."
+    },
+    {
+      "id": "excel-034",
+      "level": "Débutant",
+      "question": "Comment protéger les informations d'un classeur ?",
+      "answer": "Limiter le partage et utiliser les protections adaptées. La protection d'une feuille évite surtout les modifications ; elle ne chiffre pas le fichier."
+    },
+    {
+      "id": "excel-035",
+      "level": "Intermédiaire",
+      "question": "Comment sommer selon un critère ?",
+      "answer": "SOMME.SI additionne une plage selon un critère. SOMME.SI.ENS permet plusieurs critères combinés par ET.",
+      "code": "=SOMME.SI.ENS(Ventes[Montant];Ventes[Region];\"Nord\")",
+      "language": "excel"
+    },
+    {
+      "id": "excel-036",
+      "level": "Intermédiaire",
+      "question": "Comment compter selon plusieurs conditions ?",
+      "answer": "NB.SI.ENS applique plusieurs critères à des plages de même taille ; chaque ligne doit satisfaire tous les critères.",
+      "code": "=NB.SI.ENS(Ventes[Region];\"Nord\";Ventes[Montant];\">100\")",
+      "language": "excel"
+    },
+    {
+      "id": "excel-037",
+      "level": "Intermédiaire",
+      "question": "Comment calculer une moyenne conditionnelle ?",
+      "answer": "MOYENNE.SI.ENS calcule la moyenne des lignes respectant les critères ; définir le comportement lorsqu'aucune ligne ne correspond."
+    },
+    {
+      "id": "excel-038",
+      "level": "Intermédiaire",
+      "question": "Quel risque avec RECHERCHEV ?",
+      "answer": "Son indice de colonne est fragile et le mode approximatif peut surprendre. Pour une clé exacte, spécifier explicitement FAUX."
+    },
+    {
+      "id": "excel-039",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser RECHERCHEX ?",
+      "answer": "Elle sépare plage de recherche et plage de retour, accepte une recherche à gauche et utilise par défaut une correspondance exacte.",
+      "code": "=RECHERCHEX(A2;Clients[Id];Clients[Nom];\"Introuvable\")",
+      "language": "excel"
+    },
+    {
+      "id": "excel-040",
+      "level": "Intermédiaire",
+      "question": "INDEX et EQUIV servent-ils encore ?",
+      "answer": "Oui, notamment pour la compatibilité et certaines recherches flexibles. EQUIV localise une position puis INDEX retourne la valeur correspondante."
+    },
+    {
+      "id": "excel-041",
+      "level": "Intermédiaire",
+      "question": "Comment rechercher sur plusieurs critères ?",
+      "answer": "Créer une clé composite non ambiguë ou utiliser une formule matricielle adaptée ; vérifier les doublons qui rendent la correspondance non unique."
+    },
+    {
+      "id": "excel-042",
+      "level": "Intermédiaire",
+      "question": "À quoi sert SIERREUR ?",
+      "answer": "À remplacer toute erreur par une valeur alternative. Ne pas l'utiliser pour masquer une erreur de conception inconnue."
+    },
+    {
+      "id": "excel-043",
+      "level": "Intermédiaire",
+      "question": "SI.NON.DISP est-il plus ciblé ?",
+      "answer": "Oui, il traite spécifiquement #N/A, conservant les autres erreurs utiles au diagnostic."
+    },
+    {
+      "id": "excel-044",
+      "level": "Intermédiaire",
+      "question": "Comment calculer un pourcentage d'évolution ?",
+      "answer": "Calculer (nouveau - ancien) / ancien puis formater en pourcentage ; définir le cas où la référence vaut zéro."
+    },
+    {
+      "id": "excel-045",
+      "level": "Intermédiaire",
+      "question": "Comment calculer une moyenne pondérée ?",
+      "answer": "Diviser SOMMEPROD(valeurs; poids) par SOMME(poids), en vérifiant que les poids correspondent aux bonnes lignes.",
+      "code": "=SOMMEPROD(B2:B10;C2:C10)/SOMME(C2:C10)",
+      "language": "excel"
+    },
+    {
+      "id": "excel-046",
+      "level": "Intermédiaire",
+      "question": "À quoi sert SOUS.TOTAL ?",
+      "answer": "À agréger une plage en tenant compte des lignes filtrées et, selon le code choisi, des lignes masquées manuellement."
+    },
+    {
+      "id": "excel-047",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser des références structurées ?",
+      "answer": "Elles nomment les colonnes d'un tableau et s'adaptent à son extension, rendant les formules plus lisibles et robustes."
+    },
+    {
+      "id": "excel-048",
+      "level": "Intermédiaire",
+      "question": "Comment supprimer les doublons sans perdre d'information ?",
+      "answer": "Définir d'abord la clé et la règle de conservation, conserver une copie source et comparer les volumes avant et après."
+    },
+    {
+      "id": "excel-049",
+      "level": "Intermédiaire",
+      "question": "Comment identifier une clé dupliquée ?",
+      "answer": "Compter ses occurrences avec NB.SI ou un regroupement ; vérifier si le doublon est une erreur ou un grain plus fin légitime."
+    },
+    {
+      "id": "excel-050",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que Power Query dans Excel ?",
+      "answer": "Un outil de connexion et transformation reproductible, adapté aux imports récurrents plutôt qu'aux nettoyages manuels répétés."
+    },
+    {
+      "id": "excel-051",
+      "level": "Intermédiaire",
+      "question": "Fusionner et ajouter dans Power Query : différence ?",
+      "answer": "Fusionner joint des tables sur des clés ; ajouter empile leurs lignes en alignant les colonnes par nom."
+    },
+    {
+      "id": "excel-052",
+      "level": "Intermédiaire",
+      "question": "Comment importer correctement un CSV ?",
+      "answer": "Choisir encodage, délimiteur, paramètres régionaux et types. Les zéros initiaux d'un code doivent être conservés comme texte."
+    },
+    {
+      "id": "excel-053",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les séparateurs de formule varient-ils ?",
+      "answer": "Ils dépendent des paramètres régionaux. Les noms localisés des fonctions et séparateurs décimaux peuvent aussi différer."
+    },
+    {
+      "id": "excel-054",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une formule matricielle dynamique ?",
+      "answer": "Une formule qui retourne plusieurs cellules et se déverse automatiquement dans une zone libre sur les versions compatibles."
+    },
+    {
+      "id": "excel-055",
+      "level": "Intermédiaire",
+      "question": "Que fait FILTRE ?",
+      "answer": "Elle retourne les lignes ou colonnes correspondant à un tableau de conditions, avec un résultat alternatif si aucune ne correspond.",
+      "code": "=FILTRE(Ventes;Ventes[Region]=\"Nord\";\"Aucun résultat\")",
+      "language": "excel"
+    },
+    {
+      "id": "excel-056",
+      "level": "Intermédiaire",
+      "question": "Que fait UNIQUE ?",
+      "answer": "Elle extrait des valeurs distinctes ou, selon l'option, uniquement celles apparaissant une fois ; ces deux besoins sont différents."
+    },
+    {
+      "id": "excel-057",
+      "level": "Intermédiaire",
+      "question": "Que fait TRIER ?",
+      "answer": "Elle produit une copie triée d'une plage sans modifier la source, utile dans un résultat dynamique."
+    },
+    {
+      "id": "excel-058",
+      "level": "Intermédiaire",
+      "question": "Que signifie #PROPAGATION! ?",
+      "answer": "Une formule dynamique ne peut pas déverser son résultat, par exemple parce que des cellules occupent la zone de sortie."
+    },
+    {
+      "id": "excel-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert LET ?",
+      "answer": "À nommer des calculs intermédiaires dans une formule, améliorant sa lisibilité et évitant certaines répétitions.",
+      "code": "=LET(prix;B2;quantite;C2;prix*quantite)",
+      "language": "excel"
+    },
+    {
+      "id": "excel-060",
+      "level": "Intermédiaire",
+      "question": "Comment calculer un rang ?",
+      "answer": "RANG.EQ donne un classement avec ex æquo ; préciser l'ordre et la règle souhaitée pour les égalités."
+    },
+    {
+      "id": "excel-061",
+      "level": "Intermédiaire",
+      "question": "Comment regrouper les dates dans un TCD ?",
+      "answer": "Utiliser un regroupement temporel ou des colonnes calendrier ; vérifier que la source contient de vraies dates sans valeurs invalides."
+    },
+    {
+      "id": "excel-062",
+      "level": "Intermédiaire",
+      "question": "Comment compter des clients distincts ?",
+      "answer": "Utiliser le modèle de données et un compte distinct, ou une combinaison de UNIQUE et d'un comptage compatible avec la version."
+    },
+    {
+      "id": "excel-063",
+      "level": "Intermédiaire",
+      "question": "Comment auditer une formule complexe ?",
+      "answer": "Décomposer les sous-expressions, utiliser l'évaluation de formule et vérifier les précédents/dépendants sur des cas connus."
+    },
+    {
+      "id": "excel-064",
+      "level": "Intermédiaire",
+      "question": "Pourquoi le mode de calcul manuel est-il risqué ?",
+      "answer": "Les résultats peuvent rester obsolètes après modification. Vérifier le mode et recalculer avant de diffuser le classeur."
+    },
+    {
+      "id": "excel-065",
+      "level": "Intermédiaire",
+      "question": "Comment limiter une erreur d'arrondi ?",
+      "answer": "Garder la précision pendant les étapes intermédiaires, arrondir à l'étape métier définie et distinguer format d'affichage et valeur réelle."
+    },
+    {
+      "id": "excel-066",
+      "level": "Intermédiaire",
+      "question": "Comment créer une liste déroulante évolutive ?",
+      "answer": "Utiliser une source structurée ou une plage dynamique compatible avec la validation, puis tester l'ajout et la suppression d'éléments."
+    },
+    {
+      "id": "excel-067",
+      "level": "Intermédiaire",
+      "question": "Comment comparer deux extractions ?",
+      "answer": "Définir une clé, rapprocher les lignes et classer ajouts, suppressions et modifications. Comparer seulement les totaux peut cacher des écarts compensés."
+    },
+    {
+      "id": "excel-068",
+      "level": "Avancé",
+      "question": "Pourquoi éviter INDIRECT à grande échelle ?",
+      "answer": "La fonction est volatile, rend les dépendances moins visibles et peut ralentir les classeurs complexes ; rechercher une référence structurée alternative."
+    },
+    {
+      "id": "excel-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une fonction volatile ?",
+      "answer": "Une fonction recalculée fréquemment lors des cycles de calcul, comme ALEA ou INDIRECT ; son impact dépend des dépendances du classeur."
+    },
+    {
+      "id": "excel-070",
+      "level": "Avancé",
+      "question": "Comment optimiser un classeur lent ?",
+      "answer": "Mesurer le recalcul, réduire plages excessives, fonctions volatiles et formules répétées, puis vérifier liens externes et taille du modèle."
+    },
+    {
+      "id": "excel-071",
+      "level": "Avancé",
+      "question": "Quand utiliser Power Pivot ?",
+      "answer": "Pour analyser plusieurs tables reliées et créer des mesures DAX, notamment lorsque les calculs dépassent un simple TCD classique."
+    },
+    {
+      "id": "excel-072",
+      "level": "Avancé",
+      "question": "Comment concevoir un modèle relationnel Excel ?",
+      "answer": "Définir grain, tables de faits, dimensions et clés uniques, puis vérifier cardinalités et chemins de filtrage."
+    },
+    {
+      "id": "excel-073",
+      "level": "Avancé",
+      "question": "Pourquoi éviter une recherche approximative sur une table non triée ?",
+      "answer": "Certaines fonctions exigent un ordre pour ce mode et peuvent retourner une valeur incorrecte sans erreur explicite."
+    },
+    {
+      "id": "excel-074",
+      "level": "Avancé",
+      "question": "Comment réaliser une analyse de sensibilité ?",
+      "answer": "Définir entrées, sortie et scénarios ; utiliser des tables de données ou un modèle paramétré et vérifier les hypothèses."
+    },
+    {
+      "id": "excel-075",
+      "level": "Avancé",
+      "question": "À quoi sert le Solveur ?",
+      "answer": "À optimiser une cellule objectif en modifiant des variables sous contraintes. Le choix du moteur dépend de la forme du problème."
+    },
+    {
+      "id": "excel-076",
+      "level": "Avancé",
+      "question": "Quelles limites surveiller avec le Solveur ?",
+      "answer": "La solution peut être locale, sensible aux valeurs initiales et aux contraintes ; vérifier faisabilité, stabilité et interprétation métier."
+    },
+    {
+      "id": "excel-077",
+      "level": "Avancé",
+      "question": "Comment distinguer formule et modèle de données ?",
+      "answer": "La formule calcule dans des cellules ; le modèle relie et agrège des tables. Le bon outil dépend du volume, du grain et de la réutilisation."
+    },
+    {
+      "id": "excel-078",
+      "level": "Avancé",
+      "question": "Comment gérer des dates ambiguës à l'import ?",
+      "answer": "Fixer explicitement la locale et le format source ; une date comme 03/04 ne peut pas être interprétée fiablement sans convention."
+    },
+    {
+      "id": "excel-079",
+      "level": "Avancé",
+      "question": "Comment traiter les valeurs extrêmes dans Excel ?",
+      "answer": "Les signaler et vérifier leur origine avant exclusion. Une valeur atypique peut être une erreur ou une observation légitime importante."
+    },
+    {
+      "id": "excel-080",
+      "level": "Avancé",
+      "question": "Comment construire un contrôle de rapprochement ?",
+      "answer": "Comparer volumes, totaux et clés à une référence indépendante, puis produire les exceptions avec une tolérance définie."
+    },
+    {
+      "id": "excel-081",
+      "level": "Avancé",
+      "question": "Pourquoi séparer entrées, calculs et restitutions ?",
+      "answer": "Pour faciliter compréhension, audit et mise à jour, et éviter qu'une saisie manuelle écrase une formule critique."
+    },
+    {
+      "id": "excel-082",
+      "level": "Avancé",
+      "question": "Comment rendre un classeur maintenable ?",
+      "answer": "Nommer clairement feuilles et tables, centraliser paramètres, documenter hypothèses et éviter les liens externes implicites."
+    },
+    {
+      "id": "excel-083",
+      "level": "Avancé",
+      "question": "Qu'est-ce que LAMBDA ?",
+      "answer": "Une fonction permettant de définir des fonctions personnalisées à partir de formules, réutilisables sans VBA sur les versions compatibles."
+    },
+    {
+      "id": "excel-084",
+      "level": "Avancé",
+      "question": "Quand préférer VBA à des formules ?",
+      "answer": "Pour automatiser des interactions ou opérations non couvertes simplement ; évaluer maintenance, sécurité et compatibilité avant d'ajouter du code."
+    },
+    {
+      "id": "excel-085",
+      "level": "Avancé",
+      "question": "Quel risque présentent les macros ?",
+      "answer": "Elles peuvent exécuter du code malveillant. Utiliser des sources fiables, des politiques de signature et ne pas demander de désactiver les protections."
+    },
+    {
+      "id": "excel-086",
+      "level": "Avancé",
+      "question": "Comment éviter des données sensibles dans un fichier partagé ?",
+      "answer": "Minimiser les données, supprimer les zones et caches inutiles, vérifier connexions et feuilles masquées, et contrôler les autorisations de diffusion."
+    },
+    {
+      "id": "excel-087",
+      "level": "Avancé",
+      "question": "Masquer une feuille protège-t-il ses données ?",
+      "answer": "Non. La dissimulation est une aide d'interface, pas une mesure de confidentialité ni un chiffrement."
+    },
+    {
+      "id": "excel-088",
+      "level": "Avancé",
+      "question": "Comment fiabiliser une actualisation Power Query ?",
+      "answer": "Paramétrer chemins, définir types, contrôler schéma et volumes, puis rendre les erreurs visibles plutôt que les supprimer silencieusement."
+    },
+    {
+      "id": "excel-089",
+      "level": "Avancé",
+      "question": "Pourquoi une jointure Power Query multiplie-t-elle les lignes ?",
+      "answer": "La clé de la table jointe n'est pas unique : chaque correspondance produit une ligne. Vérifier le grain avant de dédupliquer."
+    },
+    {
+      "id": "excel-090",
+      "level": "Avancé",
+      "question": "Comment tester une formule de prix ?",
+      "answer": "Couvrir valeurs limites, remises, taxes, valeurs manquantes et règles d'arrondi avec des résultats calculés indépendamment."
+    },
+    {
+      "id": "excel-091",
+      "level": "Avancé",
+      "question": "Comment gérer les jours ouvrés ?",
+      "answer": "Utiliser des fonctions de jours ouvrés avec calendrier de jours fériés et définition des week-ends correspondant au contexte réel."
+    },
+    {
+      "id": "excel-092",
+      "level": "Avancé",
+      "question": "Comment analyser une cohorte ?",
+      "answer": "Définir événement d'entrée, période et métrique, puis comparer l'évolution par ancienneté plutôt que mélanger des populations à des stades différents."
+    },
+    {
+      "id": "excel-093",
+      "level": "Avancé",
+      "question": "Comment construire une prévision crédible ?",
+      "answer": "Séparer tendance et saisonnalité, garder une période de validation et comparer à une référence simple ; une courbe ajustée n'est pas une preuve de prévision."
+    },
+    {
+      "id": "excel-094",
+      "level": "Avancé",
+      "question": "Comment éviter la confusion zéro et absence ?",
+      "answer": "Conserver des indicateurs de disponibilité et choisir explicitement l'affichage ; remplacer chaque vide par zéro peut modifier moyennes et décisions."
+    },
+    {
+      "id": "excel-095",
+      "level": "Avancé",
+      "question": "Comment gérer une table dépassant la feuille ?",
+      "answer": "La limite d'une feuille est de 1 048 576 lignes. Charger dans un modèle adapté ou une base plutôt que fractionner arbitrairement les données."
+    },
+    {
+      "id": "excel-096",
+      "level": "Avancé",
+      "question": "Comment tracer les versions d'un classeur critique ?",
+      "answer": "Conserver des versions contrôlées, un journal des changements et des tests de référence ; les modifications binaires sont difficiles à revoir dans Git."
+    },
+    {
+      "id": "excel-097",
+      "level": "Avancé",
+      "question": "Comment éviter la dérive d'un reporting mensuel ?",
+      "answer": "Automatiser les imports, centraliser les règles et comparer chaque période à des contrôles stables avec un responsable de validation."
+    },
+    {
+      "id": "excel-098",
+      "level": "Avancé",
+      "question": "Comment expliquer un écart entre Excel et SQL ?",
+      "answer": "Vérifier périmètre, filtres, doublons, valeurs nulles, dates, types et arrondis ; comparer des lignes unitaires avant les agrégats."
+    },
+    {
+      "id": "excel-099",
+      "level": "Avancé",
+      "question": "Comment calculer une somme sans double compter des commandes ?",
+      "answer": "Définir le grain ; si le montant commande est répété par ligne, agréger d'abord une ligne par commande ou utiliser une table de commandes distincte."
+    },
+    {
+      "id": "excel-100",
+      "level": "Avancé",
+      "question": "Comment livrer un tableau de bord Excel ?",
+      "answer": "Fournir sources, fréquence d'actualisation, définitions des indicateurs, mode d'emploi et contrôles ; tester le fichier avec l'environnement du destinataire."
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "id": "cybersecurite",
+  "title": "Cybersécurité",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "cybersecurite-001",
+      "level": "Débutant",
+      "question": "Que couvre la cybersécurité ?",
+      "answer": "La protection des systèmes, données et opérations contre accès non autorisés, altérations et interruptions."
+    },
+    {
+      "id": "cybersecurite-002",
+      "level": "Débutant",
+      "question": "Quels sont les piliers confidentialité, intégrité et disponibilité ?",
+      "answer": "Limiter l'accès aux personnes autorisées, préserver l'exactitude des données et maintenir les services accessibles selon les besoins."
+    },
+    {
+      "id": "cybersecurite-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un actif ?",
+      "answer": "Un élément ayant de la valeur pour l'organisation : données, service, infrastructure ou compétence."
+    },
+    {
+      "id": "cybersecurite-004",
+      "level": "Débutant",
+      "question": "Menace et vulnérabilité diffèrent-elles ?",
+      "answer": "La menace peut provoquer un dommage ; la vulnérabilité est une faiblesse susceptible d'être exploitée."
+    },
+    {
+      "id": "cybersecurite-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un risque ?",
+      "answer": "Une combinaison de vraisemblance et d'impact d'un scénario sur les objectifs de l'organisation."
+    },
+    {
+      "id": "cybersecurite-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une surface d'attaque ?",
+      "answer": "L'ensemble des interfaces et possibilités par lesquelles un adversaire peut interagir avec le système."
+    },
+    {
+      "id": "cybersecurite-007",
+      "level": "Débutant",
+      "question": "Authentification et autorisation diffèrent-elles ?",
+      "answer": "L'authentification vérifie l'identité ; l'autorisation décide des actions permises à cette identité."
+    },
+    {
+      "id": "cybersecurite-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce que MFA ?",
+      "answer": "L'utilisation de plusieurs facteurs indépendants, comme connaissance, possession ou caractéristique biométrique."
+    },
+    {
+      "id": "cybersecurite-009",
+      "level": "Débutant",
+      "question": "Deux mots de passe constituent-ils MFA ?",
+      "answer": "Non. Ils relèvent du même facteur de connaissance."
+    },
+    {
+      "id": "cybersecurite-010",
+      "level": "Débutant",
+      "question": "Pourquoi privilégier un gestionnaire de mots de passe ?",
+      "answer": "Il facilite des secrets uniques et robustes sans les mémoriser tous, sous protection adaptée du coffre."
+    },
+    {
+      "id": "cybersecurite-011",
+      "level": "Débutant",
+      "question": "Pourquoi réutiliser un mot de passe est-il dangereux ?",
+      "answer": "Une fuite sur un service peut permettre l'accès à d'autres comptes par réutilisation d'identifiants."
+    },
+    {
+      "id": "cybersecurite-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le phishing ?",
+      "answer": "Une tromperie visant à obtenir une action ou information sensible en usurpant une source de confiance."
+    },
+    {
+      "id": "cybersecurite-013",
+      "level": "Débutant",
+      "question": "Comment réagir à un courriel suspect ?",
+      "answer": "Éviter liens et pièces jointes, vérifier par un canal connu et signaler selon la procédure de l'organisation."
+    },
+    {
+      "id": "cybersecurite-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un logiciel malveillant ?",
+      "answer": "Un programme conçu pour compromettre confidentialité, intégrité ou disponibilité, ou réaliser une action non autorisée."
+    },
+    {
+      "id": "cybersecurite-015",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un ransomware ?",
+      "answer": "Un logiciel ou une opération d'extorsion bloquant ou volant des données, souvent avec chiffrement des systèmes."
+    },
+    {
+      "id": "cybersecurite-016",
+      "level": "Débutant",
+      "question": "Pourquoi mettre à jour les logiciels ?",
+      "answer": "Les correctifs réduisent les vulnérabilités connues ; tester et prioriser selon exposition et criticité."
+    },
+    {
+      "id": "cybersecurite-017",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un pare-feu ?",
+      "answer": "Un contrôle filtrant des communications selon une politique ; il ne remplace pas les protections applicatives."
+    },
+    {
+      "id": "cybersecurite-018",
+      "level": "Débutant",
+      "question": "À quoi sert un antivirus ou EDR ?",
+      "answer": "À détecter et parfois bloquer des activités malveillantes ; ses alertes nécessitent analyse et réponse."
+    },
+    {
+      "id": "cybersecurite-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le moindre privilège ?",
+      "answer": "Donner seulement les accès nécessaires, pour la durée utile, et les réviser régulièrement."
+    },
+    {
+      "id": "cybersecurite-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce que la défense en profondeur ?",
+      "answer": "La combinaison de protections indépendantes pour limiter l'impact de l'échec d'un seul contrôle."
+    },
+    {
+      "id": "cybersecurite-021",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le chiffrement ?",
+      "answer": "Une transformation réversible avec une clé visant notamment à préserver la confidentialité des données."
+    },
+    {
+      "id": "cybersecurite-022",
+      "level": "Débutant",
+      "question": "Chiffrement et hachage diffèrent-ils ?",
+      "answer": "Le chiffrement est réversible avec une clé ; le hachage produit une empreinte non conçue pour être inversée."
+    },
+    {
+      "id": "cybersecurite-023",
+      "level": "Débutant",
+      "question": "À quoi sert une signature numérique ?",
+      "answer": "À vérifier intégrité et provenance d'un message via une clé publique de confiance.",
+      "language": "bash",
+      "code": "# Vérifier avec une clé publique obtenue par un canal fiable\nopenssl dgst -sha256 -verify cle-publique.pem -signature fichier.sig fichier.tar.gz"
+    },
+    {
+      "id": "cybersecurite-024",
+      "level": "Débutant",
+      "question": "Pourquoi ne pas stocker les mots de passe en clair ?",
+      "answer": "Une fuite exposerait directement les comptes ; utiliser un algorithme dédié avec sel et paramètres adaptés."
+    },
+    {
+      "id": "cybersecurite-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un sel de mot de passe ?",
+      "answer": "Une valeur unique non secrète empêchant notamment les empreintes identiques et les précalculs partagés.",
+      "language": "python",
+      "code": "from argon2 import PasswordHasher\n# Bibliothèque argon2-cffi ; sel géré par la bibliothèque.\nph = PasswordHasher()\nempreinte = ph.hash(mot_de_passe)\nph.verify(empreinte, candidat)"
+    },
+    {
+      "id": "cybersecurite-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une sauvegarde isolée ?",
+      "answer": "Une copie dont l'accès et le cycle de vie limitent les modifications depuis les systèmes protégés."
+    },
+    {
+      "id": "cybersecurite-027",
+      "level": "Débutant",
+      "question": "Pourquoi tester les restaurations ?",
+      "answer": "Une sauvegarde inutilisable ou trop lente ne permet pas de respecter les objectifs de récupération."
+    },
+    {
+      "id": "cybersecurite-028",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un incident de sécurité ?",
+      "answer": "Un événement compromettant ou menaçant la sécurité selon les critères définis par l'organisation."
+    },
+    {
+      "id": "cybersecurite-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un journal d'audit ?",
+      "answer": "Une trace d'actions et d'événements utilisée pour enquête, surveillance et responsabilité."
+    },
+    {
+      "id": "cybersecurite-030",
+      "level": "Débutant",
+      "question": "Faut-il journaliser les secrets ?",
+      "answer": "Non. Limiter ou masquer jetons, mots de passe et données sensibles pour éviter de créer une nouvelle fuite."
+    },
+    {
+      "id": "cybersecurite-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une donnée sensible ?",
+      "answer": "Une donnée dont l'exposition ou l'altération peut causer un dommage ; la classification dépend du contexte."
+    },
+    {
+      "id": "cybersecurite-032",
+      "level": "Débutant",
+      "question": "Pourquoi verrouiller sa session ?",
+      "answer": "Pour empêcher un accès opportuniste avec une identité déjà authentifiée."
+    },
+    {
+      "id": "cybersecurite-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une politique de sécurité ?",
+      "answer": "Des règles et responsabilités exprimant les exigences de protection et les comportements attendus."
+    },
+    {
+      "id": "cybersecurite-034",
+      "level": "Débutant",
+      "question": "Pourquoi sensibiliser les utilisateurs ?",
+      "answer": "Pour améliorer détection et réactions, en complément de contrôles techniques et de processus utilisables."
+    },
+    {
+      "id": "cybersecurite-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une injection SQL ?",
+      "answer": "Une entrée modifie la structure d'une requête ; utiliser des requêtes paramétrées et des permissions minimales.",
+      "language": "python",
+      "code": "import sqlite3\nconnexion = sqlite3.connect(\"application.db\")\n# La valeur reste distincte de la structure SQL.\nligne = connexion.execute(\n    \"SELECT id FROM utilisateurs WHERE email = ?\",\n    (email_saisi,)\n).fetchone()"
+    },
+    {
+      "id": "cybersecurite-036",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une XSS ?",
+      "answer": "Un contenu non fiable s'exécute dans le navigateur d'une victime ; appliquer encodage contextuel et protections complémentaires.",
+      "language": "javascript",
+      "code": "// Pour afficher du texte non fiable sans interprétation HTML :\nelement.textContent = valeurUtilisateur;"
+    },
+    {
+      "id": "cybersecurite-037",
+      "level": "Intermédiaire",
+      "question": "XSS stockée et réfléchie diffèrent-elles ?",
+      "answer": "La stockée persiste dans le système ; la réfléchie revient généralement dans une réponse liée à une requête."
+    },
+    {
+      "id": "cybersecurite-038",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une CSRF ?",
+      "answer": "Une victime authentifiée déclenche involontairement une action ; utiliser protections anti-CSRF et cookies adaptés au contexte."
+    },
+    {
+      "id": "cybersecurite-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une SSRF ?",
+      "answer": "Un serveur effectue une requête vers une destination contrôlée par l'attaquant ; restreindre destinations et accès réseau."
+    },
+    {
+      "id": "cybersecurite-040",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une faille de contrôle d'accès objet ?",
+      "answer": "Un utilisateur accède à un objet non autorisé en manipulant son identifiant ; vérifier chaque accès côté serveur."
+    },
+    {
+      "id": "cybersecurite-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi masquer un bouton ne sécurise-t-il pas une action ?",
+      "answer": "Le client est contrôlable ; l'autorisation doit être vérifiée sur le serveur à chaque opération sensible."
+    },
+    {
+      "id": "cybersecurite-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que la validation d'entrée ?",
+      "answer": "Vérifier type, format, taille et règles métier des données ; cela complète l'encodage et les requêtes paramétrées."
+    },
+    {
+      "id": "cybersecurite-043",
+      "level": "Intermédiaire",
+      "question": "Validation et échappement sont-ils interchangeables ?",
+      "answer": "Non. La validation contrôle l'acceptabilité ; l'échappement adapte une valeur au contexte de sortie."
+    },
+    {
+      "id": "cybersecurite-044",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Content Security Policy ?",
+      "answer": "À limiter les sources et comportements autorisés dans le navigateur, réduisant certains impacts de XSS."
+    },
+    {
+      "id": "cybersecurite-045",
+      "level": "Intermédiaire",
+      "question": "Que protège HttpOnly sur un cookie ?",
+      "answer": "Il empêche sa lecture directe par les scripts ; il n'empêche pas toutes les actions possibles lors d'une XSS.",
+      "language": "http",
+      "code": "Set-Cookie: session=valeur-opaque; Path=/; Secure; HttpOnly; SameSite=Lax"
+    },
+    {
+      "id": "cybersecurite-046",
+      "level": "Intermédiaire",
+      "question": "Que protège Secure sur un cookie ?",
+      "answer": "Il limite son envoi aux connexions sécurisées selon les règles du navigateur."
+    },
+    {
+      "id": "cybersecurite-047",
+      "level": "Intermédiaire",
+      "question": "À quoi sert SameSite ?",
+      "answer": "Il contrôle l'envoi de cookies dans certains contextes intersites et contribue à limiter certaines attaques CSRF."
+    },
+    {
+      "id": "cybersecurite-048",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un jeton de session ?",
+      "answer": "Une valeur représentant une session authentifiée ; sa possession peut suffire à agir au nom de l'utilisateur."
+    },
+    {
+      "id": "cybersecurite-049",
+      "level": "Intermédiaire",
+      "question": "Pourquoi renouveler la session après connexion ?",
+      "answer": "Pour réduire notamment le risque de fixation de session et établir un nouveau contexte de confiance."
+    },
+    {
+      "id": "cybersecurite-050",
+      "level": "Intermédiaire",
+      "question": "Pourquoi limiter durée et portée d'un token ?",
+      "answer": "Pour réduire la fenêtre et l'impact d'une fuite, en tenant compte de la révocation nécessaire."
+    },
+    {
+      "id": "cybersecurite-051",
+      "level": "Intermédiaire",
+      "question": "Un JWT signé est-il chiffré ?",
+      "answer": "Non. Sa charge utile est généralement lisible ; la signature protège l'intégrité, pas la confidentialité."
+    },
+    {
+      "id": "cybersecurite-052",
+      "level": "Intermédiaire",
+      "question": "Comment valider correctement un JWT ?",
+      "answer": "Vérifier signature et algorithme attendu, issuer, audience, expiration et autres contraintes nécessaires à l'application."
+    },
+    {
+      "id": "cybersecurite-053",
+      "level": "Intermédiaire",
+      "question": "OAuth 2.0 et OpenID Connect diffèrent-ils ?",
+      "answer": "OAuth délègue l'autorisation ; OpenID Connect ajoute une couche d'identité et d'authentification."
+    },
+    {
+      "id": "cybersecurite-054",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser PKCE ?",
+      "answer": "Il lie l'échange du code d'autorisation au client ayant initié le flux, réduisant certains risques d'interception."
+    },
+    {
+      "id": "cybersecurite-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un coffre de secrets ?",
+      "answer": "Un service centralisant stockage, accès, audit et parfois rotation des secrets avec des identités contrôlées."
+    },
+    {
+      "id": "cybersecurite-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une rotation de clés ?",
+      "answer": "Le remplacement planifié ou d'urgence d'une clé, avec gestion de compatibilité et retrait des anciennes valeurs."
+    },
+    {
+      "id": "cybersecurite-057",
+      "level": "Intermédiaire",
+      "question": "Pourquoi séparer les comptes administrateurs ?",
+      "answer": "Pour réduire l'exposition quotidienne des privilèges et améliorer la traçabilité des opérations sensibles."
+    },
+    {
+      "id": "cybersecurite-058",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que PAM ?",
+      "answer": "La gestion des accès privilégiés : coffre, élévation contrôlée, accès temporaire et audit selon les besoins."
+    },
+    {
+      "id": "cybersecurite-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que zero trust ?",
+      "answer": "Une approche vérifiant explicitement les accès selon identité et contexte, avec privilèges minimaux et surveillance continue."
+    },
+    {
+      "id": "cybersecurite-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une segmentation réseau ?",
+      "answer": "La séparation des zones et limitation des flux pour réduire exposition et mouvements latéraux."
+    },
+    {
+      "id": "cybersecurite-061",
+      "level": "Intermédiaire",
+      "question": "IDS et IPS diffèrent-ils ?",
+      "answer": "Un IDS détecte et alerte ; un IPS peut bloquer du trafic selon sa position et sa configuration."
+    },
+    {
+      "id": "cybersecurite-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un SIEM ?",
+      "answer": "Une plateforme centralisant et corrélant des événements pour détection et investigation."
+    },
+    {
+      "id": "cybersecurite-063",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un faux positif ?",
+      "answer": "Une alerte signalant comme malveillante une activité légitime ; l'ajustement doit préserver la détection utile."
+    },
+    {
+      "id": "cybersecurite-064",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un SOC ?",
+      "answer": "Une équipe ou fonction de surveillance, analyse et réponse aux menaces sur les systèmes."
+    },
+    {
+      "id": "cybersecurite-065",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un playbook d'incident ?",
+      "answer": "Une procédure précisant rôles, critères et actions de réponse pour un scénario défini."
+    },
+    {
+      "id": "cybersecurite-066",
+      "level": "Intermédiaire",
+      "question": "Quelles sont les premières étapes après une compromission suspectée ?",
+      "answer": "Qualifier, préserver les preuves, limiter l'impact selon procédure et impliquer les responsables sans détruire les traces."
+    },
+    {
+      "id": "cybersecurite-067",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas réinstaller immédiatement une machine compromise ?",
+      "answer": "La réinstallation peut détruire les preuves ; coordonner confinement, collecte et rétablissement selon l'urgence."
+    },
+    {
+      "id": "cybersecurite-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une chaîne de conservation des preuves ?",
+      "answer": "Une traçabilité des collectes, transferts et accès garantissant l'intégrité et le contexte des éléments recueillis."
+    },
+    {
+      "id": "cybersecurite-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la modélisation des menaces ?",
+      "answer": "L'analyse structurée des actifs, flux, frontières de confiance et scénarios d'abus pour choisir des protections."
+    },
+    {
+      "id": "cybersecurite-070",
+      "level": "Avancé",
+      "question": "À quoi sert STRIDE ?",
+      "answer": "À classer des menaces comme usurpation, altération, répudiation, divulgation, déni de service et élévation de privilèges."
+    },
+    {
+      "id": "cybersecurite-071",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une frontière de confiance ?",
+      "answer": "Un passage où changent les hypothèses de contrôle ou de privilège, nécessitant des vérifications explicites."
+    },
+    {
+      "id": "cybersecurite-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un pentest ?",
+      "answer": "Une évaluation autorisée simulant des attaques dans un périmètre, une durée et des règles définis."
+    },
+    {
+      "id": "cybersecurite-073",
+      "level": "Avancé",
+      "question": "Pentest et scan de vulnérabilités diffèrent-ils ?",
+      "answer": "Le scan automatise une recherche large ; le pentest analyse et combine des scénarios selon un objectif et un cadre."
+    },
+    {
+      "id": "cybersecurite-074",
+      "level": "Avancé",
+      "question": "Pourquoi une autorisation écrite est-elle indispensable aux tests offensifs ?",
+      "answer": "Elle définit responsabilités, périmètre et limites afin d'éviter des actions illégitimes et des dommages non maîtrisés."
+    },
+    {
+      "id": "cybersecurite-075",
+      "level": "Avancé",
+      "question": "Qu'est-ce que CVE ?",
+      "answer": "Un identifiant public d'une vulnérabilité référencée ; son existence ne décrit pas toute l'exposition d'un système."
+    },
+    {
+      "id": "cybersecurite-076",
+      "level": "Avancé",
+      "question": "À quoi sert CVSS ?",
+      "answer": "À exprimer une sévérité technique standardisée ; la priorité réelle dépend aussi du contexte et de l'exploitation observée."
+    },
+    {
+      "id": "cybersecurite-077",
+      "level": "Avancé",
+      "question": "Comment prioriser les correctifs ?",
+      "answer": "Combiner criticité métier, exposition, exploitabilité, exploitation active, protections existantes et faisabilité."
+    },
+    {
+      "id": "cybersecurite-078",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une vulnérabilité zero-day ?",
+      "answer": "Une faiblesse exploitée ou connue avant qu'un correctif ou une connaissance suffisante ne soit disponible selon le contexte."
+    },
+    {
+      "id": "cybersecurite-079",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un contrôle compensatoire ?",
+      "answer": "Une mesure réduisant le risque lorsqu'un contrôle principal ne peut être appliqué, avec suivi et limites documentés."
+    },
+    {
+      "id": "cybersecurite-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce que SAST ?",
+      "answer": "Une analyse statique recherchant des faiblesses dans le code ou ses représentations sans exécuter l'application cible."
+    },
+    {
+      "id": "cybersecurite-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce que DAST ?",
+      "answer": "Des tests dynamiques sur l'application en fonctionnement, dans un environnement et un périmètre autorisés."
+    },
+    {
+      "id": "cybersecurite-082",
+      "level": "Avancé",
+      "question": "Qu'est-ce que SCA ?",
+      "answer": "L'analyse des dépendances pour identifier versions, vulnérabilités et parfois contraintes de licence."
+    },
+    {
+      "id": "cybersecurite-083",
+      "level": "Avancé",
+      "question": "Pourquoi générer une SBOM ?",
+      "answer": "Pour connaître les composants livrés et évaluer rapidement l'impact d'une vulnérabilité de dépendance."
+    },
+    {
+      "id": "cybersecurite-084",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une compromission de supply chain ?",
+      "answer": "Une attaque passant par un fournisseur, une dépendance ou le processus de construction et de livraison."
+    },
+    {
+      "id": "cybersecurite-085",
+      "level": "Avancé",
+      "question": "Comment sécuriser une chaîne CI/CD ?",
+      "answer": "Isoler runners, limiter secrets et droits, vérifier dépendances, signer les artefacts et tracer leur provenance."
+    },
+    {
+      "id": "cybersecurite-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une attestation de build ?",
+      "answer": "Une preuve structurée décrivant provenance et processus d'un artefact, à vérifier selon une politique de confiance."
+    },
+    {
+      "id": "cybersecurite-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un chiffrement symétrique ?",
+      "answer": "Un mécanisme utilisant une clé secrète partagée pour chiffrer et déchiffrer selon l'algorithme."
+    },
+    {
+      "id": "cybersecurite-088",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un chiffrement asymétrique ?",
+      "answer": "Un mécanisme utilisant une paire de clés liées, avec usages de chiffrement ou signature selon l'algorithme."
+    },
+    {
+      "id": "cybersecurite-089",
+      "level": "Avancé",
+      "question": "Pourquoi éviter d'inventer sa cryptographie ?",
+      "answer": "Les faiblesses sont difficiles à détecter ; utiliser des constructions éprouvées et bibliothèques maintenues avec paramètres adaptés."
+    },
+    {
+      "id": "cybersecurite-090",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un chiffrement authentifié ?",
+      "answer": "Une construction protégeant confidentialité et intégrité ; une réutilisation incorrecte de nonce peut compromettre ses garanties."
+    },
+    {
+      "id": "cybersecurite-091",
+      "level": "Avancé",
+      "question": "À quoi sert une PKI ?",
+      "answer": "À gérer certificats, autorités et confiance pour associer identités et clés publiques."
+    },
+    {
+      "id": "cybersecurite-092",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la révocation d'un certificat ?",
+      "answer": "Le retrait de confiance avant expiration ; son efficacité dépend des mécanismes de publication et de vérification utilisés."
+    },
+    {
+      "id": "cybersecurite-093",
+      "level": "Avancé",
+      "question": "Comment réduire l'impact d'un vol de compte cloud ?",
+      "answer": "Limiter privilèges et durée des sessions, détecter anomalies, isoler environnements et prévoir révocation rapide."
+    },
+    {
+      "id": "cybersecurite-094",
+      "level": "Avancé",
+      "question": "Pourquoi une sauvegarde immuable aide-t-elle contre les rançongiciels ?",
+      "answer": "Elle limite la modification ou suppression pendant une période ; protéger aussi les identités et tester la récupération."
+    },
+    {
+      "id": "cybersecurite-095",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un exercice tabletop ?",
+      "answer": "Une simulation de décision sur scénario, permettant de tester coordination et procédures sans déclencher une panne réelle."
+    },
+    {
+      "id": "cybersecurite-096",
+      "level": "Avancé",
+      "question": "Comment mesurer l'efficacité d'une détection ?",
+      "answer": "Tester des scénarios autorisés, mesurer couverture et délais, puis analyser faux positifs et cas manqués."
+    },
+    {
+      "id": "cybersecurite-097",
+      "level": "Avancé",
+      "question": "Pourquoi le risque zéro n'existe-t-il pas en pratique ?",
+      "answer": "Les contrôles ont des limites et les systèmes évoluent ; décider explicitement du risque résiduel acceptable."
+    },
+    {
+      "id": "cybersecurite-098",
+      "level": "Avancé",
+      "question": "Comment présenter un risque à une direction ?",
+      "answer": "Décrire scénario, impact métier, probabilité argumentée, options et risque résiduel plutôt qu'une simple liste technique."
+    },
+    {
+      "id": "cybersecurite-099",
+      "level": "Avancé",
+      "question": "Comment intégrer la sécurité dès la conception ?",
+      "answer": "Définir exigences, analyser menaces, choisir protections testables et inclure revues et validations dans le cycle de développement."
+    },
+    {
+      "id": "cybersecurite-100",
+      "level": "Avancé",
+      "question": "Pourquoi la sécurité doit-elle rester utilisable ?",
+      "answer": "Des contrôles trop contraignants incitent au contournement ; concevoir des parcours sûrs compatibles avec le travail réel."
+    }
+  ]
+}

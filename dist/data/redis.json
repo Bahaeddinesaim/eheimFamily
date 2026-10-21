@@ -1,0 +1,632 @@
+{
+  "id": "redis",
+  "title": "Redis",
+  "category": "Infrastructure",
+  "questions": [
+    {
+      "id": "redis-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Redis ?",
+      "answer": "Redis est un serveur de structures de données principalement en mémoire. Il sert notamment au cache, aux compteurs, aux sessions et à certains échanges de messages."
+    },
+    {
+      "id": "redis-002",
+      "level": "Débutant",
+      "question": "Redis remplace-t-il toujours une base relationnelle ?",
+      "answer": "Non. Ses structures et garanties répondent à d'autres besoins ; transactions multi-entités, requêtes relationnelles et contraintes métier peuvent justifier une base principale séparée."
+    },
+    {
+      "id": "redis-003",
+      "level": "Débutant",
+      "question": "Pourquoi Redis offre-t-il généralement une faible latence ?",
+      "answer": "Les données courantes sont en mémoire et les opérations disposent de structures adaptées. La latence dépend aussi du réseau, de la taille des valeurs et des commandes exécutées."
+    },
+    {
+      "id": "redis-004",
+      "level": "Débutant",
+      "question": "Quel est le rôle d'une clé Redis ?",
+      "answer": "Une clé identifie une valeur typée dans une base Redis. Une convention comme user:42:profile facilite l'exploitation sans créer de vraies tables ou arborescences."
+    },
+    {
+      "id": "redis-005",
+      "level": "Débutant",
+      "question": "Comment écrire et lire une chaîne ?",
+      "answer": "SET enregistre une valeur et GET la lit. Une chaîne Redis peut représenter des octets, pas uniquement du texte Unicode.",
+      "code": "SET message \"Bonjour\"\nGET message",
+      "language": "bash"
+    },
+    {
+      "id": "redis-006",
+      "level": "Débutant",
+      "question": "Comment supprimer une clé ?",
+      "answer": "DEL supprime la clé et peut libérer sa mémoire immédiatement. Pour une grosse valeur, UNLINK permet de déléguer la libération à un traitement asynchrone."
+    },
+    {
+      "id": "redis-007",
+      "level": "Débutant",
+      "question": "À quoi sert EXISTS ?",
+      "answer": "La commande teste l'existence de clés et retourne un nombre de clés existantes. Elle ne verrouille pas les clés pour les opérations suivantes."
+    },
+    {
+      "id": "redis-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un TTL ?",
+      "answer": "C'est une durée avant expiration d'une clé. L'expiration limite la durée de vie mais ne garantit pas que la clé restera présente jusque-là en cas d'éviction."
+    },
+    {
+      "id": "redis-009",
+      "level": "Débutant",
+      "question": "Comment créer une valeur avec expiration en une commande ?",
+      "answer": "SET accepte EX pour les secondes ou PX pour les millisecondes. Cette écriture atomique évite le risque d'un SET suivi d'un EXPIRE jamais exécuté.",
+      "code": "SET session:abc \"user:42\" EX 900",
+      "language": "bash"
+    },
+    {
+      "id": "redis-010",
+      "level": "Débutant",
+      "question": "Comment lire le temps restant avant expiration ?",
+      "answer": "TTL retourne les secondes restantes, -1 si la clé existe sans expiration et -2 si elle n'existe pas. PTTL exprime la durée en millisecondes."
+    },
+    {
+      "id": "redis-011",
+      "level": "Débutant",
+      "question": "Quelle différence entre expiration et éviction ?",
+      "answer": "L'expiration retire une donnée devenue trop ancienne selon sa durée de vie. L'éviction retire une donnée pour respecter une limite mémoire selon une politique configurée."
+    },
+    {
+      "id": "redis-012",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un hash Redis ?",
+      "answer": "Un hash associe plusieurs champs à des valeurs sous une même clé. Il convient à un petit objet dont on veut modifier certains attributs sans remplacer tout le contenu."
+    },
+    {
+      "id": "redis-013",
+      "level": "Débutant",
+      "question": "Comment modifier un champ de hash ?",
+      "answer": "HSET écrit un ou plusieurs champs et HGET lit un champ. HGETALL récupère l'ensemble, ce qui peut être coûteux sur un hash volumineux.",
+      "code": "HSET user:42 name \"Samy\" role \"analyst\"\nHGET user:42 role",
+      "language": "bash"
+    },
+    {
+      "id": "redis-014",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une liste Redis ?",
+      "answer": "C'est une séquence ordonnée de chaînes avec insertion et retrait aux extrémités. Elle convient à une file simple, mais pas à toutes les exigences d'une file de messages fiable."
+    },
+    {
+      "id": "redis-015",
+      "level": "Débutant",
+      "question": "Comment construire une file FIFO avec une liste ?",
+      "answer": "Ajouter avec LPUSH et retirer avec RPOP, ou l'inverse. Pour attendre un élément sans boucle active, utiliser une variante de retrait bloquante.",
+      "code": "LPUSH jobs \"job-123\"\nRPOP jobs",
+      "language": "bash"
+    },
+    {
+      "id": "redis-016",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un set Redis ?",
+      "answer": "Un set stocke des membres uniques sans ordre défini. Il permet notamment de tester l'appartenance et de calculer unions ou intersections."
+    },
+    {
+      "id": "redis-017",
+      "level": "Débutant",
+      "question": "Comment tester l'appartenance à un ensemble ?",
+      "answer": "SISMEMBER indique si un membre existe. SADD ajoute sans doublonner et SREM retire des membres.",
+      "code": "SADD skills:42 python sql\nSISMEMBER skills:42 sql",
+      "language": "bash"
+    },
+    {
+      "id": "redis-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un sorted set ?",
+      "answer": "Il associe chaque membre unique à un score numérique et maintient un ordre par score. Il convient aux classements et aux files ordonnées par échéance."
+    },
+    {
+      "id": "redis-019",
+      "level": "Débutant",
+      "question": "Comment créer un classement simple ?",
+      "answer": "ZADD associe les participants à leurs scores. ZRANGE avec REV et WITHSCORES peut lire les meilleurs résultats avec leur score.",
+      "code": "ZADD scores 120 alice 95 bob\nZRANGE scores 0 9 REV WITHSCORES",
+      "language": "bash"
+    },
+    {
+      "id": "redis-020",
+      "level": "Débutant",
+      "question": "Comment incrémenter un compteur atomiquement ?",
+      "answer": "INCR incrémente une chaîne représentant un entier. Cette opération évite une lecture suivie d'une réécriture concurrente pouvant perdre une mise à jour.",
+      "code": "INCR page:home:views",
+      "language": "bash"
+    },
+    {
+      "id": "redis-021",
+      "level": "Débutant",
+      "question": "Quelle différence entre INCR et INCRBY ?",
+      "answer": "INCR ajoute un, tandis qu'INCRBY ajoute un entier fourni. Pour des décimales, INCRBYFLOAT existe avec les limites habituelles des représentations flottantes."
+    },
+    {
+      "id": "redis-022",
+      "level": "Débutant",
+      "question": "Que se passe-t-il si une commande vise un mauvais type ?",
+      "answer": "Redis retourne une erreur WRONGTYPE. Le nommage des clés et la validation des usages évitent qu'un composant traite une liste comme un hash."
+    },
+    {
+      "id": "redis-023",
+      "level": "Débutant",
+      "question": "Comment connaître le type d'une valeur ?",
+      "answer": "TYPE retourne le type de la valeur associée à la clé. C'est utile pour le diagnostic, sans remplacer un contrat applicatif clair."
+    },
+    {
+      "id": "redis-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un cache hit ?",
+      "answer": "C'est une lecture servie depuis le cache. Un cache miss demande de chercher la donnée ailleurs puis éventuellement de la stocker pour les prochaines lectures."
+    },
+    {
+      "id": "redis-025",
+      "level": "Débutant",
+      "question": "Comment fonctionne le cache-aside ?",
+      "answer": "L'application lit Redis, puis la source principale si la valeur manque. Elle met le résultat en cache avec une durée adaptée et gère l'invalidation lors des écritures."
+    },
+    {
+      "id": "redis-026",
+      "level": "Débutant",
+      "question": "Pourquoi définir des préfixes de clés ?",
+      "answer": "Ils évitent les collisions entre fonctionnalités et facilitent les recherches opératoires. Un préfixe n'est pas une barrière de sécurité ni un espace mémoire isolé."
+    },
+    {
+      "id": "redis-027",
+      "level": "Débutant",
+      "question": "Comment utiliser Redis pour des sessions ?",
+      "answer": "Stocker un identifiant de session opaque associé aux données utiles avec une expiration. Prévoir disponibilité, invalidation et confidentialité comme pour toute donnée d'authentification."
+    },
+    {
+      "id": "redis-028",
+      "level": "Débutant",
+      "question": "Pourquoi éviter de mettre un mot de passe brut dans Redis ?",
+      "answer": "Un cache peut être lu ou exporté par des acteurs disposant des accès. Conserver des secrets sous une forme et dans un système adaptés, avec accès restreint et durée minimale."
+    },
+    {
+      "id": "redis-029",
+      "level": "Débutant",
+      "question": "Qu'est-ce que redis-cli ?",
+      "answer": "C'est un client en ligne de commande pour exécuter des commandes, tester une connexion et diagnostiquer un serveur. Éviter d'exposer des identifiants dans l'historique ou les arguments."
+    },
+    {
+      "id": "redis-030",
+      "level": "Débutant",
+      "question": "À quoi sert PING ?",
+      "answer": "PING vérifie qu'une connexion peut échanger avec Redis. Une réponse ne prouve toutefois ni la fraîcheur d'une réplication ni la capacité de toutes les fonctions métier."
+    },
+    {
+      "id": "redis-031",
+      "level": "Débutant",
+      "question": "Quel port Redis utilise-t-il habituellement ?",
+      "answer": "6379 est le port courant, mais le déploiement peut en définir un autre. Ne pas exposer le service sans contrôle réseau, authentification et chiffrement adaptés."
+    },
+    {
+      "id": "redis-032",
+      "level": "Débutant",
+      "question": "Pourquoi réutiliser les connexions Redis ?",
+      "answer": "Les connexions évitent le coût de reconnexion et stabilisent la latence. Les clients doivent gérer le cycle de vie, les erreurs et les commandes bloquantes avec des connexions appropriées."
+    },
+    {
+      "id": "redis-033",
+      "level": "Débutant",
+      "question": "Quelle différence entre MGET et plusieurs GET ?",
+      "answer": "MGET lit plusieurs chaînes en une commande et réduit les allers-retours. Dans un cluster, les contraintes de répartition des clés doivent être prises en compte."
+    },
+    {
+      "id": "redis-034",
+      "level": "Débutant",
+      "question": "Qu'est-ce que Redis Pub/Sub ?",
+      "answer": "Un éditeur publie sur un canal et les abonnés connectés reçoivent les messages. Le Pub/Sub classique n'offre ni stockage durable ni rattrapage d'un abonné déconnecté."
+    },
+    {
+      "id": "redis-035",
+      "level": "Intermédiaire",
+      "question": "Pourquoi KEYS est-il risqué en production ?",
+      "answer": "KEYS parcourt l'espace des clés et peut bloquer le serveur pendant ce travail. Préférer SCAN pour une itération progressive ou maintenir un index applicatif ciblé."
+    },
+    {
+      "id": "redis-036",
+      "level": "Intermédiaire",
+      "question": "Quelles garanties offre SCAN ?",
+      "answer": "Une itération complète offre certaines garanties sur les éléments présents pendant tout le parcours, mais peut retourner des doublons et n'est pas un instantané. Le curseur zéro indique la fin."
+    },
+    {
+      "id": "redis-037",
+      "level": "Intermédiaire",
+      "question": "À quoi sert le pipelining ?",
+      "answer": "Il envoie plusieurs commandes sans attendre chaque réponse et réduit le coût réseau. Il n'apporte pas à lui seul une exécution atomique du groupe."
+    },
+    {
+      "id": "redis-038",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre pipeline et transaction ?",
+      "answer": "Un pipeline optimise les échanges ; MULTI/EXEC regroupe des commandes pour une exécution sans intercalage d'autres clients. Ces deux mécanismes répondent à des objectifs différents."
+    },
+    {
+      "id": "redis-039",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne MULTI/EXEC ?",
+      "answer": "MULTI place les commandes suivantes en file, puis EXEC les exécute ensemble. Une erreur d'exécution d'une commande n'annule pas les autres commandes comme dans une transaction SQL avec rollback.",
+      "code": "MULTI\nSET order:42:status \"paid\"\nINCR orders:paid\nEXEC",
+      "language": "bash"
+    },
+    {
+      "id": "redis-040",
+      "level": "Intermédiaire",
+      "question": "À quoi sert WATCH ?",
+      "answer": "WATCH surveille des clés avant une transaction optimiste. Si elles changent avant EXEC, la transaction est abandonnée et le client peut relire puis réessayer."
+    },
+    {
+      "id": "redis-041",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser un script Lua ?",
+      "answer": "Un script peut lire, calculer et écrire de façon atomique côté serveur. Il doit rester court car son exécution monopolise le traitement des commandes concerné."
+    },
+    {
+      "id": "redis-042",
+      "level": "Intermédiaire",
+      "question": "Comment acquérir un verrou simple avec Redis ?",
+      "answer": "SET key token NX PX durée crée la clé seulement si elle est absente et lui donne une expiration. Le token unique identifie le propriétaire et évite une suppression par un autre client.",
+      "code": "SET lock:invoice:42 \"unique-owner-token\" NX PX 10000",
+      "language": "bash"
+    },
+    {
+      "id": "redis-043",
+      "level": "Intermédiaire",
+      "question": "Comment libérer correctement un verrou Redis ?",
+      "answer": "Comparer atomiquement la valeur au token du propriétaire avant de supprimer la clé, par exemple avec Lua. Un DEL sans comparaison peut supprimer le verrou d'un autre client après expiration et réacquisition.",
+      "code": "if redis.call('GET', KEYS[1]) == ARGV[1] then\n  return redis.call('DEL', KEYS[1])\nend\nreturn 0",
+      "language": "lua"
+    },
+    {
+      "id": "redis-044",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un verrou avec TTL n'assure-t-il pas une exclusion parfaite ?",
+      "answer": "Un processus peut être suspendu plus longtemps que le bail et continuer après sa perte. Les opérations critiques peuvent nécessiter des fencing tokens ou un système de coordination plus fort."
+    },
+    {
+      "id": "redis-045",
+      "level": "Intermédiaire",
+      "question": "Comment éviter un cache stampede ?",
+      "answer": "Combiner verrouillage ou regroupement des requêtes, renouvellement anticipé et durée aléatoire. L'objectif est d'éviter que tous les clients recalculent simultanément une valeur expirée."
+    },
+    {
+      "id": "redis-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le negative caching ?",
+      "answer": "Mettre en cache une absence ou un résultat négatif pendant une durée courte. Cela protège la source contre des demandes répétées, mais doit permettre l'apparition rapide de nouvelles données."
+    },
+    {
+      "id": "redis-047",
+      "level": "Intermédiaire",
+      "question": "Comment choisir un TTL métier ?",
+      "answer": "Évaluer la fraîcheur nécessaire, le coût de recalcul et la tolérance aux incohérences. Un TTL doit être justifié par les usages plutôt qu'appliqué uniformément à toutes les données."
+    },
+    {
+      "id": "redis-048",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ajouter du jitter aux expirations ?",
+      "answer": "Une variation aléatoire étale les expirations de nombreuses clés créées ensemble. Cela réduit les pics de charge sur la source et le cache."
+    },
+    {
+      "id": "redis-049",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre cache-aside et write-through ?",
+      "answer": "En cache-aside, l'application gère le cache autour de sa source principale. En write-through, le chemin d'écriture met à jour le cache et la source selon un mécanisme défini."
+    },
+    {
+      "id": "redis-050",
+      "level": "Intermédiaire",
+      "question": "Pourquoi l'invalidation du cache est-elle difficile ?",
+      "answer": "Les écritures concurrentes, délais et pannes peuvent réintroduire une ancienne valeur. Définir un contrat de fraîcheur, l'ordre des opérations et si nécessaire une version de donnée."
+    },
+    {
+      "id": "redis-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que maxmemory ?",
+      "answer": "C'est une limite utilisée pour déclencher la politique mémoire de Redis. Il faut garder une marge pour les buffers, la réplication, la persistance et les besoins du processus."
+    },
+    {
+      "id": "redis-052",
+      "level": "Intermédiaire",
+      "question": "Que fait la politique noeviction ?",
+      "answer": "Elle ne retire pas automatiquement des clés pour faire de la place et peut refuser les commandes d'écriture qui augmentent la mémoire. Le client doit traiter ces erreurs."
+    },
+    {
+      "id": "redis-053",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre allkeys-lru et volatile-lru ?",
+      "answer": "allkeys-lru choisit parmi toutes les clés ; volatile-lru seulement parmi celles qui ont une expiration. Les deux utilisent une approximation du critère de récence."
+    },
+    {
+      "id": "redis-054",
+      "level": "Intermédiaire",
+      "question": "Quand choisir une politique LFU ?",
+      "answer": "Quand la fréquence d'accès reflète mieux la valeur des données que leur seule récence. Tester la politique avec la distribution réelle des requêtes et la mémoire disponible."
+    },
+    {
+      "id": "redis-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que RDB ?",
+      "answer": "C'est une représentation instantanée du jeu de données enregistrée sur disque. Un redémarrage après panne peut perdre les écritures postérieures au dernier instantané durable."
+    },
+    {
+      "id": "redis-056",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'AOF ?",
+      "answer": "L'Append Only File journalise les écritures pour reconstruire les données. Sa politique de synchronisation et sa réécriture influencent durabilité, taille et coût d'exploitation."
+    },
+    {
+      "id": "redis-057",
+      "level": "Intermédiaire",
+      "question": "Pourquoi la persistance ne remplace-t-elle pas les sauvegardes ?",
+      "answer": "Une suppression accidentelle ou une corruption logique peut être persistée et répliquée. Des sauvegardes séparées avec restauration testée permettent de revenir à un état antérieur."
+    },
+    {
+      "id": "redis-058",
+      "level": "Intermédiaire",
+      "question": "Quel risque accompagne un fork de persistance ?",
+      "answer": "Le copy-on-write peut augmenter la mémoire pendant que le parent modifie les données. Prévoir une marge et surveiller les latences et l'usage mémoire pendant les sauvegardes."
+    },
+    {
+      "id": "redis-059",
+      "level": "Intermédiaire",
+      "question": "À quoi sert la réplication Redis ?",
+      "answer": "Une réplique reçoit les modifications d'un primaire pour la disponibilité ou certaines lectures. La réplication usuelle est asynchrone et n'élimine pas toute perte en cas de panne."
+    },
+    {
+      "id": "redis-060",
+      "level": "Intermédiaire",
+      "question": "Que permet Sentinel ?",
+      "answer": "Sentinel surveille des instances Redis non clusterisées et peut organiser la promotion d'une réplique. Les clients doivent connaître les changements de primaire et les contraintes de quorum."
+    },
+    {
+      "id": "redis-061",
+      "level": "Intermédiaire",
+      "question": "À quoi sert Redis Cluster ?",
+      "answer": "Il répartit les clés sur plusieurs nœuds et gère la réplication et certaines bascules. Il ajoute des contraintes sur les commandes portant sur plusieurs clés."
+    },
+    {
+      "id": "redis-062",
+      "level": "Intermédiaire",
+      "question": "Que sont les hash slots ?",
+      "answer": "Redis Cluster répartit l'espace des clés sur 16 384 slots. Chaque slot est attribué à un primaire, ce qui permet de distribuer et déplacer les données."
+    },
+    {
+      "id": "redis-063",
+      "level": "Intermédiaire",
+      "question": "Comment forcer plusieurs clés dans le même slot ?",
+      "answer": "Utiliser un hash tag commun entre accolades, comme order:{42}:data et order:{42}:lock. Éviter de concentrer toutes les clés d'une application sur un seul tag."
+    },
+    {
+      "id": "redis-064",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre MOVED et ASK ?",
+      "answer": "MOVED indique une redirection durable vers le propriétaire du slot. ASK est une redirection transitoire pendant une migration, nécessitant un traitement spécifique par le client cluster."
+    },
+    {
+      "id": "redis-065",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un Redis Stream ?",
+      "answer": "C'est un journal ordonné d'entrées identifiées, adapté à des flux et consommateurs. Il offre notamment des groupes de consommateurs et un suivi des messages non acquittés.",
+      "code": "XADD events * type order_created order_id 42",
+      "language": "bash"
+    },
+    {
+      "id": "redis-066",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne un groupe de consommateurs de Stream ?",
+      "answer": "Les messages sont distribués entre membres du groupe et suivis dans une liste des entrées en attente. XACK confirme le traitement ; une stratégie doit reprendre les messages abandonnés."
+    },
+    {
+      "id": "redis-067",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre Pub/Sub et Streams ?",
+      "answer": "Pub/Sub transmet aux abonnés connectés sans historique durable. Streams conserve les entrées selon sa rétention et permet lecture différée, groupes et acquittements."
+    },
+    {
+      "id": "redis-068",
+      "level": "Avancé",
+      "question": "Pourquoi l'acquittement ne garantit-il pas exactement une exécution ?",
+      "answer": "Une panne entre effet métier et acquittement peut provoquer une nouvelle livraison. Le traitement doit être idempotent ou coordonné avec le stockage de l'effet métier."
+    },
+    {
+      "id": "redis-069",
+      "level": "Avancé",
+      "question": "Comment reprendre les messages d'un consommateur mort ?",
+      "answer": "Inspecter les entrées en attente et transférer celles qui sont restées inactives, notamment avec XAUTOCLAIM lorsque disponible. Fixer un seuil cohérent avec le temps normal de traitement."
+    },
+    {
+      "id": "redis-070",
+      "level": "Avancé",
+      "question": "Pourquoi limiter la taille d'un Stream ?",
+      "answer": "Un journal sans rétention augmente sans borne l'usage mémoire. XTRIM ou les options de limitation de XADD imposent une politique, à coordonner avec les besoins des consommateurs."
+    },
+    {
+      "id": "redis-071",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une hot key ?",
+      "answer": "C'est une clé recevant une part excessive du trafic. Ajouter des nœuds ne la répartit pas automatiquement ; envisager cache local, réplication de lectures ou partitionnement du besoin."
+    },
+    {
+      "id": "redis-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une big key ?",
+      "answer": "C'est une valeur ou collection très volumineuse. Elle peut augmenter transferts, pauses de suppression et latence ; identifier sa taille et scinder son usage si nécessaire."
+    },
+    {
+      "id": "redis-073",
+      "level": "Avancé",
+      "question": "Pourquoi surveiller p99 plutôt que seulement la moyenne ?",
+      "answer": "Quelques commandes lentes peuvent pénaliser fortement les utilisateurs et files d'attente. Les percentiles élevés révèlent des pauses que la moyenne masque."
+    },
+    {
+      "id": "redis-074",
+      "level": "Avancé",
+      "question": "À quoi sert SLOWLOG ?",
+      "answer": "Il conserve des commandes dont le temps d'exécution dépasse un seuil. Ce temps ne représente pas toute la latence réseau ni l'attente côté client."
+    },
+    {
+      "id": "redis-075",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une hausse de latence Redis ?",
+      "answer": "Comparer latence client et serveur, commandes lentes, charge CPU, réseau, persistance et taille des valeurs. Rechercher les changements récents avant de modifier arbitrairement la configuration."
+    },
+    {
+      "id": "redis-076",
+      "level": "Avancé",
+      "question": "Pourquoi MONITOR doit-il être utilisé avec prudence ?",
+      "answer": "Il diffuse les commandes observées et peut ajouter une charge importante tout en exposant des données sensibles. Préférer des métriques ciblées et limiter durée et accès."
+    },
+    {
+      "id": "redis-077",
+      "level": "Avancé",
+      "question": "Quels indicateurs mémoire suivre ?",
+      "answer": "Suivre mémoire utilisée, RSS, fragmentation, évictions, expirations et taille des buffers. Un ratio isolé ne suffit pas à expliquer une pression mémoire."
+    },
+    {
+      "id": "redis-078",
+      "level": "Avancé",
+      "question": "Que signifie une fragmentation mémoire élevée ?",
+      "answer": "Le processus peut conserver davantage de mémoire résidente que le volume logique de données. Examiner l'allocateur, le churn des objets et les possibilités de défragmentation avant de conclure à une fuite."
+    },
+    {
+      "id": "redis-079",
+      "level": "Avancé",
+      "question": "Comment sécuriser les accès à Redis ?",
+      "answer": "Combiner filtrage réseau, TLS lorsque nécessaire, authentification et ACL par service. Désactiver l'exposition publique non maîtrisée et limiter les commandes administratives."
+    },
+    {
+      "id": "redis-080",
+      "level": "Avancé",
+      "question": "Quel intérêt ont les ACL Redis ?",
+      "answer": "Elles permettent d'autoriser des commandes et motifs de clés selon les utilisateurs. Elles réduisent les privilèges d'un service sans remplacer l'isolation réseau et les procédures d'exploitation."
+    },
+    {
+      "id": "redis-081",
+      "level": "Avancé",
+      "question": "Pourquoi Redis ne doit-il pas être traité comme un stockage de secrets universel ?",
+      "answer": "Réplication, journaux, sauvegardes et diagnostics multiplient les copies possibles. Minimiser les données sensibles et appliquer les exigences de chiffrement et d'accès au système complet."
+    },
+    {
+      "id": "redis-082",
+      "level": "Avancé",
+      "question": "Quel risque présente une limite de débit INCR puis EXPIRE ?",
+      "answer": "Une panne entre les deux commandes peut laisser un compteur sans expiration. Utiliser une opération atomique, par exemple un script qui pose l'expiration lors de la création."
+    },
+    {
+      "id": "redis-083",
+      "level": "Avancé",
+      "question": "Quelle limite a un rate limiter par fenêtre fixe ?",
+      "answer": "Il peut accepter un pic au passage d'une fenêtre à l'autre. Une fenêtre glissante ou un seau à jetons offre un contrôle différent au prix d'un traitement plus complexe."
+    },
+    {
+      "id": "redis-084",
+      "level": "Avancé",
+      "question": "Comment concevoir un rate limiter distribué cohérent ?",
+      "answer": "Centraliser la décision par clé et exécuter lecture, mise à jour et expiration atomiquement. Définir le comportement en cas d'indisponibilité et les implications du choix fail-open ou fail-closed."
+    },
+    {
+      "id": "redis-085",
+      "level": "Avancé",
+      "question": "Quelle différence entre une clé absente et une valeur vide ?",
+      "answer": "Une absence peut signifier cache miss, tandis qu'une valeur vide peut être un résultat valide. Prévoir un format ou un marqueur qui distingue explicitement ces situations."
+    },
+    {
+      "id": "redis-086",
+      "level": "Avancé",
+      "question": "Comment sérialiser des objets dans Redis ?",
+      "answer": "Choisir un format partagé et versionné comme JSON ou un format binaire documenté. Prévoir les migrations, les limites de taille et les consommateurs de versions différentes."
+    },
+    {
+      "id": "redis-087",
+      "level": "Avancé",
+      "question": "Pourquoi éviter la désérialisation non fiable ?",
+      "answer": "Certains formats peuvent instancier des objets ou exécuter des comportements dangereux. Traiter même une donnée de cache comme potentiellement altérée si la frontière de confiance l'exige."
+    },
+    {
+      "id": "redis-088",
+      "level": "Avancé",
+      "question": "Comment déployer un changement de format de cache ?",
+      "answer": "Versionner les clés ou le schéma, prévoir une période de compatibilité et laisser expirer les anciennes valeurs. Un flush global n'est pas nécessairement sûr ni économique."
+    },
+    {
+      "id": "redis-089",
+      "level": "Avancé",
+      "question": "Pourquoi FLUSHALL est-il une commande sensible ?",
+      "answer": "Elle supprime les clés de toutes les bases de l'instance. Restreindre cette permission et préférer une invalidation ciblée avec validation de l'environnement."
+    },
+    {
+      "id": "redis-090",
+      "level": "Avancé",
+      "question": "Comment purger un préfixe de clés en production ?",
+      "answer": "Itérer avec SCAN et supprimer par petits lots, éventuellement avec UNLINK. La procédure doit tolérer doublons et créations concurrentes sans bloquer longtemps le serveur."
+    },
+    {
+      "id": "redis-091",
+      "level": "Avancé",
+      "question": "Pourquoi une base logique Redis n'est-elle pas une isolation forte ?",
+      "answer": "Les bases partagent le même processus et ses ressources. Elles ne fournissent pas une frontière de panne, de capacité ou de sécurité équivalente à des instances séparées."
+    },
+    {
+      "id": "redis-092",
+      "level": "Avancé",
+      "question": "Pourquoi séparer cache et file durable sur des instances différentes ?",
+      "answer": "Les politiques d'éviction, de persistance et de disponibilité diffèrent. Un cache pouvant perdre des clés ne doit pas imposer cette même politique aux messages métier."
+    },
+    {
+      "id": "redis-093",
+      "level": "Avancé",
+      "question": "Comment tester un cache Redis ?",
+      "answer": "Tester les hits, misses, expirations, invalidations, erreurs réseau et concurrence. Une intégration sur une vraie instance complète les tests unitaires du client abstrait."
+    },
+    {
+      "id": "redis-094",
+      "level": "Avancé",
+      "question": "Comment gérer une indisponibilité de Redis pour un cache ?",
+      "answer": "Prévoir timeouts courts, circuit breaker et repli contrôlé sur la source. Limiter ce repli pour éviter qu'un incident de cache surcharge immédiatement la base principale."
+    },
+    {
+      "id": "redis-095",
+      "level": "Avancé",
+      "question": "Quel risque présentent des retries automatiques d'écriture ?",
+      "answer": "Après un timeout, l'opération peut avoir réussi sans que sa réponse soit arrivée. Un nouveau INCR peut doubler l'effet ; définir idempotence et stratégie de reprise par commande."
+    },
+    {
+      "id": "redis-096",
+      "level": "Avancé",
+      "question": "Pourquoi une réplication asynchrone peut-elle perdre une écriture acquittée ?",
+      "answer": "Le primaire peut répondre avant que la réplique ait reçu l'écriture. S'il tombe ensuite et qu'une réplique en retard est promue, cette écriture peut manquer."
+    },
+    {
+      "id": "redis-097",
+      "level": "Avancé",
+      "question": "Que garantit réellement WAIT ?",
+      "answer": "WAIT attend qu'un nombre de répliques ait acquitté les écritures précédentes de la connexion, dans un délai donné. Cela réduit certains risques sans transformer Redis en système fortement cohérent avec durabilité garantie."
+    },
+    {
+      "id": "redis-098",
+      "level": "Avancé",
+      "question": "Comment choisir Redis pour un nouveau besoin ?",
+      "answer": "Évaluer structures, volume, latence, tolérance à la perte et modèle d'exploitation. Prototyper avec une charge représentative, mesurer les percentiles et vérifier restauration et bascule avant la mise en production."
+    },
+    {
+      "id": "redis-099",
+      "level": "Avancé",
+      "question": "À quoi sert HyperLogLog dans Redis ?",
+      "answer": "HyperLogLog estime le nombre de valeurs distinctes avec une mémoire limitée et une erreur statistique. PFADD ajoute des observations et PFCOUNT retourne une estimation ; il ne permet pas d'énumérer les membres."
+    },
+    {
+      "id": "redis-100",
+      "level": "Avancé",
+      "question": "Quand utiliser un bitmap Redis ?",
+      "answer": "Un bitmap représente des indicateurs binaires avec les opérations sur les bits d'une chaîne. Il convient par exemple à la présence journalière d'utilisateurs si les indices restent denses ; des indices très élevés peuvent allouer une grande valeur."
+    }
+  ],
+  "sources": [
+    "https://redis.io/docs/latest/"
+  ]
+}

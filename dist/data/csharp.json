@@ -1,0 +1,617 @@
+{
+  "id": "csharp",
+  "title": "C#",
+  "category": "Langages",
+  "questions": [
+    {
+      "id": "csharp-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le CLR ?",
+      "answer": "L'environnement .NET qui exécute le code managé, gère la mémoire et fournit des services d'exécution."
+    },
+    {
+      "id": "csharp-002",
+      "level": "Débutant",
+      "question": "Quelle différence entre C# et .NET ?",
+      "answer": "C# est un langage ; .NET est une plateforme avec runtime et bibliothèques."
+    },
+    {
+      "id": "csharp-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un assembly ?",
+      "answer": "Une unité de déploiement .NET contenant code IL, métadonnées et éventuellement ressources."
+    },
+    {
+      "id": "csharp-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un type valeur ?",
+      "answer": "Un type dont les variables contiennent la valeur ; son emplacement mémoire dépend du contexte."
+    },
+    {
+      "id": "csharp-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un type référence ?",
+      "answer": "Un type dont les variables contiennent une référence vers un objet."
+    },
+    {
+      "id": "csharp-006",
+      "level": "Débutant",
+      "question": "Quelle différence entre class et struct ?",
+      "answer": "class définit un type référence ; struct définit un type valeur avec sémantique de copie."
+    },
+    {
+      "id": "csharp-007",
+      "level": "Débutant",
+      "question": "Que signifie var ?",
+      "answer": "Le type local est déduit à la compilation ; il reste statique."
+    },
+    {
+      "id": "csharp-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une propriété ?",
+      "answer": "Un membre exposant un accès get/set ou init, éventuellement avec validation.",
+      "code": "public int Age { get; private set; }\npublic void Anniversaire() => Age++;",
+      "language": "csharp"
+    },
+    {
+      "id": "csharp-009",
+      "level": "Débutant",
+      "question": "À quoi sert un constructeur ?",
+      "answer": "Il initialise une instance et établit ses invariants."
+    },
+    {
+      "id": "csharp-010",
+      "level": "Débutant",
+      "question": "Que représente this ?",
+      "answer": "L'instance courante dans un membre non statique."
+    },
+    {
+      "id": "csharp-011",
+      "level": "Débutant",
+      "question": "À quoi sert static ?",
+      "answer": "Le membre appartient au type plutôt qu'à une instance."
+    },
+    {
+      "id": "csharp-012",
+      "level": "Débutant",
+      "question": "Quelle différence entre public et private ?",
+      "answer": "public expose un membre aux appelants autorisés ; private limite l'accès au type contenant."
+    },
+    {
+      "id": "csharp-013",
+      "level": "Débutant",
+      "question": "Que signifie internal ?",
+      "answer": "L'accès est limité à l'assembly, avec des exceptions explicites comme les assemblies amis."
+    },
+    {
+      "id": "csharp-014",
+      "level": "Débutant",
+      "question": "À quoi sert une interface ?",
+      "answer": "Elle définit un contrat que plusieurs types peuvent implémenter."
+    },
+    {
+      "id": "csharp-015",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'héritage ?",
+      "answer": "Une classe dérivée réutilise et spécialise une classe de base ; une classe n'a qu'une base directe."
+    },
+    {
+      "id": "csharp-016",
+      "level": "Débutant",
+      "question": "Quelle différence entre override et new ?",
+      "answer": "override redéfinit une méthode virtuelle ; new masque un membre selon le type statique utilisé."
+    },
+    {
+      "id": "csharp-017",
+      "level": "Débutant",
+      "question": "À quoi sert sealed ?",
+      "answer": "Il empêche la dérivation d'une classe ou une redéfinition supplémentaire."
+    },
+    {
+      "id": "csharp-018",
+      "level": "Débutant",
+      "question": "Que signifie abstract ?",
+      "answer": "Le type ne s'instancie pas directement et peut imposer des membres à implémenter."
+    },
+    {
+      "id": "csharp-019",
+      "level": "Débutant",
+      "question": "Quelle différence entre string et String ?",
+      "answer": "string est l'alias C# de System.String ; ils désignent le même type."
+    },
+    {
+      "id": "csharp-020",
+      "level": "Débutant",
+      "question": "Pourquoi string est-il immuable ?",
+      "answer": "Son contenu ne change pas après création ; les opérations produisent de nouvelles chaînes."
+    },
+    {
+      "id": "csharp-021",
+      "level": "Débutant",
+      "question": "Quand utiliser StringBuilder ?",
+      "answer": "Pour accumuler de nombreuses modifications de chaîne sans créer chaque résultat intermédiaire."
+    },
+    {
+      "id": "csharp-022",
+      "level": "Débutant",
+      "question": "Quelle différence entre tableau et List<T> ?",
+      "answer": "Le tableau a une longueur fixe ; List<T> gère une collection redimensionnable."
+    },
+    {
+      "id": "csharp-023",
+      "level": "Débutant",
+      "question": "À quoi sert Dictionary<TKey,TValue> ?",
+      "answer": "Il associe des clés à des valeurs avec recherche moyenne efficace par hash."
+    },
+    {
+      "id": "csharp-024",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser TryGetValue ?",
+      "answer": "Il récupère une valeur absente sans exception et évite une recherche séparée ContainsKey.",
+      "code": "if (scores.TryGetValue(\"Ada\", out int score))\n    Console.WriteLine(score);",
+      "language": "csharp"
+    },
+    {
+      "id": "csharp-025",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une exception ?",
+      "answer": "Un objet représentant une erreur propagée jusqu'à un gestionnaire catch compatible."
+    },
+    {
+      "id": "csharp-026",
+      "level": "Débutant",
+      "question": "À quoi sert finally ?",
+      "answer": "Il exécute un nettoyage lors de la sortie du try, y compris après une exception."
+    },
+    {
+      "id": "csharp-027",
+      "level": "Débutant",
+      "question": "Quelle différence entre throw et throw ex ?",
+      "answer": "throw préserve la trace d'origine ; throw ex redémarre une partie de cette trace."
+    },
+    {
+      "id": "csharp-028",
+      "level": "Débutant",
+      "question": "Que signifie int? ?",
+      "answer": "Nullable<int> représente un entier ou l'absence de valeur."
+    },
+    {
+      "id": "csharp-029",
+      "level": "Débutant",
+      "question": "À quoi sert l'opérateur ?? ?",
+      "answer": "Il fournit une valeur alternative lorsque l'opérande gauche est null.",
+      "code": "int? age = null;\nint ageAffiche = age ?? 0;",
+      "language": "csharp"
+    },
+    {
+      "id": "csharp-030",
+      "level": "Débutant",
+      "question": "À quoi sert ?. ?",
+      "answer": "Il effectue un accès conditionnel et renvoie null si la cible est null."
+    },
+    {
+      "id": "csharp-031",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un namespace ?",
+      "answer": "Un espace de noms organise les types et évite les collisions."
+    },
+    {
+      "id": "csharp-032",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser foreach ?",
+      "answer": "Pour parcourir une séquence selon son contrat d'énumération sans gérer un index."
+    },
+    {
+      "id": "csharp-033",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une enum ?",
+      "answer": "Un type nommé fondé sur un entier ; une valeur numérique reçue doit encore être validée."
+    },
+    {
+      "id": "csharp-034",
+      "level": "Débutant",
+      "question": "Comment comparer des chaînes sans dépendre de la culture ?",
+      "answer": "Choisir explicitement StringComparison.Ordinal ou OrdinalIgnoreCase selon le besoin."
+    },
+    {
+      "id": "csharp-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le garbage collector ?",
+      "answer": "Il récupère la mémoire des objets managés inaccessibles ; il ne ferme pas automatiquement toutes les ressources externes."
+    },
+    {
+      "id": "csharp-036",
+      "level": "Intermédiaire",
+      "question": "À quoi sert IDisposable ?",
+      "answer": "Il expose une libération déterministe des ressources via Dispose."
+    },
+    {
+      "id": "csharp-037",
+      "level": "Intermédiaire",
+      "question": "Que fait using avec une ressource ?",
+      "answer": "Il garantit l'appel à Dispose lors de la sortie de portée, même sur exception."
+    },
+    {
+      "id": "csharp-038",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre finaliseur et Dispose ?",
+      "answer": "Le finaliseur est non déterministe ; Dispose permet de libérer explicitement les ressources."
+    },
+    {
+      "id": "csharp-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le boxing ?",
+      "answer": "La conversion d'une valeur en objet ou interface peut créer une boîte allouée."
+    },
+    {
+      "id": "csharp-040",
+      "level": "Intermédiaire",
+      "question": "Pourquoi les génériques réduisent-ils le boxing ?",
+      "answer": "Ils conservent les types concrets, notamment dans List<int>, sans passer par object."
+    },
+    {
+      "id": "csharp-041",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un delegate ?",
+      "answer": "Une référence typée vers une ou plusieurs méthodes compatibles."
+    },
+    {
+      "id": "csharp-042",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre événement et delegate public ?",
+      "answer": "L'événement restreint l'invocation et l'affectation depuis l'extérieur, tout en autorisant l'abonnement."
+    },
+    {
+      "id": "csharp-043",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une lambda ?",
+      "answer": "Une expression ou un bloc anonyme convertible vers un delegate ou un arbre d'expression."
+    },
+    {
+      "id": "csharp-044",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que LINQ ?",
+      "answer": "Un ensemble d'opérateurs typés pour filtrer, projeter, grouper et agréger des séquences.",
+      "code": "var noms = personnes\n    .Where(p => p.Actif)\n    .Select(p => p.Nom)\n    .ToList();",
+      "language": "csharp"
+    },
+    {
+      "id": "csharp-045",
+      "level": "Intermédiaire",
+      "question": "Que signifie exécution différée ?",
+      "answer": "La requête est exécutée à l'énumération ; modifier la source avant ce moment peut changer le résultat."
+    },
+    {
+      "id": "csharp-046",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre IEnumerable et IQueryable ?",
+      "answer": "IEnumerable exécute des opérations sur des séquences ; IQueryable expose un arbre traduisible par un fournisseur."
+    },
+    {
+      "id": "csharp-047",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ToList peut-il modifier le comportement d'une requête ?",
+      "answer": "Il matérialise immédiatement les résultats ; les opérations suivantes peuvent s'exécuter en mémoire."
+    },
+    {
+      "id": "csharp-048",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre First et Single ?",
+      "answer": "First exige au moins un élément ; Single exige exactement un élément et détecte les doublons."
+    },
+    {
+      "id": "csharp-049",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre Select et SelectMany ?",
+      "answer": "Select projette chaque élément ; SelectMany aplatit les séquences produites."
+    },
+    {
+      "id": "csharp-050",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une méthode d'extension ?",
+      "answer": "Une méthode statique appelée avec une syntaxe d'instance, sans modifier le type ciblé."
+    },
+    {
+      "id": "csharp-051",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un record ?",
+      "answer": "Un type orienté données proposant notamment une égalité par valeur ; record class et record struct diffèrent."
+    },
+    {
+      "id": "csharp-052",
+      "level": "Intermédiaire",
+      "question": "Que fait with sur un record ?",
+      "answer": "Il produit une copie avec des propriétés modifiées ; la copie des références internes reste superficielle."
+    },
+    {
+      "id": "csharp-053",
+      "level": "Intermédiaire",
+      "question": "À quoi sert init ?",
+      "answer": "Il autorise une affectation pendant l'initialisation puis limite les modifications ordinaires ultérieures."
+    },
+    {
+      "id": "csharp-054",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre const et readonly ?",
+      "answer": "const est une constante de compilation ; readonly peut être affecté à l'initialisation ou dans le constructeur approprié."
+    },
+    {
+      "id": "csharp-055",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que le pattern matching ?",
+      "answer": "Une syntaxe qui teste forme, type ou valeur et peut extraire des composants."
+    },
+    {
+      "id": "csharp-056",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre ref et out ?",
+      "answer": "ref exige une variable déjà initialisée ; out impose à la méthode d'affecter le résultat."
+    },
+    {
+      "id": "csharp-057",
+      "level": "Intermédiaire",
+      "question": "À quoi sert in sur un paramètre ?",
+      "answer": "Il transmet une référence en lecture seule ; le gain dépend du type et des copies défensives."
+    },
+    {
+      "id": "csharp-058",
+      "level": "Intermédiaire",
+      "question": "Que fait async ?",
+      "answer": "Il permet await et transforme la méthode en machine à états ; il ne crée pas automatiquement un thread."
+    },
+    {
+      "id": "csharp-059",
+      "level": "Intermédiaire",
+      "question": "Que représente Task ?",
+      "answer": "Une opération éventuellement asynchrone qui peut réussir, échouer ou être annulée."
+    },
+    {
+      "id": "csharp-060",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter async void ?",
+      "answer": "L'appelant ne peut pas attendre ni gérer normalement ses erreurs ; le réserver aux gestionnaires d'événements requis."
+    },
+    {
+      "id": "csharp-061",
+      "level": "Intermédiaire",
+      "question": "Pourquoi éviter .Result dans un flux asynchrone ?",
+      "answer": "Il bloque un thread et peut provoquer un interblocage dans certains contextes de synchronisation."
+    },
+    {
+      "id": "csharp-062",
+      "level": "Intermédiaire",
+      "question": "À quoi sert CancellationToken ?",
+      "answer": "Il transmet une demande coopérative d'annulation ; les opérations doivent l'observer."
+    },
+    {
+      "id": "csharp-063",
+      "level": "Intermédiaire",
+      "question": "Que fait Task.WhenAll ?",
+      "answer": "Il attend toutes les tâches sans les sérialiser ; examiner correctement les erreurs et l'annulation.",
+      "code": "await Task.WhenAll(ChargerA(), ChargerB());",
+      "language": "csharp"
+    },
+    {
+      "id": "csharp-064",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre concurrence et parallélisme ?",
+      "answer": "La concurrence entrelace des opérations ; le parallélisme exécute plusieurs travaux simultanément."
+    },
+    {
+      "id": "csharp-065",
+      "level": "Intermédiaire",
+      "question": "À quoi sert lock ?",
+      "answer": "Il assure une exclusion mutuelle sur une section critique synchronisée avec le même objet verrou."
+    },
+    {
+      "id": "csharp-066",
+      "level": "Intermédiaire",
+      "question": "Pourquoi ne pas verrouiller this ?",
+      "answer": "Du code externe peut aussi le verrouiller ; utiliser un objet privé dédié réduit les interblocages."
+    },
+    {
+      "id": "csharp-067",
+      "level": "Intermédiaire",
+      "question": "À quoi sert ConcurrentDictionary ?",
+      "answer": "Il fournit des opérations concurrentes ; une suite de plusieurs appels ne devient pas atomique automatiquement."
+    },
+    {
+      "id": "csharp-068",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Span<T> ?",
+      "answer": "Une vue sur une mémoire contiguë avec restrictions de durée de vie ; elle évite des copies et allocations."
+    },
+    {
+      "id": "csharp-069",
+      "level": "Avancé",
+      "question": "Quelle différence entre Span<T> et Memory<T> ?",
+      "answer": "Memory<T> peut être stocké dans des objets et franchir des suspensions asynchrones, contrairement aux usages ordinaires de Span."
+    },
+    {
+      "id": "csharp-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce que stackalloc ?",
+      "answer": "Une allocation temporaire sur la pile, souvent exposée comme Span ; limiter sa taille pour éviter l'épuisement."
+    },
+    {
+      "id": "csharp-071",
+      "level": "Avancé",
+      "question": "À quoi sert ValueTask ?",
+      "answer": "Il peut éviter certaines allocations quand le résultat est souvent synchrone ; son usage impose des contraintes d'attente."
+    },
+    {
+      "id": "csharp-072",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'IAsyncEnumerable<T> ?",
+      "answer": "Une séquence asynchrone consommée avec await foreach, utile pour des résultats progressifs."
+    },
+    {
+      "id": "csharp-073",
+      "level": "Avancé",
+      "question": "À quoi sert ConfigureAwait(false) ?",
+      "answer": "Il évite de demander la reprise sur le contexte capturé ; utile notamment dans certaines bibliothèques."
+    },
+    {
+      "id": "csharp-074",
+      "level": "Avancé",
+      "question": "Pourquoi un await dans un lock classique est-il interdit ?",
+      "answer": "Le verrou de moniteur est lié au thread ; utiliser une primitive asynchrone comme SemaphoreSlim."
+    },
+    {
+      "id": "csharp-075",
+      "level": "Avancé",
+      "question": "Quelle différence entre Interlocked et volatile ?",
+      "answer": "Interlocked fournit des opérations atomiques composées ; volatile ne rend pas un incrément atomique."
+    },
+    {
+      "id": "csharp-076",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une fuite mémoire en code managé ?",
+      "answer": "Des objets inutiles restent accessibles via événements, caches ou statiques et ne peuvent donc pas être collectés."
+    },
+    {
+      "id": "csharp-077",
+      "level": "Avancé",
+      "question": "Comment éviter une fuite via un événement ?",
+      "answer": "Se désabonner lorsque l'abonné n'est plus utile, ou employer un mécanisme de durée de vie maîtrisé."
+    },
+    {
+      "id": "csharp-078",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le Large Object Heap ?",
+      "answer": "Une zone du tas dédiée aux gros objets ; allocations et fragmentation peuvent affecter les performances."
+    },
+    {
+      "id": "csharp-079",
+      "level": "Avancé",
+      "question": "Pourquoi mesurer les allocations ?",
+      "answer": "Elles augmentent la pression GC ; des mesures représentatives permettent de cibler les chemins réellement coûteux."
+    },
+    {
+      "id": "csharp-080",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la covariance générique ?",
+      "answer": "Un paramètre out permet certaines conversions dans le sens de l'héritage pour des types référence."
+    },
+    {
+      "id": "csharp-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la contravariance ?",
+      "answer": "Un paramètre in accepte certaines conversions inverses, utile notamment pour consommateurs et comparateurs."
+    },
+    {
+      "id": "csharp-082",
+      "level": "Avancé",
+      "question": "À quoi servent les contraintes génériques ?",
+      "answer": "Elles imposent des capacités de type à la compilation, comme une interface, une classe ou new()."
+    },
+    {
+      "id": "csharp-083",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un arbre d'expression ?",
+      "answer": "Une représentation inspectable de code, utilisée par des fournisseurs LINQ pour traduire une requête."
+    },
+    {
+      "id": "csharp-084",
+      "level": "Avancé",
+      "question": "Pourquoi une méthode .NET arbitraire peut-elle échouer dans LINQ SQL ?",
+      "answer": "Le fournisseur ne sait pas nécessairement traduire cette méthode vers le langage distant."
+    },
+    {
+      "id": "csharp-085",
+      "level": "Avancé",
+      "question": "Comment éviter N+1 avec un ORM ?",
+      "answer": "Projeter les données nécessaires et contrôler les chargements associés ; examiner les requêtes réellement émises."
+    },
+    {
+      "id": "csharp-086",
+      "level": "Avancé",
+      "question": "Quel intérêt a AsNoTracking dans EF Core ?",
+      "answer": "Il réduit le suivi pour des lectures sans mise à jour, avec des compromis d'identité et de modification."
+    },
+    {
+      "id": "csharp-087",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une portée d'injection de dépendances ?",
+      "answer": "Une durée de vie délimitée, souvent une requête web ; elle organise création et libération des services scoped."
+    },
+    {
+      "id": "csharp-088",
+      "level": "Avancé",
+      "question": "Pourquoi injecter un scoped dans un singleton est-il dangereux ?",
+      "answer": "Cela capture une dépendance au-delà de sa durée prévue ; créer une portée explicite si nécessaire."
+    },
+    {
+      "id": "csharp-089",
+      "level": "Avancé",
+      "question": "Quelle différence entre sérialisation et mapping métier ?",
+      "answer": "La sérialisation convertit un format ; le mapping adapte des modèles et doit préserver les règles métier."
+    },
+    {
+      "id": "csharp-090",
+      "level": "Avancé",
+      "question": "Comment sécuriser une désérialisation ?",
+      "answer": "Limiter taille et profondeur, valider les données et éviter l'activation arbitraire de types."
+    },
+    {
+      "id": "csharp-091",
+      "level": "Avancé",
+      "question": "Pourquoi les nullable reference types n'empêchent-ils pas tous les null ?",
+      "answer": "Ils fournissent une analyse statique ; les données externes et certains appels peuvent violer les annotations."
+    },
+    {
+      "id": "csharp-092",
+      "level": "Avancé",
+      "question": "Que fait l'opérateur null-forgiving ! ?",
+      "answer": "Il supprime un avertissement de nullabilité ; il n'effectue aucun contrôle à l'exécution."
+    },
+    {
+      "id": "csharp-093",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la réflexion ?",
+      "answer": "L'inspection et l'invocation de métadonnées à l'exécution, avec coûts et contraintes de trimming possibles."
+    },
+    {
+      "id": "csharp-094",
+      "level": "Avancé",
+      "question": "Pourquoi le trimming peut-il casser un code réflexif ?",
+      "answer": "L'analyse peut supprimer des membres utilisés uniquement dynamiquement ; annotations ou génération de code peuvent être nécessaires."
+    },
+    {
+      "id": "csharp-095",
+      "level": "Avancé",
+      "question": "Qu'est-ce que Native AOT ?",
+      "answer": "Une compilation en code natif avant exécution avec des avantages de démarrage et des restrictions sur le code dynamique."
+    },
+    {
+      "id": "csharp-096",
+      "level": "Avancé",
+      "question": "Comment exposer une API annulable cohérente ?",
+      "answer": "Propager le token aux dépendances, distinguer annulation et erreur, et laisser le propriétaire du token décider."
+    },
+    {
+      "id": "csharp-097",
+      "level": "Avancé",
+      "question": "Pourquoi DateTimeOffset est-il utile pour un instant échangé ?",
+      "answer": "Il associe date et décalage ; utiliser aussi un identifiant de fuseau pour les règles calendaires locales."
+    },
+    {
+      "id": "csharp-098",
+      "level": "Avancé",
+      "question": "Comment tester du code dépendant de l'heure ?",
+      "answer": "Injecter une abstraction d'horloge ou TimeProvider afin de contrôler le temps sans attente réelle."
+    },
+    {
+      "id": "csharp-099",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une lenteur .NET en production ?",
+      "answer": "Corréler traces, métriques, profils CPU et allocations ; comparer avec une charge représentative avant correction."
+    },
+    {
+      "id": "csharp-100",
+      "level": "Avancé",
+      "question": "Pourquoi un singleton mutable exige-t-il une attention particulière ?",
+      "answer": "Il est partagé entre appels et threads ; protéger ses invariants ou préférer un état immuable."
+    }
+  ]
+}

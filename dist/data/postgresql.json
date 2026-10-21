@@ -1,0 +1,621 @@
+{
+  "id": "postgresql",
+  "title": "PostgreSQL",
+  "category": "Data",
+  "questions": [
+    {
+      "id": "postgresql-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que PostgreSQL ?",
+      "answer": "Un système de gestion de base de données relationnelle objet, libre, avec transactions, types riches et mécanismes d'extension."
+    },
+    {
+      "id": "postgresql-002",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une base dans PostgreSQL ?",
+      "answer": "Un conteneur de schémas et d'objets auquel une connexion est attachée ; les requêtes ne traversent pas directement plusieurs bases ordinaires."
+    },
+    {
+      "id": "postgresql-003",
+      "level": "Débutant",
+      "question": "À quoi sert un schéma ?",
+      "answer": "À organiser et nommer les objets dans une base, et à gérer les permissions ; il n'est pas synonyme de base de données."
+    },
+    {
+      "id": "postgresql-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une table ?",
+      "answer": "Un ensemble de lignes défini par des colonnes et contraintes. L'ordre des lignes n'est pas garanti sans ORDER BY."
+    },
+    {
+      "id": "postgresql-005",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une clé primaire ?",
+      "answer": "Une contrainte identifiant chaque ligne par des valeurs uniques et non nulles, associée à un index unique."
+    },
+    {
+      "id": "postgresql-006",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une clé étrangère ?",
+      "answer": "Une contrainte reliant des colonnes à une clé unique référencée, pour assurer l'intégrité des relations."
+    },
+    {
+      "id": "postgresql-007",
+      "level": "Débutant",
+      "question": "Que fait NOT NULL ?",
+      "answer": "Il interdit la valeur nulle sur une colonne ; il ne vérifie pas qu'une chaîne soit non vide."
+    },
+    {
+      "id": "postgresql-008",
+      "level": "Débutant",
+      "question": "À quoi sert CHECK ?",
+      "answer": "À imposer une condition sur une ligne. Une condition inconnue à cause de NULL n'équivaut pas à un rejet ; ajouter NOT NULL si nécessaire."
+    },
+    {
+      "id": "postgresql-009",
+      "level": "Débutant",
+      "question": "NULL et chaîne vide sont-ils identiques ?",
+      "answer": "Non. NULL représente une absence ou un inconnu ; une chaîne vide est une valeur textuelle connue de longueur zéro."
+    },
+    {
+      "id": "postgresql-010",
+      "level": "Débutant",
+      "question": "Comment sélectionner des colonnes ?",
+      "answer": "Utiliser SELECT avec une liste explicite et FROM. Une liste explicite rend le contrat plus stable que SELECT *."
+    },
+    {
+      "id": "postgresql-011",
+      "level": "Débutant",
+      "question": "Comment filtrer les lignes ?",
+      "answer": "WHERE conserve les lignes dont la condition est vraie ; faux et inconnu sont écartés."
+    },
+    {
+      "id": "postgresql-012",
+      "level": "Débutant",
+      "question": "Comment tester NULL ?",
+      "answer": "Utiliser IS NULL ou IS NOT NULL, pas une comparaison avec le signe égal."
+    },
+    {
+      "id": "postgresql-013",
+      "level": "Débutant",
+      "question": "Comment trier un résultat ?",
+      "answer": "ORDER BY définit l'ordre, avec ASC ou DESC et une politique de placement des NULL ; ajouter une clé pour départager les égalités."
+    },
+    {
+      "id": "postgresql-014",
+      "level": "Débutant",
+      "question": "Comment limiter un résultat ?",
+      "answer": "LIMIT restreint le nombre de lignes. Sans ORDER BY déterministe, les lignes retournées ne sont pas garanties."
+    },
+    {
+      "id": "postgresql-015",
+      "level": "Débutant",
+      "question": "Que fait DISTINCT ?",
+      "answer": "Il élimine les doublons sur l'ensemble des expressions sélectionnées, ce qui peut avoir un coût de tri ou de hachage."
+    },
+    {
+      "id": "postgresql-016",
+      "level": "Débutant",
+      "question": "COUNT(*) ou COUNT(colonne) ?",
+      "answer": "COUNT(*) compte les lignes ; COUNT(colonne) compte les valeurs non nulles de cette colonne."
+    },
+    {
+      "id": "postgresql-017",
+      "level": "Débutant",
+      "question": "WHERE ou HAVING ?",
+      "answer": "WHERE filtre avant l'agrégation ; HAVING filtre les groupes après agrégation."
+    },
+    {
+      "id": "postgresql-018",
+      "level": "Débutant",
+      "question": "Comment regrouper les données ?",
+      "answer": "GROUP BY regroupe selon des expressions, puis des fonctions comme SUM ou COUNT agrègent chaque groupe."
+    },
+    {
+      "id": "postgresql-019",
+      "level": "Débutant",
+      "question": "INNER JOIN ou LEFT JOIN ?",
+      "answer": "INNER conserve les correspondances ; LEFT conserve toutes les lignes de gauche et ajoute des NULL lorsque la droite ne correspond pas."
+    },
+    {
+      "id": "postgresql-020",
+      "level": "Débutant",
+      "question": "Pourquoi une jointure multiplie-t-elle les lignes ?",
+      "answer": "Plusieurs correspondances existent sur la clé jointe. Vérifier grain et cardinalité avant de tenter une déduplication."
+    },
+    {
+      "id": "postgresql-021",
+      "level": "Débutant",
+      "question": "Comment insérer des lignes ?",
+      "answer": "INSERT INTO avec colonnes explicites et valeurs ou une requête SELECT, en respectant contraintes et permissions."
+    },
+    {
+      "id": "postgresql-022",
+      "level": "Débutant",
+      "question": "Comment modifier des lignes ?",
+      "answer": "UPDATE applique des valeurs aux lignes sélectionnées par WHERE ; vérifier d'abord le périmètre avec une requête de lecture."
+    },
+    {
+      "id": "postgresql-023",
+      "level": "Débutant",
+      "question": "DELETE ou TRUNCATE ?",
+      "answer": "DELETE retire des lignes avec un filtre possible ; TRUNCATE vide une table avec un verrou fort et des règles distinctes de références et de déclencheurs."
+    },
+    {
+      "id": "postgresql-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une transaction ?",
+      "answer": "Un ensemble d'opérations validées ou annulées ensemble, avec des garanties d'atomicité et d'isolation selon le niveau choisi."
+    },
+    {
+      "id": "postgresql-025",
+      "level": "Débutant",
+      "question": "COMMIT ou ROLLBACK ?",
+      "answer": "COMMIT valide la transaction ; ROLLBACK annule ses changements non validés."
+    },
+    {
+      "id": "postgresql-026",
+      "level": "Débutant",
+      "question": "Qu'est-ce que psql ?",
+      "answer": "Le client en ligne de commande PostgreSQL, capable d'exécuter SQL et des métacommandes comme \\dt pour lister des tables."
+    },
+    {
+      "id": "postgresql-027",
+      "level": "Débutant",
+      "question": "À quoi sert VARCHAR(n) ?",
+      "answer": "À stocker du texte avec une limite de longueur ; TEXT est souvent préférable sans limite métier réelle."
+    },
+    {
+      "id": "postgresql-028",
+      "level": "Débutant",
+      "question": "NUMERIC ou flottant ?",
+      "answer": "NUMERIC offre des décimales exactes adaptées à certains calculs financiers ; les flottants sont approximatifs et souvent plus rapides."
+    },
+    {
+      "id": "postgresql-029",
+      "level": "Débutant",
+      "question": "DATE ou TIMESTAMP ?",
+      "answer": "DATE stocke un jour ; TIMESTAMP ajoute une heure. Choisir ensuite avec ou sans gestion de fuseau selon la sémantique."
+    },
+    {
+      "id": "postgresql-030",
+      "level": "Débutant",
+      "question": "Que stocke timestamptz ?",
+      "answer": "Un instant normalisé, affiché selon le fuseau de la session ; il ne conserve pas le nom du fuseau saisi."
+    },
+    {
+      "id": "postgresql-031",
+      "level": "Débutant",
+      "question": "À quoi sert une colonne identity ?",
+      "answer": "À générer une valeur via une séquence intégrée à la définition de colonne ; cela ne garantit pas des identifiants sans trous."
+    },
+    {
+      "id": "postgresql-032",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un index ?",
+      "answer": "Une structure accélérant certains accès et contraintes au prix d'espace et de travail supplémentaire lors des écritures."
+    },
+    {
+      "id": "postgresql-033",
+      "level": "Débutant",
+      "question": "Pourquoi un index n'accélère-t-il pas toute requête ?",
+      "answer": "Le planificateur peut préférer un parcours séquentiel si beaucoup de lignes sont nécessaires ou si le coût estimé est inférieur."
+    },
+    {
+      "id": "postgresql-034",
+      "level": "Débutant",
+      "question": "Comment paramétrer une requête applicative ?",
+      "answer": "Passer les valeurs séparément au pilote avec des paramètres ; ne pas concaténer des entrées utilisateur dans le SQL.",
+      "code": "# Exemple avec psycopg : la valeur reste séparée du SQL.\ncur.execute('SELECT id, nom FROM clients WHERE id = %s', (client_id,))",
+      "language": "python"
+    },
+    {
+      "id": "postgresql-035",
+      "level": "Intermédiaire",
+      "question": "Que fait EXPLAIN ?",
+      "answer": "Il affiche le plan estimé d'une requête, avec coûts et cardinalités estimés, sans l'exécuter par défaut."
+    },
+    {
+      "id": "postgresql-036",
+      "level": "Intermédiaire",
+      "question": "Quel risque avec EXPLAIN ANALYZE ?",
+      "answer": "Il exécute réellement la requête, y compris les modifications. Utiliser un contexte contrôlé et mesurer son impact.",
+      "code": "BEGIN;\nEXPLAIN (ANALYZE, BUFFERS)\nUPDATE comptes SET actif = false WHERE id = 42;\nROLLBACK;\n-- La requête s'exécute malgré le rollback : contrôler sa charge et ses effets externes.",
+      "language": "sql"
+    },
+    {
+      "id": "postgresql-037",
+      "level": "Intermédiaire",
+      "question": "Que compare-t-on dans un plan ?",
+      "answer": "Estimations et lignes réelles, nombre de boucles, temps, lectures et opérations de tri ou de jointure pour localiser le vrai coût."
+    },
+    {
+      "id": "postgresql-038",
+      "level": "Intermédiaire",
+      "question": "À quoi sert ANALYZE ?",
+      "answer": "À collecter des statistiques utilisées par le planificateur pour estimer sélectivité et cardinalités."
+    },
+    {
+      "id": "postgresql-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que VACUUM ?",
+      "answer": "Un entretien qui récupère l'espace réutilisable des versions mortes et maintient la visibilité ; il ne réduit pas généralement le fichier sur disque."
+    },
+    {
+      "id": "postgresql-040",
+      "level": "Intermédiaire",
+      "question": "Pourquoi autovacuum est-il important ?",
+      "answer": "Il automatise vacuum et analyse, limite l'accumulation des versions mortes et prévient notamment des risques liés aux identifiants de transaction."
+    },
+    {
+      "id": "postgresql-041",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que MVCC ?",
+      "answer": "Un mécanisme conservant plusieurs versions de lignes pour fournir des vues cohérentes et limiter les blocages entre lectures et écritures."
+    },
+    {
+      "id": "postgresql-042",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une ligne morte ?",
+      "answer": "Une ancienne version qui n'est plus utile aux transactions actives et peut être nettoyée par vacuum."
+    },
+    {
+      "id": "postgresql-043",
+      "level": "Intermédiaire",
+      "question": "Quel est le niveau d'isolation par défaut ?",
+      "answer": "Read committed : chaque instruction voit un instantané des données validées au début de cette instruction, hors ses propres modifications."
+    },
+    {
+      "id": "postgresql-044",
+      "level": "Intermédiaire",
+      "question": "Que change repeatable read ?",
+      "answer": "Les lectures utilisent un instantané transactionnel stable, mais des anomalies de sérialisation restent possibles pour certaines règles métier."
+    },
+    {
+      "id": "postgresql-045",
+      "level": "Intermédiaire",
+      "question": "Que garantit serializable ?",
+      "answer": "Un résultat compatible avec un ordre séquentiel des transactions validées ; des transactions peuvent être annulées et doivent pouvoir être rejouées."
+    },
+    {
+      "id": "postgresql-046",
+      "level": "Intermédiaire",
+      "question": "Comment verrouiller une ligne pour modification ?",
+      "answer": "SELECT ... FOR UPDATE verrouille les lignes sélectionnées jusqu'à la fin de la transaction, avec variantes selon le besoin."
+    },
+    {
+      "id": "postgresql-047",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un deadlock ?",
+      "answer": "Un cycle d'attente entre transactions. PostgreSQL en annule une ; réduire durée et harmoniser l'ordre de prise des verrous."
+    },
+    {
+      "id": "postgresql-048",
+      "level": "Intermédiaire",
+      "question": "Comment faire un upsert ?",
+      "answer": "INSERT ... ON CONFLICT utilise une contrainte ou un index unique comme arbitre et effectue DO NOTHING ou DO UPDATE.",
+      "code": "INSERT INTO clients (id, nom) VALUES (42, 'Nadia')\nON CONFLICT (id) DO UPDATE SET nom = EXCLUDED.nom;",
+      "language": "sql"
+    },
+    {
+      "id": "postgresql-049",
+      "level": "Intermédiaire",
+      "question": "Pourquoi un upsert n'est-il pas une déduplication universelle ?",
+      "answer": "Il dépend d'une clé unique représentant correctement l'identité métier ; une mauvaise clé peut écraser des données légitimes."
+    },
+    {
+      "id": "postgresql-050",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'une CTE ?",
+      "answer": "Une sous-requête nommée introduite par WITH, utile pour structurer le SQL ; sa matérialisation dépend de la requête et de la version."
+    },
+    {
+      "id": "postgresql-051",
+      "level": "Intermédiaire",
+      "question": "À quoi sert une fonction fenêtre ?",
+      "answer": "À calculer un résultat sur un ensemble lié à chaque ligne sans réduire le nombre de lignes comme une agrégation classique.",
+      "code": "SELECT client_id, date_vente, montant,\n       SUM(montant) OVER (\n         PARTITION BY client_id ORDER BY date_vente, id\n         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS cumul\nFROM ventes;",
+      "language": "sql"
+    },
+    {
+      "id": "postgresql-052",
+      "level": "Intermédiaire",
+      "question": "ROW_NUMBER ou RANK ?",
+      "answer": "ROW_NUMBER donne un numéro distinct ; RANK conserve les ex æquo et saute des positions, tandis que DENSE_RANK ne les saute pas."
+    },
+    {
+      "id": "postgresql-053",
+      "level": "Intermédiaire",
+      "question": "Comment prendre la dernière ligne par client ?",
+      "answer": "Utiliser ROW_NUMBER partitionné par client et trié par date puis clé unique, ou DISTINCT ON avec un ordre déterministe.",
+      "code": "SELECT DISTINCT ON (client_id) *\nFROM commandes\nORDER BY client_id, date_commande DESC, id DESC;",
+      "language": "sql"
+    },
+    {
+      "id": "postgresql-054",
+      "level": "Intermédiaire",
+      "question": "Pourquoi préciser le cadre d'une fenêtre ?",
+      "answer": "Le cadre contrôle les lignes incluses dans le calcul ; les valeurs ex æquo et la valeur par défaut peuvent surprendre dans un cumul."
+    },
+    {
+      "id": "postgresql-055",
+      "level": "Intermédiaire",
+      "question": "À quoi sert LAG ?",
+      "answer": "À accéder à une valeur d'une ligne précédente dans la partition selon l'ordre défini, utile pour variations et intervalles."
+    },
+    {
+      "id": "postgresql-056",
+      "level": "Intermédiaire",
+      "question": "UNION ou UNION ALL ?",
+      "answer": "UNION élimine les doublons ; UNION ALL conserve toutes les lignes et évite le coût de déduplication lorsqu'elle n'est pas nécessaire."
+    },
+    {
+      "id": "postgresql-057",
+      "level": "Intermédiaire",
+      "question": "EXISTS ou IN ?",
+      "answer": "EXISTS teste l'existence de lignes ; IN teste l'appartenance. Les performances dépendent du plan et les NULL exigent une attention particulière."
+    },
+    {
+      "id": "postgresql-058",
+      "level": "Intermédiaire",
+      "question": "Pourquoi NOT IN peut-il surprendre ?",
+      "answer": "La présence de NULL dans la sous-requête peut rendre la condition inconnue. NOT EXISTS exprime souvent mieux une anti-jointure."
+    },
+    {
+      "id": "postgresql-059",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index composite ?",
+      "answer": "Un index sur plusieurs colonnes ; l'ordre et les prédicats influencent son utilité, notamment pour recherche et tri."
+    },
+    {
+      "id": "postgresql-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index partiel ?",
+      "answer": "Un index ne contenant que les lignes satisfaisant un prédicat, utile lorsque les requêtes ciblent cette sous-population.",
+      "code": "CREATE INDEX commandes_attente_idx\nON commandes (date_creation)\nWHERE statut = 'en_attente';",
+      "language": "sql"
+    },
+    {
+      "id": "postgresql-061",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index d'expression ?",
+      "answer": "Un index sur un calcul, par exemple lower(email), exploitable lorsque le prédicat correspond à l'expression indexée.",
+      "code": "CREATE INDEX clients_email_lower_idx ON clients (lower(email));\nSELECT id FROM clients WHERE lower(email) = lower('A@exemple.fr');",
+      "language": "sql"
+    },
+    {
+      "id": "postgresql-062",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index couvrant ?",
+      "answer": "Un index contenant les colonnes nécessaires à la requête, éventuellement via INCLUDE ; un index-only scan dépend aussi de la visibilité des pages."
+    },
+    {
+      "id": "postgresql-063",
+      "level": "Intermédiaire",
+      "question": "B-tree ou GIN ?",
+      "answer": "B-tree convient à égalités, intervalles et tris ; GIN à certaines recherches dans des valeurs composites comme tableaux, JSONB et recherche textuelle."
+    },
+    {
+      "id": "postgresql-064",
+      "level": "Intermédiaire",
+      "question": "JSON ou JSONB ?",
+      "answer": "JSON conserve une représentation textuelle ; JSONB stocke une représentation décomposée, facilite les opérations et indexations, sans conserver certains détails de forme."
+    },
+    {
+      "id": "postgresql-065",
+      "level": "Intermédiaire",
+      "question": "Quand éviter de tout stocker en JSONB ?",
+      "answer": "Quand des attributs stables nécessitent contraintes, jointures et types explicites. La souplesse ne doit pas remplacer un modèle réfléchi."
+    },
+    {
+      "id": "postgresql-066",
+      "level": "Intermédiaire",
+      "question": "Comment charger beaucoup de données ?",
+      "answer": "COPY est souvent plus efficace que des insertions unitaires. Contrôler format, erreurs, permissions et impact sur les contraintes et index."
+    },
+    {
+      "id": "postgresql-067",
+      "level": "Intermédiaire",
+      "question": "Comment sauvegarder logiquement une base ?",
+      "answer": "pg_dump exporte les objets et données d'une base avec un snapshot cohérent ; vérifier rôles, dépendances et procédure de restauration."
+    },
+    {
+      "id": "postgresql-068",
+      "level": "Avancé",
+      "question": "Sauvegarde et réplication sont-elles équivalentes ?",
+      "answer": "Non. Une réplication peut reproduire une suppression ou corruption logique ; il faut des sauvegardes restaurables et une rétention adaptée."
+    },
+    {
+      "id": "postgresql-069",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le WAL ?",
+      "answer": "Le journal préalable des modifications, utilisé pour récupération, durabilité et réplication ; sa conservation doit être surveillée."
+    },
+    {
+      "id": "postgresql-070",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une restauration PITR ?",
+      "answer": "Une restauration d'une sauvegarde physique complétée par les WAL jusqu'à un point dans le temps, avec archives et tests de reprise."
+    },
+    {
+      "id": "postgresql-071",
+      "level": "Avancé",
+      "question": "RPO et RTO : différence ?",
+      "answer": "RPO décrit la perte de données maximale acceptable ; RTO le délai de rétablissement visé. Ils guident sauvegarde et architecture."
+    },
+    {
+      "id": "postgresql-072",
+      "level": "Avancé",
+      "question": "Réplication physique ou logique ?",
+      "answer": "La physique rejoue des changements de stockage compatibles ; la logique transmet des changements de tables et offre davantage de souplesse avec ses limites."
+    },
+    {
+      "id": "postgresql-073",
+      "level": "Avancé",
+      "question": "Pourquoi surveiller les replication slots ?",
+      "answer": "Ils peuvent retenir du WAL ou des versions si un consommateur ne progresse plus, provoquant une hausse importante du stockage."
+    },
+    {
+      "id": "postgresql-074",
+      "level": "Avancé",
+      "question": "Réplication synchrone ou asynchrone ?",
+      "answer": "La synchrone attend certaines confirmations et réduit certains risques de perte au prix de latence ou disponibilité ; l'asynchrone peut présenter un retard."
+    },
+    {
+      "id": "postgresql-075",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un hot standby ?",
+      "answer": "Une instance répliquée permettant des lectures pendant la récupération ; certaines requêtes peuvent entrer en conflit avec le rejeu WAL."
+    },
+    {
+      "id": "postgresql-076",
+      "level": "Avancé",
+      "question": "Pourquoi une longue transaction gêne-t-elle vacuum ?",
+      "answer": "Elle peut conserver un ancien horizon de visibilité, empêchant le nettoyage de versions encore potentiellement nécessaires."
+    },
+    {
+      "id": "postgresql-077",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le bloat ?",
+      "answer": "De l'espace occupé par des versions ou structures peu utiles dans tables et index ; diagnostiquer avant une opération de réécriture coûteuse."
+    },
+    {
+      "id": "postgresql-078",
+      "level": "Avancé",
+      "question": "VACUUM FULL est-il anodin ?",
+      "answer": "Non, il réécrit la table, nécessite un verrou exclusif et de l'espace. Planifier son usage plutôt que l'employer comme entretien habituel."
+    },
+    {
+      "id": "postgresql-079",
+      "level": "Avancé",
+      "question": "Comment créer un index en limitant les blocages ?",
+      "answer": "CREATE INDEX CONCURRENTLY réduit le blocage des écritures mais coûte davantage et impose des restrictions ; vérifier aussi les index invalides après échec."
+    },
+    {
+      "id": "postgresql-080",
+      "level": "Avancé",
+      "question": "Comment modifier une grosse table sans interruption majeure ?",
+      "answer": "Évaluer les verrous et réécritures, déployer par étapes compatibles et tester sur un volume représentatif ; certaines opérations nécessitent une fenêtre contrôlée."
+    },
+    {
+      "id": "postgresql-081",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une contrainte différable ?",
+      "answer": "Une contrainte dont la vérification peut être reportée à la fin de la transaction, utile pour des modifications cohérentes comportant des états intermédiaires."
+    },
+    {
+      "id": "postgresql-082",
+      "level": "Avancé",
+      "question": "Comment ajouter une contrainte à des données existantes ?",
+      "answer": "Nettoyer et vérifier la population, puis utiliser les options de validation progressive disponibles selon le type de contrainte et la version."
+    },
+    {
+      "id": "postgresql-083",
+      "level": "Avancé",
+      "question": "Qu'est-ce que le partitionnement déclaratif ?",
+      "answer": "Une table parent distribue les lignes vers des partitions selon plage, liste ou hachage, avec avantages de maintenance et d'élagage."
+    },
+    {
+      "id": "postgresql-084",
+      "level": "Avancé",
+      "question": "Un partitionnement remplace-t-il les index ?",
+      "answer": "Non. Les index restent souvent nécessaires au sein des partitions et la stratégie doit correspondre aux requêtes réelles."
+    },
+    {
+      "id": "postgresql-085",
+      "level": "Avancé",
+      "question": "Pourquoi trop de partitions peuvent-elles ralentir ?",
+      "answer": "Elles augmentent coûts de planification, métadonnées et maintenance. Choisir une granularité liée au volume et aux opérations attendues."
+    },
+    {
+      "id": "postgresql-086",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'une statistique multicolonne ?",
+      "answer": "Une statistique étendue décrivant certaines dépendances entre colonnes pour améliorer les estimations, sans remplacer les index."
+    },
+    {
+      "id": "postgresql-087",
+      "level": "Avancé",
+      "question": "Comment détecter une requête récurrente coûteuse ?",
+      "answer": "Utiliser les statistiques et journaux appropriés, comme pg_stat_statements lorsqu'il est activé, en considérant coût total et fréquence."
+    },
+    {
+      "id": "postgresql-088",
+      "level": "Avancé",
+      "question": "Pourquoi une requête préparée peut-elle avoir un plan inadapté ?",
+      "answer": "Un plan générique peut mal représenter des paramètres très déséquilibrés ; comparer distributions et plans sans désactiver aveuglément la préparation."
+    },
+    {
+      "id": "postgresql-089",
+      "level": "Avancé",
+      "question": "Qu'est-ce qu'un advisory lock ?",
+      "answer": "Un verrou applicatif identifié par une clé, dont la portée peut être session ou transaction ; l'application doit respecter la convention."
+    },
+    {
+      "id": "postgresql-090",
+      "level": "Avancé",
+      "question": "À quoi sert SKIP LOCKED ?",
+      "answer": "À ignorer des lignes déjà verrouillées, utile pour certains consommateurs de file ; le résultat n'est pas une vue cohérente générale de toutes les lignes."
+    },
+    {
+      "id": "postgresql-091",
+      "level": "Avancé",
+      "question": "Comment construire une file de travail avec PostgreSQL ?",
+      "answer": "Sélectionner et marquer les tâches transactionnellement avec verrous adaptés, gérer retries et idempotence ; évaluer contention et volume avant d'en faire un broker universel."
+    },
+    {
+      "id": "postgresql-092",
+      "level": "Avancé",
+      "question": "Qu'est-ce que la RLS ?",
+      "answer": "Row Level Security applique des politiques sur les lignes visibles ou modifiables, avec des comportements spécifiques pour propriétaires et rôles privilégiés."
+    },
+    {
+      "id": "postgresql-093",
+      "level": "Avancé",
+      "question": "Comment sécuriser search_path ?",
+      "answer": "Utiliser des schémas contrôlés, éviter les chemins contenant des schémas modifiables par des utilisateurs non fiables et qualifier les objets sensibles."
+    },
+    {
+      "id": "postgresql-094",
+      "level": "Avancé",
+      "question": "Quel risque avec SECURITY DEFINER ?",
+      "answer": "La fonction s'exécute avec les droits de son propriétaire ; sécuriser search_path, entrées, droits d'exécution et propriétaire pour éviter des élévations."
+    },
+    {
+      "id": "postgresql-095",
+      "level": "Avancé",
+      "question": "Comment gérer un pool de connexions ?",
+      "answer": "Limiter les connexions actives, choisir le mode de pooling et vérifier la compatibilité avec état de session, transactions et requêtes préparées."
+    },
+    {
+      "id": "postgresql-096",
+      "level": "Avancé",
+      "question": "Pourquoi trop de connexions dégradent-elles la base ?",
+      "answer": "Elles consomment mémoire et ressources et peuvent multiplier la concurrence ; un pool n'augmente pas la capacité du moteur sans limite."
+    },
+    {
+      "id": "postgresql-097",
+      "level": "Avancé",
+      "question": "Comment annuler une requête bloquante proprement ?",
+      "answer": "Identifier session, attente et transaction avant une annulation ; terminer la session peut être nécessaire mais a des effets et exige les droits appropriés."
+    },
+    {
+      "id": "postgresql-098",
+      "level": "Avancé",
+      "question": "Comment tester une migration SQL ?",
+      "answer": "Vérifier montée, compatibilité applicative, verrous, temps, données et scénario de retour ou correction, avec un jeu représentatif."
+    },
+    {
+      "id": "postgresql-099",
+      "level": "Avancé",
+      "question": "Comment garantir un ordre de pagination stable ?",
+      "answer": "Utiliser un tri unique et une pagination par curseur sur les clés triées ; prendre en compte les modifications concurrentes."
+    },
+    {
+      "id": "postgresql-100",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer une régression après déploiement ?",
+      "answer": "Comparer SQL, paramètres, schéma, statistiques, volumes et plans, puis isoler le changement et vérifier la correction sur des requêtes représentatives."
+    }
+  ]
+}
