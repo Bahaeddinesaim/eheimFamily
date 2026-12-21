@@ -7,151 +7,176 @@
       "id": "ci-cd-001",
       "level": "Débutant",
       "question": "Qu'est-ce que l'intégration continue ?",
-      "answer": "L'intégration fréquente de petits changements, vérifiés automatiquement par construction et tests."
+      "answer": "L'intégration fréquente de petits changements, vérifiés automatiquement par construction et tests.",
+      "detail": "À chaque proposition de changement, je fais installer les dépendances dans un environnement propre puis je lance compilation et tests. Si une modification du modèle casse un rapport, l’équipe le voit avant la fusion. Je privilégie des contrôles rapides pour que le développeur puisse encore corriger dans le même contexte."
     },
     {
       "id": "ci-cd-002",
       "level": "Débutant",
       "question": "Qu'est-ce que la livraison continue ?",
-      "answer": "Le maintien d'une version déployable ; la mise en production peut nécessiter une décision explicite."
+      "answer": "Le maintien d'une version déployable ; la mise en production peut nécessiter une décision explicite.",
+      "detail": "Après validation, le pipeline produit une version installable et la teste sur un environnement représentatif. Le responsable peut alors décider de la publier quand le métier est prêt. Je conserve l’artefact exact et le résultat des contrôles pour éviter une reconstruction différente au moment de la mise en production."
     },
     {
       "id": "ci-cd-003",
       "level": "Débutant",
       "question": "Qu'est-ce que le déploiement continu ?",
-      "answer": "Chaque changement satisfaisant les contrôles est automatiquement déployé en production."
+      "answer": "Chaque changement satisfaisant les contrôles est automatiquement déployé en production.",
+      "detail": "Si tous les contrôles aboutissent, la version est automatiquement exposée aux utilisateurs selon la stratégie prévue. Je peux commencer par une petite part du trafic, suivre les erreurs puis étendre le déploiement. J’établis au préalable les conditions de retour à la version précédente."
     },
     {
       "id": "ci-cd-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un pipeline ?",
-      "answer": "Un ensemble ordonné ou dépendant d'étapes automatisant validation, construction et livraison."
+      "answer": "Un ensemble ordonné ou dépendant d'étapes automatisant validation, construction et livraison.",
+      "detail": "Pour une API, je définis les dépendances entre la vérification du code, les tests, la fabrication de l’image et sa publication. Les analyses indépendantes peuvent tourner en parallèle. Le déploiement utilise seulement l’image validée et reste bloqué si une condition obligatoire échoue."
     },
     {
       "id": "ci-cd-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un job ?",
-      "answer": "Une unité d'exécution du pipeline, composée de commandes et d'un environnement défini."
+      "answer": "Une unité d'exécution du pipeline, composée de commandes et d'un environnement défini.",
+      "detail": "Un job de tests unitaires récupère le code, prépare le runtime et exécute la suite de tests. Son résultat et ses rapports alimentent la décision de continuer. Je le rends indépendant des fichiers laissés par un autre job, car il peut être lancé sur une machine différente."
     },
     {
       "id": "ci-cd-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un stage ?",
-      "answer": "Un regroupement logique de jobs, souvent utilisé pour structurer les étapes et leurs dépendances."
+      "answer": "Un regroupement logique de jobs, souvent utilisé pour structurer les étapes et leurs dépendances.",
+      "detail": "Je regroupe dans une étape de validation les contrôles de style et les tests rapides qui peuvent avancer en parallèle. La publication dépend de leur réussite. Selon la plateforme, je peux aussi déclarer directement les dépendances entre jobs pour éviter qu’un contrôle sans rapport ralentisse une autre tâche."
     },
     {
       "id": "ci-cd-007",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un runner ?",
-      "answer": "Un agent exécutant les jobs avec un environnement et des droits déterminés."
+      "answer": "Un agent exécutant les jobs avec un environnement et des droits déterminés.",
+      "detail": "Un runner Linux peut exécuter les scripts dans une image contenant la bonne version de Python. Si les tests passent en local mais échouent sur le runner, je compare les versions, les chemins et la locale. Un environnement jetable aide à vérifier que toutes les dépendances sont réellement déclarées."
     },
     {
       "id": "ci-cd-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un artefact ?",
-      "answer": "Un résultat conservé d'un job, comme binaire, rapport de tests ou paquet publiable."
+      "answer": "Un résultat conservé d'un job, comme binaire, rapport de tests ou paquet publiable.",
+      "detail": "Pour ce site, la sortie statique construite peut devenir un artefact associé à un commit. Le job suivant télécharge cette sortie et la déploie telle quelle. Je règle sa durée de conservation selon les besoins de diagnostic et la période pendant laquelle un retour arrière doit rester possible."
     },
     {
       "id": "ci-cd-009",
       "level": "Débutant",
       "question": "Cache et artefact sont-ils équivalents ?",
-      "answer": "Le cache accélère des tâches et peut manquer ; l'artefact transporte un résultat identifié entre étapes."
+      "answer": "Le cache accélère des tâches et peut manquer ; l'artefact transporte un résultat identifié entre étapes.",
+      "detail": "Le cache de paquets accélère l’installation mais le pipeline doit fonctionner même s’il est vide. En revanche, si le paquet compilé et validé manque, le déploiement doit s’arrêter. J’utilise une clé liée au fichier de verrou pour limiter les réutilisations de dépendances incompatibles."
     },
     {
       "id": "ci-cd-010",
       "level": "Débutant",
       "question": "Pourquoi automatiser les tests en CI ?",
-      "answer": "Pour détecter rapidement des régressions de façon répétable avant intégration et livraison."
+      "answer": "Pour détecter rapidement des régressions de façon répétable avant intégration et livraison.",
+      "detail": "Une modification du calcul de remise peut fonctionner sur un panier standard tout en cassant la remise maximale. Je fais exécuter ces cas automatiquement à chaque changement. J’ajoute un test pour chaque anomalie corrigée afin de détecter sa réapparition et je surveille les échecs intermittents."
     },
     {
       "id": "ci-cd-011",
       "level": "Débutant",
       "question": "À quoi servent les tests unitaires ?",
-      "answer": "À vérifier des composants isolés rapidement, sans remplacer les validations d'intégration et de parcours."
+      "answer": "À vérifier des composants isolés rapidement, sans remplacer les validations d'intégration et de parcours.",
+      "detail": "Pour une fonction de calcul de délai, je fournis une date de départ et une date finale contrôlées. Je teste un délai nul, un passage de mois et une date invalide. Comme le test est indépendant du réseau et de la base, il localise rapidement une erreur de règle métier."
     },
     {
       "id": "ci-cd-012",
       "level": "Débutant",
       "question": "À quoi servent les tests d'intégration ?",
-      "answer": "À vérifier les interactions entre composants, services ou bases dans un environnement contrôlé."
+      "answer": "À vérifier les interactions entre composants, services ou bases dans un environnement contrôlé.",
+      "detail": "Je fais écrire une commande par le repository dans une base de test puis je la relis avec ses lignes. Cette vérification couvre le mapping, les contraintes et la transaction que des doubles pourraient masquer. Je prépare des données isolées pour que l’ordre des tests ne modifie pas les résultats."
     },
     {
       "id": "ci-cd-013",
       "level": "Débutant",
       "question": "À quoi servent les tests end-to-end ?",
-      "answer": "À valider des parcours complets dans un système proche de l'usage réel."
+      "answer": "À valider des parcours complets dans un système proche de l'usage réel.",
+      "detail": "Pour vérifier un parcours de candidature, le navigateur ouvre une offre, remplit le formulaire et valide le dépôt. Je contrôle ensuite que le dossier apparaît dans le suivi. Ce test traverse l’interface, l’API et la persistance. Je le réserve aux parcours qui ont le plus d’impact utilisateur."
     },
     {
       "id": "ci-cd-014",
       "level": "Débutant",
       "question": "Pourquoi éviter uniquement les tests end-to-end ?",
-      "answer": "Ils sont coûteux, plus lents et souvent moins précis pour localiser une erreur."
+      "answer": "Ils sont coûteux, plus lents et souvent moins précis pour localiser une erreur.",
+      "detail": "Un scénario complet peut échouer à cause d’un sélecteur, du réseau ou du service métier. Pour les vingt variantes d’un calcul de prix, des tests unitaires fournissent un diagnostic plus rapide. Je complète par quelques tests d’intégration et un parcours complet qui valide l’assemblage."
     },
     {
       "id": "ci-cd-015",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un lint ?",
-      "answer": "Une analyse statique détectant des problèmes de style, constructions suspectes ou règles propres au projet."
+      "answer": "Une analyse statique détectant des problèmes de style, constructions suspectes ou règles propres au projet.",
+      "detail": "Un linter peut repérer une variable inutilisée, une promesse oubliée selon les règles configurées ou une construction ambiguë. Je partage la configuration entre poste local et CI. Même si ce contrôle passe, je garde les tests métier pour vérifier que les montants produits sont corrects."
     },
     {
       "id": "ci-cd-016",
       "level": "Débutant",
       "question": "À quoi sert un type-check ?",
-      "answer": "À vérifier les contraintes de types avant exécution, sans garantir à lui seul le comportement fonctionnel."
+      "answer": "À vérifier les contraintes de types avant exécution, sans garantir à lui seul le comportement fonctionnel.",
+      "detail": "Si une route renvoie désormais un identifiant facultatif, un contrôle TypeScript peut révéler les composants qui le supposent toujours présent. Je lance le contrôle même quand le bundler sait produire du JavaScript sans vérifier les types. Les données externes nécessitent en plus une validation au moment de leur lecture."
     },
     {
       "id": "ci-cd-017",
       "level": "Débutant",
       "question": "Pourquoi conserver les rapports de tests ?",
-      "answer": "Ils rendent les échecs exploitables et permettent d'identifier tendances et instabilités."
+      "answer": "Ils rendent les échecs exploitables et permettent d'identifier tendances et instabilités.",
+      "detail": "Je conserve les résultats structurés et les traces pertinentes même si le job échoue. Pour une régression intermittente, je peux comparer les exécutions, la durée et les jeux de données. Je limite la conservation des captures et je vérifie qu’elles ne contiennent pas de données sensibles."
     },
     {
       "id": "ci-cd-018",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une variable CI ?",
-      "answer": "Une valeur de configuration fournie au pipeline ; elle peut être publique ou sensible selon son usage."
+      "answer": "Une valeur de configuration fournie au pipeline ; elle peut être publique ou sensible selon son usage.",
+      "detail": "Je peux choisir l’adresse de l’API de test via une variable propre à l’environnement. Le même script est réutilisable en préproduction. Je vérifie les variables obligatoires dès le début du job, car une valeur absente ne doit pas faire sélectionner accidentellement une cible réelle."
     },
     {
       "id": "ci-cd-019",
       "level": "Débutant",
       "question": "Comment stocker un secret CI ?",
-      "answer": "Dans le coffre ou magasin sécurisé de la plateforme avec accès limité et rotation adaptée."
+      "answer": "Dans le coffre ou magasin sécurisé de la plateforme avec accès limité et rotation adaptée.",
+      "detail": "Je configure les identifiants nécessaires dans le gestionnaire de secrets de la plateforme et je limite leur usage au job de déploiement autorisé. Quand le fournisseur le permet, je préfère des accès temporaires. Je teste les contributions externes sans leur fournir les identifiants de production."
     },
     {
       "id": "ci-cd-020",
       "level": "Débutant",
       "question": "Pourquoi masquer un secret dans les logs ?",
-      "answer": "Pour limiter les fuites accidentelles ; le masquage ne protège pas contre un job malveillant autorisé."
+      "answer": "Pour limiter les fuites accidentelles ; le masquage ne protège pas contre un job malveillant autorisé.",
+      "detail": "Même avec un masquage automatique, une valeur transformée ou partiellement affichée peut rester visible. J’évite donc les traces qui impriment l’environnement complet. Si un secret apparaît dans un rapport, je le révoque, je limite la diffusion du rapport et je corrige la cause de l’exposition."
     },
     {
       "id": "ci-cd-021",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un environnement de staging ?",
-      "answer": "Un environnement de validation proche de la production, utilisé avant déploiement final."
+      "answer": "Un environnement de validation proche de la production, utilisé avant déploiement final.",
+      "detail": "Je déploie la version candidate avec une configuration proche de la production et des données représentatives anonymisées. Je vérifie les migrations, les droits et les parcours principaux. Je documente les différences restantes, comme un volume plus faible, pour ne pas déduire une capacité réelle d’un test réduit."
     },
     {
       "id": "ci-cd-022",
       "level": "Débutant",
       "question": "Pourquoi séparer staging et production ?",
-      "answer": "Pour limiter l'impact des essais et contrôler indépendamment identités, données et accès."
+      "answer": "Pour limiter l'impact des essais et contrôler indépendamment identités, données et accès.",
+      "detail": "Une simulation d’envoi de courriels doit aboutir dans un collecteur de test. Je sépare les identifiants, les bases et les services de notification pour éviter de contacter les vrais utilisateurs. Je contrôle aussi le nom de l’environnement au début du déploiement pour repérer une cible erronée."
     },
     {
       "id": "ci-cd-023",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un déclencheur de pipeline ?",
-      "answer": "Un événement comme push, demande de fusion, tag, planning ou appel API."
+      "answer": "Un événement comme push, demande de fusion, tag, planning ou appel API.",
+      "detail": "Je lance des tests rapides sur chaque demande de fusion, une suite plus longue chaque nuit et une publication sur une version identifiée. Je vérifie les règles de déclenchement pour éviter d’exécuter deux fois la même suite lors d’un push sur une branche déjà en revue."
     },
     {
       "id": "ci-cd-024",
       "level": "Débutant",
       "question": "Pourquoi exécuter des contrôles sur une demande de fusion ?",
-      "answer": "Pour vérifier le changement avant intégration et fournir des retours directement dans la revue."
+      "answer": "Pour vérifier le changement avant intégration et fournir des retours directement dans la revue.",
+      "detail": "Une fonctionnalité peut passer ses propres tests et entrer en conflit avec une évolution récente de main. Je contrôle autant que possible le résultat combiné et je rends les vérifications essentielles obligatoires. La revue humaine peut ensuite se concentrer sur le choix technique et les besoins métier."
     },
     {
       "id": "ci-cd-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une branche protégée ?",
-      "answer": "Une branche soumise à des règles supplémentaires sur les push, revues et contrôles requis."
+      "answer": "Une branche soumise à des règles supplémentaires sur les push, revues et contrôles requis.",
+      "detail": "Sur une branche de production, je peux exiger les tests et une revue avant fusion, puis limiter les réécritures d’historique. Les règles dépendent du risque et de la taille de l’équipe. Je vérifie aussi quels comptes peuvent y déroger pour comprendre la garantie réelle."
     },
     {
       "id": "ci-cd-026",

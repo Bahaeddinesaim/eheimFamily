@@ -7,61 +7,71 @@
       "id": "git-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Git ?",
-      "answer": "Un système distribué de gestion de versions : chaque clone contient l'historique et permet de travailler localement."
+      "answer": "Un système distribué de gestion de versions : chaque clone contient l'historique et permet de travailler localement.",
+      "detail": "Sur un projet de groupe, je peux consulter l’historique, comparer deux versions et enregistrer une correction hors ligne dans mon clone. Quand je retrouve une connexion, je récupère les changements de l’équipe avant de partager les miens. Chaque commit me donne un point précis pour retrouver une régression."
     },
     {
       "id": "git-002",
       "level": "Débutant",
       "question": "Git et GitHub sont-ils équivalents ?",
-      "answer": "Git gère les versions ; GitHub héberge des dépôts et ajoute revues, tickets et automatisation."
+      "answer": "Git gère les versions ; GitHub héberge des dépôts et ajoute revues, tickets et automatisation.",
+      "detail": "Je peux créer un dépôt local sans compte GitHub, puis l’héberger sur GitHub ou sur un autre serveur. Les branches et les commits relèvent de Git. Les demandes de fusion, les discussions de revue et les règles de protection sont des services fournis par la plateforme."
     },
     {
       "id": "git-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un dépôt ?",
-      "answer": "Un ensemble de fichiers suivis et de métadonnées Git stockant objets, références et configuration."
+      "answer": "Un ensemble de fichiers suivis et de métadonnées Git stockant objets, références et configuration.",
+      "detail": "Dans un dépôt ordinaire, le répertoire de travail contient les fichiers visibles et .git conserve les objets, les références et la configuration locale. Copier uniquement les fichiers du projet permet de lire le code mais fait perdre la capacité à consulter localement les versions et les branches précédentes."
     },
     {
       "id": "git-004",
       "level": "Débutant",
       "question": "Que contient un commit ?",
-      "answer": "Un instantané des fichiers suivis, les parents, un auteur, un message et des métadonnées."
+      "answer": "Un instantané des fichiers suivis, les parents, un auteur, un message et des métadonnées.",
+      "detail": "Deux développeurs peuvent obtenir exactement les mêmes fichiers avec deux commits différents, par exemple si leurs parents ou leurs messages diffèrent. Pour vérifier le contenu livré, je compare les arbres. Pour retracer le chemin d’intégration dans le projet, je consulte aussi les parents et les identifiants des commits."
     },
     {
       "id": "git-005",
       "level": "Débutant",
       "question": "À quoi sert git init ?",
-      "answer": "Il initialise les métadonnées Git dans le dossier courant sans créer automatiquement de commit."
+      "answer": "Il initialise les métadonnées Git dans le dossier courant sans créer automatiquement de commit.",
+      "detail": "Dans un dossier de scripts existant, git init prépare les métadonnées du dépôt. Les scripts restent initialement non suivis. Je définis les exclusions, je sélectionne les fichiers utiles et je contrôle l’index avant le premier commit. Le serveur distant se configure ensuite séparément si nécessaire."
     },
     {
       "id": "git-006",
       "level": "Débutant",
       "question": "Que fait git clone ?",
-      "answer": "Il copie un dépôt, configure généralement origin et crée une branche locale suivant la branche distante par défaut."
+      "answer": "Il copie un dépôt, configure généralement origin et crée une branche locale suivant la branche distante par défaut.",
+      "detail": "En rejoignant un projet existant, je clone le dépôt afin de récupérer le code et son historique accessible. Git crée généralement origin et configure la branche locale initiale pour suivre sa branche distante. Les dépendances installées et les variables d’environnement locales restent à préparer selon le projet."
     },
     {
       "id": "git-007",
       "level": "Débutant",
       "question": "Que montre git status ?",
-      "answer": "La branche courante et les différences entre répertoire de travail, index et dernier commit."
+      "answer": "La branche courante et les différences entre répertoire de travail, index et dernier commit.",
+      "detail": "Si je modifie un fichier, que je l’ajoute à l’index puis que je le modifie encore, il peut apparaître à deux endroits dans git status. Je consulte alors git diff et git diff --cached pour distinguer ce qui partira dans le commit des changements encore en cours."
     },
     {
       "id": "git-008",
       "level": "Débutant",
       "question": "Qu'est-ce que l'index ?",
-      "answer": "La zone de préparation définit précisément le contenu du prochain commit."
+      "answer": "La zone de préparation définit précisément le contenu du prochain commit.",
+      "detail": "Si je corrige une erreur de calcul et change aussi une couleur dans le même fichier, je peux utiliser git add -p pour sélectionner uniquement la correction. L’index contient alors une version intermédiaire cohérente. Je vérifie cette version avant de créer deux commits indépendants et faciles à relire."
     },
     {
       "id": "git-009",
       "level": "Débutant",
       "question": "Que fait git add ?",
-      "answer": "Il place dans l'index l'état courant des chemins sélectionnés, y compris leurs suppressions."
+      "answer": "Il place dans l'index l'état courant des chemins sélectionnés, y compris leurs suppressions.",
+      "detail": "Une fois le fichier ajouté, Git conserve dans l’index son contenu à cet instant. Si je corrige ensuite une faute dans ce fichier, je dois ajouter de nouveau cette correction pour l’inclure. Je compare systématiquement le diff indexé avec l’objectif du commit avant de valider."
     },
     {
       "id": "git-010",
       "level": "Débutant",
       "question": "Que fait git commit ?",
-      "answer": "Il enregistre le contenu de l'index comme nouvel instantané de la branche courante."
+      "answer": "Il enregistre le contenu de l'index comme nouvel instantané de la branche courante.",
+      "detail": "Après avoir corrigé un calcul de TVA, je regroupe le changement et son test dans un commit qui décrit le problème résolu. Cette opération enregistre une version locale. Le collègue qui utilise le dépôt distant ne la verra qu’une fois la branche publiée et ses références actualisées."
     },
     {
       "id": "git-011",
@@ -69,19 +79,22 @@
       "question": "Comment lire l'historique ?",
       "answer": "Utiliser git log ; --oneline condense les commits et --graph visualise les relations entre branches.",
       "language": "bash",
-      "code": "git log --oneline --graph --all"
+      "code": "git log --oneline --graph --all",
+      "detail": "Avec git log --oneline --graph --decorate, je visualise les bifurcations et les fusions. Si un chiffre devient incorrect, je limite ensuite l’historique au fichier de calcul et j’inspecte le diff du changement suspect. Un message seul ne prouve pas quelle ligne a modifié le résultat."
     },
     {
       "id": "git-012",
       "level": "Débutant",
       "question": "À quoi sert git diff ?",
-      "answer": "Sans option, il compare travail et index ; --staged compare index et dernier commit."
+      "answer": "Sans option, il compare travail et index ; --staged compare index et dernier commit.",
+      "detail": "Sans argument, git diff compare les fichiers suivis du répertoire de travail à l’index. Avec --cached, je vois ce que je vais enregistrer par rapport au dernier commit. Pour contrôler une fonctionnalité complète, je compare aussi sa branche à son point de divergence avec main."
     },
     {
       "id": "git-013",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une branche ?",
-      "answer": "Une référence mobile vers un commit, permettant une ligne de développement indépendante."
+      "answer": "Une référence mobile vers un commit, permettant une ligne de développement indépendante.",
+      "detail": "Pour modifier la recherche sans interrompre une correction urgente, je crée une branche de fonctionnalité. Elle pointe d’abord vers le même commit que main puis avance à chaque nouvelle version. Les deux branches partagent l’historique initial, ce qui facilite la comparaison et la fusion."
     },
     {
       "id": "git-014",
@@ -89,73 +102,85 @@
       "question": "Comment créer et rejoindre une branche ?",
       "answer": "git switch -c fonctionnalite crée la branche à partir du commit courant et s'y positionne.",
       "language": "bash",
-      "code": "git switch -c fonctionnalite"
+      "code": "git switch -c fonctionnalite",
+      "detail": "Je contrôle le point de départ avec git status et git log -1, puis git switch -c ajout-filtre crée la branche et me place dessus. Si elle doit être partagée, je configure son suivi lors du premier push. Je vérifie le nom actif avant le commit."
     },
     {
       "id": "git-015",
       "level": "Débutant",
       "question": "Que représente HEAD ?",
-      "answer": "Habituellement une référence symbolique vers la branche courante ; parfois une référence directe vers un commit."
+      "answer": "Habituellement une référence symbolique vers la branche courante ; parfois une référence directe vers un commit.",
+      "detail": "Normalement HEAD pointe vers la branche active, qui désigne le dernier commit. Si je consulte directement un ancien commit, HEAD peut être détachée. Je peux exécuter des tests dans cet état. Pour conserver un travail commencé ici, je crée une branche qui référence le nouveau commit."
     },
     {
       "id": "git-016",
       "level": "Débutant",
       "question": "Que fait git switch ?",
-      "answer": "Il change de branche ou détache HEAD ; les changements locaux incompatibles peuvent empêcher l'opération."
+      "answer": "Il change de branche ou détache HEAD ; les changements locaux incompatibles peuvent empêcher l'opération.",
+      "detail": "Avant de basculer vers une correction urgente, je vérifie les changements locaux. Git peut conserver des modifications compatibles d’une branche à l’autre ou refuser le changement si elles risquent d’être écrasées. Je garde donc les travaux indépendants dans des commits ou des espaces de travail distincts."
     },
     {
       "id": "git-017",
       "level": "Débutant",
       "question": "À quoi sert git merge ?",
-      "answer": "Il intègre les historiques ; selon leur relation, par avance rapide ou par un commit de fusion."
+      "answer": "Il intègre les historiques ; selon leur relation, par avance rapide ou par un commit de fusion.",
+      "detail": "Si ma branche courante est main, fusionner la branche de recherche intègre son historique dans main. Quand il n’y a aucune divergence, un simple déplacement de référence peut suffire. Après divergence, une fusion classique crée un commit à deux parents. Je teste le résultat combiné."
     },
     {
       "id": "git-018",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un conflit ?",
-      "answer": "Git ne peut pas combiner automatiquement certaines modifications concurrentes et demande une résolution explicite."
+      "answer": "Git ne peut pas combiner automatiquement certaines modifications concurrentes et demande une résolution explicite.",
+      "detail": "Deux personnes modifient la même règle de remise, l’une change le seuil et l’autre ajoute une exception. Git ne sait pas toujours combiner ces intentions. Je relis les deux changements et le comportement attendu avant de choisir la nouvelle formule, puis je teste le seuil et l’exception."
     },
     {
       "id": "git-019",
       "level": "Débutant",
       "question": "Comment résoudre un conflit ?",
-      "answer": "Inspecter les marqueurs, produire le résultat voulu, tester, ajouter les fichiers puis poursuivre merge ou rebase."
+      "answer": "Inspecter les marqueurs, produire le résultat voulu, tester, ajouter les fichiers puis poursuivre merge ou rebase.",
+      "detail": "Je repère les fichiers concernés dans git status, je lis les deux versions autour des marqueurs et je construis la version finale. Je retire les marqueurs, je teste les cas des deux branches puis j’ajoute les fichiers résolus. Je poursuis ensuite l’opération de fusion ou de rebase en cours."
     },
     {
       "id": "git-020",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un remote ?",
-      "answer": "Une configuration nommant un dépôt accessible par URL, avec des règles de récupération et d'envoi."
+      "answer": "Une configuration nommant un dépôt accessible par URL, avec des règles de récupération et d'envoi.",
+      "detail": "Dans un projet avec un fork, je peux conserver deux remotes, l’un vers ma copie et l’autre vers le dépôt d’origine. Je vérifie les adresses de lecture et d’écriture avec git remote -v avant de publier une branche, car les noms sont configurables localement."
     },
     {
       "id": "git-021",
       "level": "Débutant",
       "question": "Que signifie origin ?",
-      "answer": "Le nom conventionnel du remote créé par clone ; il n'a aucun privilège intrinsèque."
+      "answer": "Le nom conventionnel du remote créé par clone ; il n'a aucun privilège intrinsèque.",
+      "detail": "Par convention, un clone appelle origin le dépôt qu’il vient de copier. Si je clone mon fork, origin désigne donc mon fork. Pour récupérer les évolutions du projet principal, je configure un autre remote, souvent appelé upstream, puis je compare les deux historiques avant intégration."
     },
     {
       "id": "git-022",
       "level": "Débutant",
       "question": "Que fait git fetch ?",
-      "answer": "Il récupère objets et références distantes sans intégrer automatiquement ces changements à la branche courante."
+      "answer": "Il récupère objets et références distantes sans intégrer automatiquement ces changements à la branche courante.",
+      "detail": "Après git fetch origin, je peux comparer HEAD et origin/main pour voir les commits arrivés sur le serveur sans modifier mes fichiers de travail. Cette étape est utile avant une revue ou une publication, car elle me permet d’anticiper les divergences et de choisir comment les intégrer."
     },
     {
       "id": "git-023",
       "level": "Débutant",
       "question": "Que fait git pull ?",
-      "answer": "Il récupère les changements puis les intègre selon la configuration, par merge ou rebase."
+      "answer": "Il récupère les changements puis les intègre selon la configuration, par merge ou rebase.",
+      "detail": "Sur une branche où je veux uniquement avancer sans créer de fusion, git pull --ff-only accepte une avance directe et s’arrête si les historiques ont divergé. Je peux alors examiner les commits locaux et distants avant de choisir une fusion ou un rebase adapté aux conventions de l’équipe."
     },
     {
       "id": "git-024",
       "level": "Débutant",
       "question": "Que fait git push ?",
-      "answer": "Il transmet des objets et demande la mise à jour de références sur un dépôt distant."
+      "answer": "Il transmet des objets et demande la mise à jour de références sur un dépôt distant.",
+      "detail": "Quand ma branche locale avance, git push transmet les objets nécessaires et demande la mise à jour de la référence distante. Si un collègue a publié entre-temps, la mise à jour peut être refusée. Je récupère sa version et j’intègre ses changements avant une nouvelle tentative."
     },
     {
       "id": "git-025",
       "level": "Débutant",
       "question": "À quoi sert .gitignore ?",
-      "answer": "Il évite de suivre des fichiers non suivis correspondant aux motifs ; il ne retire pas les fichiers déjà suivis."
+      "answer": "Il évite de suivre des fichiers non suivis correspondant aux motifs ; il ne retire pas les fichiers déjà suivis.",
+      "detail": "Je peux exclure les caches, les fichiers temporaires et la configuration locale propre à chaque poste. Ajouter un chemin au fichier .gitignore ne retire pas un fichier déjà suivi de l’historique. Je contrôle donc les fichiers indexés et la règle appliquée avec git check-ignore avant publication."
     },
     {
       "id": "git-026",

@@ -7,49 +7,57 @@
       "id": "docker-001",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un conteneur ?",
-      "answer": "Un processus isolé avec son environnement de fichiers et ses limites ; il partage généralement le noyau de l'hôte."
+      "answer": "Un processus isolé avec son environnement de fichiers et ses limites ; il partage généralement le noyau de l'hôte.",
+      "detail": "Pour exécuter deux services qui nécessitent des versions différentes de Node, je construis une image par service avec ses dépendances. Les processus disposent de leurs propres vues du système de fichiers et du réseau. Je précise les ressources, les ports et les volumes nécessaires pour reproduire le fonctionnement ailleurs."
     },
     {
       "id": "docker-002",
       "level": "Débutant",
       "question": "Conteneur et machine virtuelle diffèrent-ils ?",
-      "answer": "La VM embarque un noyau invité ; le conteneur partage celui de l'hôte, avec une isolation différente."
+      "answer": "La VM embarque un noyau invité ; le conteneur partage celui de l'hôte, avec une isolation différente.",
+      "detail": "Sur un hôte Linux, plusieurs conteneurs Linux peuvent utiliser le même noyau alors que chaque machine virtuelle embarque son noyau invité. Un conteneur démarre souvent plus vite pour un service léger. Une VM est adaptée si je dois maîtriser un système invité complet ou exécuter un autre noyau."
     },
     {
       "id": "docker-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une image Docker ?",
-      "answer": "Un modèle immuable composé de couches de fichiers et de métadonnées pour créer des conteneurs."
+      "answer": "Un modèle immuable composé de couches de fichiers et de métadonnées pour créer des conteneurs.",
+      "detail": "Une image de mon API contient le runtime, les bibliothèques et le code correspondant à une version. Je peux démarrer trois conteneurs depuis cette image. Chacun possède ses propres écritures locales. Pour déployer une correction reproductible, je reconstruis l’image et je remplace les instances concernées."
     },
     {
       "id": "docker-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un Dockerfile ?",
-      "answer": "Un fichier déclarant les étapes de construction d'une image et sa configuration par défaut."
+      "answer": "Un fichier déclarant les étapes de construction d'une image et sa configuration par défaut.",
+      "detail": "Je pars d’un environnement adapté, je déclare le répertoire de travail, je copie le manifeste des dépendances puis le reste du code. Cet ordre permet de réutiliser l’installation en cache si seul le code change. Je vérifie aussi la commande exécutée au démarrage de l’image construite."
     },
     {
       "id": "docker-005",
       "level": "Débutant",
       "question": "Que fait docker build ?",
-      "answer": "Il construit une image à partir d'un contexte et d'un Dockerfile."
+      "answer": "Il construit une image à partir d'un contexte et d'un Dockerfile.",
+      "detail": "Avec docker build -t catalogue:1.0 ., le point désigne le contexte dont les fichiers sont disponibles pendant la construction. J’exclus les dossiers inutiles via .dockerignore pour limiter les transferts et les invalidations de cache. Je lance ensuite un conteneur de test pour vérifier le résultat."
     },
     {
       "id": "docker-006",
       "level": "Débutant",
       "question": "Que fait docker run ?",
-      "answer": "Il crée et démarre un conteneur à partir d'une image."
+      "answer": "Il crée et démarre un conteneur à partir d'une image.",
+      "detail": "Quand je démarre une API, docker run crée une nouvelle instance à partir de l’image et applique ses paramètres de lancement. Si le processus principal se termine, le conteneur s’arrête. Relancer run crée une autre instance, alors que start redémarre un conteneur déjà créé."
     },
     {
       "id": "docker-007",
       "level": "Débutant",
       "question": "Que fait docker ps ?",
-      "answer": "Il liste les conteneurs actifs ; -a inclut les conteneurs arrêtés."
+      "answer": "Il liste les conteneurs actifs ; -a inclut les conteneurs arrêtés.",
+      "detail": "Si une API ne répond plus, je regarde son statut et les ports affichés. Un conteneur qui s’est arrêté immédiatement peut être absent de docker ps. J’ajoute alors -a pour voir son code de sortie et je consulte les journaux avant de modifier sa configuration."
     },
     {
       "id": "docker-008",
       "level": "Débutant",
       "question": "Comment arrêter un conteneur ?",
-      "answer": "docker stop envoie le signal d'arrêt configuré, puis force après le délai si nécessaire."
+      "answer": "docker stop envoie le signal d'arrêt configuré, puis force après le délai si nécessaire.",
+      "detail": "Pour une application qui traite des messages, je veux qu’elle cesse de prendre de nouvelles tâches puis termine celles en cours. docker stop envoie le signal d’arrêt configuré et attend un délai avant l’arrêt forcé. Je règle cette période selon le temps de fermeture mesuré."
     },
     {
       "id": "docker-009",
@@ -57,55 +65,64 @@
       "question": "Comment lire les journaux ?",
       "answer": "docker logs conteneur affiche les sorties standard ; -f suit les nouvelles lignes.",
       "language": "bash",
-      "code": "docker logs --tail 100 -f app"
+      "code": "docker logs --tail 100 -f app",
+      "detail": "Avec docker logs --tail 100 api, je consulte les derniers messages écrits sur les flux standard. Je peux suivre les nouveaux enregistrements avec -f pendant une requête de test. Si les journaux restent vides, je vérifie si le programme écrit uniquement dans un fichier interne."
     },
     {
       "id": "docker-010",
       "level": "Débutant",
       "question": "Comment exécuter une commande dans un conteneur actif ?",
-      "answer": "docker exec lance un processus supplémentaire, par exemple docker exec -it app sh."
+      "answer": "docker exec lance un processus supplémentaire, par exemple docker exec -it app sh.",
+      "detail": "Avec docker exec api pwd, je vérifie le répertoire courant d’un processus supplémentaire. Une image minimale peut ne contenir aucun shell interactif. Les modifications manuelles faites pendant le diagnostic risquent de disparaître au remplacement du conteneur, donc je reporte la correction dans les sources de l’image."
     },
     {
       "id": "docker-011",
       "level": "Débutant",
       "question": "À quoi sert FROM ?",
-      "answer": "Il définit l'image de base ou démarre une nouvelle étape de construction."
+      "answer": "Il définit l'image de base ou démarre une nouvelle étape de construction.",
+      "detail": "Dans une construction en plusieurs étapes, un premier FROM sélectionne une image contenant les outils de compilation. Un second commence une étape de production qui reçoit uniquement le résultat et les bibliothèques requises. Je vérifie que le binaire et le système final restent compatibles."
     },
     {
       "id": "docker-012",
       "level": "Débutant",
       "question": "À quoi sert RUN ?",
-      "answer": "Il exécute une commande pendant la construction et enregistre son résultat dans une couche."
+      "answer": "Il exécute une commande pendant la construction et enregistre son résultat dans une couche.",
+      "detail": "Je peux installer les dépendances avec RUN npm ci lors de la construction. Les fichiers produits sont disponibles dans l’image de cette étape. Si le manifeste change, la couche doit être reconstruite. Une migration dépendant de la base de production exige au contraire un contexte de déploiement approprié."
     },
     {
       "id": "docker-013",
       "level": "Débutant",
       "question": "À quoi sert COPY ?",
-      "answer": "Il copie des fichiers du contexte, ou d'une autre étape, dans l'image."
+      "answer": "Il copie des fichiers du contexte, ou d'une autre étape, dans l'image.",
+      "detail": "Pour une API Node, je copie d’abord package.json et le verrou avant d’installer les dépendances. Je copie ensuite le code de l’application. Une modification de route conserve ainsi le cache de la première étape. Les fichiers exclus du contexte ne peuvent pas être récupérés par COPY."
     },
     {
       "id": "docker-014",
       "level": "Débutant",
       "question": "Quelle différence entre CMD et RUN ?",
-      "answer": "RUN intervient pendant la construction ; CMD définit la commande par défaut au démarrage."
+      "answer": "RUN intervient pendant la construction ; CMD définit la commande par défaut au démarrage.",
+      "detail": "Je compile une application avec RUN pendant le build, puis j’indique avec CMD comment lancer le serveur à partir du résultat. Lancer le serveur pendant la construction bloquerait généralement cette étape et ne fournirait aucun processus actif au futur conteneur. Je teste ces deux phases séparément."
     },
     {
       "id": "docker-015",
       "level": "Débutant",
       "question": "À quoi sert ENTRYPOINT ?",
-      "answer": "Il définit l'exécutable principal ; les arguments CMD peuvent compléter sa configuration."
+      "answer": "Il définit l'exécutable principal ; les arguments CMD peuvent compléter sa configuration.",
+      "detail": "Pour un outil de conversion, je fixe l’exécutable avec ENTRYPOINT et je propose un format par défaut via CMD. Les arguments passés à docker run peuvent alors remplacer ce format. La forme tableau évite un shell intermédiaire et simplifie la transmission des signaux au processus principal."
     },
     {
       "id": "docker-016",
       "level": "Débutant",
       "question": "Que fait WORKDIR ?",
-      "answer": "Il choisit le répertoire de travail pour les instructions suivantes et l'exécution."
+      "answer": "Il choisit le répertoire de travail pour les instructions suivantes et l'exécution.",
+      "detail": "Avec WORKDIR /app, les instructions suivantes utilisant des chemins relatifs travaillent depuis ce dossier. Une commande comme node server.js y cherche donc le fichier au démarrage. Je privilégie un chemin absolu pour éviter de dépendre d’un répertoire courant hérité de l’image de base."
     },
     {
       "id": "docker-017",
       "level": "Débutant",
       "question": "À quoi sert EXPOSE ?",
-      "answer": "Il documente un port utilisé par l'application sans le publier automatiquement sur l'hôte."
+      "answer": "Il documente un port utilisé par l'application sans le publier automatiquement sur l'hôte.",
+      "detail": "Une application écoute sur 3000 dans le conteneur. EXPOSE 3000 documente ce choix et peut être utilisé pour une publication automatique. Pour joindre explicitement le service depuis mon poste, je configure aussi un port hôte. Je vérifie les deux côtés de la correspondance en cas d’erreur."
     },
     {
       "id": "docker-018",
@@ -113,49 +130,57 @@
       "question": "Comment publier un port ?",
       "answer": "docker run -p 8080:80 mappe le port 8080 de l'hôte vers le port 80 du conteneur.",
       "language": "bash",
-      "code": "docker run --rm -p 8080:80 nginx:stable"
+      "code": "docker run --rm -p 8080:80 nginx:stable",
+      "detail": "Avec -p 127.0.0.1:8080:3000, le navigateur local utilise le port 8080 et le serveur dans le conteneur reçoit la requête sur 3000. Je limite ainsi la publication au poste local pour un essai. Un autre conteneur du même réseau utilise généralement le nom du service et son port interne."
     },
     {
       "id": "docker-019",
       "level": "Débutant",
       "question": "Pourquoi l'application doit-elle écouter sur 0.0.0.0 ?",
-      "answer": "Écouter seulement sur la boucle locale du conteneur peut empêcher l'accès depuis le réseau Docker."
+      "answer": "Écouter seulement sur la boucle locale du conteneur peut empêcher l'accès depuis le réseau Docker.",
+      "detail": "Une application liée uniquement à 127.0.0.1 dans le conteneur écoute sur sa propre boucle locale. Les paquets arrivant par son interface réseau peuvent donc être refusés malgré la publication du port. Je vérifie l’adresse d’écoute du serveur puis séparément la portée du port exposé sur l’hôte."
     },
     {
       "id": "docker-020",
       "level": "Débutant",
       "question": "À quoi sert ENV ?",
-      "answer": "Il définit une variable d'environnement persistante dans la configuration de l'image."
+      "answer": "Il définit une variable d'environnement persistante dans la configuration de l'image.",
+      "detail": "Je peux définir une valeur par défaut comme ENV LOG_LEVEL=info et la remplacer au lancement dans un environnement de test. La même image sert ainsi à plusieurs contextes. Les secrets ne doivent pas être intégrés à l’image, car ses paramètres peuvent être inspectés et distribués."
     },
     {
       "id": "docker-021",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un volume ?",
-      "answer": "Un stockage géré séparément du cycle de vie du conteneur pour conserver des données."
+      "answer": "Un stockage géré séparément du cycle de vie du conteneur pour conserver des données.",
+      "detail": "Pour PostgreSQL, je monte un volume nommé à l’emplacement utilisé pour les données persistantes. Après remplacement du conteneur, je rattache le volume et je vérifie qu’une ligne témoin existe encore. Je conserve aussi des sauvegardes séparées, car une erreur métier peut toucher les données du volume."
     },
     {
       "id": "docker-022",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un bind mount ?",
-      "answer": "Le montage direct d'un chemin de l'hôte dans le conteneur."
+      "answer": "Le montage direct d'un chemin de l'hôte dans le conteneur.",
+      "detail": "En développement, je monte le dossier local du projet dans le conteneur afin de tester une modification sans reconstruire toute l’image. Ce montage peut masquer les fichiers déjà présents à la destination. Je vérifie le chemin de l’hôte et je limite l’écriture lorsque la lecture suffit."
     },
     {
       "id": "docker-023",
       "level": "Débutant",
       "question": "Pourquoi les données du conteneur sont-elles éphémères ?",
-      "answer": "Sa couche accessible en écriture disparaît à sa suppression ; utiliser un stockage persistant pour les données utiles."
+      "answer": "Sa couche accessible en écriture disparaît à sa suppression ; utiliser un stockage persistant pour les données utiles.",
+      "detail": "Un arrêt suivi d’un démarrage du même conteneur conserve généralement sa couche d’écriture. La suppression puis la recréation de l’instance ne la récupèrent pas. Je garde donc les fichiers temporaires dans cette couche et les documents à conserver dans un volume ou un stockage externe."
     },
     {
       "id": "docker-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un registry ?",
-      "answer": "Un service distribuant des images ; Docker Hub et des registries privés en sont des exemples."
+      "answer": "Un service distribuant des images ; Docker Hub et des registries privés en sont des exemples.",
+      "detail": "Après les tests, la CI publie l’image dans un registre. Le déploiement peut ensuite récupérer le même contenu sur plusieurs serveurs grâce à sa référence. Je conserve le digest associé à chaque version pour pouvoir identifier précisément ce qui a été exécuté et revenir à la version précédente."
     },
     {
       "id": "docker-025",
       "level": "Débutant",
       "question": "Que signifie un tag d'image ?",
-      "answer": "Une étiquette modifiable pointant vers une version ; elle n'est pas une garantie d'immuabilité."
+      "answer": "Une étiquette modifiable pointant vers une version ; elle n'est pas une garantie d'immuabilité.",
+      "detail": "Le tag catalogue:1.2 facilite la lecture humaine mais peut être réaffecté selon les règles du registre. Deux serveurs qui téléchargent latest à des moments différents peuvent obtenir des versions différentes. Pour reproduire un déploiement précis, j’enregistre le digest du contenu validé."
     },
     {
       "id": "docker-026",
