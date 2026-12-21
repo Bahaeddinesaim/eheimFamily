@@ -7,97 +7,113 @@
       "id": "vue-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Vue ?",
-      "answer": "Un framework progressif d'interfaces fondé sur des composants et un système réactif. Il peut enrichir une page existante ou structurer une application complète."
+      "answer": "Un framework progressif d'interfaces fondé sur des composants et un système réactif. Il peut enrichir une page existante ou structurer une application complète.",
+      "detail": "Pour un tableau de suivi de stages, je déclare les candidatures comme données réactives. Quand une réponse arrive, Vue met à jour les éléments qui dépendent de ces données. Je peux commencer par une petite zone interactive puis ajouter le routage si plusieurs écrans deviennent nécessaires."
     },
     {
       "id": "vue-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un composant Vue ?",
-      "answer": "Une unité réutilisable qui regroupe interface, données et comportements, avec des entrées et événements définissant son contrat."
+      "answer": "Une unité réutilisable qui regroupe interface, données et comportements, avec des entrées et événements définissant son contrat.",
+      "detail": "Une carte de stage reçoit le titre et l’entreprise par ses props. Quand l’étudiant clique sur Favori, elle émet un événement avec l’identifiant. Le parent gère la liste enregistrée et peut ainsi synchroniser le compteur et la carte sans dupliquer l’état."
     },
     {
       "id": "vue-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un Single-File Component ?",
-      "answer": "Un fichier .vue contenant généralement template, script et style. Un outil de construction compile ces blocs pour le navigateur."
+      "answer": "Un fichier .vue contenant généralement template, script et style. Un outil de construction compile ces blocs pour le navigateur.",
+      "detail": "Dans Offre.vue, je regroupe le balisage, la logique et les styles de la carte. Le compilateur transforme ce fichier en ressources exécutables par le navigateur. Avec scoped, les sélecteurs ciblent les éléments du composant, ce qui réduit les collisions entre pages."
     },
     {
       "id": "vue-004",
       "level": "Débutant",
       "question": "À quoi sert le bloc template ?",
-      "answer": "À décrire la structure de l'interface avec HTML et des expressions Vue, puis à générer des fonctions de rendu."
+      "answer": "À décrire la structure de l'interface avec HTML et des expressions Vue, puis à générer des fonctions de rendu.",
+      "detail": "Pour un panier, le template décrit les lignes visibles, le total et l’état du bouton. Je calcule le total dans une propriété calculée. Cette séparation rend le balisage lisible et permet de réutiliser le même montant dans plusieurs parties de la vue."
     },
     {
       "id": "vue-005",
       "level": "Débutant",
       "question": "Quelle différence entre Options API et Composition API ?",
-      "answer": "Options API regroupe le code par options comme data et methods ; Composition API organise les fonctions réactives par responsabilité, notamment avec setup."
+      "answer": "Options API regroupe le code par options comme data et methods ; Composition API organise les fonctions réactives par responsabilité, notamment avec setup.",
+      "detail": "Options API sépare par exemple data, methods et computed. Avec Composition API, je peux regrouper la requête, le chargement et l’erreur d’une recherche dans un composable useRecherche. Je choisis selon le besoin de partager la logique et les conventions du projet."
     },
     {
       "id": "vue-006",
       "level": "Débutant",
       "question": "À quoi sert script setup ?",
-      "answer": "Une syntaxe de compilation qui simplifie l'utilisation de Composition API dans un SFC. Les déclarations utiles sont directement accessibles au template."
+      "answer": "Une syntaxe de compilation qui simplifie l'utilisation de Composition API dans un SFC. Les déclarations utiles sont directement accessibles au template.",
+      "detail": "Dans un bloc script setup, je déclare const filtre = ref('') et une fonction de réinitialisation. Tous deux sont disponibles dans le template sans return explicite. Ce bloc s’exécute pour chaque instance, ce qui permet à deux champs indépendants de conserver des saisies différentes."
     },
     {
       "id": "vue-007",
       "level": "Débutant",
       "question": "Comment afficher une variable dans un template ?",
-      "answer": "Utiliser {{ message }}. Vue échappe le texte interpolé pour éviter de l'interpréter comme du HTML."
+      "answer": "Utiliser {{ message }}. Vue échappe le texte interpolé pour éviter de l'interpréter comme du HTML.",
+      "detail": "Avec {{ utilisateur.nom }}, Vue insère le nom sous forme de texte. Si le profil arrive plus tard, je conditionne l’affichage à sa disponibilité. Je distingue ainsi un profil en cours de chargement d’un profil disponible dont le nom est réellement absent."
     },
     {
       "id": "vue-008",
       "level": "Débutant",
       "question": "Comment lier un attribut ?",
-      "answer": "Utiliser v-bind ou son raccourci :, par exemple :disabled=\"saving\". L'expression est évaluée comme une valeur JavaScript."
+      "answer": "Utiliser v-bind ou son raccourci :, par exemple :disabled=\"saving\". L'expression est évaluée comme une valeur JavaScript.",
+      "detail": "Pour changer l’image d’une fiche, j’écris :src=\"produit.image\" et :alt=\"produit.nom\". Sans les deux-points, le navigateur recevrait littéralement le texte produit.image. Je vérifie aussi le remplacement de la fiche pour contrôler que l’image et le texte alternatif évoluent ensemble."
     },
     {
       "id": "vue-009",
       "level": "Débutant",
       "question": "Comment écouter un événement DOM ?",
-      "answer": "Utiliser v-on ou @, par exemple @click=\"save\". Le gestionnaire est appelé lorsque l'événement se produit."
+      "answer": "Utiliser v-on ou @, par exemple @click=\"save\". Le gestionnaire est appelé lorsque l'événement se produit.",
+      "detail": "Sur un bouton, @click=\"choisir(offre.id)\" associe le clic à l’offre affichée. Si je veux également inspecter l’événement natif, je transmets $event. Le gestionnaire peut ensuite émettre une sélection métier au parent qui décide de la navigation."
     },
     {
       "id": "vue-010",
       "level": "Débutant",
       "question": "Comment empêcher le comportement par défaut d'un événement ?",
-      "answer": "Le modificateur .prevent appelle preventDefault, par exemple @submit.prevent=\"save\" pour traiter un formulaire sans navigation native."
+      "answer": "Le modificateur .prevent appelle preventDefault, par exemple @submit.prevent=\"save\" pour traiter un formulaire sans navigation native.",
+      "detail": "Avec @submit.prevent=\"enregistrer\", le formulaire garde son comportement clavier tout en évitant la navigation native. Je conserve les champs quand la sauvegarde échoue et je désactive le bouton durant l’envoi. Le modificateur stop aurait un autre effet, celui de limiter la propagation."
     },
     {
       "id": "vue-011",
       "level": "Débutant",
       "question": "À quoi sert v-if ?",
-      "answer": "À créer ou retirer conditionnellement une branche du DOM. La branche absente n'a pas de composants montés."
+      "answer": "À créer ou retirer conditionnellement une branche du DOM. La branche absente n'a pas de composants montés.",
+      "detail": "Je monte un panneau de détail avec v-if seulement lorsqu’un dossier est sélectionné. Quand la condition redevient fausse, Vue démonte le panneau et libère son état local. Pour préserver un brouillon entre deux ouvertures, je le remonte dans le parent."
     },
     {
       "id": "vue-012",
       "level": "Débutant",
       "question": "Quelle différence entre v-if et v-show ?",
-      "answer": "v-if monte et démonte ; v-show conserve le contenu et modifie son affichage CSS. Le choix dépend du coût initial et de la fréquence des changements."
+      "answer": "v-if monte et démonte ; v-show conserve le contenu et modifie son affichage CSS. Le choix dépend du coût initial et de la fréquence des changements.",
+      "detail": "Un menu ouvert plusieurs fois par minute se prête à v-show parce que son contenu reste monté et seule sa visibilité change. Pour un graphique coûteux rarement consulté, je privilégie v-if pour éviter le coût initial tant que personne ne l’ouvre."
     },
     {
       "id": "vue-013",
       "level": "Débutant",
       "question": "Comment afficher plusieurs branches conditionnelles ?",
-      "answer": "Enchaîner v-if, v-else-if et v-else sur des éléments adjacents ou des blocs template adaptés."
+      "answer": "Enchaîner v-if, v-else-if et v-else sur des éléments adjacents ou des blocs template adaptés.",
+      "detail": "Pour une recherche, je teste d’abord le chargement, puis l’erreur, puis l’absence de résultat avant d’afficher la liste. Les blocs v-else-if et v-else suivent directement la branche précédente. Cette priorité évite de montrer un écran vide pendant une requête encore active."
     },
     {
       "id": "vue-014",
       "level": "Débutant",
       "question": "À quoi sert v-for ?",
-      "answer": "À répéter un fragment à partir d'un tableau, d'un objet ou d'une plage. Une key stable est importante pour les listes avec état."
+      "answer": "À répéter un fragment à partir d'un tableau, d'un objet ou d'une plage. Une key stable est importante pour les listes avec état.",
+      "detail": "Sur une liste de factures, v-for=\"facture in factures\" crée une ligne par objet. Je passe :key=\"facture.id\" et j’affiche le montant dans la ligne. Le numéro de position peut servir à la présentation mais il change après un tri."
     },
     {
       "id": "vue-015",
       "level": "Débutant",
       "question": "Pourquoi une key stable est-elle nécessaire ?",
-      "answer": "Elle indique l'identité des éléments afin de réutiliser les bonnes instances et éviter qu'un état de saisie suive la mauvaise ligne après un tri."
+      "answer": "Elle indique l'identité des éléments afin de réutiliser les bonnes instances et éviter qu'un état de saisie suive la mauvaise ligne après un tri.",
+      "detail": "Si je coche la troisième tâche puis que je trie par date, son identifiant reste le même malgré son changement de position. Vue peut alors conserver la bonne instance. Avec une clé aléatoire, chaque rendu recréerait les champs et pourrait faire perdre le focus."
     },
     {
       "id": "vue-016",
       "level": "Débutant",
       "question": "Pourquoi éviter v-if et v-for sur le même élément ?",
-      "answer": "Leur priorité et leur portée rendent le comportement moins clair ; filtrer la collection ou placer la condition dans un bloc enveloppant explicite."
+      "answer": "Leur priorité et leur portée rendent le comportement moins clair ; filtrer la collection ou placer la condition dans un bloc enveloppant explicite.",
+      "detail": "Dans Vue 3, v-if est évalué avant v-for sur un même élément. La variable de boucle peut donc être indisponible dans la condition. Pour garder les seuls dossiers ouverts, je calcule une liste filtrée. Pour masquer toute la section, je place la condition sur le parent."
     },
     {
       "id": "vue-017",
@@ -105,37 +121,43 @@
       "question": "Comment créer une valeur réactive primitive ?",
       "answer": "Utiliser ref, par exemple const count = ref(0). Le code JavaScript lit et écrit count.value.",
       "language": "javascript",
-      "code": "import { ref } from 'vue';\nconst count = ref(0);\ncount.value += 1;"
+      "code": "import { ref } from 'vue';\nconst count = ref(0);\ncount.value += 1;",
+      "detail": "Je déclare const page = ref(1). Au clic suivant, page.value++ modifie la valeur observée et le numéro affiché évolue. Si je lis immédiatement le DOM, il peut encore contenir l’ancien numéro. J’attends nextTick quand une mesure réelle du DOM est nécessaire."
     },
     {
       "id": "vue-018",
       "level": "Débutant",
       "question": "Pourquoi faut-il .value avec ref dans le script ?",
-      "answer": "Le conteneur fournit un getter et un setter qui permettent de suivre les lectures et notifier les changements ; la variable primitive seule ne le permet pas."
+      "answer": "Le conteneur fournit un getter et un setter qui permettent de suivre les lectures et notifier les changements ; la variable primitive seule ne le permet pas.",
+      "detail": "Le conteneur conserve une identité stable même lorsque le nombre qu’il contient change. Avec const total = ref(0), accéder à total.value permet à Vue de suivre les lectures et les écritures. Copier cette valeur dans une simple variable numérique ne conserve pas ce suivi."
     },
     {
       "id": "vue-019",
       "level": "Débutant",
       "question": "Faut-il écrire .value dans le template ?",
-      "answer": "Les refs exposées au niveau supérieur du contexte de template sont généralement déballées automatiquement. Les conteneurs imbriqués ont des règles particulières à connaître."
+      "answer": "Les refs exposées au niveau supérieur du contexte de template sont généralement déballées automatiquement. Les conteneurs imbriqués ont des règles particulières à connaître.",
+      "detail": "Une ref de premier niveau comme compteur est directement utilisable dans {{ compteur }}. Je reste attentif aux refs placées dans des tableaux ou des objets imbriqués où le déballage dépend du contexte. Je préfère exposer une valeur calculée claire pour éviter ces ambiguïtés."
     },
     {
       "id": "vue-020",
       "level": "Débutant",
       "question": "À quoi sert reactive ?",
-      "answer": "À créer un proxy réactif pour un objet. Les accès aux propriétés peuvent ainsi être suivis et leurs mutations déclencher les consommateurs."
+      "answer": "À créer un proxy réactif pour un objet. Les accès aux propriétés peuvent ainsi être suivis et leurs mutations déclencher les consommateurs.",
+      "detail": "Avec reactive({ville: '', page: 1}), modifier filtres.ville déclenche les mises à jour associées. Si je déstructure directement ville dans une variable primitive, je perds le lien avec le proxy. Je conserve l’accès par filtres.ville ou j’utilise toRefs."
     },
     {
       "id": "vue-021",
       "level": "Débutant",
       "question": "Quelle différence pratique entre ref et reactive ?",
-      "answer": "ref peut contenir toute valeur et être remplacée via .value ; reactive vise un objet et conserver son proxy est important pour préserver les consommateurs."
+      "answer": "ref peut contenir toute valeur et être remplacée via .value ; reactive vise un objet et conserver son proxy est important pour préserver les consommateurs.",
+      "detail": "Pour remplacer un profil complet après un appel HTTP, profil.value = reponse convient avec ref. Pour un formulaire dont je modifie plusieurs champs, reactive est pratique. Je garde alors la référence du proxy et j’applique les changements aux propriétés pour préserver les abonnements."
     },
     {
       "id": "vue-022",
       "level": "Débutant",
       "question": "À quoi sert computed ?",
-      "answer": "À définir une valeur dérivée réactive dont le résultat est mis en cache tant que ses dépendances n'ont pas changé."
+      "answer": "À définir une valeur dérivée réactive dont le résultat est mis en cache tant que ses dépendances n'ont pas changé.",
+      "detail": "Je définis le montant du panier avec computed et une somme des prix multipliés par les quantités. Vue suit les dépendances lues et invalide le résultat quand elles changent. Je laisse ce calcul pur afin que sa lecture ne déclenche ni requête ni modification du panier."
     },
     {
       "id": "vue-023",
@@ -143,19 +165,22 @@
       "question": "Quelle différence entre computed et une méthode ?",
       "answer": "Une méthode appelée dans le rendu s'exécute à nouveau ; computed mémorise un calcul dérivé et se recalcule lorsque ses dépendances réactives l'exigent.",
       "language": "javascript",
-      "code": "import { ref, computed } from 'vue';\nconst price = ref(20);\nconst quantity = ref(3);\nconst total = computed(() => price.value * quantity.value);"
+      "code": "import { ref, computed } from 'vue';\nconst price = ref(20);\nconst quantity = ref(3);\nconst total = computed(() => price.value * quantity.value);",
+      "detail": "Si le même total apparaît dans le résumé et le bouton, computed permet de réutiliser le calcul tant que les lignes restent identiques. Une méthode appelée dans le template est réexécutée au rendu. Elle convient mieux si le résultat dépend d’un argument différent pour chaque ligne."
     },
     {
       "id": "vue-024",
       "level": "Débutant",
       "question": "À quoi sert watch ?",
-      "answer": "À exécuter un effet de bord lorsqu'une source réactive explicite change, avec accès possible aux anciennes et nouvelles valeurs."
+      "answer": "À exécuter un effet de bord lorsqu'une source réactive explicite change, avec accès possible aux anciennes et nouvelles valeurs.",
+      "detail": "Quand l’utilisateur change de client, je surveille son identifiant pour lancer une requête sur ses commandes. Je prévois un nettoyage pour annuler la précédente ou ignorer sa réponse tardive. Sinon le premier client peut réapparaître après la sélection du second."
     },
     {
       "id": "vue-025",
       "level": "Débutant",
       "question": "Quand préférer computed à watch ?",
-      "answer": "Lorsqu'il faut produire une valeur à partir d'autres données, sans effet externe. Un computed évite la synchronisation manuelle de deux états."
+      "answer": "Lorsqu'il faut produire une valeur à partir d'autres données, sans effet externe. Un computed évite la synchronisation manuelle de deux états.",
+      "detail": "Le nombre de dossiers filtrés découle entièrement de la liste et du filtre. Je le calcule avec computed pour éviter de synchroniser une seconde variable à chaque changement. J’utilise watch pour une conséquence extérieure comme enregistrer le dernier filtre dans les préférences."
     },
     {
       "id": "vue-026",

@@ -7,31 +7,36 @@
       "id": "rest-api-001",
       "level": "Débutant",
       "question": "Qu'est-ce que REST ?",
-      "answer": "Un style architectural pour systèmes distribués défini par des contraintes, dont client-serveur, absence d'état de session serveur entre requêtes, cache et interface uniforme."
+      "answer": "Un style architectural pour systèmes distribués défini par des contraintes, dont client-serveur, absence d'état de session serveur entre requêtes, cache et interface uniforme.",
+      "detail": "Pour une API de candidatures, chaque dossier possède une URI et peut être représenté en JSON. Le client transmet à chaque requête les informations nécessaires au traitement. Le serveur conserve les dossiers en base sans dépendre d’un parcours précédent du client pour comprendre une requête."
     },
     {
       "id": "rest-api-002",
       "level": "Débutant",
       "question": "Une API JSON est-elle forcément REST ?",
-      "answer": "Non. JSON est un format de représentation ; REST concerne l'architecture et les interactions. Une API HTTP peut être utile sans respecter toutes ses contraintes."
+      "answer": "Non. JSON est un format de représentation ; REST concerne l'architecture et les interactions. Une API HTTP peut être utile sans respecter toutes ses contraintes.",
+      "detail": "Un service qui reçoit toutes ses demandes sur /executer avec un champ action peut échanger exclusivement du JSON tout en suivant une logique RPC. Pour évaluer son architecture, j’examine l’identification des ressources, les méthodes HTTP, le cache et l’indépendance des requêtes."
     },
     {
       "id": "rest-api-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une ressource ?",
-      "answer": "Une entité conceptuelle identifiable, comme une commande ou une collection. Sa représentation transmise peut évoluer sans changer son identité."
+      "answer": "Une entité conceptuelle identifiable, comme une commande ou une collection. Sa représentation transmise peut évoluer sans changer son identité.",
+      "detail": "Une commande garde son identité quand elle passe de brouillon à expédiée. Sa représentation peut inclure son montant et ses liens. Une collection comme /commandes peut aussi être une ressource consultable avec une pagination, même si elle ne correspond pas à une seule ligne SQL."
     },
     {
       "id": "rest-api-004",
       "level": "Débutant",
       "question": "À quoi sert une URI ?",
-      "answer": "À identifier une ressource. Une URL est une URI qui indique aussi un moyen de localisation."
+      "answer": "À identifier une ressource. Une URL est une URI qui indique aussi un moyen de localisation.",
+      "detail": "Je peux donner à chaque étudiant le lien /candidatures/42 pour retrouver un dossier précis. Le serveur décide ensuite quelle représentation retourner selon le contrat. Je choisis des identifiants stables pour éviter de casser les liens quand un titre ou un nom change."
     },
     {
       "id": "rest-api-005",
       "level": "Débutant",
       "question": "Pourquoi préférer des noms de ressources dans les chemins ?",
-      "answer": "Ils expriment l'objet manipulé tandis que la méthode HTTP exprime l'intention. Par exemple GET /commandes/42 est plus cohérent que /lireCommande."
+      "answer": "Ils expriment l'objet manipulé tandis que la méthode HTTP exprime l'intention. Par exemple GET /commandes/42 est plus cohérent que /lireCommande.",
+      "detail": "Avec GET /articles/42 et DELETE /articles/42, je désigne le même article et j’exprime l’opération par HTTP. La documentation devient prévisible. Pour une action métier complexe comme une réservation, je peux modéliser la réservation comme une ressource qui possède son propre cycle de vie."
     },
     {
       "id": "rest-api-006",
@@ -39,61 +44,71 @@
       "question": "Quel est le rôle de GET ?",
       "answer": "Récupérer une représentation. GET est sûr au sens HTTP : le client ne demande pas une modification d'état métier.",
       "code": "GET /commandes/42 HTTP/1.1\nHost: api.example.com\nAccept: application/json",
-      "language": "http"
+      "language": "http",
+      "detail": "Une page de catalogue peut appeler GET /offres?ville=Oujda plusieurs fois ou être préchargée par un navigateur. Ces lectures ne doivent pas déclencher une candidature. Si les données sont réutilisables, le serveur peut fournir un ETag afin de valider une copie déjà en cache."
     },
     {
       "id": "rest-api-007",
       "level": "Débutant",
       "question": "Quel est le rôle de POST ?",
-      "answer": "Demander à la ressource cible de traiter une représentation selon sa sémantique. Il sert souvent à créer un enfant ou déclencher une opération."
+      "answer": "Demander à la ressource cible de traiter une représentation selon sa sémantique. Il sert souvent à créer un enfant ou déclencher une opération.",
+      "detail": "Pour déposer une candidature, le client envoie les champs à POST /candidatures et le serveur attribue un identifiant. En cas de coupure après création, une nouvelle tentative peut produire un doublon. Je définis une règle métier unique ou une clé d’idempotence pour reconnaître la même demande."
     },
     {
       "id": "rest-api-008",
       "level": "Débutant",
       "question": "Quel est le rôle de PUT ?",
-      "answer": "Créer ou remplacer l'état de la ressource ciblée selon le contrat. PUT est idempotent, mais ne signifie pas une mise à jour partielle."
+      "answer": "Créer ou remplacer l'état de la ressource ciblée selon le contrat. PUT est idempotent, mais ne signifie pas une mise à jour partielle.",
+      "detail": "Avec PUT /profils/42, je transmets la représentation complète attendue pour cet emplacement. Une propriété omise peut disparaître selon le contrat de remplacement. Je vérifie donc les champs obligatoires et je teste que deux envois identiques laissent le profil dans le même état métier."
     },
     {
       "id": "rest-api-009",
       "level": "Débutant",
       "question": "Quel est le rôle de PATCH ?",
-      "answer": "Appliquer des modifications partielles selon un format et un contrat définis. PATCH n'est pas automatiquement idempotent."
+      "answer": "Appliquer des modifications partielles selon un format et un contrat définis. PATCH n'est pas automatiquement idempotent.",
+      "detail": "Pour corriger uniquement le téléphone, je documente le format du document de modification et le sens de null. Fixer un téléphone à une valeur est rejouable, tandis qu’ajouter une ligne à la fin d’une liste peut la dupliquer si la requête est répétée."
     },
     {
       "id": "rest-api-010",
       "level": "Débutant",
       "question": "Quel est le rôle de DELETE ?",
-      "answer": "Demander la suppression du lien entre l'URI et sa fonctionnalité actuelle. L'opération est idempotente même si les réponses successives diffèrent."
+      "answer": "Demander la suppression du lien entre l'URI et sa fonctionnalité actuelle. L'opération est idempotente même si les réponses successives diffèrent.",
+      "detail": "Quand un étudiant retire un favori, la première suppression peut renvoyer 204 et la seconde 404. L’état final reste le même. Selon les règles de conservation, le serveur peut archiver une trace interne tout en retirant effectivement la ressource de l’interface publique."
     },
     {
       "id": "rest-api-011",
       "level": "Débutant",
       "question": "Que signifie une méthode sûre ?",
-      "answer": "Le client ne demande pas un changement d'état du serveur. Des effets annexes comme les logs peuvent exister."
+      "answer": "Le client ne demande pas un changement d'état du serveur. Des effets annexes comme les logs peuvent exister.",
+      "detail": "Un robot peut suivre automatiquement un lien GET. Si ce lien annule une réservation, une simple exploration pourrait modifier des données métier. Je réserve la lecture aux méthodes sûres. L’enregistrement technique d’une statistique de consultation reste compatible avec cette intention."
     },
     {
       "id": "rest-api-012",
       "level": "Débutant",
       "question": "Que signifie idempotent ?",
-      "answer": "Répéter une même requête a le même effet intentionnel sur l'état qu'une seule exécution. Les statuts et corps de réponse peuvent différer."
+      "answer": "Répéter une même requête a le même effet intentionnel sur l'état qu'une seule exécution. Les statuts et corps de réponse peuvent différer.",
+      "detail": "Supposons que le serveur traite la demande mais que la réponse se perde. Réenvoyer une affectation de statut à « validé » laisse le même statut. Réenvoyer une augmentation de stock de cinq unités pourrait en ajouter dix. Je tiens compte de cette différence dans la politique de reprise."
     },
     {
       "id": "rest-api-013",
       "level": "Débutant",
       "question": "À quoi sert HEAD ?",
-      "answer": "Obtenir les métadonnées qui accompagneraient GET sans recevoir de contenu. Cela peut servir à vérifier un statut ou des en-têtes."
+      "answer": "Obtenir les métadonnées qui accompagneraient GET sans recevoir de contenu. Cela peut servir à vérifier un statut ou des en-têtes.",
+      "detail": "Pour vérifier si un rapport volumineux a changé, je demande ses métadonnées et je compare son ETag à la copie locale. HEAD évite le transfert du corps. Selon le serveur, obtenir ces métadonnées peut tout de même demander un calcul, donc je mesure aussi le délai de réponse."
     },
     {
       "id": "rest-api-014",
       "level": "Débutant",
       "question": "À quoi sert OPTIONS ?",
-      "answer": "Demander des informations sur les options de communication de la ressource. Les navigateurs l'utilisent notamment pour certaines prérequêtes CORS."
+      "answer": "Demander des informations sur les options de communication de la ressource. Les navigateurs l'utilisent notamment pour certaines prérequêtes CORS.",
+      "detail": "Avant certains appels entre origines, le navigateur envoie une requête de prévalidation indiquant la méthode et les en-têtes envisagés. Le serveur répond avec les autorisations CORS appropriées. Cette négociation concerne le navigateur et laisse au serveur la responsabilité de contrôler les droits de la requête métier."
     },
     {
       "id": "rest-api-015",
       "level": "Débutant",
       "question": "Que signifie 200 OK ?",
-      "answer": "La requête a réussi. Le sens de la représentation dépend de la méthode et du contrat de l'endpoint."
+      "answer": "La requête a réussi. Le sens de la représentation dépend de la méthode et du contrat de l'endpoint.",
+      "detail": "Pour une recherche de stages sans résultat, je renvoie 200 avec une liste vide et les informations de pagination. La recherche a bien fonctionné. Une offre individuelle inexistante aurait un autre statut. Cette distinction permet au front de choisir entre un écran vide et un message d’erreur."
     },
     {
       "id": "rest-api-016",
@@ -101,61 +116,71 @@
       "question": "Quand renvoyer 201 Created ?",
       "answer": "Lorsqu'une requête a créé une ou plusieurs ressources. Fournir Location lorsque pertinent pour identifier la ressource principale créée.",
       "code": "HTTP/1.1 201 Created\nLocation: /commandes/42\nContent-Type: application/json\n\n{\"id\": 42, \"statut\": \"creee\"}",
-      "language": "http"
+      "language": "http",
+      "detail": "Après l’enregistrement d’un dossier, je peux renvoyer 201 avec Location: /dossiers/42 et le dossier créé. Le client connaît immédiatement l’URI à consulter et peut remplacer son état temporaire par les valeurs calculées côté serveur, comme la date de création."
     },
     {
       "id": "rest-api-017",
       "level": "Débutant",
       "question": "Que signifie 202 Accepted ?",
-      "answer": "Le traitement a été accepté mais n'est pas terminé. Le contrat doit expliquer comment suivre son état et ses éventuels échecs."
+      "answer": "Le traitement a été accepté mais n'est pas terminé. Le contrat doit expliquer comment suivre son état et ses éventuels échecs.",
+      "detail": "Un import de cent mille lignes peut dépasser la durée acceptable d’une requête. Je crée une tâche, je retourne son identifiant et une adresse de suivi. Le client y consulte ensuite les états en attente, en cours, terminé ou échoué. Le 202 ne garantit pas la réussite finale."
     },
     {
       "id": "rest-api-018",
       "level": "Débutant",
       "question": "Quand employer 204 No Content ?",
-      "answer": "Lorsque l'opération réussit sans contenu de réponse. Ne pas joindre un corps JSON à cette réponse."
+      "answer": "Lorsque l'opération réussit sans contenu de réponse. Ne pas joindre un corps JSON à cette réponse.",
+      "detail": "Pour retirer un favori sans transmettre de nouvel objet, une réponse 204 suffit. Le client peut mettre à jour sa liste locale sans appeler response.json(), qui échouerait sur un corps vide. Si le serveur doit renvoyer le récapitulatif recalculé, je choisis plutôt 200."
     },
     {
       "id": "rest-api-019",
       "level": "Débutant",
       "question": "Que signifie 400 Bad Request ?",
-      "answer": "Le serveur refuse une requête à cause d'un problème côté client, par exemple une syntaxe malformée. Décrire l'erreur sans exposer d'informations internes."
+      "answer": "Le serveur refuse une requête à cause d'un problème côté client, par exemple une syntaxe malformée. Décrire l'erreur sans exposer d'informations internes.",
+      "detail": "Si le document JSON est incomplet, le serveur ne peut pas interpréter la demande. Je fournis une erreur lisible avec un code stable permettant au client de corriger la syntaxe. Je distingue ce cas d’un JSON valide qui viole une règle métier documentée."
     },
     {
       "id": "rest-api-020",
       "level": "Débutant",
       "question": "Quelle différence entre 401 et 403 ?",
-      "answer": "401 indique un besoin d'authentification valide et s'accompagne du challenge approprié ; 403 signifie que le serveur refuse l'accès malgré le contexte reçu."
+      "answer": "401 indique un besoin d'authentification valide et s'accompagne du challenge approprié ; 403 signifie que le serveur refuse l'accès malgré le contexte reçu.",
+      "detail": "Un utilisateur dont la session a expiré doit généralement se réauthentifier après un 401, accompagné du défi approprié. Un étudiant identifié qui tente une opération réservée au responsable peut recevoir 403. Redemander son mot de passe ne modifierait pas ses droits sur cette ressource."
     },
     {
       "id": "rest-api-021",
       "level": "Débutant",
       "question": "Que signifie 404 Not Found ?",
-      "answer": "La ressource n'est pas trouvée ou le serveur ne souhaite pas révéler son existence. Ce statut ne garantit pas qu'elle n'a jamais existé."
+      "answer": "La ressource n'est pas trouvée ou le serveur ne souhaite pas révéler son existence. Ce statut ne garantit pas qu'elle n'a jamais existé.",
+      "detail": "Pour GET /offres/42, une offre retirée ou inconnue peut produire un 404. Je prévois un retour vers le catalogue plutôt qu’une relance en boucle. Je distingue aussi une route inexistante d’un identifiant introuvable dans les journaux pour orienter le diagnostic."
     },
     {
       "id": "rest-api-022",
       "level": "Débutant",
       "question": "Quand renvoyer 409 Conflict ?",
-      "answer": "Quand l'opération entre en conflit avec l'état actuel de la ressource, par exemple une transition métier devenue impossible."
+      "answer": "Quand l'opération entre en conflit avec l'état actuel de la ressource, par exemple une transition métier devenue impossible.",
+      "detail": "Deux étudiants peuvent tenter de réserver la dernière place au même instant. Une fois la première réservation enregistrée, l’état actuel de la session empêche la seconde. Je renvoie 409 avec un code de conflit et j’invite l’interface à actualiser la disponibilité avant de proposer un autre créneau."
     },
     {
       "id": "rest-api-023",
       "level": "Débutant",
       "question": "Que signifie 422 Unprocessable Content ?",
-      "answer": "Le contenu a un type et une syntaxe compris mais ses instructions ne peuvent pas être traitées. Il peut servir aux erreurs de validation selon le contrat."
+      "answer": "Le contenu a un type et une syntaxe compris mais ses instructions ne peuvent pas être traitées. Il peut servir aux erreurs de validation selon le contrat.",
+      "detail": "Un formulaire peut fournir deux dates valides et pourtant demander une fin de stage antérieure au début. Si le contrat utilise 422, je retourne la règle violée et le champ concerné. Le front conserve les autres valeurs et guide l’utilisateur vers la correction nécessaire."
     },
     {
       "id": "rest-api-024",
       "level": "Débutant",
       "question": "Quand utiliser 429 Too Many Requests ?",
-      "answer": "Lorsqu'une limite de requêtes est dépassée. Indiquer une stratégie de reprise et éventuellement Retry-After."
+      "answer": "Lorsqu'une limite de requêtes est dépassée. Indiquer une stratégie de reprise et éventuellement Retry-After.",
+      "detail": "Si un client dépasse le quota prévu, je peux préciser Retry-After pour indiquer le délai avant la prochaine tentative. Le client réduit son rythme et espace les reprises. Je surveille le volume par utilisateur afin de distinguer un pic ponctuel d’une boucle de requêtes involontaire."
     },
     {
       "id": "rest-api-025",
       "level": "Débutant",
       "question": "Quelle différence entre 500 et 503 ?",
-      "answer": "500 indique une erreur interne inattendue ; 503 une incapacité généralement temporaire à traiter, telle une surcharge ou maintenance."
+      "answer": "500 indique une erreur interne inattendue ; 503 une incapacité généralement temporaire à traiter, telle une surcharge ou maintenance.",
+      "detail": "Une exception inattendue pendant le calcul d’une facture peut déclencher 500. Un service momentanément indisponible pendant une maintenance peut répondre 503 et préciser un délai de reprise. Dans les deux cas, je fournis une référence de diagnostic et je vérifie l’idempotence avant de relancer une écriture."
     },
     {
       "id": "rest-api-026",

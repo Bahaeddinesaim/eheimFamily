@@ -7,67 +7,78 @@
       "id": "nodejs-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Node.js ?",
-      "answer": "Un environnement d'exécution JavaScript hors du navigateur, fondé sur V8. Il fournit notamment des API réseau, fichiers, processus et flux."
+      "answer": "Un environnement d'exécution JavaScript hors du navigateur, fondé sur V8. Il fournit notamment des API réseau, fichiers, processus et flux.",
+      "detail": "Je peux lancer un script JavaScript qui lit un CSV sur disque, transforme ses lignes et envoie un résultat à une base. Node fournit les API système nécessaires. Le même langage sert dans le navigateur, où les interfaces disponibles et les droits d’accès sont différents."
     },
     {
       "id": "nodejs-002",
       "level": "Débutant",
       "question": "Node.js est-il un framework web ?",
-      "answer": "Non. C'est un runtime ; Express, Fastify ou Nest sont des frameworks pouvant fonctionner dessus."
+      "answer": "Non. C'est un runtime ; Express, Fastify ou Nest sont des frameworks pouvant fonctionner dessus.",
+      "detail": "Le module node:http suffit pour recevoir une requête et renvoyer une réponse. Si mon API possède beaucoup de routes, Express ou Fastify organise les handlers, la validation et les traitements communs. Node reste le moteur d’exécution utilisé dans les deux cas."
     },
     {
       "id": "nodejs-003",
       "level": "Débutant",
       "question": "Pourquoi Node.js convient-il aux API ?",
-      "answer": "Ses entrées-sorties asynchrones permettent de gérer de nombreuses connexions sans réserver un thread JavaScript par requête. Le code doit éviter les calculs bloquants."
+      "answer": "Ses entrées-sorties asynchrones permettent de gérer de nombreuses connexions sans réserver un thread JavaScript par requête. Le code doit éviter les calculs bloquants.",
+      "detail": "Un serveur de candidatures passe beaucoup de temps à attendre la base et des services externes. Pendant ces attentes, il peut traiter d’autres connexions. Si je génère des rapports très coûteux en CPU, je déporte ce travail pour éviter d’augmenter le temps de réponse de toutes les routes."
     },
     {
       "id": "nodejs-004",
       "level": "Débutant",
       "question": "Quel est le rôle de V8 ?",
-      "answer": "V8 analyse, compile et exécute JavaScript, et gère sa mémoire. Les API système de Node ne viennent pas de V8."
+      "answer": "V8 analyse, compile et exécute JavaScript, et gère sa mémoire. Les API système de Node ne viennent pas de V8.",
+      "detail": "Quand une fonction transforme fréquemment des lignes JSON, V8 peut optimiser le code exécuté et gérer la mémoire des objets devenus inutiles. Les accès réseau et disque passent par les API Node. Cette distinction aide à séparer un problème de calcul d’une attente système."
     },
     {
       "id": "nodejs-005",
       "level": "Débutant",
       "question": "Que fait libuv ?",
-      "answer": "Elle fournit la boucle d'événements et des abstractions système pour les entrées-sorties. Certaines opérations, notamment fichiers, utilisent un pool de threads."
+      "answer": "Elle fournit la boucle d'événements et des abstractions système pour les entrées-sorties. Certaines opérations, notamment fichiers, utilisent un pool de threads.",
+      "detail": "Lors d’une lecture asynchrone de fichier, libuv peut confier le travail au pool de threads et signaler sa fin à la boucle d’événements. Les sockets utilisent généralement les mécanismes de notification du système. Saturer le pool peut donc ralentir certaines opérations sans saturer le processeur JavaScript."
     },
     {
       "id": "nodejs-006",
       "level": "Débutant",
       "question": "Node.js est-il entièrement monothread ?",
-      "answer": "Le JavaScript d'un contexte tourne généralement sur un thread ; le runtime et son pool exécutent aussi des travaux sur d'autres threads. Les worker threads permettent plusieurs contextes JavaScript."
+      "answer": "Le JavaScript d'un contexte tourne généralement sur un thread ; le runtime et son pool exécutent aussi des travaux sur d'autres threads. Les worker threads permettent plusieurs contextes JavaScript.",
+      "detail": "Dans un processus courant, les callbacks JavaScript du thread principal se succèdent. Plusieurs opérations externes peuvent néanmoins progresser en parallèle. Pour un traitement d’images ou un calcul intensif écrit en JavaScript, j’utilise des worker_threads afin de conserver une boucle principale disponible."
     },
     {
       "id": "nodejs-007",
       "level": "Débutant",
       "question": "Qu'est-ce que npm ?",
-      "answer": "Un gestionnaire de paquets et un registre. Le client installe les dépendances et exécute les scripts déclarés dans package.json."
+      "answer": "Un gestionnaire de paquets et un registre. Le client installe les dépendances et exécute les scripts déclarés dans package.json.",
+      "detail": "Quand j’ajoute une bibliothèque CSV, npm résout ses dépendances et met à jour les fichiers du projet. Je peux ensuite lancer les tests avec npm test. Je vérifie que la bibliothèque est déclarée au bon endroit pour qu’une installation sur une machine vierge reproduise le fonctionnement."
     },
     {
       "id": "nodejs-008",
       "level": "Débutant",
       "question": "À quoi sert package.json ?",
-      "answer": "À décrire le projet, ses scripts, ses dépendances et certains choix de résolution des modules, comme le champ type."
+      "answer": "À décrire le projet, ses scripts, ses dépendances et certains choix de résolution des modules, comme le champ type.",
+      "detail": "Je définis par exemple un script start pour démarrer l’API et un script test pour la contrôler. Le champ type influence aussi l’interprétation des fichiers .js. En lisant ce manifeste, je comprends les commandes attendues et les plages de versions compatibles déclarées."
     },
     {
       "id": "nodejs-009",
       "level": "Débutant",
       "question": "Pourquoi versionner package-lock.json ?",
-      "answer": "Il fixe l'arbre résolu et les intégrités des dépendances. Il facilite les installations reproductibles, notamment avec npm ci."
+      "answer": "Il fixe l'arbre résolu et les intégrités des dépendances. Il facilite les installations reproductibles, notamment avec npm ci.",
+      "detail": "Deux installations espacées peuvent choisir des versions transitives différentes malgré un manifeste identique. Le verrou conserve les résolutions et les informations d’intégrité. En revue de code, je vérifie qu’un changement limité de bibliothèque ne provoque pas une mise à jour inattendue de nombreuses autres dépendances."
     },
     {
       "id": "nodejs-010",
       "level": "Débutant",
       "question": "Quelle différence entre npm install et npm ci ?",
-      "answer": "npm install peut mettre à jour le verrou ; npm ci exige un verrou cohérent, nettoie node_modules et installe son contenu sans le modifier."
+      "answer": "npm install peut mettre à jour le verrou ; npm ci exige un verrou cohérent, nettoie node_modules et installe son contenu sans le modifier.",
+      "detail": "Pour ajouter un paquet en développement, npm install peut mettre à jour le manifeste et le verrou. En intégration continue, npm ci repart d’une installation propre et échoue si les fichiers sont incompatibles. Ce comportement révèle rapidement un verrou oublié lors du commit."
     },
     {
       "id": "nodejs-011",
       "level": "Débutant",
       "question": "Dépendance de production ou de développement ?",
-      "answer": "Une dépendance de production est requise à l'exécution ; une dépendance de développement sert par exemple aux tests ou à la compilation. Le mode d'installation décide lesquelles sont installées."
+      "answer": "Une dépendance de production est requise à l'exécution ; une dépendance de développement sert par exemple aux tests ou à la compilation. Le mode d'installation décide lesquelles sont installées.",
+      "detail": "Si mon serveur utilise un pilote PostgreSQL pendant les requêtes, je le déclare dans dependencies. Un outil de test appartient généralement aux devDependencies. Si la compilation TypeScript en dépend, je l’installe pendant le build puis je déploie le résultat compilé avec ses dépendances nécessaires."
     },
     {
       "id": "nodejs-012",
@@ -75,37 +86,43 @@
       "question": "Comment lire une variable d'environnement ?",
       "answer": "Avec process.env.NOM. La valeur est une chaîne ou undefined ; il faut la valider avant usage, notamment pour un port ou un booléen.",
       "code": "const port = Number(process.env.PORT ?? 3000);\nif (!Number.isInteger(port) || port < 1 || port > 65535) {\n  throw new Error('PORT invalide');\n}",
-      "language": "javascript"
+      "language": "javascript",
+      "detail": "Je lis process.env.PORT puis je convertis et vérifie que la valeur représente un port valide. Le texte 'false' est également une chaîne non vide, donc je compare explicitement les options booléennes. Je valide les paramètres obligatoires au démarrage pour repérer les erreurs avant la première requête."
     },
     {
       "id": "nodejs-013",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un module CommonJS ?",
-      "answer": "Un module utilisant require et module.exports. Son chargement est principalement synchrone et son format diffère des modules ECMAScript."
+      "answer": "Un module utilisant require et module.exports. Son chargement est principalement synchrone et son format diffère des modules ECMAScript.",
+      "detail": "Dans un module de calcul, je publie une fonction avec module.exports puis je la charge avec require. Le chargement est généralement mis en cache après la première résolution. Un tableau mutable conservé au niveau du module peut donc être partagé par plusieurs consommateurs dans le processus."
     },
     {
       "id": "nodejs-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un module ES ?",
-      "answer": "Un module utilisant import et export. Dans Node, .mjs ou le champ type: module permettent de sélectionner ce format."
+      "answer": "Un module utilisant import et export. Dans Node, .mjs ou le champ type: module permettent de sélectionner ce format.",
+      "detail": "Je peux exporter une fonction nommée avec export function total() et l’importer avec import { total } from './calcul.js'. La structure statique facilite l’analyse des dépendances. Pour une fonctionnalité rarement utilisée, import() permet de charger le module à la demande de manière asynchrone."
     },
     {
       "id": "nodejs-015",
       "level": "Débutant",
       "question": "Comment distinguer .cjs et .mjs ?",
-      "answer": ".cjs impose CommonJS et .mjs impose ESM. Pour .js, Node tient notamment compte du contexte package.json."
+      "answer": ".cjs impose CommonJS et .mjs impose ESM. Pour .js, Node tient notamment compte du contexte package.json.",
+      "detail": "Dans un projet où package.json déclare type module, je peux garder une ancienne configuration CommonJS dans un fichier .cjs. Un .mjs impose le format module ES. Quand require est indisponible, je vérifie l’extension et le package.json le plus proche avant de réécrire les imports."
     },
     {
       "id": "nodejs-016",
       "level": "Débutant",
       "question": "Pourquoi utiliser node:fs plutôt que fs ?",
-      "answer": "Le préfixe node: désigne explicitement le module natif, évite certaines ambiguïtés et rend l'intention visible."
+      "answer": "Le préfixe node: désigne explicitement le module natif, évite certaines ambiguïtés et rend l'intention visible.",
+      "detail": "Avec import { readFile } from 'node:fs/promises', la provenance de l’API est explicite. En revue de code, je distingue immédiatement un module standard d’une dépendance à installer. Le sous-chemin promises précise aussi que je vais utiliser await au lieu d’un callback."
     },
     {
       "id": "nodejs-017",
       "level": "Débutant",
       "question": "Quelle différence entre readFile et readFileSync ?",
-      "answer": "readFile termine de manière asynchrone ; readFileSync bloque le thread appelant jusqu'à la lecture complète. En serveur, ce blocage affecte les autres requêtes."
+      "answer": "readFile termine de manière asynchrone ; readFileSync bloque le thread appelant jusqu'à la lecture complète. En serveur, ce blocage affecte les autres requêtes.",
+      "detail": "Lire une configuration une fois au démarrage avec readFileSync peut être raisonnable pour un petit script. Dans une route appelée par plusieurs clients, cette lecture bloquerait les autres traitements du thread principal. Je préfère readFile et un flux pour les fichiers qui dépassent la mémoire disponible."
     },
     {
       "id": "nodejs-018",
@@ -113,19 +130,22 @@
       "question": "Comment utiliser fs avec async/await ?",
       "answer": "Importer node:fs/promises puis attendre les fonctions comme readFile. Une erreur d'accès est une promesse rejetée à traiter.",
       "code": "import { readFile } from 'node:fs/promises';\nconst contenu = await readFile('config.json', 'utf8');",
-      "language": "javascript"
+      "language": "javascript",
+      "detail": "J’importe readFile depuis node:fs/promises et j’attends await readFile(chemin, 'utf8') dans une fonction async. J’intercepte séparément le fichier absent et le JSON invalide, car le premier indique un problème de chemin et le second un contenu à corriger."
     },
     {
       "id": "nodejs-019",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une callback de style Node ?",
-      "answer": "Une fonction dont le premier argument est l'erreur éventuelle et le second le résultat. Une valeur d'erreur non nulle signale généralement l'échec."
+      "answer": "Une fonction dont le premier argument est l'erreur éventuelle et le second le résultat. Une valeur d'erreur non nulle signale généralement l'échec.",
+      "detail": "Dans fs.readFile, mon callback reçoit d’abord err puis les données. Si err est renseigné, je retourne immédiatement après avoir transmis l’erreur. Sinon le code pourrait aussi essayer de traiter une valeur absente et déclencher deux réponses HTTP pour une seule requête."
     },
     {
       "id": "nodejs-020",
       "level": "Débutant",
       "question": "Que renvoie une fonction async ?",
-      "answer": "Toujours une promesse. Un return devient une résolution et une exception devient un rejet."
+      "answer": "Toujours une promesse. Un return devient une résolution et une exception devient un rejet.",
+      "detail": "Même si une fonction async retourne directement 42, son appel produit une promesse résolue avec 42. Si elle lance une exception, la promesse est rejetée. Je dois donc attendre le résultat ou chaîner then avant d’effectuer les calculs qui dépendent de cette valeur."
     },
     {
       "id": "nodejs-021",
@@ -133,31 +153,36 @@
       "question": "Comment traiter une promesse rejetée ?",
       "answer": "Avec await dans try/catch ou avec catch. Ignorer un rejet peut faire échouer le processus selon la configuration et la version.",
       "code": "try {\n  const result = await chargerDonnees();\n  console.log(result);\n} catch (error) {\n  console.error('Chargement impossible', error);\n}",
-      "language": "javascript"
+      "language": "javascript",
+      "detail": "Je place await dans le try quand je veux traiter localement le rejet. Retourner directement la promesse sans l’attendre peut laisser le rejet se produire après la sortie du bloc. Je distingue les erreurs récupérables de celles à transmettre au gestionnaire central."
     },
     {
       "id": "nodejs-022",
       "level": "Débutant",
       "question": "À quoi sert EventEmitter ?",
-      "answer": "À publier des événements nommés auxquels des listeners s'abonnent. Les listeners sont normalement appelés synchroniquement lors de emit."
+      "answer": "À publier des événements nommés auxquels des listeners s'abonnent. Les listeners sont normalement appelés synchroniquement lors de emit.",
+      "detail": "Après validation d’une commande, un émetteur peut prévenir plusieurs écouteurs locaux. Par défaut, emit les appelle de façon synchrone dans leur ordre d’inscription. Si l’un est lent, il retarde les suivants. Pour une livraison garantie après redémarrage, je préfère une file persistante."
     },
     {
       "id": "nodejs-023",
       "level": "Débutant",
       "question": "Pourquoi écouter l'événement error ?",
-      "answer": "Un EventEmitter qui émet error sans listener approprié peut provoquer une exception non gérée et arrêter le processus."
+      "answer": "Un EventEmitter qui émet error sans listener approprié peut provoquer une exception non gérée et arrêter le processus.",
+      "detail": "Sur un flux de lecture, une erreur peut arriver après la création du flux. Un try autour de la création seule ne suffit donc pas. Je branche le traitement d’erreur avant la consommation ou j’utilise pipeline pour propager les échecs et libérer les ressources."
     },
     {
       "id": "nodejs-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un Buffer ?",
-      "answer": "Une représentation d'octets, utile pour fichiers et réseau. Ce n'est pas une chaîne ; l'encodage doit être explicite lors des conversions."
+      "answer": "Une représentation d'octets, utile pour fichiers et réseau. Ce n'est pas une chaîne ; l'encodage doit être explicite lors des conversions.",
+      "detail": "Une photo ou une archive contient des octets arbitraires. Je conserve ces données dans un Buffer pendant le transfert, car une conversion UTF-8 peut remplacer certaines séquences et corrompre le fichier. Je compare aussi la taille en octets au volume attendu avant enregistrement."
     },
     {
       "id": "nodejs-025",
       "level": "Débutant",
       "question": "Pourquoi indiquer utf8 avec readFile ?",
-      "answer": "Sans encodage, la lecture renvoie généralement un Buffer. Avec utf8, Node décode les octets et renvoie une chaîne."
+      "answer": "Sans encodage, la lecture renvoie généralement un Buffer. Avec utf8, Node décode les octets et renvoie une chaîne.",
+      "detail": "Pour charger une configuration JSON, je demande directement le texte avec l’encodage utf8 avant JSON.parse. Sans encodage, readFile fournit un Buffer. Je vérifie le contrat de la source, car décoder un ancien fichier dans le mauvais encodage peut altérer les accents sans provoquer d’erreur évidente."
     },
     {
       "id": "nodejs-026",
