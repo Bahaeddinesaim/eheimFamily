@@ -7,97 +7,113 @@
       "id": "kubernetes-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Kubernetes ?",
-      "answer": "Un orchestrateur qui maintient un état désiré d'applications conteneurisées via des contrôleurs et une API déclarative."
+      "answer": "Un orchestrateur qui maintient un état désiré d'applications conteneurisées via des contrôleurs et une API déclarative.",
+      "detail": "Si je demande trois instances de mon API, les contrôleurs comparent en continu cet objectif aux ressources observées. Lorsqu’une instance disparaît, Kubernetes peut en créer une autre. Je dois aussi définir les contrôles de disponibilité pour que le trafic arrive uniquement vers des instances capables de répondre."
     },
     {
       "id": "kubernetes-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un cluster ?",
-      "answer": "Un ensemble de nœuds pilotés par un plan de contrôle pour exécuter des charges de travail."
+      "answer": "Un ensemble de nœuds pilotés par un plan de contrôle pour exécuter des charges de travail.",
+      "detail": "Le plan de contrôle reçoit les déclarations, conserve l’état du cluster et organise le placement des charges. Les nœuds de travail exécutent les Pods. Quand une application reste en attente, je distingue un manque de capacité sur les nœuds d’un problème de configuration du déploiement."
     },
     {
       "id": "kubernetes-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un nœud ?",
-      "answer": "Une machine physique ou virtuelle fournissant les ressources nécessaires à l'exécution des Pods."
+      "answer": "Une machine physique ou virtuelle fournissant les ressources nécessaires à l'exécution des Pods.",
+      "detail": "Un nœud peut héberger plusieurs Pods selon les ressources qu’ils demandent et les contraintes de placement. Le kubelet veille localement au fonctionnement des conteneurs. Si un nœud devient indisponible, la reprise sur un autre dépend notamment du contrôleur, des capacités restantes et des volumes utilisés."
     },
     {
       "id": "kubernetes-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un Pod ?",
-      "answer": "La plus petite unité déployable, regroupant des conteneurs partageant réseau et éventuellement volumes."
+      "answer": "La plus petite unité déployable, regroupant des conteneurs partageant réseau et éventuellement volumes.",
+      "detail": "Pour une API, je déploie souvent un conteneur principal par Pod. Il reçoit son contexte réseau et peut monter des volumes. Comme un remplacement peut changer son adresse, les consommateurs utilisent un Service stable. Je conserve l’état métier durable indépendamment de l’identité temporaire du Pod."
     },
     {
       "id": "kubernetes-005",
       "level": "Débutant",
       "question": "Pourquoi un Pod peut-il contenir plusieurs conteneurs ?",
-      "answer": "Pour regrouper des processus étroitement couplés, comme une application et un auxiliaire de transfert."
+      "answer": "Pour regrouper des processus étroitement couplés, comme une application et un auxiliaire de transfert.",
+      "detail": "Une application et un petit agent qui traite ses fichiers de journaux peuvent partager un volume dans le même Pod. Ils communiquent aussi via localhost et sont planifiés ensemble. Si deux services exigent des mises à l’échelle indépendantes, je préfère deux Pods gérés séparément pour éviter de les multiplier ensemble."
     },
     {
       "id": "kubernetes-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un Deployment ?",
-      "answer": "Un contrôleur de Pods via des ReplicaSets, adapté notamment aux applications sans état."
+      "answer": "Un contrôleur de Pods via des ReplicaSets, adapté notamment aux applications sans état.",
+      "detail": "Quand je déploie une nouvelle image, le Deployment organise la montée des nouveaux Pods et le retrait des anciens selon sa stratégie. Je contrôle la progression du rollout et les sondes de disponibilité. Si la nouvelle version ne devient jamais prête, je vérifie les événements avant de poursuivre."
     },
     {
       "id": "kubernetes-007",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un ReplicaSet ?",
-      "answer": "Un contrôleur maintenant un nombre souhaité de Pods correspondant à un sélecteur."
+      "answer": "Un contrôleur maintenant un nombre souhaité de Pods correspondant à un sélecteur.",
+      "detail": "Si trois répliques sont demandées et qu’un Pod disparaît, le ReplicaSet cherche à retrouver ce nombre. Pendant un changement de version, un Deployment peut piloter deux ReplicaSets correspondant aux anciens et nouveaux templates. Je vérifie donc leur propriétaire avant d’interpréter la présence de plusieurs groupes."
     },
     {
       "id": "kubernetes-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un Service ?",
-      "answer": "Une abstraction réseau stable permettant d'atteindre un ensemble de Pods sélectionnés."
+      "answer": "Une abstraction réseau stable permettant d'atteindre un ensemble de Pods sélectionnés.",
+      "detail": "Je donne au backend un Service dont le sélecteur correspond aux labels de ses Pods. Le frontend utilise son nom DNS malgré les changements d’adresses individuelles. Si le nom répond mais que les requêtes échouent, je vérifie les endpoints prêts et le port cible de l’application."
     },
     {
       "id": "kubernetes-009",
       "level": "Débutant",
       "question": "À quoi sert ClusterIP ?",
-      "answer": "Il expose un Service sur une adresse interne au cluster."
+      "answer": "Il expose un Service sur une adresse interne au cluster.",
+      "detail": "Pour une API utilisée uniquement par d’autres composants du cluster, ClusterIP fournit un point d’accès interne stable. Le nom DNS évite de coder l’adresse dans le frontend serveur. Si un navigateur extérieur doit y accéder, il faut prévoir une entrée adaptée et contrôler quels chemins sont publiés."
     },
     {
       "id": "kubernetes-010",
       "level": "Débutant",
       "question": "À quoi sert NodePort ?",
-      "answer": "Il expose un Service sur un port de chaque nœud, généralement derrière un mécanisme d'accès supplémentaire."
+      "answer": "Il expose un Service sur un port de chaque nœud, généralement derrière un mécanisme d'accès supplémentaire.",
+      "detail": "Un Service NodePort associe un port accessible sur les nœuds à un service du cluster, sous réserve de la configuration réseau. Je distingue ce port du port du Service et du targetPort du conteneur. Cette distinction permet de comprendre pourquoi deux composants utilisent des numéros différents pour joindre la même API."
     },
     {
       "id": "kubernetes-011",
       "level": "Débutant",
       "question": "À quoi sert LoadBalancer ?",
-      "answer": "Il demande un équilibrage externe à une intégration disponible, souvent celle du fournisseur cloud."
+      "answer": "Il demande un équilibrage externe à une intégration disponible, souvent celle du fournisseur cloud.",
+      "detail": "Sur un cluster compatible, le contrôleur du fournisseur provisionne un répartiteur et publie son adresse dans le statut du Service. Cette création peut prendre du temps. Si l’adresse reste en attente, je vérifie l’intégration du fournisseur et les événements. Je précise aussi si le répartiteur doit être interne ou externe."
     },
     {
       "id": "kubernetes-012",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un namespace ?",
-      "answer": "Un espace de noms séparant logiquement certaines ressources ; ce n'est pas à lui seul une isolation de sécurité complète."
+      "answer": "Un espace de noms séparant logiquement certaines ressources ; ce n'est pas à lui seul une isolation de sécurité complète.",
+      "detail": "Je peux utiliser les namespaces recette et production pour organiser deux API nommées catalogue. Je précise le namespace dans mes commandes pour éviter les confusions. La séparation des noms seule ne garantit pas l’isolation des communications. Je complète selon le besoin avec droits, quotas et politiques réseau."
     },
     {
       "id": "kubernetes-013",
       "level": "Débutant",
       "question": "À quoi servent les labels ?",
-      "answer": "Ils attachent des métadonnées structurées aux ressources pour les sélectionner et les organiser."
+      "answer": "Ils attachent des métadonnées structurées aux ressources pour les sélectionner et les organiser.",
+      "detail": "Je peux étiqueter les Pods avec app=catalogue et version=v2. Le Service s’appuie sur le premier label pour joindre l’application pendant le déploiement, tandis que le second me permet de comparer les journaux entre versions. Je garde les clés stables et cohérentes entre les manifestes."
     },
     {
       "id": "kubernetes-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un selector ?",
-      "answer": "Une règle choisissant des objets selon leurs labels, utilisée par Services et contrôleurs."
+      "answer": "Une règle choisissant des objets selon leurs labels, utilisée par Services et contrôleurs.",
+      "detail": "Si le Service attend app=api et que les Pods portent app=backend, les conteneurs peuvent être parfaitement sains sans recevoir de trafic via ce Service. Je compare les labels réels au sélecteur puis je contrôle les EndpointSlices avant de chercher un problème dans le code applicatif."
     },
     {
       "id": "kubernetes-015",
       "level": "Débutant",
       "question": "À quoi sert kubectl ?",
-      "answer": "C'est le client en ligne de commande interagissant avec l'API Kubernetes."
+      "answer": "C'est le client en ligne de commande interagissant avec l'API Kubernetes.",
+      "detail": "Pour diagnostiquer un incident, je commence par vérifier le contexte et le namespace utilisés par le client. kubectl envoie ensuite les demandes à l’API du cluster avec les droits de mon identité. Un refus d’accès et une liste vide orientent vers deux diagnostics différents."
     },
     {
       "id": "kubernetes-016",
       "level": "Débutant",
       "question": "Que fait kubectl apply ?",
-      "answer": "Il crée ou met à jour des ressources à partir de leur configuration déclarative."
+      "answer": "Il crée ou met à jour des ressources à partir de leur configuration déclarative.",
+      "detail": "Après avoir ajusté le nombre de répliques dans un manifeste, je peux comparer le changement attendu avec kubectl diff puis appliquer la déclaration sur l’environnement prévu. Le succès de la commande confirme la prise en compte de la demande. Je vérifie ensuite séparément le déploiement effectif des Pods."
     },
     {
       "id": "kubernetes-017",
@@ -105,13 +121,15 @@
       "question": "Comment lister les Pods ?",
       "answer": "kubectl get pods ; ajouter -n pour un namespace ou -A pour tous les namespaces autorisés.",
       "language": "bash",
-      "code": "kubectl get pods -n production\nkubectl get pods -A"
+      "code": "kubectl get pods -n production\nkubectl get pods -A",
+      "detail": "Avec kubectl get pods -n recette -o wide, je retrouve les noms, la disponibilité, les redémarrages et les nœuds associés. Un Pod Running peut encore avoir un conteneur non prêt. Je compare donc la colonne READY au nombre de conteneurs attendus avant de conclure que le service fonctionne."
     },
     {
       "id": "kubernetes-018",
       "level": "Débutant",
       "question": "Comment inspecter un Pod ?",
-      "answer": "kubectl describe pod affiche état, configuration et événements utiles au diagnostic."
+      "answer": "kubectl describe pod affiche état, configuration et événements utiles au diagnostic.",
+      "detail": "Pour un Pod Pending, kubectl describe pod permet de lire les événements de planification. Un manque de CPU disponible demande une réponse différente d’un volume impossible à monter. Si le conteneur n’a jamais démarré, ces événements sont souvent plus utiles que des journaux applicatifs encore inexistants."
     },
     {
       "id": "kubernetes-019",
@@ -119,43 +137,50 @@
       "question": "Comment consulter les logs d'un Pod ?",
       "answer": "kubectl logs pod ; utiliser -c pour choisir un conteneur et --previous pour l'instance précédente.",
       "language": "bash",
-      "code": "kubectl logs mon-pod -c application --tail=100\nkubectl logs mon-pod -c application --previous"
+      "code": "kubectl logs mon-pod -c application --tail=100\nkubectl logs mon-pod -c application --previous",
+      "detail": "Avec kubectl logs, je précise le nom du Pod et le conteneur concerné lorsqu’il y en a plusieurs. Après un redémarrage, --previous permet souvent de consulter la dernière instance terminée. Je rapproche l’heure de l’erreur des événements pour comprendre si le processus s’est arrêté avant ou après une sonde."
     },
     {
       "id": "kubernetes-020",
       "level": "Débutant",
       "question": "Comment entrer dans un conteneur ?",
-      "answer": "kubectl exec -it pod -- sh si un shell existe dans l'image et si les droits l'autorisent."
+      "answer": "kubectl exec -it pod -- sh si un shell existe dans l'image et si les droits l'autorisent.",
+      "detail": "Sur un environnement de test autorisé, kubectl exec permet de lancer une commande de diagnostic disponible dans l’image. Une image minimale peut ne contenir aucun shell. Je commence par les journaux et les événements puis je reporte toute correction durable dans le manifeste ou le code source."
     },
     {
       "id": "kubernetes-021",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une ConfigMap ?",
-      "answer": "Une ressource stockant une configuration non secrète, consommée par variables ou fichiers montés."
+      "answer": "Une ressource stockant une configuration non secrète, consommée par variables ou fichiers montés.",
+      "detail": "Je place par exemple la langue de l’interface et la taille de page dans une ConfigMap. La même image peut ainsi fonctionner dans plusieurs environnements. Une valeur injectée comme variable d’environnement reste celle du démarrage du processus. Je prévois alors un renouvellement des Pods pour appliquer la modification."
     },
     {
       "id": "kubernetes-022",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un Secret ?",
-      "answer": "Une ressource destinée aux informations sensibles ; l'encodage base64 seul ne constitue pas un chiffrement."
+      "answer": "Une ressource destinée aux informations sensibles ; l'encodage base64 seul ne constitue pas un chiffrement.",
+      "detail": "Pour connecter un service à sa base, je référence le Secret dans le manifeste et je limite son accès au conteneur concerné. Le codage base64 des valeurs ne garantit pas leur confidentialité. Je vérifie donc les droits de lecture, la protection du stockage et le processus de rotation."
     },
     {
       "id": "kubernetes-023",
       "level": "Débutant",
       "question": "À quoi sert un volume dans un Pod ?",
-      "answer": "À partager ou conserver des fichiers indépendamment de la couche propre d'un conteneur."
+      "answer": "À partager ou conserver des fichiers indépendamment de la couche propre d'un conteneur.",
+      "detail": "Un volume emptyDir peut servir à partager des fichiers de travail entre deux conteneurs du même Pod. Il survit à un redémarrage du conteneur mais disparaît quand le Pod est supprimé. Pour conserver des documents après remplacement du Pod, je choisis un stockage persistant adapté."
     },
     {
       "id": "kubernetes-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un PersistentVolumeClaim ?",
-      "answer": "Une demande de stockage satisfaisant des propriétés comme capacité et modes d'accès."
+      "answer": "Une demande de stockage satisfaisant des propriétés comme capacité et modes d'accès.",
+      "detail": "Une application demande par exemple 20 Gio avec un mode d’accès compatible et une classe de stockage. Le cluster peut associer le PVC à un volume existant ou en provisionner un. Si la demande reste Pending, je vérifie la classe, les événements et les contraintes de placement avant de modifier le Pod."
     },
     {
       "id": "kubernetes-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un PersistentVolume ?",
-      "answer": "Une ressource représentant un stockage disponible dans le cluster, liée éventuellement à un PVC."
+      "answer": "Une ressource représentant un stockage disponible dans le cluster, liée éventuellement à un PVC.",
+      "detail": "Le PV représente la capacité réellement proposée au cluster, avec un type de stockage et une politique de récupération. Le PVC représente la demande de l’application. Avant de supprimer une demande, je vérifie ce que la politique prévoit pour les données sous-jacentes et l’existence d’une sauvegarde restaurable."
     },
     {
       "id": "kubernetes-026",

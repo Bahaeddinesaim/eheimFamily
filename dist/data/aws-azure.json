@@ -7,151 +7,176 @@
       "id": "aws-azure-001",
       "level": "Débutant",
       "question": "Qu'est-ce que le cloud computing ?",
-      "answer": "La fourniture à la demande de ressources informatiques via des services accessibles et facturés selon leur modèle d'usage."
+      "answer": "La fourniture à la demande de ressources informatiques via des services accessibles et facturés selon leur modèle d'usage.",
+      "detail": "Pour un traitement mensuel de factures, je peux augmenter temporairement la capacité de calcul puis la réduire à la fin du lot. Je distingue les ressources facturées au temps, le stockage conservé et les transferts. L’intérêt dépend autant de l’usage réel que du prix affiché pour une machine."
     },
     {
       "id": "aws-azure-002",
       "level": "Débutant",
       "question": "IaaS, PaaS et SaaS diffèrent-ils ?",
-      "answer": "IaaS fournit l'infrastructure, PaaS gère une plateforme applicative et SaaS fournit une application prête à utiliser."
+      "answer": "IaaS fournit l'infrastructure, PaaS gère une plateforme applicative et SaaS fournit une application prête à utiliser.",
+      "detail": "Pour héberger une API, une VM me laisse administrer le système et le runtime. Une plateforme applicative prend en charge davantage de cette exploitation. Avec un logiciel en ligne déjà prêt, je configure surtout les utilisateurs et les données. Je compare le niveau de contrôle requis aux tâches que mon équipe peut maintenir."
     },
     {
       "id": "aws-azure-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une région cloud ?",
-      "answer": "Une zone géographique regroupant des infrastructures ; choix guidé par latence, disponibilité des services et exigences de données."
+      "answer": "Une zone géographique regroupant des infrastructures ; choix guidé par latence, disponibilité des services et exigences de données.",
+      "detail": "Pour une application utilisée au Maroc et en France, je mesure la latence depuis les deux publics. Je vérifie aussi la disponibilité des services dans la région, les contraintes de localisation des données et le coût des transferts. Le choix peut changer selon que le traitement est interactif ou nocturne."
     },
     {
       "id": "aws-azure-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une zone de disponibilité ?",
-      "answer": "Un domaine d'infrastructure distinct dans une région, conçu pour réduire les défaillances communes."
+      "answer": "Un domaine d'infrastructure distinct dans une région, conçu pour réduire les défaillances communes.",
+      "detail": "Deux zones d’une même région sont conçues pour limiter les pannes communes d’infrastructure. Je répartis les instances de mon API entre elles et je vérifie aussi la base. Si toutes les écritures dépendent encore d’une seule zone, la disponibilité réelle reste limitée par cette dépendance."
     },
     {
       "id": "aws-azure-005",
       "level": "Débutant",
       "question": "Pourquoi répartir sur plusieurs zones ?",
-      "answer": "Pour maintenir le service malgré la défaillance d'une zone, si les autres dépendances sont également résilientes."
+      "answer": "Pour maintenir le service malgré la défaillance d'une zone, si les autres dépendances sont également résilientes.",
+      "detail": "Avec quatre instances réparties sur deux zones, la perte d’une zone peut ne laisser que deux instances disponibles. Je teste si elles absorbent la charge critique et si le répartiteur retire les cibles indisponibles. J’évalue séparément la reprise après une panne régionale, qui demande une autre stratégie."
     },
     {
       "id": "aws-azure-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'AWS EC2 ?",
-      "answer": "Un service de machines virtuelles dont le client configure système, application et capacité."
+      "answer": "Un service de machines virtuelles dont le client configure système, application et capacité.",
+      "detail": "Pour une application qui dépend d’une bibliothèque système précise, je peux choisir une instance EC2, son image de départ et ses ressources CPU et mémoire. Je reste responsable de l’entretien du système invité et des sauvegardes. Je compare les métriques d’utilisation avant de passer à une taille supérieure."
     },
     {
       "id": "aws-azure-007",
       "level": "Débutant",
       "question": "Quel service Azure fournit des VM ?",
-      "answer": "Azure Virtual Machines fournit des instances avec choix de taille, système et options réseau et stockage."
+      "answer": "Azure Virtual Machines fournit des instances avec choix de taille, système et options réseau et stockage.",
+      "detail": "Pour exécuter un traitement existant qui dépend d’un environnement Windows particulier, je peux utiliser Azure Virtual Machines. Je dimensionne la mémoire, les disques et les performances d’entrée-sortie selon le lot. J’examine aussi les coûts qui subsistent lorsque le calcul est désalloué, comme les disques conservés."
     },
     {
       "id": "aws-azure-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'Amazon S3 ?",
-      "answer": "Un stockage objet accessible via API, adapté aux fichiers, sauvegardes et données analytiques."
+      "answer": "Un stockage objet accessible via API, adapté aux fichiers, sauvegardes et données analytiques.",
+      "detail": "Je peux déposer les fichiers bruts par source et date dans un bucket avec des clés comme ventes/2026/03/lot.parquet. Une règle de cycle de vie peut déplacer les anciens objets vers une classe adaptée à leur fréquence de lecture. Je vérifie le délai de restauration avant d’archiver des données utilisées pour les reprises."
     },
     {
       "id": "aws-azure-009",
       "level": "Débutant",
       "question": "Quel équivalent Azure sert au stockage objet ?",
-      "answer": "Azure Blob Storage stocke des objets dans des conteneurs avec différents niveaux et politiques d'accès."
+      "answer": "Azure Blob Storage stocke des objets dans des conteneurs avec différents niveaux et politiques d'accès.",
+      "detail": "Dans Azure Blob Storage, je regroupe les fichiers dans des conteneurs sous un compte de stockage. Pour un lac de données, je peux étudier Data Lake Storage avec espace de noms hiérarchique. Je regarde si les traitements ont besoin d’opérations sur les répertoires et de droits à ce niveau."
     },
     {
       "id": "aws-azure-010",
       "level": "Débutant",
       "question": "Objet, bloc et fichier diffèrent-ils ?",
-      "answer": "L'objet expose une API par objet, le bloc un disque brut et le fichier une arborescence partagée."
+      "answer": "L'objet expose une API par objet, le bloc un disque brut et le fichier une arborescence partagée.",
+      "detail": "Pour des exports Parquet consultés par plusieurs traitements, je choisis souvent le stockage objet. Pour le disque d’une VM qui effectue des écritures aléatoires, j’utilise un volume bloc. Une application ancienne qui exige des dossiers partagés peut réclamer un service de fichiers compatible avec son protocole."
     },
     {
       "id": "aws-azure-011",
       "level": "Débutant",
       "question": "Qu'est-ce qu'AWS IAM ?",
-      "answer": "Un service de gestion des identités et permissions d'accès aux ressources AWS."
+      "answer": "Un service de gestion des identités et permissions d'accès aux ressources AWS.",
+      "detail": "Pour qu’un traitement lise un ensemble précis d’objets S3, je lui attribue un rôle autorisant les opérations nécessaires sur le périmètre prévu. Je privilégie les identités temporaires liées au service. Je valide qu’un fichier autorisé peut être lu et que l’application n’a pas de droit d’écriture inutile."
     },
     {
       "id": "aws-azure-012",
       "level": "Débutant",
       "question": "Qu'est-ce que Microsoft Entra ID ?",
-      "answer": "Un service d'identité et d'authentification utilisé notamment pour accéder à Azure et aux applications."
+      "answer": "Un service d'identité et d'authentification utilisé notamment pour accéder à Azure et aux applications.",
+      "detail": "Un employé peut utiliser son identité d’entreprise pour accéder à plusieurs applications. Entra ID gère notamment cette authentification ainsi que les groupes et les identités applicatives. Pour savoir si l’employé peut modifier une ressource Azure, je vérifie ensuite les autorisations qui lui sont attribuées sur le périmètre concerné."
     },
     {
       "id": "aws-azure-013",
       "level": "Débutant",
       "question": "À quoi sert Azure RBAC ?",
-      "answer": "À attribuer des rôles sur une portée donnée pour autoriser l'accès aux ressources Azure."
+      "answer": "À attribuer des rôles sur une portée donnée pour autoriser l'accès aux ressources Azure.",
+      "detail": "Je combine une identité, un rôle et une portée. Si une équipe doit consulter les ressources d’un seul groupe de développement, je limite l’attribution à ce groupe. Je distingue aussi la gestion du compte de stockage de la lecture effective du contenu des objets, qui peut demander des droits différents."
     },
     {
       "id": "aws-azure-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une VPC AWS ?",
-      "answer": "Un réseau virtuel isolé logiquement, avec sous-réseaux, routes et contrôles réseau configurables."
+      "answer": "Un réseau virtuel isolé logiquement, avec sous-réseaux, routes et contrôles réseau configurables.",
+      "detail": "Je définis un réseau privé avec une plage d’adresses et plusieurs sous-réseaux. Je peux y séparer le point d’entrée de l’application et la base. Les tables de routage déterminent les chemins possibles, tandis que les règles de trafic limitent les échanges. Je réserve des plages compatibles avec les futures interconnexions."
     },
     {
       "id": "aws-azure-015",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un VNet Azure ?",
-      "answer": "Un réseau virtuel permettant communication et segmentation entre ressources Azure et réseaux connectés."
+      "answer": "Un réseau virtuel permettant communication et segmentation entre ressources Azure et réseaux connectés.",
+      "detail": "Un VNet relie les ressources Azure dans un espace d’adressage choisi. Pour connecter une application à une base privée, je vérifie la résolution du nom, les routes et les règles réseau. Si un autre réseau doit être relié plus tard, des plages non chevauchantes simplifient l’interconnexion."
     },
     {
       "id": "aws-azure-016",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un sous-réseau ?",
-      "answer": "Une plage d'adresses dans un réseau virtuel associée à des règles et ressources réseau."
+      "answer": "Une plage d'adresses dans un réseau virtuel associée à des règles et ressources réseau.",
+      "detail": "Je peux affecter un sous-réseau aux composants applicatifs et un autre aux services de données. Leur taille doit prévoir les nouvelles instances et les adresses réservées par le fournisseur. Une séparation en sous-réseaux permet d’appliquer des règles distinctes mais ne suffit pas à interdire automatiquement toutes les communications."
     },
     {
       "id": "aws-azure-017",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un security group AWS ?",
-      "answer": "Un pare-feu à état appliqué aux interfaces ou ressources compatibles, basé sur des règles autorisées."
+      "answer": "Un pare-feu à état appliqué aux interfaces ou ressources compatibles, basé sur des règles autorisées.",
+      "detail": "Pour une base utilisée par une API, je peux limiter les connexions entrantes au port requis depuis le groupe associé aux serveurs applicatifs lorsque cette référence est prise en charge. Les groupes sont à état, donc les réponses aux échanges autorisés sont suivies. Je contrôle les autres groupes attachés pour comprendre l’accès effectif."
     },
     {
       "id": "aws-azure-018",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un NSG Azure ?",
-      "answer": "Un ensemble de règles filtrant le trafic entrant et sortant de sous-réseaux ou interfaces réseau."
+      "answer": "Un ensemble de règles filtrant le trafic entrant et sortant de sous-réseaux ou interfaces réseau.",
+      "detail": "Une règle NSG précise notamment la direction, les adresses, le protocole, les ports, la priorité et l’action. Quand deux règles se recouvrent, celle dont le numéro de priorité est le plus faible est examinée en premier. Je contrôle les règles effectives du sous-réseau et de l’interface réseau."
     },
     {
       "id": "aws-azure-019",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une IP publique ?",
-      "answer": "Une adresse joignable via Internet selon routage et filtrage ; son existence n'impose pas d'ouvrir tous les ports."
+      "answer": "Une adresse joignable via Internet selon routage et filtrage ; son existence n'impose pas d'ouvrir tous les ports.",
+      "detail": "Je peux donner une adresse publique à un répartiteur et conserver les serveurs d’application sur des adresses privées. Les utilisateurs accèdent alors au point d’entrée commun. Une adresse publique seule ne garantit pas que le service soit joignable, car les routes, les règles et le processus d’écoute interviennent également."
     },
     {
       "id": "aws-azure-020",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un load balancer ?",
-      "answer": "Un service répartissant des connexions ou requêtes entre plusieurs cibles selon protocole et règles."
+      "answer": "Un service répartissant des connexions ou requêtes entre plusieurs cibles selon protocole et règles.",
+      "detail": "Le répartiteur reçoit les demandes puis les dirige vers les instances disponibles. Je configure une sonde représentative pour écarter celles qui ne peuvent plus servir les utilisateurs. Si une session est stockée uniquement dans la mémoire d’une instance, je prévois un stockage partagé ou une stratégie adaptée aux changements de cible."
     },
     {
       "id": "aws-azure-021",
       "level": "Débutant",
       "question": "Qu'est-ce que l'autoscaling ?",
-      "answer": "L'ajustement automatique de capacité selon métriques, horaires ou demandes, dans des bornes définies."
+      "answer": "L'ajustement automatique de capacité selon métriques, horaires ou demandes, dans des bornes définies.",
+      "detail": "Pour une file de traitements, la profondeur de la file et l’âge du message le plus ancien sont parfois plus utiles que le CPU. J’ajoute des workers quand le retard augmente et je fixe des limites pour éviter de saturer la base. Je mesure aussi le délai de démarrage des nouvelles instances."
     },
     {
       "id": "aws-azure-022",
       "level": "Débutant",
       "question": "Qu'est-ce qu'AWS Lambda ?",
-      "answer": "Un service exécutant des fonctions sans gestion directe des serveurs, avec limites d'exécution et modèle événementiel."
+      "answer": "Un service exécutant des fonctions sans gestion directe des serveurs, avec limites d'exécution et modèle événementiel.",
+      "detail": "À l’arrivée d’un fichier dans S3, une fonction Lambda peut vérifier son format puis enregistrer les métadonnées du lot. Comme un événement peut être livré plusieurs fois, je rends l’écriture idempotente. Pour une transformation longue ou très consommatrice de mémoire, j’évalue un autre service de calcul."
     },
     {
       "id": "aws-azure-023",
       "level": "Débutant",
       "question": "Qu'est-ce qu'Azure Functions ?",
-      "answer": "Une plateforme d'exécution de fonctions déclenchées par événements, avec plusieurs options d'hébergement."
+      "answer": "Une plateforme d'exécution de fonctions déclenchées par événements, avec plusieurs options d'hébergement.",
+      "detail": "Une fonction Azure peut se déclencher lorsqu’un message arrive dans une file ou selon une planification. Pour générer un rapport, je lui transmets l’identifiant du lot et je stocke le résultat hors de l’instance. J’organise les reprises et je distingue les erreurs transitoires des documents définitivement invalides."
     },
     {
       "id": "aws-azure-024",
       "level": "Débutant",
       "question": "Que signifie serverless ?",
-      "answer": "L'exploitation des serveurs est abstraite ; le client reste responsable notamment du code, des données et des permissions."
+      "answer": "L'exploitation des serveurs est abstraite ; le client reste responsable notamment du code, des données et des permissions.",
+      "detail": "Pour une activité irrégulière, le fournisseur peut allouer les ressources à l’exécution sans que j’administre chaque machine. Je reste responsable des dépendances, de la logique et des autorisations. Je compare les limites de durée, les démarrages à froid et le coût total avec un service actif en permanence."
     },
     {
       "id": "aws-azure-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'Amazon RDS ?",
-      "answer": "Un service de bases relationnelles gérées, avec fonctionnalités dépendant du moteur et de la configuration."
+      "answer": "Un service de bases relationnelles gérées, avec fonctionnalités dépendant du moteur et de la configuration.",
+      "detail": "Pour une application transactionnelle, je peux utiliser PostgreSQL sur RDS et déléguer des tâches comme les sauvegardes configurées et certaines opérations de maintenance. Je conserve la responsabilité du schéma, des index et des requêtes. Je vérifie régulièrement la restauration et je distingue les besoins de haute disponibilité de ceux de lecture supplémentaire."
     },
     {
       "id": "aws-azure-026",

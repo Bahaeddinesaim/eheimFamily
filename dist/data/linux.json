@@ -7,151 +7,176 @@
       "id": "linux-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Linux ?",
-      "answer": "Un noyau utilisé par de nombreux systèmes, généralement avec des outils et services formant une distribution."
+      "answer": "Un noyau utilisé par de nombreux systèmes, généralement avec des outils et services formant une distribution.",
+      "detail": "Quand mon programme lit un fichier ou utilise le réseau, il passe par les services du noyau qui gère les ressources et les permissions. Je distingue cette couche des outils de la distribution. Deux serveurs Linux peuvent donc exécuter le même programme tout en proposant des commandes d’installation différentes."
     },
     {
       "id": "linux-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une distribution ?",
-      "answer": "Un ensemble cohérent comprenant noyau, logiciels, gestionnaire de paquets et politiques de maintenance."
+      "answer": "Un ensemble cohérent comprenant noyau, logiciels, gestionnaire de paquets et politiques de maintenance.",
+      "detail": "Ubuntu et Fedora associent un noyau Linux à des bibliothèques, des outils et des politiques de maintenance différentes. Pour choisir une base de déploiement, je vérifie les versions des paquets nécessaires, la durée de support et la compatibilité avec les outils déjà utilisés par l’équipe."
     },
     {
       "id": "linux-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un shell ?",
-      "answer": "Un interpréteur de commandes offrant exécution de programmes, redirections et scripts."
+      "answer": "Un interpréteur de commandes offrant exécution de programmes, redirections et scripts.",
+      "detail": "Quand je tape une commande avec un motif de fichiers, le shell peut développer ce motif avant de lancer le programme. Deux shells n’acceptent pas nécessairement les mêmes constructions. Je précise donc l’interpréteur des scripts et je teste leur exécution dans l’environnement qui les lancera réellement."
     },
     {
       "id": "linux-004",
       "level": "Débutant",
       "question": "À quoi sert pwd ?",
-      "answer": "Il affiche le répertoire de travail courant."
+      "answer": "Il affiche le répertoire de travail courant.",
+      "detail": "Pour comprendre pourquoi un export se retrouve au mauvais endroit, je commence par afficher le dossier de travail. Un chemin relatif comme sorties/rapport.csv dépend de ce dossier. Si le traitement traverse un lien symbolique, pwd -P me permet également de vérifier le chemin physique correspondant."
     },
     {
       "id": "linux-005",
       "level": "Débutant",
       "question": "Comment lister les fichiers ?",
-      "answer": "ls liste le contenu ; -l détaille les métadonnées et -a inclut les fichiers cachés."
+      "answer": "ls liste le contenu ; -l détaille les métadonnées et -a inclut les fichiers cachés.",
+      "detail": "Avec ls -la, je vois les entrées masquées, les permissions et les propriétaires. Pour identifier un export récent, je peux aussi trier par modification avec ls -lt. Je vérifie sa taille et son contenu plutôt que de conclure à partir de la seule présence du fichier."
     },
     {
       "id": "linux-006",
       "level": "Débutant",
       "question": "Comment changer de répertoire ?",
-      "answer": "cd chemin change le répertoire courant ; cd sans argument rejoint normalement le répertoire personnel."
+      "answer": "cd chemin change le répertoire courant ; cd sans argument rejoint normalement le répertoire personnel.",
+      "detail": "Je peux utiliser cd .. pour revenir au parent et cd - pour retrouver le répertoire précédent. Dans un traitement automatique, je contrôle le succès du changement avant de poursuivre. Un chemin contenant des espaces doit rester un seul argument pour éviter une interprétation incorrecte."
     },
     {
       "id": "linux-007",
       "level": "Débutant",
       "question": "Chemin absolu ou relatif ?",
-      "answer": "Un chemin absolu commence à la racine ; un chemin relatif dépend du répertoire courant."
+      "answer": "Un chemin absolu commence à la racine ; un chemin relatif dépend du répertoire courant.",
+      "detail": "Le chemin /var/log/application.log désigne la même cible depuis différents dossiers d’un même système de fichiers. Le chemin logs/application.log dépend du dossier courant. Pour un projet transportable, je préfère souvent construire les chemins à partir d’un répertoire de base explicite fourni au programme."
     },
     {
       "id": "linux-008",
       "level": "Débutant",
       "question": "À quoi sert /etc ?",
-      "answer": "Il contient principalement la configuration système et de nombreux services."
+      "answer": "Il contient principalement la configuration système et de nombreux services.",
+      "detail": "Lorsqu’un service adopte une configuration inattendue, je consulte ses réglages système et les éventuels fichiers de surcharge. Plusieurs sources peuvent déterminer la valeur finale. Avant de modifier quoi que ce soit, je vérifie la configuration effectivement chargée et la nécessité d’un rechargement du service."
     },
     {
       "id": "linux-009",
       "level": "Débutant",
       "question": "À quoi sert /var ?",
-      "answer": "Il accueille des données variables comme journaux, caches et files d'attente."
+      "answer": "Il accueille des données variables comme journaux, caches et files d'attente.",
+      "detail": "Un serveur peut manquer d’espace alors que le code n’a pas changé, simplement parce que les journaux ou les données persistantes ont augmenté. Je distingue les journaux de /var/log des données applicatives de /var/lib et j’identifie le propriétaire de la croissance avant de définir la rotation adaptée."
     },
     {
       "id": "linux-010",
       "level": "Débutant",
       "question": "À quoi sert /home ?",
-      "answer": "Il héberge habituellement les répertoires personnels des utilisateurs ordinaires."
+      "answer": "Il héberge habituellement les répertoires personnels des utilisateurs ordinaires.",
+      "detail": "Deux utilisateurs peuvent avoir des préférences différentes pour le même outil parce que chacun possède ses propres fichiers de configuration sous son répertoire personnel. Je vérifie la variable HOME du compte qui exécute le traitement. Un service système peut avoir un emplacement personnel différent de celui de ma session."
     },
     {
       "id": "linux-011",
       "level": "Débutant",
       "question": "Comment créer un répertoire ?",
-      "answer": "mkdir crée un répertoire ; -p crée aussi les parents absents."
+      "answer": "mkdir crée un répertoire ; -p crée aussi les parents absents.",
+      "detail": "Pour préparer les résultats d’un traitement mensuel, mkdir -p rapports/2026/12 crée la hiérarchie nécessaire. Je vérifie ensuite le propriétaire et les permissions effectives en tenant compte du masque de création. Le compte qui écrira les rapports doit pouvoir traverser tous les répertoires parents."
     },
     {
       "id": "linux-012",
       "level": "Débutant",
       "question": "Comment copier un fichier ?",
-      "answer": "cp source destination ; vérifier les options avant copie récursive ou écrasement."
+      "answer": "cp source destination ; vérifier les options avant copie récursive ou écrasement.",
+      "detail": "Avant de modifier une configuration de test, je peux créer une copie avec cp -p pour conserver les attributs pris en charge. Je contrôle la destination pour éviter un remplacement involontaire. Une copie sur le même disque protège d’une erreur de modification, mais reste exposée à une panne du disque."
     },
     {
       "id": "linux-013",
       "level": "Débutant",
       "question": "Comment déplacer un fichier ?",
-      "answer": "mv source destination déplace ou renomme ; un déplacement entre systèmes de fichiers nécessite une copie puis suppression."
+      "answer": "mv source destination déplace ou renomme ; un déplacement entre systèmes de fichiers nécessite une copie puis suppression.",
+      "detail": "Je peux produire un fichier temporaire, le vérifier puis le renommer dans son dossier final. Sur un même système de fichiers, le renommage peut rendre le résultat visible de façon atomique. Entre deux systèmes de fichiers, le déplacement peut impliquer une copie et ne procure plus cette même garantie."
     },
     {
       "id": "linux-014",
       "level": "Débutant",
       "question": "Pourquoi rm exige-t-il de la prudence ?",
-      "answer": "Il supprime les entrées sans corbeille habituelle ; vérifier les chemins avant une suppression récursive."
+      "answer": "Il supprime les entrées sans corbeille habituelle ; vérifier les chemins avant une suppression récursive.",
+      "detail": "Avant un nettoyage, je vérifie le répertoire courant, les chemins concernés et les règles de conservation. Une suppression en ligne de commande ne passe généralement pas par la corbeille du bureau. Je préfère une étape d’inventaire et une sauvegarde vérifiée pour les données dont la perte serait difficile à corriger."
     },
     {
       "id": "linux-015",
       "level": "Débutant",
       "question": "Comment afficher un fichier texte ?",
-      "answer": "cat affiche tout ; less permet de parcourir un fichier volumineux sans tout afficher simultanément."
+      "answer": "cat affiche tout ; less permet de parcourir un fichier volumineux sans tout afficher simultanément.",
+      "detail": "Pour une configuration courte, cat suffit. Pour un journal volumineux, less me permet d’avancer, de revenir en arrière et de chercher une expression sans remplir le terminal. Je peux ainsi examiner les lignes autour d’une erreur tout en conservant le contexte des événements précédents."
     },
     {
       "id": "linux-016",
       "level": "Débutant",
       "question": "À quoi servent head et tail ?",
-      "answer": "Ils affichent respectivement le début et la fin d'un fichier ; tail -f suit les ajouts."
+      "answer": "Ils affichent respectivement le début et la fin d'un fichier ; tail -f suit les ajouts.",
+      "detail": "Avec head -n 5, je contrôle l’en-tête et quelques lignes d’un export. Avec tail -n 20, je recherche les dernières étapes du chargement. Pendant une exécution, tail -f permet de suivre les nouvelles lignes. Je compare aussi les horodatages afin de distinguer deux traitements successifs."
     },
     {
       "id": "linux-017",
       "level": "Débutant",
       "question": "Comment rechercher du texte ?",
-      "answer": "grep recherche un motif ; -n affiche les numéros de lignes et -i ignore la casse."
+      "answer": "grep recherche un motif ; -n affiche les numéros de lignes et -i ignore la casse.",
+      "detail": "Pour retrouver un lot dans les journaux, je recherche son identifiant avec grep -F et j’ajoute -n pour obtenir les numéros de ligne. L’option de recherche littérale évite que les points d’une référence soient interprétés comme des motifs. Je consulte ensuite les lignes voisines avant de conclure."
     },
     {
       "id": "linux-018",
       "level": "Débutant",
       "question": "Comment rechercher des fichiers ?",
-      "answer": "find sélectionne selon nom, type, dates ou taille ; limiter le répertoire réduit coût et bruit."
+      "answer": "find sélectionne selon nom, type, dates ou taille ; limiter le répertoire réduit coût et bruit.",
+      "detail": "Si un export a changé de sous-répertoire, je limite find au dossier de l’application et aux fichiers attendus, par exemple find rapports -type f -name '*.csv'. Les guillemets laissent find interpréter le motif. Je précise ensuite la date de modification si plusieurs générations du rapport coexistent."
     },
     {
       "id": "linux-019",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un processus ?",
-      "answer": "Une instance de programme disposant d'un identifiant, d'un espace mémoire et de ressources."
+      "answer": "Une instance de programme disposant d'un identifiant, d'un espace mémoire et de ressources.",
+      "detail": "Deux exécutions du même programme peuvent avoir des arguments, des dossiers et des ressources différents. Pour un import lent, je distingue donc le fichier exécutable de son instance active. Je vérifie la consommation de cette instance et son état avant de décider s’il faut agir."
     },
     {
       "id": "linux-020",
       "level": "Débutant",
       "question": "Comment lister les processus ?",
-      "answer": "ps fournit un instantané ; top ou un équivalent permet une observation continue."
+      "answer": "ps fournit un instantané ; top ou un équivalent permet une observation continue.",
+      "detail": "Avec ps, j’obtiens une photographie des processus et de leurs relations. Pour comprendre un pic de CPU, je préfère compléter par plusieurs observations dans top. Une utilisation élevée isolée peut simplement correspondre à une phase normale du traitement, comme la compression d’un fichier."
     },
     {
       "id": "linux-021",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un PID ?",
-      "answer": "L'identifiant numérique d'un processus, réutilisable après sa terminaison."
+      "answer": "L'identifiant numérique d'un processus, réutilisable après sa terminaison.",
+      "detail": "Si deux imports utilisent le même exécutable, leur PID permet de suivre chaque instance séparément. Comme un identifiant peut être réutilisé après la fin d’un processus, je contrôle aussi l’utilisateur, l’heure de démarrage et les arguments avant d’adresser un signal à une tâche précise."
     },
     {
       "id": "linux-022",
       "level": "Débutant",
       "question": "Que fait kill ?",
-      "answer": "Il envoie un signal à un processus ; par défaut SIGTERM, demandant généralement un arrêt propre."
+      "answer": "Il envoie un signal à un processus ; par défaut SIGTERM, demandant généralement un arrêt propre.",
+      "detail": "Le nom de la commande peut induire en erreur, car son rôle est d’envoyer un signal. Pour un service que j’administre, je privilégie son gestionnaire de services qui connaît ses dépendances et sa politique de redémarrage. Je vérifie ensuite les journaux et l’état réellement obtenu."
     },
     {
       "id": "linux-023",
       "level": "Débutant",
       "question": "Pourquoi éviter SIGKILL d'abord ?",
-      "answer": "Il ne permet aucun nettoyage applicatif ; tenter SIGTERM puis diagnostiquer avant de forcer."
+      "answer": "Il ne permet aucun nettoyage applicatif ; tenter SIGTERM puis diagnostiquer avant de forcer.",
+      "detail": "Une application peut exploiter un signal d’arrêt normal pour achever une transaction, fermer un fichier ou libérer des ressources. Un arrêt forcé lui retire cette possibilité. Je vérifie si le processus progresse encore et j’attends le délai prévu avant d’envisager une mesure exceptionnelle."
     },
     {
       "id": "linux-024",
       "level": "Débutant",
       "question": "Qu'est-ce que root ?",
-      "answer": "L'identité utilisateur privilégiée, généralement UID 0, ayant des pouvoirs très étendus."
+      "answer": "L'identité utilisateur privilégiée, généralement UID 0, ayant des pouvoirs très étendus.",
+      "detail": "Pour un serveur web, je préfère un compte applicatif avec accès aux seuls dossiers nécessaires. En cas d’erreur dans le programme, la portée des modifications reste alors limitée. Je réserve le compte administrateur aux tâches système qui demandent réellement ces privilèges et je garde une trace des interventions."
     },
     {
       "id": "linux-025",
       "level": "Débutant",
       "question": "À quoi sert sudo ?",
-      "answer": "Il exécute une commande sous une autre identité selon une politique d'autorisation, souvent avec journalisation."
+      "answer": "Il exécute une commande sous une autre identité selon une politique d'autorisation, souvent avec journalisation.",
+      "detail": "Si une opération d’administration est autorisée à mon compte, je peux l’exécuter ponctuellement sous l’identité prévue par la politique sudo. Les autres commandes restent dans mon contexte habituel. Je vérifie précisément la commande et sa cible, car une erreur avec des droits élevés peut affecter tous les utilisateurs."
     },
     {
       "id": "linux-026",
