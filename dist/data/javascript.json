@@ -8,28 +8,28 @@
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'une Promise ?",
       "answer": "Une Promise représente le résultat futur d’une opération asynchrone. Elle peut être en attente, réussie ou rejetée.",
-      "detail": "Avec fetch, j’utilise await pour obtenir la réponse puis je vérifie response.ok. Une erreur HTTP 404 peut résoudre la promesse normalement. Si je veux la traiter dans mon catch, je dois signaler cette erreur explicitement.\n\nJe distingue aussi la réception des en-têtes et la lecture du corps. Après await fetch(url), await response.json() peut encore échouer si le serveur renvoie du HTML. Je sépare ces erreurs pour afficher un diagnostic utile et je restaure l’état du bouton dans finally."
+      "detail": "Avec fetch, j’utilise await pour obtenir la réponse puis je vérifie response.ok. Une erreur HTTP 404 peut résoudre la promesse normalement. Si je veux la traiter dans mon catch, je dois signaler cette erreur explicitement.\n\nJe distingue aussi la réception des en-têtes et la lecture du corps. Après await fetch(url), await response.json() peut encore échouer si le serveur renvoie du HTML. Je sépare ces erreurs pour afficher un diagnostic utile et je restaure l’état du bouton dans finally. Pour tester ce parcours, je simule une réponse 404, une coupure réseau et un succès avec un corps vide. Ces trois chemins demandent des traitements différents."
     },
     {
       "id": "javascript-035",
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'une closure ?",
       "answer": "Une closure, ou fermeture, permet à une fonction de garder accès aux variables du contexte où elle a été créée.",
-      "detail": "Pour limiter les recherches pendant la saisie, je crée une fonction qui garde en mémoire l’identifiant du dernier minuteur. À chaque frappe, elle annule ce minuteur et en démarre un autre. Chaque champ peut avoir sa propre instance.\n\nLa fonction garde accès à la liaison de la variable. Si le minuteur change, le prochain appel lit sa nouvelle valeur. Je crée donc la fermeture une seule fois par champ. La recréer à chaque frappe ferait perdre la référence nécessaire pour annuler l’appel précédent."
+      "detail": "Pour limiter les recherches pendant la saisie, je crée une fonction qui garde en mémoire l’identifiant du dernier minuteur. À chaque frappe, elle annule ce minuteur et en démarre un autre. Chaque champ peut avoir sa propre instance.\n\nLa fonction garde accès à la liaison de la variable. Si le minuteur change, le prochain appel lit sa nouvelle valeur. Je crée donc la fermeture une seule fois par champ. La recréer à chaque frappe ferait perdre la référence nécessaire pour annuler l’appel précédent. Si le composant disparaît avant la fin du délai, je libère le minuteur pour éviter une recherche devenue inutile."
     },
     {
       "id": "javascript-047",
       "level": "Intermédiaire",
       "question": "Quelle différence entre Promise.all et allSettled ?",
       "answer": "Promise.all attend tous les succès ou rejette dès le premier échec. Promise.allSettled attend chaque résultat, y compris les échecs.",
-      "detail": "Si trois graphiques sont indépendants, je choisis allSettled pour afficher les deux disponibles et proposer de réessayer le troisième. Si un calcul dépend des trois réponses, je préfère all. Le rejet n’annule pas les requêtes en cours.\n\nSi les trois opérations durent respectivement une, deux et trois secondes et démarrent ensemble, le résultat complet arrive après environ trois secondes. Les valeurs sont rangées selon l’ordre fourni en entrée, même si les réponses réseau arrivent dans un autre ordre."
+      "detail": "Si trois graphiques sont indépendants, je choisis allSettled pour afficher les deux disponibles et proposer de réessayer le troisième. Si un calcul dépend des trois réponses, je préfère all. Le rejet n’annule pas les requêtes en cours.\n\nSi les trois opérations durent respectivement une, deux et trois secondes et démarrent ensemble, le résultat complet arrive après environ trois secondes. Les valeurs sont rangées selon l’ordre fourni en entrée, même si les réponses réseau arrivent dans un autre ordre. Je prépare donc un état distinct par graphique et je conserve les valeurs déjà disponibles pendant la relance d’un seul service."
     },
     {
       "id": "javascript-001",
       "level": "Débutant",
       "question": "Quels sont les types primitifs ?",
       "answer": "JavaScript possède sept types primitifs. On trouve string, number, bigint, boolean, undefined, symbol et null.",
-      "detail": "Le point pratique, c’est que ces valeurs sont immuables. Par exemple, trim() renvoie une nouvelle chaîne. Quand je nettoie un identifiant reçu d’une API, je dois donc conserver le résultat de l’appel.\n\nJe fais particulièrement attention aux identifiants longs reçus d’un système externe. Au-delà des entiers sûrs de Number, deux codes distincts peuvent devenir identiques. Je les transporte en chaînes quand aucun calcul arithmétique n’est nécessaire, ce qui conserve aussi les zéros en tête."
+      "detail": "Le point pratique, c’est que ces valeurs sont immuables. Par exemple, trim() renvoie une nouvelle chaîne. Quand je nettoie un identifiant reçu d’une API, je dois donc conserver le résultat de l’appel.\n\nJe fais particulièrement attention aux identifiants longs reçus d’un système externe. Au-delà des entiers sûrs de Number, deux codes distincts peuvent devenir identiques. Je les transporte en chaînes quand aucun calcul arithmétique n’est nécessaire, ce qui conserve aussi les zéros en tête. Autre piège, typeof null renvoie 'object' pour des raisons historiques. Je vérifie explicitement la nullité avant de lire les propriétés."
     },
     {
       "id": "javascript-002",
@@ -38,70 +38,70 @@
       "answer": "Je déclare une variable avec const par défaut et j’utilise let si je dois lui réaffecter une valeur. Les deux ont une portée de bloc.",
       "code": "let compteur = 0;\ncompteur += 1;\nconst config = { theme: \"clair\" };\nconfig.theme = \"sombre\";",
       "language": "javascript",
-      "detail": "Un tableau déclaré avec const accepte toujours push(), car sa référence reste la même. En React, pour mettre à jour un tableau en état, je crée une nouvelle référence pour que le changement soit détecté.\n\nPar exemple, const filtres = {page: 1} autorise filtres.page = 2. En revanche, réaffecter filtres à un autre objet échoue. Si plusieurs fonctions détiennent la même référence, elles verront toutes la modification de page."
+      "detail": "Un tableau déclaré avec const accepte toujours push(), car sa référence reste la même. En React, pour mettre à jour un tableau en état, je crée une nouvelle référence pour que le changement soit détecté.\n\nPar exemple, const filtres = {page: 1} autorise filtres.page = 2. En revanche, réaffecter filtres à un autre objet échoue. Si plusieurs fonctions détiennent la même référence, elles verront toutes la modification de page. Dans une boucle de calcul, je choisis let pour le cumul et const pour chaque ligne courante dont la référence ne change pas."
     },
     {
       "id": "javascript-003",
       "level": "Débutant",
       "question": "Pourquoi éviter var dans du code moderne ?",
       "answer": "var a une portée de fonction et peut être redéclaré dans cette portée. Avec let et const, la variable reste limitée au bloc.",
-      "detail": "Dans une boucle qui programme des callbacks, un compteur déclaré avec var peut avoir atteint sa valeur finale avant leur exécution. Avec let dans l’en-tête du for, chaque itération a sa propre liaison.\n\nJe peux reproduire ce comportement avec trois temporisations dans une boucle de 0 à 2. Avec var, les trois callbacks lisent 3 après la boucle. Avec let, ils retrouvent respectivement 0, 1 et 2 grâce à la liaison créée pour chaque tour."
+      "detail": "Dans une boucle qui programme des callbacks, un compteur déclaré avec var peut avoir atteint sa valeur finale avant leur exécution. Avec let dans l’en-tête du for, chaque itération a sa propre liaison.\n\nJe peux reproduire ce comportement avec trois temporisations dans une boucle de 0 à 2. Avec var, les trois callbacks lisent 3 après la boucle. Avec let, ils retrouvent respectivement 0, 1 et 2 grâce à la liaison créée pour chaque tour. Cette différence devient visible seulement lorsque les fonctions sont exécutées après la boucle. Un affichage immédiat à chaque tour peut masquer le problème."
     },
     {
       "id": "javascript-004",
       "level": "Débutant",
       "question": "Quelle différence entre null et undefined ?",
       "answer": "undefined correspond souvent à une valeur absente, alors que null peut représenter une absence choisie explicitement.",
-      "detail": "Pour une mise à jour partielle, je peux convenir avec le backend qu’un champ omis reste inchangé et que null l’efface. C’est important en JSON, car une propriété valant undefined disparaît à la sérialisation d’un objet.\n\nPour vérifier qu’une propriété existe vraiment, j’utilise Object.hasOwn(objet, 'email'). Une simple lecture renvoie undefined aussi bien pour une clé absente que pour une clé explicitement affectée à undefined. La distinction compte avant de construire la requête."
+      "detail": "Pour une mise à jour partielle, je peux convenir avec le backend qu’un champ omis reste inchangé et que null l’efface. C’est important en JSON, car une propriété valant undefined disparaît à la sérialisation d’un objet.\n\nPour vérifier qu’une propriété existe vraiment, j’utilise Object.hasOwn(objet, 'email'). Une simple lecture renvoie undefined aussi bien pour une clé absente que pour une clé explicitement affectée à undefined. La distinction compte avant de construire la requête. Je vérifie le JSON réellement envoyé au serveur dans un test de contrat, notamment quand le formulaire autorise l’effacement d’une ancienne valeur."
     },
     {
       "id": "javascript-005",
       "level": "Débutant",
       "question": "Pourquoi préférer === à == ?",
       "answer": "Avec ===, JavaScript compare sans convertir implicitement les types.",
-      "detail": "Un champ de formulaire peut renvoyer la chaîne « 0 ». Avec ==, elle est égale à false. Pour un filtre numérique, je vérifie d’abord que le champ est renseigné, puis je le convertis explicitement avant la comparaison.\n\nUne limite importante concerne les objets. Deux objets contenant le même identifiant restent différents avec === s’ils ont été créés séparément. Pour retrouver un client après une nouvelle requête API, je compare donc les identifiants normalisés."
+      "detail": "Un champ de formulaire peut renvoyer la chaîne « 0 ». Avec ==, elle est égale à false. Pour un filtre numérique, je vérifie d’abord que le champ est renseigné, puis je le convertis explicitement avant la comparaison.\n\nUne limite importante concerne les objets. Deux objets contenant le même identifiant restent différents avec === s’ils ont été créés séparément. Pour retrouver un client après une nouvelle requête API, je compare donc les identifiants normalisés. Je teste systématiquement une chaîne vide, le nombre zéro et la chaîne '0' pour vérifier que chaque saisie déclenche bien la règle attendue."
     },
     {
       "id": "javascript-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une valeur truthy ?",
       "answer": "Une valeur convertie en true dans un contexte booléen ; les tableaux vides sont truthy.",
-      "detail": "Dans une condition, JavaScript convertit implicitement la valeur en booléen. La chaîne 'false' est non vide, donc if (actif) entre dans le bloc même si le texte semble indiquer le contraire. Pour une option lue dans une URL, je compare explicitement la chaîne à 'true' et je traite les valeurs inconnues."
+      "detail": "Dans une condition, JavaScript convertit implicitement la valeur en booléen. La chaîne 'false' est non vide, donc if (actif) entre dans le bloc même si le texte semble indiquer le contraire. Pour une option lue dans une URL, je compare explicitement la chaîne à 'true' et je traite les valeurs inconnues. Même un tableau vide est truthy. Pour décider si une recherche a trouvé des éléments, je vérifie donc sa longueur."
     },
     {
       "id": "javascript-007",
       "level": "Débutant",
       "question": "Quelles valeurs courantes sont falsy ?",
       "answer": "false, 0, -0, 0n, chaîne vide, null, undefined et NaN.",
-      "detail": "Un filtre de prix minimum peut valoir légitimement zéro. Avec prix || 100, ce zéro serait remplacé par 100. J’utilise prix ?? 100 quand seules les valeurs null et undefined doivent activer le défaut. Une chaîne vide nécessite une règle séparée si elle correspond à un champ non renseigné."
+      "detail": "Un filtre de prix minimum peut valoir légitimement zéro. Avec prix || 100, ce zéro serait remplacé par 100. J’utilise prix ?? 100 quand seules les valeurs null et undefined doivent activer le défaut. Une chaîne vide nécessite une règle séparée si elle correspond à un champ non renseigné. Avec un champ de formulaire, je distingue d’abord la chaîne vide d’une chaîne contenant le chiffre zéro avant toute conversion numérique."
     },
     {
       "id": "javascript-008",
       "level": "Débutant",
       "question": "Comment vérifier NaN ?",
       "answer": "Utiliser Number.isNaN ; NaN n'est égal à aucune valeur, y compris lui-même.",
-      "detail": "Lors d’un import CSV, je commence par écarter les chaînes vides, car Number('') vaut zéro. Je convertis ensuite le texte et j’utilise Number.isNaN sur le résultat. Contrairement à la fonction globale isNaN, ce test ne convertit pas lui-même son argument. Si les infinis doivent aussi être rejetés, je choisis Number.isFinite."
+      "detail": "Lors d’un import CSV, je commence par écarter les chaînes vides, car Number('') vaut zéro. Je convertis ensuite le texte et j’utilise Number.isNaN sur le résultat. Contrairement à la fonction globale isNaN, ce test ne convertit pas lui-même son argument. Si les infinis doivent aussi être rejetés, je choisis Number.isFinite. NaN est différent de lui-même selon ===. Une comparaison directe à NaN échouerait donc précisément sur les valeurs que je veux repérer."
     },
     {
       "id": "javascript-009",
       "level": "Débutant",
       "question": "Quelle différence entre const objet et objet gelé ?",
       "answer": "const protège la liaison ; Object.freeze bloque les modifications superficielles de propriétés.",
-      "detail": "Pour une configuration partagée, Object.freeze empêche de réécrire les propriétés directes. Avec un objet contenant options.theme, le sous-objet options reste modifiable si je ne le gèle pas séparément. Je détermine donc la profondeur à protéger et j’évite de partager des sous-objets modifiables entre configurations indépendantes."
+      "detail": "Pour une configuration partagée, Object.freeze empêche de réécrire les propriétés directes. Avec un objet contenant options.theme, le sous-objet options reste modifiable si je ne le gèle pas séparément. Je détermine donc la profondeur à protéger et j’évite de partager des sous-objets modifiables entre configurations indépendantes. Je teste le gel de la racine et celui du sous-objet séparément avec Object.isFrozen pour confirmer le niveau de protection obtenu."
     },
     {
       "id": "javascript-010",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un tableau ?",
       "answer": "Un objet ordonné indexé dont la longueur peut évoluer et qui peut avoir des trous.",
-      "detail": "Pour représenter les mesures horaires, je garde un tableau ordonné de points. Son indice commence à zéro. Affecter directement points[10] sur un tableau vide porte sa longueur à 11 avec dix emplacements absents. Comme map ignore ces emplacements, je matérialise les heures manquantes avec null si le graphique doit les afficher."
+      "detail": "Pour représenter les mesures horaires, je garde un tableau ordonné de points. Son indice commence à zéro. Affecter directement points[10] sur un tableau vide porte sa longueur à 11 avec dix emplacements absents. Comme map ignore ces emplacements, je matérialise les heures manquantes avec null si le graphique doit les afficher. Pour compter les mesures reçues, je filtre ensuite les valeurs manquantes explicitement afin qu’une mesure égale à zéro reste comptabilisée."
     },
     {
       "id": "javascript-011",
       "level": "Débutant",
       "question": "Quelle différence entre push et concat ?",
       "answer": "push modifie le tableau ; concat produit un nouveau tableau par assemblage.",
-      "detail": "Si trois lignes sont déjà chargées, lignes.push(nouvelle) modifie le tableau et renvoie 4. Affecter ce résultat à lignes me ferait donc perdre la référence au tableau. Avec lignes.concat([nouvelle]), je récupère un nouveau tableau de quatre lignes et l’ancien reste intact. Les objets internes restent partagés."
+      "detail": "Si trois lignes sont déjà chargées, lignes.push(nouvelle) modifie le tableau et renvoie 4. Affecter ce résultat à lignes me ferait donc perdre la référence au tableau. Avec lignes.concat([nouvelle]), je récupère un nouveau tableau de quatre lignes et l’ancien reste intact. Les objets internes restent partagés. Si je traite des millions de lignes, recopier un tableau croissant à chaque tour serait coûteux. Un accumulateur local modifiable est souvent préférable."
     },
     {
       "id": "javascript-012",
@@ -110,42 +110,42 @@
       "answer": "Il construit un tableau des résultats d'une transformation élément par élément.",
       "code": "const doubles = [1, 2, 3].map(n => n * 2);",
       "language": "javascript",
-      "detail": "Pour alimenter un graphique, je transforme chaque vente en un objet contenant sa date et son montant en euros. Avec ventes.map(v => ({date: v.date, montant: v.centimes / 100})), je garde une sortie par entrée. Je valide les montants avant la transformation pour éviter d’introduire des NaN dans la série."
+      "detail": "Pour alimenter un graphique, je transforme chaque vente en un objet contenant sa date et son montant en euros. Avec ventes.map(v => ({date: v.date, montant: v.centimes / 100})), je garde une sortie par entrée. Je valide les montants avant la transformation pour éviter d’introduire des NaN dans la série. Un piège fréquent consiste à ouvrir un bloc dans la fonction fléchée et à oublier return. On obtient alors un tableau de valeurs undefined."
     },
     {
       "id": "javascript-013",
       "level": "Débutant",
       "question": "À quoi sert filter ?",
       "answer": "Il construit un tableau des éléments dont le prédicat est vrai.",
-      "detail": "Pour afficher les factures impayées, j’utilise factures.filter(f => f.reste > 0). Le prédicat décide si chaque élément est conservé et l’ordre initial est préservé. Le tableau obtenu est nouveau, mais ses objets restent ceux de la source. Pour enrichir les lignes sans modifier les originales, je poursuis avec map et une copie."
+      "detail": "Pour afficher les factures impayées, j’utilise factures.filter(f => f.reste > 0). Le prédicat décide si chaque élément est conservé et l’ordre initial est préservé. Le tableau obtenu est nouveau, mais ses objets restent ceux de la source. Pour enrichir les lignes sans modifier les originales, je poursuis avec map et une copie. Le prédicat doit rester sans effet de bord. Je garde les éventuelles modifications métier dans une étape séparée pour pouvoir répéter le filtrage."
     },
     {
       "id": "javascript-014",
       "level": "Débutant",
       "question": "À quoi sert reduce ?",
       "answer": "Il accumule une valeur en parcourant les éléments ; fournir un état initial rend les cas vides explicites.",
-      "detail": "Pour calculer un panier, j’utilise lignes.reduce((total, l) => total + l.prix * l.quantite, 0). À chaque tour, le résultat devient le total du tour suivant. La valeur initiale zéro donne un résultat défini pour un panier vide et évite d’utiliser la première ligne comme accumulateur numérique."
+      "detail": "Pour calculer un panier, j’utilise lignes.reduce((total, l) => total + l.prix * l.quantite, 0). À chaque tour, le résultat devient le total du tour suivant. La valeur initiale zéro donne un résultat défini pour un panier vide et évite d’utiliser la première ligne comme accumulateur numérique. Avec deux articles à 15 € et trois à 4 €, le cumul passe successivement de 0 à 30 puis à 42 €."
     },
     {
       "id": "javascript-015",
       "level": "Débutant",
       "question": "Quelle différence entre find et filter ?",
       "answer": "find retourne le premier élément correspondant ou undefined ; filter retourne tous les éléments correspondants.",
-      "detail": "Pour ouvrir la fiche d’un client par identifiant, find arrête le parcours dès la première correspondance et renvoie undefined en cas d’absence. Pour afficher toutes ses commandes, filter renvoie un tableau éventuellement vide. Si je dois détecter des identifiants dupliqués, find masquerait la deuxième occurrence."
+      "detail": "Pour ouvrir la fiche d’un client par identifiant, find arrête le parcours dès la première correspondance et renvoie undefined en cas d’absence. Pour afficher toutes ses commandes, filter renvoie un tableau éventuellement vide. Si je dois détecter des identifiants dupliqués, find masquerait la deuxième occurrence. Sur un tableau vide, la différence de retour détermine directement le rendu, entre une fiche introuvable et une liste vide."
     },
     {
       "id": "javascript-016",
       "level": "Débutant",
       "question": "Que fait includes ?",
       "answer": "Il teste la présence avec SameValueZero, qui reconnaît notamment NaN.",
-      "detail": "Pour autoriser certains statuts, ['ouvert', 'clos'].includes(statut) donne directement un booléen. Sur un tableau d’objets, includes compare leurs références. Un nouvel objet avec le même id ne sera donc pas retrouvé. J’utilise alors some(c => c.id === id) ou un Set d’identifiants si les recherches sont fréquentes."
+      "detail": "Pour autoriser certains statuts, ['ouvert', 'clos'].includes(statut) donne directement un booléen. Sur un tableau d’objets, includes compare leurs références. Un nouvel objet avec le même id ne sera donc pas retrouvé. J’utilise alors some(c => c.id === id) ou un Set d’identifiants si les recherches sont fréquentes. Pour une recherche inexacte sur des noms, je normalise séparément la casse et les accents avant de comparer les chaînes."
     },
     {
       "id": "javascript-017",
       "level": "Débutant",
       "question": "Comment copier superficiellement un objet ?",
       "answer": "Utiliser le spread ou Object.assign ; les objets imbriqués restent partagés.",
-      "detail": "Si je fais const copie = {...client}, je peux remplacer copie.nom sans modifier client.nom. Mais copie.adresse.ville cible encore le même objet adresse. Pour modifier uniquement cette branche, je crée aussi une copie de l’adresse. Cette approche limite les allocations tout en préservant les anciennes valeurs."
+      "detail": "Si je fais const copie = {...client}, je peux remplacer copie.nom sans modifier client.nom. Mais copie.adresse.ville cible encore le même objet adresse. Pour modifier uniquement cette branche, je crée aussi une copie de l’adresse. Cette approche limite les allocations tout en préservant les anciennes valeurs. Je vérifie que copie.adresse !== client.adresse et que la ville initiale reste inchangée après la mise à jour."
     },
     {
       "id": "javascript-018",
@@ -154,35 +154,35 @@
       "answer": "Une syntaxe d'extraction de propriétés ou d'éléments vers des variables.",
       "code": "const utilisateur = { nom: \"Ada\", role: \"dev\" };\nconst { nom, role } = utilisateur;",
       "language": "javascript",
-      "detail": "Dans une réponse API, const {id, nom: libelle, pays = 'Maroc'} = client extrait les champs utiles et renomme nom localement. Le défaut s’applique si pays vaut undefined. Si le serveur renvoie explicitement null, je le conserve ou j’applique une autre règle selon le contrat métier."
+      "detail": "Dans une réponse API, const {id, nom: libelle, pays = 'Maroc'} = client extrait les champs utiles et renomme nom localement. Le défaut s’applique si pays vaut undefined. Si le serveur renvoie explicitement null, je le conserve ou j’applique une autre règle selon le contrat métier. Pour extraire une propriété imbriquée, je protège aussi l’objet parent qui peut lui-même manquer dans une réponse partielle."
     },
     {
       "id": "javascript-019",
       "level": "Débutant",
       "question": "À quoi servent les paramètres rest ?",
       "answer": "Ils regroupent les arguments restants dans un tableau.",
-      "detail": "Dans function total(...montants), les arguments restants deviennent un véritable tableau. Je peux donc appliquer reduce pour calculer la somme, même quand le nombre de montants varie. Le paramètre rest doit venir en dernier. Si l’appelant possède déjà un tableau, je peux aussi concevoir une fonction qui prend directement ce tableau."
+      "detail": "Dans function total(...montants), les arguments restants deviennent un véritable tableau. Je peux donc appliquer reduce pour calculer la somme, même quand le nombre de montants varie. Le paramètre rest doit venir en dernier. Si l’appelant possède déjà un tableau, je peux aussi concevoir une fonction qui prend directement ce tableau. Le mécanisme inverse intervient à l’appel. Avec total(...prix), chaque élément du tableau devient un argument distinct pour la fonction."
     },
     {
       "id": "javascript-020",
       "level": "Débutant",
       "question": "À quoi sert le spread ?",
       "answer": "Il développe un itérable dans certains contextes ou copie les propriétés propres énumérables d'un objet.",
-      "detail": "Pour fusionner des options, j’écris {...defauts, ...choix}. Quand une clé existe deux fois, la dernière valeur gagne. C’est utile pour remplacer la taille de page, mais un sous-objet fourni par choix remplace entièrement celui de defauts. Une fusion sélective est nécessaire si je veux conserver ses autres propriétés."
+      "detail": "Pour fusionner des options, j’écris {...defauts, ...choix}. Quand une clé existe deux fois, la dernière valeur gagne. C’est utile pour remplacer la taille de page, mais un sous-objet fourni par choix remplace entièrement celui de defauts. Une fusion sélective est nécessaire si je veux conserver ses autres propriétés. L’ordre de priorité fait partie du contrat. Je teste une option absente, une option redéfinie et une option volontairement définie à false."
     },
     {
       "id": "javascript-022",
       "level": "Débutant",
       "question": "Comment définir une valeur par défaut de paramètre ?",
       "answer": "Avec parametre = valeur ; elle s'applique quand l'argument vaut undefined, pas null.",
-      "detail": "Avec function charger(page = 1), un appel sans argument ou avec undefined charge la première page. Un appel avec null conserve null et un appel avec zéro conserve zéro. Je valide ensuite que la page est un entier positif, car la valeur par défaut ne suffit pas à contrôler ce que fournit l’utilisateur."
+      "detail": "Avec function charger(page = 1), un appel sans argument ou avec undefined charge la première page. Un appel avec null conserve null et un appel avec zéro conserve zéro. Je valide ensuite que la page est un entier positif, car la valeur par défaut ne suffit pas à contrôler ce que fournit l’utilisateur. Une expression de défaut est évaluée à chaque appel concerné. Un tableau vide créé ainsi reste indépendant de ceux des appels précédents."
     },
     {
       "id": "javascript-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une fonction fléchée ?",
       "answer": "Une syntaxe de fonction avec this lexical, sans son propre arguments et non constructible.",
-      "detail": "Une fonction fléchée récupère le this de son contexte de création. Dans une méthode de classe, je peux donc employer une flèche dans map pour accéder à this.taux. En revanche, pour une méthode d’objet qui doit recevoir l’objet appelant comme this, j’utilise la syntaxe de méthode classique."
+      "detail": "Une fonction fléchée récupère le this de son contexte de création. Dans une méthode de classe, je peux donc employer une flèche dans map pour accéder à this.taux. En revanche, pour une méthode d’objet qui doit recevoir l’objet appelant comme this, j’utilise la syntaxe de méthode classique. Une flèche ne possède pas non plus son propre objet arguments. Pour recevoir plusieurs valeurs, je déclare explicitement un paramètre rest."
     },
     {
       "id": "javascript-021",

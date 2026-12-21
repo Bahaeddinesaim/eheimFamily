@@ -7,25 +7,29 @@
       "id": "angular-001",
       "level": "Débutant",
       "question": "Qu'est-ce qu'Angular ?",
-      "answer": "Un framework de développement d'applications web basé sur des composants, avec injection de dépendances, routage, formulaires et outils de compilation intégrés."
+      "answer": "Un framework de développement d'applications web basé sur des composants, avec injection de dépendances, routage, formulaires et outils de compilation intégrés.",
+      "detail": "Pour une application de gestion de stages, j’utilise le routeur pour les pages, les composants pour les formulaires et des services injectés pour joindre l’API. Cette organisation permet de tester une règle de candidature indépendamment du navigateur et de réutiliser le formulaire dans plusieurs parcours."
     },
     {
       "id": "angular-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un composant Angular ?",
-      "answer": "Une classe associée à un template et à des métadonnées via @Component. Elle contrôle une partie de l'interface."
+      "answer": "Une classe associée à un template et à des métadonnées via @Component. Elle contrôle une partie de l'interface.",
+      "detail": "Je découpe une liste de candidatures en une page qui charge les données et des cartes qui reçoivent chacune une candidature en entrée. La carte émet un événement quand on sélectionne un dossier. Le parent décide alors de la navigation et reste responsable de la sélection."
     },
     {
       "id": "angular-003",
       "level": "Débutant",
       "question": "À quoi sert le sélecteur d'un composant ?",
-      "answer": "Il indique comment utiliser le composant dans un template, par exemple <app-profile>. Les sélecteurs doivent être cohérents et éviter les collisions."
+      "answer": "Il indique comment utiliser le composant dans un template, par exemple <app-profile>. Les sélecteurs doivent être cohérents et éviter les collisions.",
+      "detail": "Si je déclare le sélecteur app-candidat, la balise <app-candidat> permet de placer la carte dans le template parent. Le composant doit aussi être disponible dans la portée de compilation du parent. En cas d’élément inconnu, je vérifie le nom et les imports."
     },
     {
       "id": "angular-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un template ?",
-      "answer": "Une description HTML enrichie de liaisons, directives et expressions Angular. Le compilateur le transforme pour produire et mettre à jour la vue."
+      "answer": "Une description HTML enrichie de liaisons, directives et expressions Angular. Le compilateur le transforme pour produire et mettre à jour la vue.",
+      "detail": "Pour un dossier, le template décrit le titre, la date et les boutons disponibles selon le statut. Je garde les transformations complexes dans le composant ou dans une valeur calculée. Le lecteur voit ainsi la structure de la page sans devoir interpréter une règle métier dans chaque balise."
     },
     {
       "id": "angular-005",
@@ -33,7 +37,8 @@
       "question": "Comment afficher une valeur dans un template ?",
       "answer": "L'interpolation {{ user.name }} convertit la valeur en texte et la met à jour lorsque la vue est vérifiée.",
       "language": "html",
-      "code": "<h1>Bonjour {{ user.name }}</h1>"
+      "code": "<h1>Bonjour {{ user.name }}</h1>",
+      "detail": "Avec {{ candidat.nom }}, la vue affiche le nom correspondant aux données du composant. Si la candidature arrive après un appel HTTP, je prévois un état de chargement ou un accès optionnel. J’évite de laisser un champ vide qui donnerait l’impression que le nom a disparu."
     },
     {
       "id": "angular-006",
@@ -41,79 +46,92 @@
       "question": "Comment lier une propriété DOM ?",
       "answer": "Utiliser [property]=\"expression\", par exemple [disabled]=\"isSaving\". La liaison vise la propriété DOM plutôt qu'une simple chaîne d'attribut.",
       "language": "html",
-      "code": "<button [disabled]=\"isSaving\" (click)=\"save()\">Enregistrer</button>"
+      "code": "<button [disabled]=\"isSaving\" (click)=\"save()\">Enregistrer</button>",
+      "detail": "Pour empêcher un envoi invalide, j’écris [disabled]=\"form.invalid || envoi\". Angular transmet un booléen à la propriété du bouton. En HTML, un attribut disabled présent avec le texte « false » peut quand même désactiver le bouton. Je teste donc son état après correction du formulaire."
     },
     {
       "id": "angular-007",
       "level": "Débutant",
       "question": "Comment écouter un événement ?",
-      "answer": "Écrire (click)=\"save()\". L'objet $event permet de consulter les informations de l'événement transmis."
+      "answer": "Écrire (click)=\"save()\". L'objet $event permet de consulter les informations de l'événement transmis.",
+      "detail": "Je relie un bouton à (click)=\"ouvrir(candidat.id)\". L’expression est exécutée au clic et peut recevoir $event si j’ai besoin de l’événement natif. Pour envoyer un formulaire, je préfère gérer ngSubmit afin de prendre en charge le clavier et d’éviter deux chemins d’envoi concurrents."
     },
     {
       "id": "angular-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une liaison bidirectionnelle ?",
-      "answer": "Une liaison qui combine transmission d'une valeur et notification de ses changements. La syntaxe [()] exprime ce contrat, par exemple avec ngModel."
+      "answer": "Une liaison qui combine transmission d'une valeur et notification de ses changements. La syntaxe [()] exprime ce contrat, par exemple avec ngModel.",
+      "detail": "Avec [(ngModel)]=\"recherche\", la saisie actualise la propriété et une réinitialisation de cette propriété efface le champ. J’importe FormsModule dans la portée utilisée. Pour plusieurs champs dépendants et des validations conditionnelles, un formulaire réactif me donne un modèle plus explicite et facile à tester."
     },
     {
       "id": "angular-009",
       "level": "Débutant",
       "question": "À quoi sert @Component ?",
-      "answer": "Ce décorateur déclare les métadonnées de composant, notamment son sélecteur, son template, ses imports et ses styles."
+      "answer": "Ce décorateur déclare les métadonnées de composant, notamment son sélecteur, son template, ses imports et ses styles.",
+      "detail": "Dans le décorateur, je définis par exemple le sélecteur, le chemin du template et les styles de la carte. La classe porte ensuite les données et les actions. Une même classe TypeScript sans ces métadonnées ne serait pas reconnue comme composant utilisable dans une vue Angular."
     },
     {
       "id": "angular-010",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un composant standalone ?",
-      "answer": "Un composant utilisable sans déclaration dans un NgModule. Il déclare directement les dépendances de template nécessaires dans ses imports."
+      "answer": "Un composant utilisable sans déclaration dans un NgModule. Il déclare directement les dépendances de template nécessaires dans ses imports.",
+      "detail": "Une carte autonome importe directement les directives, pipes et composants dont son template a besoin. Pour afficher une date formatée, je peux importer DatePipe dans la carte. Quand je déplace la carte dans une autre page, ses dépendances de rendu restent déclarées au même endroit."
     },
     {
       "id": "angular-011",
       "level": "Débutant",
       "question": "À quoi servent les NgModules dans une application existante ?",
-      "answer": "Ils organisent déclarations, imports, exports et fournisseurs. Leur compréhension reste utile pour maintenir les applications organisées selon cette architecture."
+      "answer": "Ils organisent déclarations, imports, exports et fournisseurs. Leur compréhension reste utile pour maintenir les applications organisées selon cette architecture.",
+      "detail": "Dans un ancien module de gestion des stages, declarations regroupe les composants non autonomes, imports rend des fonctionnalités accessibles et exports précise ce que les autres modules peuvent utiliser. Si deux pages ne voient pas la même directive, je vérifie ces frontières avant de la déclarer de nouveau."
     },
     {
       "id": "angular-012",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un service ?",
-      "answer": "Une classe qui encapsule une responsabilité réutilisable, comme l'accès à une API ou une règle métier, généralement fournie via l'injection de dépendances."
+      "answer": "Une classe qui encapsule une responsabilité réutilisable, comme l'accès à une API ou une règle métier, généralement fournie via l'injection de dépendances.",
+      "detail": "Je place les appels de lecture et de mise à jour dans CandidatureService. Plusieurs pages peuvent alors utiliser les mêmes URL et la même conversion de dates. Je garde la sélection temporaire d’une carte dans la page si elle ne doit pas survivre à la navigation."
     },
     {
       "id": "angular-013",
       "level": "Débutant",
       "question": "Pourquoi utiliser l'injection de dépendances ?",
-      "answer": "Elle sépare création et consommation des objets, facilite les tests et permet de choisir la portée ou l'implémentation d'une dépendance."
+      "answer": "Elle sépare création et consommation des objets, facilite les tests et permet de choisir la portée ou l'implémentation d'une dépendance.",
+      "detail": "Si un composant crée son client HTTP lui-même, le test doit aussi construire toutes ses dépendances. Avec un service injecté, je le remplace par un double qui renvoie une liste vide ou une erreur. Je peux vérifier le rendu sans dépendre de la disponibilité du serveur."
     },
     {
       "id": "angular-014",
       "level": "Débutant",
       "question": "À quoi sert @Injectable ?",
-      "answer": "À fournir les métadonnées nécessaires à l'injection d'une classe. providedIn peut aussi enregistrer automatiquement un fournisseur dans une portée."
+      "answer": "À fournir les métadonnées nécessaires à l'injection d'une classe. providedIn peut aussi enregistrer automatiquement un fournisseur dans une portée.",
+      "detail": "Pour un catalogue partagé, providedIn: 'root' rend le service disponible via l’injecteur racine. Si je le fournis aussi au niveau de chaque carte, je peux obtenir plusieurs instances et plusieurs caches. Je choisis donc le fournisseur selon la durée de vie souhaitée pour les données."
     },
     {
       "id": "angular-015",
       "level": "Débutant",
       "question": "Comment injecter un service ?",
-      "answer": "Utiliser inject(Service) dans un contexte d'injection ou une injection par constructeur selon le style du projet."
+      "answer": "Utiliser inject(Service) dans un contexte d'injection ou une injection par constructeur selon le style du projet.",
+      "detail": "Je peux déclarer un champ privé initialisé avec inject(CandidatureService) ou recevoir le service au constructeur. Dans les deux cas, Angular recherche un fournisseur dans la hiérarchie. J’appelle inject dans un contexte d’injection valide et je réutilise la référence dans les gestionnaires de clic."
     },
     {
       "id": "angular-016",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une directive ?",
-      "answer": "Une classe qui ajoute un comportement aux éléments ou composants. Une directive peut agir sur leurs propriétés, événements ou structure de vue."
+      "answer": "Une classe qui ajoute un comportement aux éléments ou composants. Une directive peut agir sur leurs propriétés, événements ou structure de vue.",
+      "detail": "Pour signaler les échéances dépassées dans plusieurs tableaux, je crée une directive d’attribut qui applique une classe selon la date fournie. Si je dois également produire une icône, un texte et un bouton, un composant avec son propre template devient plus adapté."
     },
     {
       "id": "angular-017",
       "level": "Débutant",
       "question": "À quoi sert une pipe ?",
-      "answer": "À transformer une valeur pour l'affichage, par exemple une date ou une devise, en conservant le template lisible."
+      "answer": "À transformer une valeur pour l'affichage, par exemple une date ou une devise, en conservant le template lisible.",
+      "detail": "Dans une vue de vente, {{ montant | currency:'MAD' }} adapte l’affichage du montant selon la locale configurée. La valeur reste numérique pour les calculs. Pour une pipe pure personnalisée sur une liste, je fournis une nouvelle référence quand les données changent afin que la transformation soit réévaluée."
     },
     {
       "id": "angular-018",
       "level": "Débutant",
       "question": "Comment créer une condition de template moderne ?",
-      "answer": "Utiliser @if avec une expression, puis éventuellement @else. Le bloc déclare clairement les branches affichées."
+      "answer": "Utiliser @if avec une expression, puis éventuellement @else. Le bloc déclare clairement les branches affichées.",
+      "detail": "Avec @if (chargement) puis @else, je peux afficher un message pendant la requête et le contenu une fois les données reçues. Je distingue aussi l’erreur et le résultat vide. Un bloc retiré de la vue peut détruire son composant enfant et donc son état local."
     },
     {
       "id": "angular-019",
@@ -121,43 +139,50 @@
       "question": "Comment parcourir une liste dans un template moderne ?",
       "answer": "Utiliser @for et une expression track stable, par exemple track item.id, afin de réutiliser correctement les vues.",
       "language": "html",
-      "code": "@for (user of users; track user.id) {\n  <p>{{ user.name }}</p>\n} @empty {\n  <p>Aucun utilisateur</p>\n}"
+      "code": "@for (user of users; track user.id) {\n  <p>{{ user.name }}</p>\n} @empty {\n  <p>Aucun utilisateur</p>\n}",
+      "detail": "Pour afficher des offres, j’utilise @for (offre of offres; track offre.id) et un bloc @empty pour la liste vide. Le suivi par identifiant permet de rapprocher les objets reçus à chaque actualisation des lignes déjà présentes, même si leurs références JavaScript changent."
     },
     {
       "id": "angular-020",
       "level": "Débutant",
       "question": "Pourquoi suivre les éléments par identifiant ?",
-      "answer": "Un identifiant stable évite les recréations inutiles et préserve mieux l'état des champs lorsqu'une liste est triée ou modifiée."
+      "answer": "Un identifiant stable évite les recréations inutiles et préserve mieux l'état des champs lorsqu'une liste est triée ou modifiée.",
+      "detail": "Je prends une liste de champs éditables. Si une nouvelle ligne est insérée au début, toutes les positions changent. Une clé fondée sur l’identifiant aide Angular à déplacer les éléments existants avec leur état et leur focus. Je teste le tri pendant une saisie pour vérifier ce comportement."
     },
     {
       "id": "angular-021",
       "level": "Débutant",
       "question": "À quoi sert le routeur Angular ?",
-      "answer": "À associer des URL à des composants, gérer navigation et paramètres, et organiser des chargements différés."
+      "answer": "À associer des URL à des composants, gérer navigation et paramètres, et organiser des chargements différés.",
+      "detail": "Je déclare une route offres/:id qui associe l’URL d’une offre à son composant de détail. Un étudiant peut alors partager le lien ou utiliser le bouton précédent. Je prévois aussi le cas où l’identifiant est valide mais où l’offre a été retirée depuis la création du lien."
     },
     {
       "id": "angular-022",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un router-outlet ?",
-      "answer": "Un point d'insertion dans le template où le routeur affiche le composant correspondant à la route active."
+      "answer": "Un point d'insertion dans le template où le routeur affiche le composant correspondant à la route active.",
+      "detail": "Je place l’en-tête et le menu dans le composant principal, puis le router-outlet à l’endroit réservé au contenu. Quand je passe de la liste à la fiche, le routeur change le composant affiché à cet emplacement. Une route enfant peut aussi utiliser une seconde zone dans la fiche."
     },
     {
       "id": "angular-023",
       "level": "Débutant",
       "question": "Pourquoi utiliser routerLink ?",
-      "answer": "Pour créer une navigation interne gérée par le routeur sans imposer un rechargement complet du document."
+      "answer": "Pour créer une navigation interne gérée par le routeur sans imposer un rechargement complet du document.",
+      "detail": "Avec [routerLink]=\"['/offres', offre.id]\", Angular construit le chemin à partir des segments et gère la navigation interne sans recharger toute l’application. Je privilégie une vraie balise de lien pour conserver la navigation clavier et l’ouverture dans un nouvel onglet. Pour un site externe, je garde href."
     },
     {
       "id": "angular-024",
       "level": "Débutant",
       "question": "Quelle différence entre paramètre de route et query parameter ?",
-      "answer": "Le premier fait partie du chemin, comme /users/42 ; le second complète l'URL, comme ?sort=name, et convient aux filtres partageables."
+      "answer": "Le premier fait partie du chemin, comme /users/42 ; le second complète l'URL, comme ?sort=name, et convient aux filtres partageables.",
+      "detail": "Dans /offres/42?onglet=profil, 42 identifie l’offre et onglet décrit l’affichage souhaité. Je lis ces valeurs avec ActivatedRoute. Si le routeur réutilise le composant lors du passage à l’offre 43, je réagis aux changements de paramMap pour ne pas afficher encore le dossier précédent."
     },
     {
       "id": "angular-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'HttpClient ?",
-      "answer": "Le service Angular pour effectuer des requêtes HTTP avec typage, intercepteurs et intégration Observable."
+      "answer": "Le service Angular pour effectuer des requêtes HTTP avec typage, intercepteurs et intégration Observable.",
+      "detail": "Pour une recherche, je demande un Observable de résultats avec http.get. Chaque abonnement à cette requête froide peut déclencher une lecture. Je limite donc les abonnements inutiles et j’utilise switchMap lorsque le texte change pour ignorer les résultats devenus obsolètes. Le type TypeScript déclaré ne valide pas le JSON reçu."
     },
     {
       "id": "angular-026",

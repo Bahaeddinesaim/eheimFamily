@@ -7,19 +7,22 @@
       "id": "typescript-001",
       "level": "Débutant",
       "question": "Qu'apporte TypeScript ?",
-      "answer": "Une analyse statique de types sur JavaScript, sans garantir à elle seule la validité des données d'exécution."
+      "answer": "Une analyse statique de types sur JavaScript, sans garantir à elle seule la validité des données d'exécution.",
+      "detail": "Sur une API de commandes, je décris le montant comme un nombre et le statut comme une union de valeurs autorisées. Le compilateur repère alors une addition avec un champ absent ou un statut mal orthographié. Je vérifie séparément le JSON reçu, car une API externe peut ne pas respecter ce contrat."
     },
     {
       "id": "typescript-002",
       "level": "Débutant",
       "question": "Le navigateur exécute-t-il les types TypeScript ?",
-      "answer": "Non ; ils sont généralement retirés lors de la transformation vers JavaScript."
+      "answer": "Non ; ils sont généralement retirés lors de la transformation vers JavaScript.",
+      "detail": "Une interface Client disparaît lors de la compilation. Si le serveur renvoie une chaîne à la place du montant, écrire une assertion de type ne transforme pas cette chaîne. À la frontière réseau, je valide la structure puis je convertis les valeurs avant d’appeler le calcul métier."
     },
     {
       "id": "typescript-003",
       "level": "Débutant",
       "question": "Quelle différence entre string et String ?",
-      "answer": "string désigne le primitif ; String désigne son wrapper objet, généralement à éviter."
+      "answer": "string désigne le primitif ; String désigne son wrapper objet, généralement à éviter.",
+      "detail": "Je type une référence avec string pour accepter une chaîne primitive. new String('A') produit un objet enveloppe dont le comportement diffère, notamment lors d’une comparaison stricte. Deux enveloppes contenant le même texte sont deux instances distinctes. Les primitives donnent un contrat plus naturel pour les données JSON."
     },
     {
       "id": "typescript-004",
@@ -27,13 +30,15 @@
       "question": "Comment annoter un paramètre ?",
       "answer": "Placer : Type après son nom ; le type du retour peut être annoté séparément.",
       "code": "function doubler(n: number): number {\n  return n * 2;\n}",
-      "language": "typescript"
+      "language": "typescript",
+      "detail": "Dans calculerRemise(prix: number, taux: number), les deux arguments doivent être numériques. TypeScript peut signaler une chaîne envoyée par erreur depuis un formulaire. Je vérifie ensuite les règles qui ne découlent pas du type number, notamment un prix positif et un taux compris entre zéro et un."
     },
     {
       "id": "typescript-005",
       "level": "Débutant",
       "question": "Qu'est-ce que l'inférence ?",
-      "answer": "Le compilateur déduit des types à partir des valeurs et des usages."
+      "answer": "Le compilateur déduit des types à partir des valeurs et des usages.",
+      "detail": "Avec const montants = [10, 20], le compilateur déduit number[] et refuse l’ajout d’une chaîne. J’utilise cette inférence pour les valeurs locales évidentes. Je préfère annoter les frontières publiques et les tableaux initialement vides lorsque je veux que leur intention reste claire malgré les évolutions du code."
     },
     {
       "id": "typescript-006",
@@ -41,115 +46,134 @@
       "question": "Qu'est-ce qu'une union ?",
       "answer": "Un type autorisant plusieurs possibilités, par exemple string | number.",
       "code": "type Identifiant = string | number;",
-      "language": "typescript"
+      "language": "typescript",
+      "detail": "Si une référence peut être string ou number, je peux appeler une méthode commune aux deux types. Pour supprimer les espaces, je vérifie typeof id === 'string' avant trim(). Le compilateur réduit alors le type dans cette branche et m’oblige à décider comment traiter le cas numérique."
     },
     {
       "id": "typescript-007",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une intersection ?",
-      "answer": "Un type imposant plusieurs contrats simultanément, par exemple A & B."
+      "answer": "Un type imposant plusieurs contrats simultanément, par exemple A & B.",
+      "detail": "Je peux construire le type FactureAuditée avec Facture & { modifiePar: string }. Une valeur doit satisfaire les deux contrats simultanément. Si les deux définissent le même champ avec des types incompatibles, ce champ peut devenir impossible à fournir. Je vérifie donc les noms partagés avant de composer des modèles."
     },
     {
       "id": "typescript-008",
       "level": "Débutant",
       "question": "À quoi sert interface ?",
-      "answer": "Elle décrit la forme d'un objet et peut être étendue ou fusionnée selon ses déclarations."
+      "answer": "Elle décrit la forme d'un objet et peut être étendue ou fusionnée selon ses déclarations.",
+      "detail": "Je définis une interface Lecteur qui expose une méthode lire retournant des lignes. Un lecteur CSV et un lecteur JSON peuvent satisfaire cette interface grâce à leurs signatures. Le typage structurel permet aussi de fournir un objet de test compatible sans lui imposer un héritage particulier."
     },
     {
       "id": "typescript-009",
       "level": "Débutant",
       "question": "À quoi sert type ?",
-      "answer": "Il nomme un type, y compris union, tuple ou type conditionnel."
+      "answer": "Il nomme un type, y compris union, tuple ou type conditionnel.",
+      "detail": "Avec type Statut = 'brouillon' | 'envoyé', je donne un nom réutilisable aux valeurs que le domaine accepte. Je peux aussi définir une réponse qui contient soit les données, soit une erreur. Le type sert alors à signaler au compilateur les combinaisons valides avant d’écrire le traitement."
     },
     {
       "id": "typescript-010",
       "level": "Débutant",
       "question": "Quelle différence entre type et interface ?",
-      "answer": "interface supporte la fusion de déclarations ; type permet des compositions non limitées aux formes objet."
+      "answer": "interface supporte la fusion de déclarations ; type permet des compositions non limitées aux formes objet.",
+      "detail": "Pour décrire un objet extensible, une interface permet notamment de fusionner plusieurs déclarations compatibles du même nom. Pour exprimer une union de succès et d’échec, je choisis un alias type. Cette distinction permet de choisir selon la structure à représenter et le besoin réel d’extension."
     },
     {
       "id": "typescript-011",
       "level": "Débutant",
       "question": "Comment typer un tableau ?",
-      "answer": "T[] ou Array<T> représente un tableau d'éléments T."
+      "answer": "T[] ou Array<T> représente un tableau d'éléments T.",
+      "detail": "Je déclare const commandes: Commande[] = [] pour renseigner le type dès le départ. La fonction de calcul peut recevoir readonly Commande[] si elle doit uniquement lire les éléments. Elle ne peut alors pas trier le tableau en place via cette référence, ce qui évite de changer l’ordre de la vue appelante."
     },
     {
       "id": "typescript-012",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un tuple ?",
-      "answer": "Un tableau typé par position, avec longueur et éléments éventuellement optionnels ou rest."
+      "answer": "Un tableau typé par position, avec longueur et éléments éventuellement optionnels ou rest.",
+      "detail": "Une paire [string, number] peut représenter un code article suivi d’une quantité. TypeScript connaît le type de chaque position et détecte une inversion. Si la ligne commence à inclure le fournisseur, le prix et la devise, je passe à un objet nommé pour éviter les erreurs de lecture des indices."
     },
     {
       "id": "typescript-013",
       "level": "Débutant",
       "question": "Que signifie une propriété optionnelle ?",
-      "answer": "Avec ?, elle peut être absente ; ses règles d'affectation dépendent aussi de la configuration stricte."
+      "answer": "Avec ?, elle peut être absente ; ses règles d'affectation dépendent aussi de la configuration stricte.",
+      "detail": "Avec telephone?: string, un client peut être créé sans ce champ. À la lecture, je prévois donc une valeur éventuellement undefined. Je peux afficher telephone?.trim() ou fournir un défaut. Si l’API utilise null pour demander un effacement, je l’ajoute explicitement au contrat de modification."
     },
     {
       "id": "typescript-014",
       "level": "Débutant",
       "question": "À quoi sert readonly ?",
-      "answer": "Il interdit certaines écritures à la compilation, sans geler l'objet à l'exécution."
+      "answer": "Il interdit certaines écritures à la compilation, sans geler l'objet à l'exécution.",
+      "detail": "Pour un dossier déjà créé, readonly id interdit de réaffecter la référence via le type déclaré. Si l’objet contient un tableau modifiable, ce tableau reste modifiable en profondeur. Je décris donc aussi les collections en lecture seule lorsque nécessaire. Cette protection du compilateur disparaît à l’exécution."
     },
     {
       "id": "typescript-015",
       "level": "Débutant",
       "question": "Qu'est-ce que any ?",
-      "answer": "Un type qui désactive largement les contrôles et propage de l'incertitude ; le limiter aux frontières maîtrisées."
+      "answer": "Un type qui désactive largement les contrôles et propage de l'incertitude ; le limiter aux frontières maîtrisées.",
+      "detail": "Si je donne le type any à une réponse réseau, une faute comme client.adressse.ville peut passer à la compilation et échouer chez l’utilisateur. Je limite cette perte de contrôle aux frontières d’un ancien module puis je ramène au plus tôt la valeur vers un contrat vérifié."
     },
     {
       "id": "typescript-016",
       "level": "Débutant",
       "question": "Qu'est-ce que unknown ?",
-      "answer": "Un type acceptant toute valeur mais exigeant un contrôle avant les opérations spécifiques."
+      "answer": "Un type acceptant toute valeur mais exigeant un contrôle avant les opérations spécifiques.",
+      "detail": "Lorsqu’un parseur me renvoie une valeur inconnue, je vérifie d’abord qu’il s’agit d’un objet non nul, puis la présence et le type des propriétés attendues. Un garde de type réutilisable permet ensuite au compilateur de reconnaître un Client. Une assertion seule laisserait passer une réponse invalide."
     },
     {
       "id": "typescript-017",
       "level": "Débutant",
       "question": "Qu'est-ce que never ?",
-      "answer": "Un type sans valeur possible, utile pour impossibilités et vérification d'exhaustivité."
+      "answer": "Un type sans valeur possible, utile pour impossibilités et vérification d'exhaustivité.",
+      "detail": "Dans un switch sur une union de statuts, j’affecte le cas restant à une variable de type never. Quand tous les statuts sont couverts, aucune valeur ne peut arriver là. Si j’ajoute le statut annulé sans son traitement, le compilateur signale que ce cas reste possible."
     },
     {
       "id": "typescript-018",
       "level": "Débutant",
       "question": "Qu'est-ce que void ?",
-      "answer": "Il exprime qu'un retour n'est pas utilisé ; son assignabilité présente des règles particulières pour les fonctions."
+      "answer": "Il exprime qu'un retour n'est pas utilisé ; son assignabilité présente des règles particulières pour les fonctions.",
+      "detail": "Une fonction de journalisation peut effectuer son travail sans résultat à exploiter. Pour un callback de type () => void, l’appelant s’engage à ignorer la valeur éventuelle renvoyée. Une opération asynchrone dont il faut attendre la fin mérite plutôt un contrat Promise<void> afin de gérer ses erreurs."
     },
     {
       "id": "typescript-019",
       "level": "Débutant",
       "question": "Comment représenter une valeur nullable ?",
-      "answer": "Utiliser une union avec null ou undefined et activer les contrôles stricts."
+      "answer": "Utiliser une union avec null ou undefined et activer les contrôles stricts.",
+      "detail": "Je déclare dateLivraison: Date | null quand le champ existe toujours mais qu’une commande peut attendre sa livraison. Avant de calculer le délai, je teste la présence de la date. Je distingue ce cas d’un champ facultatif absent dans une réponse partielle, qui peut aussi produire undefined."
     },
     {
       "id": "typescript-020",
       "level": "Débutant",
       "question": "Que fait strictNullChecks ?",
-      "answer": "Il distingue null et undefined des autres types et oblige à gérer leurs possibilités."
+      "answer": "Il distingue null et undefined des autres types et oblige à gérer leurs possibilités.",
+      "detail": "La méthode find peut ne trouver aucun utilisateur. Avec ce réglage actif, accéder directement au nom du résultat provoque un diagnostic. Je traite d’abord le cas absent avec un retour anticipé. Le compilateur sait ensuite que le résultat existe et je peux lire son nom sans assertion forcée."
     },
     {
       "id": "typescript-021",
       "level": "Débutant",
       "question": "À quoi sert un enum ?",
-      "answer": "Il nomme un ensemble de valeurs ; les enums ordinaires génèrent aussi du JavaScript."
+      "answer": "Il nomme un ensemble de valeurs ; les enums ordinaires génèrent aussi du JavaScript.",
+      "detail": "Je peux définir un enum de statuts avec des valeurs textuelles telles que 'pending' et 'approved'. Un enum classique fournit aussi un objet utilisable à l’exécution. Je fixe explicitement les valeurs échangées avec le serveur pour éviter qu’un changement d’ordre ne modifie le sens de données persistées."
     },
     {
       "id": "typescript-022",
       "level": "Débutant",
       "question": "Quand préférer une union de littéraux ?",
-      "answer": "Pour un ensemble de chaînes sans objet enum généré et facile à intégrer aux données."
+      "answer": "Pour un ensemble de chaînes sans objet enum généré et facile à intégrer aux données.",
+      "detail": "Pour une fonction qui accepte uniquement 'asc' ou 'desc', une union correspond directement aux valeurs de la requête HTTP et ne génère pas d’objet JavaScript. À la lecture de l’URL, je contrôle quand même la chaîne reçue, car elle pourrait contenir une valeur que mon code ne prévoit pas."
     },
     {
       "id": "typescript-023",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un type littéral ?",
-      "answer": "Un type correspondant à une valeur exacte, comme 'lecture' ou 42."
+      "answer": "Un type correspondant à une valeur exacte, comme 'lecture' ou 42.",
+      "detail": "Dans un résultat de requête, je peux définir ok: true avec des données et ok: false avec un message d’erreur. Le littéral devient un discriminant. Après if (resultat.ok), TypeScript sait quelle variante est disponible et empêche de lire des données sur la branche d’échec."
     },
     {
       "id": "typescript-024",
       "level": "Débutant",
       "question": "Pourquoi const et let peuvent-ils inférer différemment ?",
-      "answer": "Une liaison réaffectable élargit souvent un littéral vers son type général."
+      "answer": "Une liaison réaffectable élargit souvent un littéral vers son type général.",
+      "detail": "Avec const sens = 'asc', la variable ne pourra pas changer et peut conserver le type littéral 'asc'. Avec let, elle est souvent élargie à string. Pour un tri modifiable, je précise let sens: 'asc' | 'desc' afin de permettre les deux valeurs sans accepter les fautes de frappe."
     },
     {
       "id": "typescript-025",
@@ -157,7 +181,8 @@
       "question": "Qu'est-ce qu'un générique ?",
       "answer": "Un paramètre de type reliant les entrées et sorties sans perdre l'information concrète.",
       "code": "function premier<T>(elements: T[]): T | undefined {\n  return elements[0];\n}",
-      "language": "typescript"
+      "language": "typescript",
+      "detail": "Une fonction premier<T>(liste: readonly T[]): T | undefined associe le type du résultat à celui des éléments. Un tableau de clients donne un client éventuel et un tableau de prix un nombre éventuel. Le cas vide est explicite et je conserve l’autocomplétion sans écrire plusieurs versions de la même fonction."
     },
     {
       "id": "typescript-026",
