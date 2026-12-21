@@ -1,0 +1,63 @@
+{
+  "id": "symfony",
+  "title": "Symfony",
+  "category": "Web",
+  "questions": [
+    {
+      "id": "symfony-001",
+      "level": "Débutant",
+      "question": "Qu’est-ce que Symfony et pourquoi le choisir pour une API ?",
+      "answer": "Symfony est un framework PHP modulaire qui fournit notamment le routage, la validation et la gestion des services.",
+      "detail": "Pour une API d’import, je confie la requête HTTP au contrôleur et le traitement à un service. Je peux alors lancer le même import depuis une commande console et tester les règles métier sans serveur web."
+    },
+    {
+      "id": "symfony-002",
+      "level": "Débutant",
+      "question": "Comment Symfony traite-t-il une requête HTTP ?",
+      "answer": "Le noyau reçoit une Request, le routeur identifie la route et Symfony appelle le contrôleur correspondant pour produire une Response.",
+      "detail": "Pour GET /commandes/42, la route fournit l’identifiant 42. Le contrôleur demande la commande au service puis renvoie du JSON. Si elle est introuvable, je traduis ce cas en réponse HTTP 404."
+    },
+    {
+      "id": "symfony-003",
+      "level": "Intermédiaire",
+      "question": "À quoi sert l’injection de dépendances dans Symfony ?",
+      "answer": "Le conteneur construit les services et leur fournit les dépendances dont ils ont besoin. L’autowiring s’appuie notamment sur les types déclarés.",
+      "detail": "Si mon service attend un lecteur de fichiers, je déclare son interface dans le constructeur. Quand plusieurs lecteurs existent, je configure lequel injecter. En test, je fournis un lecteur en mémoire avec quelques lignes bien choisies."
+    },
+    {
+      "id": "symfony-004",
+      "level": "Intermédiaire",
+      "question": "Quel est le rôle de Doctrine ORM ?",
+      "answer": "Doctrine fait le lien entre les objets PHP de l’application et les tables relationnelles.",
+      "detail": "Une commande devient une entité et son client une association. Je regroupe les requêtes dans un repository. Pour un rapport agrégé, je demande directement les totaux à la base afin d’éviter de charger chaque commande en mémoire."
+    },
+    {
+      "id": "symfony-005",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre persist et flush dans Doctrine ?",
+      "answer": "persist indique à Doctrine qu’une nouvelle entité doit être gérée. flush synchronise les changements suivis avec la base.",
+      "detail": "Pour une facture et ses lignes, je prépare les entités puis je fais un flush commun. Cela peut produire plusieurs requêtes SQL. Si j’ai ouvert une transaction explicite, je dois encore la valider."
+    },
+    {
+      "id": "symfony-006",
+      "level": "Intermédiaire",
+      "question": "Comment valider les données d’une API Symfony ?",
+      "answer": "Je représente la saisie dans un DTO et j’applique les contraintes du composant Validator avant d’appeler le service métier.",
+      "detail": "Pour une commande, je vérifie que la quantité est positive puis je contrôle la disponibilité du stock dans le service. Je renvoie les erreurs par champ afin que le front puisse indiquer précisément ce que l’utilisateur doit corriger."
+    },
+    {
+      "id": "symfony-007",
+      "level": "Avancé",
+      "question": "Comment traiter un import long avec Messenger ?",
+      "answer": "Je configure un transport asynchrone pour confier le traitement à un worker et libérer la requête HTTP.",
+      "detail": "Je sauvegarde le fichier, puis j’envoie un message avec l’identifiant de l’import. L’API renvoie 202 et un lien de suivi. Comme un message peut être rejoué, je protège les écritures contre les doublons avec une clé unique."
+    },
+    {
+      "id": "symfony-008",
+      "level": "Avancé",
+      "question": "Comment diagnostiquer un problème N+1 avec Doctrine ?",
+      "answer": "Je cherche dans le profiler une requête initiale suivie de nombreuses requêtes similaires déclenchées par le chargement des associations.",
+      "detail": "Si 50 commandes provoquent 50 lectures de clients, je sélectionne aussi les clients dans la jointure. Je compare ensuite le nombre de requêtes et le temps de réponse sur la même page, en vérifiant que la pagination reste correcte."
+    }
+  ]
+}

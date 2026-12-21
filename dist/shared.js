@@ -18,7 +18,7 @@
   if(!choices(s.theme,['light','dark']))throw new Error('Thème invalide.');
   if(!exact(s.filters,['interviews','clubs']))throw new Error('Filtres invalides.');
   const f=s.filters.interviews,c=s.filters.clubs;
-  if(!exact(f,['section','page','search','technology','level','status'])||!choices(f.section,['all','favorites','mastered',...technologies])||!Number.isInteger(f.page)||f.page<0||f.page>10000||!bounded(f.search,200)||!choices(f.technology,['all',...technologies])||!choices(f.level,['all','Débutant','Intermédiaire','Avancé'])||!choices(f.status,['all','todo','favorites','mastered']))throw new Error('Filtres d’entretien invalides.');
+  if(!exact(f,['section','page','search','technology','level','status'])||!choices(f.section,['all','favorites','mastered',...technologies])||!Number.isInteger(f.page)||f.page<0||f.page>10000||!bounded(f.search,200)||!choices(f.technology,['all',...technologies])||!choices(f.level,['all','Débutant','Intermédiaire','Avancé'])||!choices(f.status,['all','todo','favorites','mastered','pfe']))throw new Error('Filtres d’entretien invalides.');
   if(!exact(c,['search','category'])||!bounded(c.search,200)||!choices(c.category,[...categories]))throw new Error('Filtres des clubs invalides.');
   if(!Array.isArray(s.recent)||s.recent.length>10||new Set(s.recent).size!==s.recent.length||!s.recent.every(validPath))throw new Error('Historique local invalide.');
   return JSON.parse(JSON.stringify(s));

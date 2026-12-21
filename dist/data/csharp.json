@@ -1,19 +1,21 @@
 {
   "id": "csharp",
-  "title": "C#",
+  "title": "C# / .NET",
   "category": "Langages",
   "questions": [
     {
       "id": "csharp-001",
       "level": "Débutant",
       "question": "Qu'est-ce que le CLR ?",
-      "answer": "L'environnement .NET qui exécute le code managé, gère la mémoire et fournit des services d'exécution."
+      "answer": "Le CLR est le moteur d’exécution de .NET. Il gère notamment l’exécution du code managé, la mémoire et les exceptions.",
+      "detail": "Dans le cas courant, le compilateur C# produit un langage intermédiaire que le compilateur JIT transforme en code machine à l’exécution. Le ramasse-miettes récupère la mémoire des objets inaccessibles, mais je ferme quand même mes fichiers avec using."
     },
     {
       "id": "csharp-002",
       "level": "Débutant",
       "question": "Quelle différence entre C# et .NET ?",
-      "answer": "C# est un langage ; .NET est une plateforme avec runtime et bibliothèques."
+      "answer": "C# est le langage dans lequel j’écris le code. .NET est la plateforme qui fournit le moteur d’exécution, les bibliothèques et les outils.",
+      "detail": "Pour exposer un modèle de données, j’écris mes classes en C#, je construis l’API avec ASP.NET Core et je peux utiliser Entity Framework Core pour interroger la base. Ces briques ont chacune une responsabilité précise."
     },
     {
       "id": "csharp-003",
@@ -87,7 +89,8 @@
       "id": "csharp-014",
       "level": "Débutant",
       "question": "À quoi sert une interface ?",
-      "answer": "Elle définit un contrat que plusieurs types peuvent implémenter."
+      "answer": "Une interface décrit les opérations qu’un composant doit fournir. Elle permet au code appelant de dépendre d’un contrat.",
+      "detail": "Pour un export, mon service reçoit un IReportWriter. Je peux injecter une implémentation CSV en production et une version en mémoire pour vérifier les lignes produites dans un test."
     },
     {
       "id": "csharp-015",
@@ -271,9 +274,10 @@
       "id": "csharp-044",
       "level": "Intermédiaire",
       "question": "Qu'est-ce que LINQ ?",
-      "answer": "Un ensemble d'opérateurs typés pour filtrer, projeter, grouper et agréger des séquences.",
+      "answer": "LINQ permet d’exprimer des filtres, des projections et des agrégations directement en C#.",
       "code": "var noms = personnes\n    .Where(p => p.Actif)\n    .Select(p => p.Nom)\n    .ToList();",
-      "language": "csharp"
+      "language": "csharp",
+      "detail": "Avec EF Core, je compose Where et Select sur un IQueryable avant ToListAsync. Le fournisseur peut ainsi traduire la requête en SQL et ne ramener que les colonnes utiles. Je vérifie le SQL généré quand le volume augmente."
     },
     {
       "id": "csharp-045",
@@ -612,6 +616,27 @@
       "level": "Avancé",
       "question": "Pourquoi un singleton mutable exige-t-il une attention particulière ?",
       "answer": "Il est partagé entre appels et threads ; protéger ses invariants ou préférer un état immuable."
+    },
+    {
+      "id": "csharp-101",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne un middleware ASP.NET Core ?",
+      "answer": "Un middleware intervient dans la chaîne de traitement HTTP. Il peut appeler le composant suivant ou produire directement une réponse.",
+      "detail": "Pour mesurer la durée d’une requête, je démarre un chronomètre avant await next(context) et je journalise la durée dans un bloc finally. L’ordre compte, car je mesure uniquement les traitements situés après ce middleware."
+    },
+    {
+      "id": "csharp-102",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser async et await dans une API .NET ?",
+      "answer": "Ils permettent d’attendre une opération d’entrée-sortie sans bloquer un thread pendant toute l’attente.",
+      "detail": "Quand une API attend une requête SQL avec ToListAsync, le serveur peut utiliser le thread disponible pour d’autres requêtes. Le gain concerne surtout la capacité à servir plusieurs clients. Une requête SQL lente reste à optimiser."
+    },
+    {
+      "id": "csharp-103",
+      "level": "Intermédiaire",
+      "question": "Comment choisir entre Scoped, Transient et Singleton ?",
+      "answer": "Transient crée une instance à chaque résolution, Scoped en partage une par portée et Singleton en conserve une pour toute la durée du conteneur.",
+      "detail": "Dans ASP.NET Core, une requête HTTP constitue généralement une portée. Je garde le DbContext en Scoped pour isoler les changements de chaque requête. Un singleton qui conserverait ce contexte risquerait de le partager entre plusieurs traitements concurrents."
     }
   ]
 }

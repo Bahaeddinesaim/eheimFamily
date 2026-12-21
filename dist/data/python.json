@@ -7,19 +7,22 @@
       "id": "python-001",
       "level": "Débutant",
       "question": "Quelle différence entre liste et tuple ?",
-      "answer": "La liste est mutable ; le tuple est immuable mais peut contenir des objets mutables."
+      "answer": "Une liste est modifiable alors qu’un tuple garde les mêmes éléments dans le même ordre une fois créé.",
+      "detail": "Pour regrouper des ventes, j’utilise le tuple (client_id, mois) comme clé de dictionnaire et une liste comme valeur pour accumuler les transactions. Le tuple peut servir de clé à condition que ses éléments soient eux-mêmes hachables."
     },
     {
       "id": "python-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un dictionnaire ?",
-      "answer": "Une association de clés hachables à des valeurs, conservant l'ordre d'insertion."
+      "answer": "Un dictionnaire associe des clés uniques à des valeurs et permet une recherche par clé en temps constant en moyenne.",
+      "detail": "Pour enrichir un flux de commandes, je peux charger un petit référentiel de fournisseurs dans un dictionnaire indexé par code. Je traite à part les codes absents et je vérifie les doublons à la construction pour éviter les écrasements silencieux."
     },
     {
       "id": "python-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un set ?",
-      "answer": "Une collection d'éléments distincts et hachables, sans ordre de parcours contractuel utile."
+      "answer": "Un set est une collection d’éléments distincts et hachables qui permet de tester rapidement l’appartenance.",
+      "detail": "Pour contrôler deux exports, je calcule la différence entre les références attendues et les références reçues. Je retrouve ainsi les références manquantes. Pour vérifier aussi le nombre d’occurrences, j’utilise plutôt Counter."
     },
     {
       "id": "python-004",
@@ -37,7 +40,8 @@
       "id": "python-006",
       "level": "Débutant",
       "question": "Quelle différence entre == et is ?",
-      "answer": "== compare l'égalité selon le type ; is compare l'identité des objets."
+      "answer": "L’opérateur == compare les valeurs selon les règles du type. L’opérateur is vérifie si deux références désignent exactement le même objet.",
+      "detail": "Deux listes créées séparément avec les mêmes lignes peuvent être égales tout en restant indépendantes. Pour détecter une valeur absente représentée par None, j’écris is None. Un simple test booléen écarterait aussi zéro, qui peut être une mesure valide."
     },
     {
       "id": "python-007",
@@ -243,13 +247,15 @@
       "id": "python-039",
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'un générateur ?",
-      "answer": "Un itérateur dont l'exécution suspendue avec yield conserve l'état local."
+      "answer": "Un générateur produit les valeurs à la demande. À chaque yield, Python suspend la fonction et conserve son état jusqu’à la prochaine itération.",
+      "detail": "Pour traiter un journal, je peux produire uniquement les événements valides au fil de la lecture. Le traitement suivant commence immédiatement. Une fois le générateur épuisé, je dois en recréer un pour refaire le parcours."
     },
     {
       "id": "python-040",
       "level": "Intermédiaire",
       "question": "Pourquoi utiliser un générateur sur un gros fichier ?",
-      "answer": "Il traite les éléments progressivement sans charger tout le contenu en mémoire."
+      "answer": "Un générateur permet de parcourir un gros fichier sans avoir à charger toutes les lignes simultanément en mémoire.",
+      "detail": "Je lis le fichier ligne par ligne et j’écris les résultats par lots de taille limitée. Je surveille aussi les opérations en aval. Convertir le générateur en liste ou conserver toutes les clés distinctes peut redevenir coûteux."
     },
     {
       "id": "python-041",

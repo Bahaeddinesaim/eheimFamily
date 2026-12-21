@@ -1,6 +1,6 @@
 # EHEIM Family
 
-Site statique de la communauté des étudiants et lauréats d’EHEIM Oujda, anciennement EHEI Oujda. Trois espaces : accueil, annuaire des clubs, préparation aux entretiens IT. Le module Entretiens conserve 3 500 questions réparties dans 35 sections, avec recherche, filtres, favoris, suivi et simulation.
+Site statique de la communauté des étudiants et lauréats d’EHEIM Oujda, anciennement EHEI Oujda. Trois espaces : accueil, annuaire des clubs, préparation aux entretiens IT. Le module Entretiens conserve 3 514 questions réparties dans 36 sections, avec recherche, filtres, favoris, suivi et simulation.
 
 Aucune dépendance JavaScript, aucun compte visiteur, aucun script de CDN. Utilisation immédiate sur le lien publié. Le chargement des fichiers JSON nécessite une URL HTTP(S) : l’ouverture directe en `file://` n’est plus le mode d’utilisation de cette version multi-pages.
 

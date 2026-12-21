@@ -7,27 +7,31 @@
       "id": "sql-001",
       "level": "Débutant",
       "question": "À quoi sert SQL ?",
-      "answer": "Il décrit des opérations sur des données relationnelles : définition, lecture, modification et contrôle selon le moteur."
+      "answer": "SQL est un langage déclaratif qui permet de définir, interroger et modifier des données relationnelles.",
+      "detail": "Pour obtenir le chiffre d’affaires mensuel, je décris les lignes à retenir et le regroupement voulu. Le moteur choisit le plan d’exécution. Si le résultat est lent, j’examine ce plan et le volume de lignes parcourues."
     },
     {
       "id": "sql-002",
       "level": "Débutant",
       "question": "Que fait SELECT ?",
-      "answer": "Il produit un résultat à partir d'expressions et éventuellement de tables."
+      "answer": "SELECT définit les expressions ou colonnes que la requête doit renvoyer.",
+      "detail": "Pour alimenter un rapport, je sélectionne explicitement la référence, la date et le montant. Ça réduit les données transférées et stabilise le format de sortie si une nouvelle colonne apparaît dans la table source."
     },
     {
       "id": "sql-003",
       "level": "Débutant",
       "question": "Que fait WHERE ?",
-      "answer": "Il filtre les lignes avant regroupement selon une condition.",
+      "answer": "WHERE limite les lignes qui participent au résultat avant les agrégations.",
       "code": "SELECT id, nom\nFROM candidats\nWHERE actif = TRUE;",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Pour analyser janvier sur une colonne horodatée, je prends les dates à partir du 1er janvier inclus et avant le 1er février. Cette borne exclusive évite de perdre les ventes réalisées le dernier jour après minuit."
     },
     {
       "id": "sql-004",
       "level": "Débutant",
       "question": "Quelle différence entre WHERE et HAVING ?",
-      "answer": "WHERE filtre les lignes ; HAVING filtre les groupes après agrégation."
+      "answer": "WHERE filtre les lignes avant le regroupement. HAVING filtre les groupes après le calcul des agrégats.",
+      "detail": "Pour identifier les clients ayant passé au moins cinq commandes validées, je filtre le statut dans WHERE, je regroupe par client puis j’applique HAVING COUNT(*) >= 5. Je vérifie que chaque ligne représente bien une commande."
     },
     {
       "id": "sql-005",
@@ -39,15 +43,17 @@
       "id": "sql-006",
       "level": "Débutant",
       "question": "Que fait DISTINCT ?",
-      "answer": "Il élimine les doublons sur l'ensemble des colonnes sélectionnées."
+      "answer": "DISTINCT supprime les doublons sur l’ensemble des colonnes sélectionnées.",
+      "detail": "Pour obtenir les clients ayant commandé, je peux sélectionner DISTINCT client_id. Si j’ajoute la date, je récupère les couples client-date. Quand des doublons apparaissent après une jointure, je vérifie d’abord la cardinalité pour éviter de masquer une erreur."
     },
     {
       "id": "sql-007",
       "level": "Débutant",
       "question": "Quelle différence entre INNER et LEFT JOIN ?",
-      "answer": "INNER garde les correspondances ; LEFT conserve aussi les lignes de gauche sans correspondance.",
+      "answer": "INNER JOIN garde les correspondances entre les deux tables. LEFT JOIN conserve aussi les lignes de gauche sans correspondance, avec des valeurs NULL à droite.",
       "code": "SELECT c.nom, e.date_entretien\nFROM candidats c\nLEFT JOIN entretiens e ON e.candidat_id = c.id;",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Pour compter les commandes validées de chaque fournisseur, je pars des fournisseurs et je mets le filtre de statut dans le ON du LEFT JOIN. Je compte l’identifiant de commande avec COUNT(c.id). Ainsi, un fournisseur sans commande validée ressort avec zéro."
     },
     {
       "id": "sql-008",
@@ -217,7 +223,8 @@
       "id": "sql-035",
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'un index ?",
-      "answer": "Une structure accélérant certains accès au prix d'espace et de travail lors des écritures."
+      "answer": "Un index est une structure auxiliaire qui permet au moteur de retrouver des lignes sans parcourir systématiquement toute la table.",
+      "detail": "Pour retrouver les commandes d’un client sur une période, je teste un index composé sur client_id puis date_commande. Je compare les plans avant et après, car chaque index consomme de l’espace et ajoute du travail aux écritures."
     },
     {
       "id": "sql-036",

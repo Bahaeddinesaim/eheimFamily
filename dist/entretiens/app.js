@@ -54,7 +54,7 @@
     $('#search').value = typeof state.search === 'string' ? state.search : '';
     $('#level').value = levels.includes(state.level) ? state.level : 'all';
     $('#technology').value = catalog.some(s => s.id === state.technology) ? state.technology : 'all';
-    $('#status').value = ['todo', 'favorites', 'mastered'].includes(state.status) ? state.status : 'all';
+    $('#status').value = ['todo', 'favorites', 'mastered', 'pfe'].includes(state.status) ? state.status : 'all';
     updateHeading();
   }
   function questionList() { return catalog.flatMap(section => loaded.get(section.id) || []); }
@@ -116,7 +116,7 @@
       const questions = data.questions.map((q, number) => {
         if (!metadata.ids.includes(q.id) || !levels.includes(q.level) || typeof q.question !== 'string' || typeof q.answer !== 'string' || (q.code !== undefined && typeof q.code !== 'string')) throw new Error('Question invalide');
         return {...q, technology: id, title: metadata.title, category: metadata.category, number: number + 1,
-          search: normalize([q.question, q.answer, q.code || '', metadata.title].join(' '))};
+          search: normalize([q.question, q.answer, q.detail || '', q.code || '', metadata.title].join(' '))};
       });
       loaded.set(id, questions);
     })();
@@ -167,7 +167,7 @@
     return questionList().filter(q =>
       (current === 'all' || (current === 'favorites' ? saved.favorites.includes(q.id) : current === 'mastered' ? saved.mastered.includes(q.id) : q.technology === current)) &&
       (technology === 'all' || q.technology === technology) && (level === 'all' || q.level === level) &&
-      (status === 'all' || (status === 'favorites' ? saved.favorites.includes(q.id) : status === 'mastered' ? saved.mastered.includes(q.id) : !saved.mastered.includes(q.id))) &&
+      (status === 'all' || (status === 'pfe' ? Boolean(q.detail) : status === 'favorites' ? saved.favorites.includes(q.id) : status === 'mastered' ? saved.mastered.includes(q.id) : !saved.mastered.includes(q.id))) &&
       terms.every(term => q.search.includes(term)));
   }
   function highlight(code) {
@@ -197,7 +197,11 @@
   }
   function answerContent(q, actions = false) {
     const fragment = document.createDocumentFragment();
+    if (q.detail) fragment.append(make('strong', 'pfe-label', 'Réponse courte'));
     fragment.append(make('p', '', q.answer));
+    if (q.detail) {
+      fragment.append(make('strong', 'pfe-label', 'En pratique'), make('p', '', q.detail));
+    }
     if (q.code) fragment.append(codeBlock(q));
     if (actions) fragment.append(actionButtons(q));
     return fragment;
@@ -219,7 +223,7 @@
       const detail = make('details', 'question'); detail.id = 'q-' + q.id;
       const summary = make('summary');
       const title = make('span', 'q-title', q.question);
-      title.append(make('small', '', `${q.title} · ${q.level}${saved.mastered.includes(q.id) ? ' · Maîtrisée' : ''}`));
+      title.append(make('small', '', `${q.title} · ${q.level}${q.detail ? ' · PFE' : ''}${saved.mastered.includes(q.id) ? ' · Maîtrisée' : ''}`));
       const plus = make('span', 'q-plus', '+'); plus.setAttribute('aria-hidden', 'true');
       summary.append(make('span', 'q-number', String(position + 1).padStart(2, '0')), title, plus);
       const answer = make('div', 'answer'); answer.append(answerContent(q, true));
@@ -278,7 +282,7 @@
   function showSimulation() {
     const q = simulation[simulationIndex];
     $('#sim-step').textContent = `${simulationIndex + 1} / ${simulation.length}`;
-    $('#sim-meta').textContent = `${q.title} · ${q.level}`;
+    $('#sim-meta').textContent = `${q.title} · ${q.level}${q.detail ? ' · PFE' : ''}`;
     $('#sim-question').textContent = q.question;
     $('#sim-answer').replaceChildren(answerContent(q));
     $('#sim-answer').hidden = true; $('#reveal').hidden = false;

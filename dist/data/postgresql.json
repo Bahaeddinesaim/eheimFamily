@@ -7,19 +7,22 @@
       "id": "postgresql-001",
       "level": "Débutant",
       "question": "Qu'est-ce que PostgreSQL ?",
-      "answer": "Un système de gestion de base de données relationnelle objet, libre, avec transactions, types riches et mécanismes d'extension."
+      "answer": "PostgreSQL est un système de gestion de bases de données relationnelles open source qui prend en charge SQL, les transactions et des types avancés comme JSONB.",
+      "detail": "Pour importer des événements, je peux garder le contenu brut en JSONB et extraire l’identifiant et la date dans des colonnes typées. Je garde ainsi la souplesse de la source tout en facilitant les contrôles et les recherches fréquentes."
     },
     {
       "id": "postgresql-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une base dans PostgreSQL ?",
-      "answer": "Un conteneur de schémas et d'objets auquel une connexion est attachée ; les requêtes ne traversent pas directement plusieurs bases ordinaires."
+      "answer": "Une base PostgreSQL regroupe des schémas et leurs objets. Une connexion vise une base précise au sein d’une instance.",
+      "detail": "Si mes données brutes et mes tables de reporting doivent être jointes fréquemment, je peux les placer dans deux schémas de la même base. Cela simplifie les requêtes tout en permettant de gérer les droits séparément."
     },
     {
       "id": "postgresql-003",
       "level": "Débutant",
       "question": "À quoi sert un schéma ?",
-      "answer": "À organiser et nommer les objets dans une base, et à gérer les permissions ; il n'est pas synonyme de base de données."
+      "answer": "Un schéma est un espace de noms à l’intérieur d’une base qui permet de regrouper les objets et d’organiser les permissions.",
+      "detail": "Je peux avoir raw.commandes pour les données reçues et reporting.commandes pour les données nettoyées. J’accorde au compte Power BI l’usage du schéma reporting et la lecture des tables nécessaires."
     },
     {
       "id": "postgresql-004",
@@ -31,13 +34,15 @@
       "id": "postgresql-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé primaire ?",
-      "answer": "Une contrainte identifiant chaque ligne par des valeurs uniques et non nulles, associée à un index unique."
+      "answer": "Une clé primaire identifie chaque ligne de façon unique et interdit les valeurs nulles. Elle peut combiner plusieurs colonnes.",
+      "detail": "Dans une table de lignes de commande, le numéro de ligne peut recommencer à 1 pour chaque commande. Je peux donc choisir le couple commande_id et numero_ligne. PostgreSQL crée automatiquement un index unique pour cette clé."
     },
     {
       "id": "postgresql-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé étrangère ?",
-      "answer": "Une contrainte reliant des colonnes à une clé unique référencée, pour assurer l'intégrité des relations."
+      "answer": "Une clé étrangère impose qu’une référence renseignée corresponde à une clé valide de la table cible.",
+      "detail": "Si une commande arrive avant son fournisseur, la contrainte empêche d’insérer une référence orpheline. Je peux conserver la ligne en zone temporaire et la rejouer après chargement du référentiel, en gardant la trace du rejet."
     },
     {
       "id": "postgresql-007",
@@ -371,9 +376,10 @@
       "id": "postgresql-060",
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'un index partiel ?",
-      "answer": "Un index ne contenant que les lignes satisfaisant un prédicat, utile lorsque les requêtes ciblent cette sous-population.",
+      "answer": "Un index partiel couvre uniquement les lignes qui satisfont une condition définie à sa création.",
       "code": "CREATE INDEX commandes_attente_idx\nON commandes (date_creation)\nWHERE statut = 'en_attente';",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Si les traitements en attente représentent 2 % des lignes, je peux indexer leur date avec WHERE statut = 'attente'. Pour que le planificateur envisage cet index, il doit pouvoir déduire que la requête respecte cette condition."
     },
     {
       "id": "postgresql-061",

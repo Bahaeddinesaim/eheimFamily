@@ -7,37 +7,43 @@
       "id": "power-bi-001",
       "level": "Débutant",
       "question": "À quoi sert Power BI ?",
-      "answer": "À connecter, transformer et modéliser des données pour produire des analyses et des rapports interactifs partageables."
+      "answer": "Power BI permet de transformer des données de plusieurs sources en indicateurs interactifs qui aident à prendre une décision.",
+      "detail": "Pour suivre la qualité fournisseur, je rapproche les commandes et les écarts, puis je définis le taux de clôture avec le métier. Je vérifie le résultat sur un mois connu avant de permettre l’analyse par fournisseur et par unité."
     },
     {
       "id": "power-bi-002",
       "level": "Débutant",
       "question": "Que contient Power BI Desktop ?",
-      "answer": "Power Query pour préparer les données, un modèle sémantique pour les relations et calculs, et un éditeur de rapports."
+      "answer": "Power BI Desktop réunit la préparation des données avec Power Query, la modélisation, les calculs DAX et la création de pages de rapport.",
+      "detail": "Je peux y importer les commandes, les relier à un calendrier et construire une mesure de retard. Après publication dans le Service, je vérifie séparément les droits et l’actualisation, car l’accès aux sources peut différer de mon poste."
     },
     {
       "id": "power-bi-003",
       "level": "Débutant",
       "question": "Quelle différence entre rapport et tableau de bord ?",
-      "answer": "Un rapport comporte plusieurs pages interactives fondées sur un modèle. Un tableau de bord du service rassemble des vignettes, éventuellement issues de plusieurs rapports."
+      "answer": "Un rapport permet d’explorer plusieurs pages interactives autour d’un modèle sémantique. Un tableau de bord Power BI regroupe des vignettes sur une page du Service.",
+      "detail": "Pour une direction, je peux épingler des indicateurs de production et de qualité issus de rapports différents. Si un taux se dégrade, l’utilisateur ouvre le rapport associé pour analyser les lignes responsables."
     },
     {
       "id": "power-bi-004",
       "level": "Débutant",
       "question": "Qu'est-ce que Power Query ?",
-      "answer": "Un moteur de préparation des données qui enregistre des étapes reproductibles : connexion, nettoyage, jointure et changement de types."
+      "answer": "Power Query sert à connecter, nettoyer et transformer les données au moyen d’étapes rejouées à l’actualisation en mode Import.",
+      "detail": "Sur des exports fournisseurs, je conserve les références en texte pour préserver les zéros initiaux, j’uniformise les dates et je contrôle les clés avant fusion. Je compare ensuite le nombre de lignes pour détecter une multiplication involontaire."
     },
     {
       "id": "power-bi-005",
       "level": "Débutant",
       "question": "Quel langage utilise Power Query ?",
-      "answer": "Le langage M, fonctionnel et sensible à la casse ; les étapes créées dans l'interface génèrent des expressions M."
+      "answer": "Power Query utilise le langage M. Les étapes créées dans l’interface correspondent à des expressions M qu’on peut modifier dans l’éditeur avancé.",
+      "detail": "Pour consolider douze fichiers mensuels, je crée une fonction de transformation qui reçoit un fichier et renvoie une table normalisée. Je peux ensuite appliquer la même logique à chaque fichier du dossier."
     },
     {
       "id": "power-bi-006",
       "level": "Débutant",
       "question": "À quoi sert DAX ?",
-      "answer": "À définir mesures, colonnes et tables calculées dans le modèle sémantique. Ses résultats dépendent notamment des contextes de ligne et de filtre."
+      "answer": "DAX est le langage de calcul du modèle Power BI. Une mesure DAX est évaluée dans le contexte des filtres actifs.",
+      "detail": "Pour un taux de clôture, je divise le nombre de dossiers clôturés par le nombre de dossiers éligibles avec DIVIDE. Au total, la mesure recalcule ce rapport sur l’ensemble des dossiers, ce qui évite une moyenne trompeuse des taux par fournisseur."
     },
     {
       "id": "power-bi-007",
@@ -67,7 +73,8 @@
       "id": "power-bi-011",
       "level": "Débutant",
       "question": "Quelle relation utilise un schéma en étoile ?",
-      "answer": "Typiquement une relation un-à-plusieurs de chaque dimension vers la table de faits, avec filtrage à sens unique."
+      "answer": "Dans un modèle en étoile, une dimension est généralement reliée à la table de faits par une relation un-à-plusieurs, avec filtrage de la dimension vers les faits.",
+      "detail": "Un fournisseur apparaît une fois dans la dimension et peut figurer sur plusieurs lignes de commande. Je vérifie donc l’unicité de sa clé et le niveau de détail des faits avant de construire les mesures."
     },
     {
       "id": "power-bi-012",
@@ -215,7 +222,8 @@
       "id": "power-bi-035",
       "level": "Intermédiaire",
       "question": "Que fait CALCULATE ?",
-      "answer": "Il évalue une expression dans un contexte de filtre modifié et réalise la transition de contexte lorsqu'un contexte de ligne existe."
+      "answer": "CALCULATE évalue une expression dans un contexte de filtre modifié.",
+      "detail": "Avec CALCULATE([Nb dossiers], Dossiers[Statut] = \"Clos\"), je compte les dossiers clos tout en conservant les filtres de période et de fournisseur. Le filtre sur Statut remplace celui de la même colonne. Pour prendre leur intersection, j’utilise KEEPFILTERS."
     },
     {
       "id": "power-bi-036",

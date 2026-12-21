@@ -7,13 +7,15 @@
       "id": "java-001",
       "level": "Débutant",
       "question": "Qu'est-ce que la JVM ?",
-      "answer": "La machine virtuelle exécutant le bytecode Java et fournissant notamment GC et compilation JIT."
+      "answer": "La JVM est la machine virtuelle qui exécute le bytecode Java et gère notamment la mémoire et la compilation à la volée.",
+      "detail": "Je peux compiler une application en JAR une fois puis l’exécuter sous Linux ou Windows avec une JVM compatible. Je vérifie la version cible du bytecode et les éventuelles dépendances natives avant le déploiement."
     },
     {
       "id": "java-002",
       "level": "Débutant",
       "question": "Quelle différence entre JDK et JRE ?",
-      "answer": "Le JDK inclut les outils de développement ; un environnement d'exécution fournit de quoi lancer les applications."
+      "answer": "Le JDK regroupe les outils de développement et de quoi exécuter Java. Le JRE désigne l’environnement nécessaire à l’exécution.",
+      "detail": "Pour compiler mon projet, j’ai besoin du compilateur javac fourni avec le JDK. En production, je peux utiliser une image d’exécution réduite aux modules nécessaires, à condition de vérifier que toutes mes dépendances fonctionnent."
     },
     {
       "id": "java-003",
@@ -31,15 +33,17 @@
       "id": "java-005",
       "level": "Débutant",
       "question": "Java passe-t-il les objets par référence ?",
-      "answer": "Non : tous les arguments passent par valeur, y compris la valeur d'une référence d'objet."
+      "answer": "Java passe toujours les arguments par valeur. Pour un objet, la valeur copiée est une référence vers cet objet.",
+      "detail": "Si une méthode reçoit une liste et appelle add, l’appelant voit le nouvel élément. Si elle réaffecte son paramètre à une nouvelle liste, seule la copie locale de la référence change. La variable de l’appelant pointe toujours vers la liste initiale."
     },
     {
       "id": "java-006",
       "level": "Débutant",
       "question": "Quelle différence entre == et equals ?",
-      "answer": "Pour les objets, == compare les références ; equals compare selon le contrat du type.",
+      "answer": "Pour les objets, == compare l’identité des références et equals compare selon la règle d’égalité définie par la classe.",
       "code": "String a = new String(\"IT\");\nString b = new String(\"IT\");\nSystem.out.println(a.equals(b)); // true",
-      "language": "java"
+      "language": "java",
+      "detail": "Deux chaînes issues de fichiers différents peuvent contenir le même identifiant sans être le même objet. Je compare leur contenu avec equals, ou Objects.equals si une valeur peut être nulle. Pour une clé métier personnalisée, je rends hashCode cohérent avec equals."
     },
     {
       "id": "java-007",
@@ -117,7 +121,8 @@
       "id": "java-019",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une interface ?",
-      "answer": "Un contrat de type, pouvant aussi contenir des méthodes default et static."
+      "answer": "Une interface Java formalise un contrat que plusieurs classes peuvent implémenter.",
+      "detail": "Je peux définir une interface de stockage avec une méthode enregistrer. Une implémentation écrit en local et une autre dans le cloud. Le service d’import reçoit l’implémentation par son constructeur, ce qui facilite aussi les tests."
     },
     {
       "id": "java-020",
@@ -185,7 +190,8 @@
       "id": "java-030",
       "level": "Débutant",
       "question": "À quoi sert HashMap ?",
-      "answer": "Il associe des clés à des valeurs via hash et égalité."
+      "answer": "Une HashMap associe des clés à des valeurs avec un coût moyen constant pour la recherche et l’insertion si le hachage répartit bien les clés.",
+      "detail": "Pour rapprocher deux fichiers, j’indexe les fournisseurs par référence puis je parcours les commandes une fois. J’évite une double boucle, au prix de mémoire supplémentaire. Si une référence apparaît plusieurs fois, je définis au préalable comment traiter les doublons."
     },
     {
       "id": "java-031",
@@ -612,6 +618,20 @@
       "level": "Avancé",
       "question": "Comment rendre une API Java testable ?",
       "answer": "Injecter dépendances externes et horloge, limiter l'état global et exprimer les contrats d'erreur."
+    },
+    {
+      "id": "java-101",
+      "level": "Intermédiaire",
+      "question": "Qu’apporte Spring Boot à une application Java ?",
+      "answer": "Spring Boot simplifie le démarrage d’une application Spring grâce aux starters et à une configuration automatique adaptée aux dépendances présentes.",
+      "detail": "Pour une API REST, le starter web fournit les briques HTTP et un serveur embarqué par défaut. Je peux démarrer un JAR autonome et externaliser les paramètres qui changent entre développement et production."
+    },
+    {
+      "id": "java-102",
+      "level": "Intermédiaire",
+      "question": "Comment séparer Controller, Service et Repository avec Spring Boot ?",
+      "answer": "Le contrôleur gère les échanges HTTP, le service porte les règles métier et le repository encapsule l’accès aux données.",
+      "detail": "Pour valider une commande, le contrôleur reçoit le DTO, le service vérifie le stock et le repository enregistre les changements. Je place la transaction autour de l’opération métier pour éviter qu’un échec laisse un stock modifié sans commande."
     }
   ]
 }

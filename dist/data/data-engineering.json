@@ -7,37 +7,43 @@
       "id": "data-engineering-001",
       "level": "Débutant",
       "question": "Quel est le rôle d'un data engineer ?",
-      "answer": "Construire des flux et plateformes de données fiables, exploitables et gouvernés pour les usages analytiques et opérationnels."
+      "answer": "Le rôle d’un data engineer est de rendre les données fiables, accessibles et disponibles au moment où les équipes en ont besoin.",
+      "detail": "Pour un rapport de ventes attendu à 8 h, je pars du niveau de détail attendu et des règles métier. J’automatise la collecte, je rapproche les montants avec la source et je déclenche une alerte si un fichier manque ou si le traitement prend du retard."
     },
     {
       "id": "data-engineering-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un pipeline de données ?",
-      "answer": "Une suite d'étapes d'ingestion, transformation, validation et livraison, avec dépendances et gestion des erreurs."
+      "answer": "Un pipeline est un ensemble d’étapes coordonnées qui amènent les données depuis leurs sources jusqu’à un usage précis.",
+      "detail": "Pour alimenter Power BI, je conserve les exports bruts, je normalise les références puis je charge les tables de reporting. Avant publication, je vérifie le nombre de lignes et les montants. En cas d’écart, je peux repartir de l’export d’origine."
     },
     {
       "id": "data-engineering-003",
       "level": "Débutant",
       "question": "ETL ou ELT ?",
-      "answer": "ETL transforme avant le chargement cible ; ELT charge puis transforme dans la plateforme. Le choix dépend des moteurs, contraintes et volumes."
+      "answer": "En ETL, je transforme les données avant de les charger dans la cible. En ELT, je les charge d’abord et j’utilise la puissance de calcul de la plateforme cible.",
+      "detail": "Je privilégie l’ELT si plusieurs équipes doivent recalculer leurs indicateurs à partir du même historique. Si certains champs ne doivent jamais entrer dans la cible, je les retire ou les masque en amont. Les deux approches peuvent coexister."
     },
     {
       "id": "data-engineering-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un data warehouse ?",
-      "answer": "Une plateforme organisée pour l'analyse et les requêtes structurées, avec des modèles et règles de qualité gouvernés."
+      "answer": "Un entrepôt de données consolide et historise des données de plusieurs sources pour l’analyse.",
+      "detail": "Pour comparer les ventes de deux applications, je commence par harmoniser leurs notions de client et de commande. Je construis ensuite une table de faits au niveau de la ligne vendue, reliée aux dimensions client, produit et date."
     },
     {
       "id": "data-engineering-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un data lake ?",
-      "answer": "Un stockage de données variées à différents niveaux de préparation ; sans catalogue et gouvernance, il devient difficile à exploiter."
+      "answer": "Un data lake centralise des données de formats variés, souvent sur du stockage objet, en conservant si besoin leur forme d’origine.",
+      "detail": "Je peux y déposer les fichiers CSV d’un ERP et les événements JSON d’une application. Pour les rendre exploitables, je documente les schémas, les propriétaires et les dates de chargement, puis je prépare des tables contrôlées pour les analystes."
     },
     {
       "id": "data-engineering-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un lakehouse ?",
-      "answer": "Une architecture cherchant à combiner stockage de type lac et capacités de gestion de tables, transactions et analyses."
+      "answer": "Un lakehouse combine le stockage de fichiers d’un data lake avec des fonctionnalités de gestion de tables comme les transactions et le contrôle de schéma.",
+      "detail": "Sur Databricks avec Delta Lake, je peux conserver les événements bruts en Bronze, dédupliquer en Silver et agréger en Gold. Le journal de transactions permet aux lecteurs de consulter une version cohérente pendant une mise à jour."
     },
     {
       "id": "data-engineering-007",
@@ -219,15 +225,17 @@
       "id": "data-engineering-035",
       "level": "Intermédiaire",
       "question": "Qu'est-ce que l'idempotence ?",
-      "answer": "Une opération qui produit le même état lorsqu'elle est répétée avec la même entrée, essentielle pour les reprises et livraisons au moins une fois."
+      "answer": "Un traitement est idempotent si rejouer la même entrée produit le même état final pour les données métier.",
+      "detail": "Si le chargement de lundi s’interrompt après l’écriture mais avant la confirmation de succès, l’orchestrateur peut le relancer. Je vérifie qu’après cette reprise, le nombre de commandes et le chiffre d’affaires restent identiques."
     },
     {
       "id": "data-engineering-036",
       "level": "Intermédiaire",
       "question": "Comment rendre un chargement idempotent ?",
-      "answer": "Utiliser une clé stable et un upsert contrôlé, ou remplacer atomiquement une partition déterministe, avec gestion des doublons et transactions.",
+      "answer": "Je définis d’abord ce qui identifie une ligne, puis je choisis une écriture qui remplace ou met à jour les données déjà chargées.",
       "code": "BEGIN;\nDELETE FROM ventes WHERE date_vente = DATE '2026-10-01';\nINSERT INTO ventes SELECT * FROM staging_ventes\nWHERE date_vente = DATE '2026-10-01';\nCOMMIT;\n-- Le staging doit être validé ; utiliser des colonnes explicites en production.",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Pour un flux de commandes, je déduplique le lot par identifiant et version, puis je fais un MERGE qui ignore les versions plus anciennes. Je teste aussi la reprise après une coupure et l’arrivée tardive d’un ancien fichier."
     },
     {
       "id": "data-engineering-037",

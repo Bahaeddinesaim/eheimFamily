@@ -7,19 +7,22 @@
       "id": "react-001",
       "level": "Débutant",
       "question": "Quel problème React résout-il ?",
-      "answer": "React permet de décrire une interface comme une fonction de ses données, puis de synchroniser le DOM avec cette description à travers des composants réutilisables."
+      "answer": "React permet de décrire ce que l’utilisateur doit voir en fonction des données.",
+      "detail": "Sur un tableau de bord, je décris les états chargement, erreur et résultat. Quand les données arrivent, React recalcule la vue et applique les changements nécessaires au DOM. Je n’ai donc pas à synchroniser chaque élément à la main."
     },
     {
       "id": "react-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un composant fonctionnel ?",
-      "answer": "Une fonction dont le nom commence par une majuscule et qui retourne du JSX. React l'appelle pour produire une description de l'interface."
+      "answer": "C’est une fonction JavaScript qui reçoit des propriétés et renvoie ce que React doit afficher, généralement en JSX.",
+      "detail": "Pour une carte de KPI, je passe le libellé, la valeur et l’objectif en props. Le même composant affiche le chiffre d’affaires ou le taux de livraison, et le parent garde la responsabilité de charger les données."
     },
     {
       "id": "react-003",
       "level": "Débutant",
       "question": "Qu'est-ce que JSX ?",
-      "answer": "Une syntaxe transformée en objets décrivant l'interface. Ce n'est ni une chaîne HTML ni un moteur de template exécuté directement par le navigateur."
+      "answer": "JSX est une extension de syntaxe qui permet de décrire une interface directement dans le code JavaScript.",
+      "detail": "Quand j’écris <Kpi valeur={total} />, total est évalué comme une expression JavaScript. À la compilation, JSX devient un appel qui crée un élément React. C’est ensuite React qui se charge du rendu."
     },
     {
       "id": "react-004",
@@ -37,7 +40,8 @@
       "id": "react-006",
       "level": "Débutant",
       "question": "À quoi servent les props ?",
-      "answer": "Elles transmettent des données du parent vers l'enfant. Elles sont en lecture seule pour le composant qui les reçoit."
+      "answer": "Les props sont les données et les fonctions qu’un parent transmet à un composant enfant.",
+      "detail": "Un tableau reçoit ses lignes et une fonction onSort. Quand on clique sur une colonne, le tableau signale le tri demandé au parent. Le parent fournit les nouvelles lignes, ce qui évite de modifier directement les props."
     },
     {
       "id": "react-007",
@@ -95,7 +99,8 @@
       "id": "react-015",
       "level": "Débutant",
       "question": "Pourquoi éviter l'index comme key d'une liste modifiable ?",
-      "answer": "Un tri ou une insertion peut associer l'état local au mauvais élément. Préférer un identifiant métier stable."
+      "answer": "Une key permet à React de reconnaître un élément entre deux rendus. L’index identifie une position qui peut changer.",
+      "detail": "Si je supprime la première ligne d’un formulaire, la deuxième prend son index. React peut alors lui associer la saisie de la ligne supprimée. Je choisis un identifiant métier stable et unique parmi les lignes."
     },
     {
       "id": "react-016",
@@ -151,19 +156,22 @@
       "id": "react-024",
       "level": "Débutant",
       "question": "Comment réutiliser une logique avec un Hook personnalisé ?",
-      "answer": "Écrire une fonction préfixée use qui appelle des Hooks. Elle partage la logique, pas automatiquement la même instance d'état entre ses utilisateurs."
+      "answer": "J’extrais la logique commune dans une fonction dont le nom commence par use et qui peut appeler d’autres Hooks.",
+      "detail": "Par exemple, useOrders peut exposer les commandes, le chargement et l’erreur à un tableau et à un graphique. Chaque appel garde son propre état. Pour partager aussi les résultats, je remonte l’état ou j’utilise un cache commun."
     },
     {
       "id": "react-025",
       "level": "Débutant",
       "question": "Quelles sont les règles de base des Hooks ?",
-      "answer": "Les appeler au niveau supérieur des composants ou des Hooks personnalisés, sans conditions ni boucles, afin de préserver l'ordre des appels."
+      "answer": "J’appelle les Hooks comme useState au premier niveau d’un composant fonctionnel ou d’un Hook personnalisé.",
+      "detail": "React associe ces appels à leur état grâce à leur ordre. Si un abonnement dépend d’une condition, je place la condition dans useEffect. Ainsi, le Hook reste appelé au même endroit à chaque rendu."
     },
     {
       "id": "react-026",
       "level": "Débutant",
       "question": "À quoi sert useEffect ?",
-      "answer": "À synchroniser un composant avec un système externe, comme un abonnement, un minuteur ou une API du navigateur, après le commit."
+      "answer": "useEffect sert à synchroniser un composant avec un système extérieur après le rendu.",
+      "detail": "Pour suivre un traitement en temps réel, j’ouvre un abonnement dans l’effet avec l’identifiant du traitement en dépendance. Je retourne une fonction qui ferme l’abonnement avant de changer de traitement et au démontage. Ça évite de recevoir des événements en double."
     },
     {
       "id": "react-027",
@@ -614,6 +622,13 @@
       "level": "Avancé",
       "question": "Comment expliquer un choix React lors d'un entretien d'architecture ?",
       "answer": "Relier composants, gestion d'état et rendu aux besoins réels : interactivité, SEO, équipe, maintenance et performance. Exposer aussi les coûts de livraison JavaScript et de complexité."
+    },
+    {
+      "id": "react-101",
+      "level": "Débutant",
+      "question": "Qu’est-ce qu’un Hook en React ?",
+      "answer": "Un Hook est une fonction qui permet à un composant fonctionnel d’utiliser des fonctionnalités de React, comme l’état avec useState.",
+      "detail": "Dans une liste de candidats, je stocke le texte de recherche avec useState. Quand l’utilisateur saisit un nom, le setter déclenche un nouveau rendu. Je calcule la liste filtrée à partir du texte et des candidats, sans stocker une deuxième liste."
     }
   ]
 }

@@ -7,7 +7,8 @@
       "id": "php-001",
       "level": "Débutant",
       "question": "Quel rôle joue PHP sur un serveur web ?",
-      "answer": "Il exécute une logique serveur et génère une réponse, souvent HTML ou JSON."
+      "answer": "PHP exécute la logique de l’application côté serveur et produit une réponse HTTP, par exemple du HTML ou du JSON.",
+      "detail": "Pour une API de commandes, je récupère les paramètres de pagination, je valide leurs limites et j’interroge la base. Je renvoie ensuite seulement les champs utiles au client, avec un statut HTTP adapté."
     },
     {
       "id": "php-002",
@@ -19,7 +20,8 @@
       "id": "php-003",
       "level": "Débutant",
       "question": "Quelle différence entre echo et return ?",
-      "answer": "echo écrit dans la sortie ; return termine une fonction en fournissant sa valeur."
+      "answer": "echo écrit dans la sortie courante, tandis que return termine la fonction et transmet une valeur à son appelant.",
+      "detail": "Dans un service de facturation, je retourne le montant calculé. Le contrôleur décide ensuite de l’afficher en HTML ou de le sérialiser en JSON. Je peux ainsi tester le calcul indépendamment de l’affichage."
     },
     {
       "id": "php-004",
@@ -31,7 +33,8 @@
       "id": "php-005",
       "level": "Débutant",
       "question": "Quelle différence entre == et === ?",
-      "answer": "== autorise des conversions ; === exige même type et même valeur."
+      "answer": "En PHP, == autorise des conversions de types alors que === exige aussi le même type.",
+      "detail": "Avec strpos, une correspondance au début d’une chaîne renvoie 0 et une absence renvoie false. Je teste donc le résultat avec !== false pour conserver les correspondances à la première position."
     },
     {
       "id": "php-006",
@@ -147,7 +150,8 @@
       "id": "php-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une interface ?",
-      "answer": "Un contrat de méthodes que des classes implémentent."
+      "answer": "Une interface définit un contrat que plusieurs classes peuvent implémenter.",
+      "detail": "Pour importer des ventes, je peux définir un lecteur avec une méthode lire() qui retourne un iterable. Les lecteurs CSV et JSON respectent ce contrat. Le service d’import traite les lignes de la même façon quelle que soit leur origine."
     },
     {
       "id": "php-025",
@@ -281,7 +285,8 @@
       "id": "php-046",
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'un générateur PHP ?",
-      "answer": "Une fonction utilisant yield pour produire progressivement des valeurs sans construire toute la collection."
+      "answer": "Un générateur PHP fournit des valeurs à la demande avec yield, en conservant sa position entre deux appels.",
+      "detail": "Pour importer un CSV volumineux, je lis une ligne avec fgetcsv puis je la transmets avec yield. Le consommateur écrit par lots. Je surveille aussi la taille de ces lots, car accumuler toutes les lignes annulerait le gain mémoire."
     },
     {
       "id": "php-047",
@@ -341,9 +346,10 @@
       "id": "php-056",
       "level": "Intermédiaire",
       "question": "À quoi sert PDO ?",
-      "answer": "Une interface d'accès aux bases fournissant notamment requêtes préparées et transactions selon le pilote.",
+      "answer": "PDO fournit une interface commune pour interroger plusieurs moteurs de bases de données depuis PHP.",
       "code": "$stmt = $pdo->prepare(\"SELECT id FROM users WHERE email = :email\");\n$stmt->execute([\"email\" => $email]);",
-      "language": "php"
+      "language": "php",
+      "detail": "Pour rechercher les commandes d’un client, je prépare une requête avec un paramètre :client et je passe sa valeur à execute(). Les valeurs restent séparées du SQL. Pour un nom de colonne de tri, je choisis parmi des colonnes autorisées."
     },
     {
       "id": "php-057",

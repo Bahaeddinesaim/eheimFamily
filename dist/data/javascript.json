@@ -7,33 +7,38 @@
       "id": "javascript-001",
       "level": "Débutant",
       "question": "Quels sont les types primitifs ?",
-      "answer": "undefined, null, boolean, number, bigint, string et symbol ; les autres valeurs sont des objets."
+      "answer": "JavaScript possède sept types primitifs. On trouve string, number, bigint, boolean, undefined, symbol et null.",
+      "detail": "Le point pratique, c’est que ces valeurs sont immuables. Par exemple, trim() renvoie une nouvelle chaîne. Quand je nettoie un identifiant reçu d’une API, je dois donc conserver le résultat de l’appel."
     },
     {
       "id": "javascript-002",
       "level": "Débutant",
       "question": "Quelle différence entre let et const ?",
-      "answer": "let permet la réaffectation ; const l'interdit sans rendre les objets profondément immuables.",
+      "answer": "Je déclare une variable avec const par défaut et j’utilise let si je dois lui réaffecter une valeur. Les deux ont une portée de bloc.",
       "code": "let compteur = 0;\ncompteur += 1;\nconst config = { theme: \"clair\" };\nconfig.theme = \"sombre\";",
-      "language": "javascript"
+      "language": "javascript",
+      "detail": "Un tableau déclaré avec const accepte toujours push(), car sa référence reste la même. En React, pour mettre à jour un tableau en état, je crée une nouvelle référence pour que le changement soit détecté."
     },
     {
       "id": "javascript-003",
       "level": "Débutant",
       "question": "Pourquoi éviter var dans du code moderne ?",
-      "answer": "Sa portée de fonction et son hoisting diffèrent des blocs, ce qui favorise les erreurs involontaires."
+      "answer": "var a une portée de fonction et peut être redéclaré dans cette portée. Avec let et const, la variable reste limitée au bloc.",
+      "detail": "Dans une boucle qui programme des callbacks, un compteur déclaré avec var peut avoir atteint sa valeur finale avant leur exécution. Avec let dans l’en-tête du for, chaque itération a sa propre liaison."
     },
     {
       "id": "javascript-004",
       "level": "Débutant",
       "question": "Quelle différence entre null et undefined ?",
-      "answer": "null représente une absence choisie ; undefined apparaît notamment pour une valeur non fournie."
+      "answer": "undefined correspond souvent à une valeur absente, alors que null peut représenter une absence choisie explicitement.",
+      "detail": "Pour une mise à jour partielle, je peux convenir avec le backend qu’un champ omis reste inchangé et que null l’efface. C’est important en JSON, car une propriété valant undefined disparaît à la sérialisation d’un objet."
     },
     {
       "id": "javascript-005",
       "level": "Débutant",
       "question": "Pourquoi préférer === à == ?",
-      "answer": "=== évite les conversions implicites de type pendant la comparaison."
+      "answer": "Avec ===, JavaScript compare sans convertir implicitement les types.",
+      "detail": "Un champ de formulaire peut renvoyer la chaîne « 0 ». Avec ==, elle est égale à false. Pour un filtre numérique, je vérifie d’abord que le champ est renseigné, puis je le convertis explicitement avant la comparaison."
     },
     {
       "id": "javascript-006",
@@ -217,7 +222,8 @@
       "id": "javascript-035",
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'une closure ?",
-      "answer": "Une fonction conserve l'accès à son environnement lexical, même après la fin de l'appel englobant."
+      "answer": "Une closure, ou fermeture, permet à une fonction de garder accès aux variables du contexte où elle a été créée.",
+      "detail": "Pour limiter les recherches pendant la saisie, je crée une fonction qui garde en mémoire l’identifiant du dernier minuteur. À chaque frappe, elle annule ce minuteur et en démarre un autre. Chaque champ peut avoir sa propre instance."
     },
     {
       "id": "javascript-036",
@@ -265,7 +271,8 @@
       "id": "javascript-043",
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'une Promise ?",
-      "answer": "Un objet représentant l'issue future d'une opération : résolution ou rejet."
+      "answer": "Une Promise représente le résultat futur d’une opération asynchrone. Elle peut être en attente, réussie ou rejetée.",
+      "detail": "Avec fetch, j’utilise await pour obtenir la réponse puis je vérifie response.ok. Une erreur HTTP 404 peut résoudre la promesse normalement. Si je veux la traiter dans mon catch, je dois signaler cette erreur explicitement."
     },
     {
       "id": "javascript-044",
@@ -291,7 +298,8 @@
       "id": "javascript-047",
       "level": "Intermédiaire",
       "question": "Quelle différence entre Promise.all et allSettled ?",
-      "answer": "all rejette dès un rejet ; allSettled attend les issues de toutes les promesses."
+      "answer": "Promise.all attend tous les succès ou rejette dès le premier échec. Promise.allSettled attend chaque résultat, y compris les échecs.",
+      "detail": "Si trois graphiques sont indépendants, je choisis allSettled pour afficher les deux disponibles et proposer de réessayer le troisième. Si un calcul dépend des trois réponses, je préfère all. Le rejet n’annule pas les requêtes en cours."
     },
     {
       "id": "javascript-048",
