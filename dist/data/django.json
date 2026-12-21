@@ -7,37 +7,43 @@
       "id": "django-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Django ?",
-      "answer": "Un framework web Python comprenant ORM, routage, templates, formulaires, authentification et interface d'administration."
+      "answer": "Un framework web Python comprenant ORM, routage, templates, formulaires, authentification et interface d'administration.",
+      "detail": "Pour un portail de stages, j’utilise l’ORM pour les offres, des formulaires pour les candidatures et l’administration pour gérer les référentiels. Les vues coordonnent le parcours. La présence de ces composants permet de consacrer les tests aux règles propres aux étudiants et aux recruteurs."
     },
     {
       "id": "django-002",
       "level": "Débutant",
       "question": "Quelle différence entre projet et application Django ?",
-      "answer": "Le projet assemble configuration et applications ; une application regroupe une fonctionnalité réutilisable, comme facturation ou catalogue."
+      "answer": "Le projet assemble configuration et applications ; une application regroupe une fonctionnalité réutilisable, comme facturation ou catalogue.",
+      "detail": "Un projet campus contient la configuration générale et les routes principales. Je peux le découper en applications offres, candidatures et clubs, chacune avec ses modèles et ses tests. Je choisis les frontières selon les responsabilités métier afin d’éviter des dépendances circulaires entre modules."
     },
     {
       "id": "django-003",
       "level": "Débutant",
       "question": "À quoi sert manage.py ?",
-      "answer": "À lancer des commandes dans le contexte du projet : serveur de développement, migrations, tests ou commandes personnalisées."
+      "answer": "À lancer des commandes dans le contexte du projet : serveur de développement, migrations, tests ou commandes personnalisées.",
+      "detail": "Avec python manage.py check, je vérifie la configuration du projet dans son environnement. Je peux aussi lancer les tests, les migrations et une commande personnalisée d’import. Avant une opération sur les données, je vérifie quels paramètres sont chargés et quelle base ils désignent."
     },
     {
       "id": "django-004",
       "level": "Débutant",
       "question": "Que contient settings.py ?",
-      "answer": "La configuration du projet : applications, base, middlewares, templates et options de sécurité. Les secrets doivent venir d'une source protégée."
+      "answer": "La configuration du projet : applications, base, middlewares, templates et options de sécurité. Les secrets doivent venir d'une source protégée.",
+      "detail": "Je configure notamment les applications installées, les connexions aux bases et les middlewares. Pour basculer entre développement et production, je fournis les valeurs sensibles via l’environnement. Je vérifie les paramètres effectifs au démarrage pour repérer une variable obligatoire manquante ou une base incorrecte."
     },
     {
       "id": "django-005",
       "level": "Débutant",
       "question": "Quel est le rôle d'urls.py ?",
-      "answer": "Associer des chemins à des vues. include permet de déléguer une partie du routage à une application."
+      "answer": "Associer des chemins à des vues. include permet de déléguer une partie du routage à une application.",
+      "detail": "Je déclare un chemin offres/<int:pk>/ qui transmet une clé entière à la vue. Une route nommée permet de générer les liens via reverse. Comme Django parcourt les motifs dans l’ordre, je place les routes spécifiques avant les motifs génériques susceptibles de les intercepter."
     },
     {
       "id": "django-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une vue Django ?",
-      "answer": "Un callable recevant une requête et renvoyant une réponse. Une vue peut être fonctionnelle ou basée sur une classe."
+      "answer": "Un callable recevant une requête et renvoyant une réponse. Une vue peut être fonctionnelle ou basée sur une classe.",
+      "detail": "Une vue de détail reçoit la requête et l’identifiant, charge l’offre accessible puis choisit la réponse à envoyer. Si l’offre manque, get_object_or_404 produit la réponse appropriée. Pour une règle de calcul réutilisée ailleurs, j’extrais une fonction indépendante de la requête HTTP."
     },
     {
       "id": "django-007",
@@ -45,49 +51,57 @@
       "question": "Comment retourner une page HTML ?",
       "answer": "Appeler render avec la requête, un template et un contexte. Le moteur construit le contenu de la réponse.",
       "code": "from django.shortcuts import render\n\ndef accueil(request):\n    return render(request, 'accueil.html', {'titre': 'Bienvenue'})",
-      "language": "python"
+      "language": "python",
+      "detail": "Je prépare dans la vue une collection d’offres publiées puis j’appelle render avec le template et son contexte. Le template parcourt la collection et prévoit un message si elle est vide. Je teste la présence des titres attendus et l’absence des brouillons dans la page reçue."
     },
     {
       "id": "django-008",
       "level": "Débutant",
       "question": "À quoi sert JsonResponse ?",
-      "answer": "À sérialiser une réponse JSON avec son type de contenu. Les données exposées doivent rester explicitement contrôlées."
+      "answer": "À sérialiser une réponse JSON avec son type de contenu. Les données exposées doivent rester explicitement contrôlées.",
+      "detail": "Pour un graphique, je retourne un dictionnaire avec les libellés et les valeurs déjà agrégées. JsonResponse le sérialise et précise le type de contenu. Un QuerySet brut doit être converti en données sérialisables. Je garde une enveloppe nommée pour ajouter ensuite la période et l’unité."
     },
     {
       "id": "django-009",
       "level": "Débutant",
       "question": "Qu'est-ce que le modèle MTV ?",
-      "answer": "Model gère les données, Template la présentation et View la coordination de la requête. C'est une terminologie propre à l'organisation de Django."
+      "answer": "Model gère les données, Template la présentation et View la coordination de la requête. C'est une terminologie propre à l'organisation de Django.",
+      "detail": "Sur une fiche, le modèle représente les données persistées, la vue sélectionne le dossier selon la requête et le template en construit la présentation. Le routage détermine quelle vue appeler. Je peux changer le rendu HTML sans modifier les règles qui sélectionnent les dossiers visibles."
     },
     {
       "id": "django-010",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un modèle Django ?",
-      "answer": "Une classe décrivant des champs et comportements liés aux données. L'ORM traduit ses opérations en requêtes vers la base."
+      "answer": "Une classe décrivant des champs et comportements liés aux données. L'ORM traduit ses opérations en requêtes vers la base.",
+      "detail": "Je déclare une classe Offre dérivée de models.Model avec titre, date de clôture et entreprise. Les champs renseignent Django sur les types et les relations. Si une référence doit être unique, j’ajoute aussi une contrainte en base pour couvrir deux créations concurrentes."
     },
     {
       "id": "django-011",
       "level": "Débutant",
       "question": "À quoi sert une migration ?",
-      "answer": "À versionner une évolution du schéma ou des données. Elle permet de faire progresser les environnements de façon cohérente."
+      "answer": "À versionner une évolution du schéma ou des données. Elle permet de faire progresser les environnements de façon cohérente.",
+      "detail": "Si j’ajoute une date de publication, la migration décrit comment passer du schéma précédent au nouveau. Je décide quelle date mettre sur les anciennes offres ou si une absence est acceptable. Je vérifie la durée et les données obtenues avant de rendre la colonne obligatoire."
     },
     {
       "id": "django-012",
       "level": "Débutant",
       "question": "Quelle différence entre makemigrations et migrate ?",
-      "answer": "makemigrations produit des fichiers de migration à partir des changements de modèles ; migrate les applique à la base."
+      "answer": "makemigrations produit des fichiers de migration à partir des changements de modèles ; migrate les applique à la base.",
+      "detail": "Après modification du modèle, makemigrations compare l’état des modèles aux migrations connues et produit un fichier à relire. migrate applique ensuite les opérations en attente sur la base choisie. Une erreur de colonne absente peut donc venir d’un fichier créé mais jamais appliqué."
     },
     {
       "id": "django-013",
       "level": "Débutant",
       "question": "Pourquoi versionner les migrations ?",
-      "answer": "Elles font partie de l'historique nécessaire pour reproduire le schéma. Les ignorer rend les installations et déploiements incohérents."
+      "answer": "Elles font partie de l'historique nécessaire pour reproduire le schéma. Les ignorer rend les installations et déploiements incohérents.",
+      "detail": "En déployant le même historique que celui testé, je conserve l’ordre des ajouts de colonnes et des transformations de données. Deux branches peuvent créer des migrations divergentes. Je vérifie leurs dépendances et leur compatibilité avant de les regrouper pour éviter un schéma différent selon l’environnement."
     },
     {
       "id": "django-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un QuerySet ?",
-      "answer": "Une représentation composable d'une requête. Son évaluation est généralement différée jusqu'à ce qu'un résultat soit effectivement demandé."
+      "answer": "Une représentation composable d'une requête. Son évaluation est généralement différée jusqu'à ce qu'un résultat soit effectivement demandé.",
+      "detail": "Je peux construire une recherche par filtres successifs sans lire immédiatement la base. L’itération déclenche généralement la requête et une évaluation complète peut remplir le cache du QuerySet. Si je veux seulement savoir si une offre existe, exists évite de charger toutes les offres."
     },
     {
       "id": "django-015",
@@ -95,67 +109,78 @@
       "question": "Comment filtrer des modèles ?",
       "answer": "Utiliser filter avec des critères de champs. Les lookups comme prix__gte expriment des comparaisons supplémentaires.",
       "code": "produits = Produit.objects.filter(prix__gte=10, actif=True)",
-      "language": "python"
+      "language": "python",
+      "detail": "Pour afficher les stages disponibles, je combine publie=True et une date de clôture supérieure ou égale à aujourd’hui avec le suffixe __gte. J’ajoute un tri stable par date puis identifiant. Je teste la date limite elle-même pour vérifier si l’offre doit encore apparaître."
     },
     {
       "id": "django-016",
       "level": "Débutant",
       "question": "Quelle différence entre get et filter ?",
-      "answer": "get attend exactement un objet et lève une exception sinon ; filter renvoie un QuerySet pouvant contenir zéro à plusieurs objets."
+      "answer": "get attend exactement un objet et lève une exception sinon ; filter renvoie un QuerySet pouvant contenir zéro à plusieurs objets.",
+      "detail": "Avec get sur une référence supposée unique, je dois traiter DoesNotExist et éventuellement MultipleObjectsReturned. Avec filter sur une ville, j’attends plusieurs offres ou une collection vide. Utiliser first pour une référence censée être unique pourrait dissimuler une anomalie dans les données."
     },
     {
       "id": "django-017",
       "level": "Débutant",
       "question": "Comment créer un enregistrement ?",
-      "answer": "Utiliser objects.create ou instancier un modèle puis appeler save. Valider les données d'entrée avant l'écriture."
+      "answer": "Utiliser objects.create ou instancier un modèle puis appeler save. Valider les données d'entrée avant l'écriture.",
+      "detail": "Pour une candidature simple, objects.create construit l’objet et écrit la ligne. Si le traitement comporte aussi la réservation d’une place, je regroupe les opérations dans transaction.atomic. Je valide les entrées en amont, car appeler save seul n’exécute pas automatiquement toute la validation du modèle."
     },
     {
       "id": "django-018",
       "level": "Débutant",
       "question": "Comment mettre à jour un modèle ?",
-      "answer": "Modifier ses attributs puis save, éventuellement avec update_fields. Une mise à jour de QuerySet a des effets de cycle de vie différents."
+      "answer": "Modifier ses attributs puis save, éventuellement avec update_fields. Une mise à jour de QuerySet a des effets de cycle de vie différents.",
+      "detail": "Pour renommer une offre chargée, je modifie son titre puis j’utilise save avec update_fields. Pour expirer mille offres, un update sur le QuerySet peut limiter les allers-retours SQL. Je vérifie alors les effets attendus car cette mise à jour ne passe pas par chaque méthode save."
     },
     {
       "id": "django-019",
       "level": "Débutant",
       "question": "À quoi sert une ForeignKey ?",
-      "answer": "À représenter une relation plusieurs-vers-un. Le paramètre on_delete définit le comportement Django lors de la suppression de la cible."
+      "answer": "À représenter une relation plusieurs-vers-un. Le paramètre on_delete définit le comportement Django lors de la suppression de la cible.",
+      "detail": "Chaque offre référence une entreprise et plusieurs offres peuvent partager cette entreprise. Je choisis on_delete selon l’historique à conserver. Avec PROTECT, une entreprise encore référencée ne disparaît pas accidentellement. Pour afficher les noms dans une liste, select_related évite des lectures répétées."
     },
     {
       "id": "django-020",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une ManyToManyField ?",
-      "answer": "Une relation plusieurs-à-plusieurs appuyée sur une table intermédiaire. Un modèle through permet d'ajouter des attributs au lien."
+      "answer": "Une relation plusieurs-à-plusieurs appuyée sur une table intermédiaire. Un modèle through permet d'ajouter des attributs au lien.",
+      "detail": "Un étudiant peut appartenir à plusieurs clubs et chaque club accueillir plusieurs étudiants. Une table intermédiaire matérialise les couples. Si je dois également connaître la date d’adhésion et le rôle, je définis un modèle intermédiaire explicite avec through et une règle d’unicité adaptée."
     },
     {
       "id": "django-021",
       "level": "Débutant",
       "question": "Quelle différence entre null et blank ?",
-      "answer": "null concerne le stockage SQL de NULL ; blank concerne l'acceptation d'une valeur vide lors de la validation, notamment dans les formulaires."
+      "answer": "null concerne le stockage SQL de NULL ; blank concerne l'acceptation d'une valeur vide lors de la validation, notamment dans les formulaires.",
+      "detail": "Pour une date de fin facultative, null=True autorise une absence en base et blank=True permet de laisser le formulaire vide. Pour une chaîne facultative, je privilégie souvent une chaîne vide unique afin de ne pas devoir rechercher à la fois NULL et le texte vide."
     },
     {
       "id": "django-022",
       "level": "Débutant",
       "question": "À quoi sert __str__ sur un modèle ?",
-      "answer": "À fournir une représentation lisible, utilisée entre autres dans l'administration. Éviter d'y déclencher des requêtes inutiles."
+      "answer": "À fournir une représentation lisible, utilisée entre autres dans l'administration. Éviter d'y déclencher des requêtes inutiles.",
+      "detail": "Dans une liste déroulante de l’administration, afficher le nom de l’entreprise et sa référence aide à distinguer deux homonymes. Je garde cette méthode courte et j’évite les relations coûteuses, car Django peut la solliciter pour chaque élément affiché dans une grande liste."
     },
     {
       "id": "django-023",
       "level": "Débutant",
       "question": "Comment activer un modèle dans l'administration ?",
-      "answer": "L'enregistrer auprès du site d'administration, éventuellement avec une classe ModelAdmin personnalisant listes, filtres et champs."
+      "answer": "L'enregistrer auprès du site d'administration, éventuellement avec une classe ModelAdmin personnalisant listes, filtres et champs.",
+      "detail": "J’enregistre le modèle avec admin.site.register ou un décorateur associé à ModelAdmin. Je configure ensuite les colonnes, les recherches et les filtres utiles au gestionnaire. Je teste avec son rôle réel pour vérifier qu’il voit les dossiers nécessaires et uniquement les actions autorisées."
     },
     {
       "id": "django-024",
       "level": "Débutant",
       "question": "L'administration Django est-elle un portail public prêt à l'emploi ?",
-      "answer": "Elle vise surtout les opérations internes. Pour des parcours métier publics, construire une interface et des autorisations adaptées."
+      "answer": "Elle vise surtout les opérations internes. Pour des parcours métier publics, construire une interface et des autorisations adaptées.",
+      "detail": "L’administration convient à un personnel de confiance qui maintient les données. Pour les étudiants, je crée des vues adaptées au dépôt de dossier avec instructions, validation et suivi de statut. Je limite chaque requête aux dossiers accessibles et je teste le parcours depuis un compte étudiant ordinaire."
     },
     {
       "id": "django-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un formulaire Django ?",
-      "answer": "Un objet décrivant les champs, leur validation et leurs erreurs. Il aide à distinguer données brutes et données nettoyées."
+      "answer": "Un objet décrivant les champs, leur validation et leurs erreurs. Il aide à distinguer données brutes et données nettoyées.",
+      "detail": "Je lie les données reçues au formulaire puis j’appelle is_valid. Je travaille ensuite avec cleaned_data, qui contient les valeurs converties et validées. Pour vérifier deux dates ensemble, je place la règle dans clean. Si elle échoue, je réaffiche les champs saisis avec les erreurs correspondantes."
     },
     {
       "id": "django-026",

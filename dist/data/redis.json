@@ -7,25 +7,29 @@
       "id": "redis-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Redis ?",
-      "answer": "Redis est un serveur de structures de données principalement en mémoire. Il sert notamment au cache, aux compteurs, aux sessions et à certains échanges de messages."
+      "answer": "Redis est un serveur de structures de données principalement en mémoire. Il sert notamment au cache, aux compteurs, aux sessions et à certains échanges de messages.",
+      "detail": "Pour accélérer le tableau de bord d’une agence, je conserve ses indicateurs agrégés sous une clé liée au mois. Une lecture évite alors de refaire la jointure SQL. Je fixe une durée de validité selon le retard accepté et je mesure le taux de lectures servies."
     },
     {
       "id": "redis-002",
       "level": "Débutant",
       "question": "Redis remplace-t-il toujours une base relationnelle ?",
-      "answer": "Non. Ses structures et garanties répondent à d'autres besoins ; transactions multi-entités, requêtes relationnelles et contraintes métier peuvent justifier une base principale séparée."
+      "answer": "Non. Ses structures et garanties répondent à d'autres besoins ; transactions multi-entités, requêtes relationnelles et contraintes métier peuvent justifier une base principale séparée.",
+      "detail": "Je garde les commandes et les relations clients en base relationnelle pour les contraintes et les transactions métier. Redis peut servir les classements ou les lectures fréquentes. Je précise quelles valeurs sont reconstructibles et comment l’application se comporte si le cache devient momentanément inaccessible."
     },
     {
       "id": "redis-003",
       "level": "Débutant",
       "question": "Pourquoi Redis offre-t-il généralement une faible latence ?",
-      "answer": "Les données courantes sont en mémoire et les opérations disposent de structures adaptées. La latence dépend aussi du réseau, de la taille des valeurs et des commandes exécutées."
+      "answer": "Les données courantes sont en mémoire et les opérations disposent de structures adaptées. La latence dépend aussi du réseau, de la taille des valeurs et des commandes exécutées.",
+      "detail": "Même si les données tiennent en mémoire, cent appels réseau successifs peuvent coûter davantage que les commandes elles-mêmes. Pour charger plusieurs valeurs indépendantes, je peux les grouper avec MGET ou un pipeline puis comparer la latence au percentile 95 sur une charge représentative."
     },
     {
       "id": "redis-004",
       "level": "Débutant",
       "question": "Quel est le rôle d'une clé Redis ?",
-      "answer": "Une clé identifie une valeur typée dans une base Redis. Une convention comme user:42:profile facilite l'exploitation sans créer de vraies tables ou arborescences."
+      "answer": "Une clé identifie une valeur typée dans une base Redis. Une convention comme user:42:profile facilite l'exploitation sans créer de vraies tables ou arborescences.",
+      "detail": "Une convention comme ventes:agence:42:2026-03 permet d’identifier précisément un agrégat. Je fais figurer dans la clé les dimensions qui modifient la réponse. Oublier le mois renverrait les résultats d’une autre période et une clé trop générale compliquerait les invalidations."
     },
     {
       "id": "redis-005",
@@ -33,25 +37,29 @@
       "question": "Comment écrire et lire une chaîne ?",
       "answer": "SET enregistre une valeur et GET la lit. Une chaîne Redis peut représenter des octets, pas uniquement du texte Unicode.",
       "code": "SET message \"Bonjour\"\nGET message",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Avec SET offre:42:titre Analyste puis GET offre:42:titre, je retrouve la valeur enregistrée. Je distingue une clé absente d’une chaîne vide présente. Si je stocke un objet JSON entier, je dois le décoder avant usage et gérer les changements de format entre versions."
     },
     {
       "id": "redis-006",
       "level": "Débutant",
       "question": "Comment supprimer une clé ?",
-      "answer": "DEL supprime la clé et peut libérer sa mémoire immédiatement. Pour une grosse valeur, UNLINK permet de déléguer la libération à un traitement asynchrone."
+      "answer": "DEL supprime la clé et peut libérer sa mémoire immédiatement. Pour une grosse valeur, UNLINK permet de déléguer la libération à un traitement asynchrone.",
+      "detail": "Quand le prix du produit 12 change en base, je peux invalider sa copie avec DEL produit:12. La commande indique combien de clés ont été retirées. Une seconde suppression peut donc renvoyer zéro sans constituer une panne. La prochaine lecture reconstruira la valeur."
     },
     {
       "id": "redis-007",
       "level": "Débutant",
       "question": "À quoi sert EXISTS ?",
-      "answer": "La commande teste l'existence de clés et retourne un nombre de clés existantes. Elle ne verrouille pas les clés pour les opérations suivantes."
+      "answer": "La commande teste l'existence de clés et retourne un nombre de clés existantes. Elle ne verrouille pas les clés pour les opérations suivantes.",
+      "detail": "Si je veux réellement récupérer une donnée, j’appelle souvent GET directement. Entre EXISTS et GET, une expiration peut intervenir et le second appel peut échouer à trouver la clé. Cette approche économise aussi un aller-retour et traite l’absence au moment utile."
     },
     {
       "id": "redis-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un TTL ?",
-      "answer": "C'est une durée avant expiration d'une clé. L'expiration limite la durée de vie mais ne garantit pas que la clé restera présente jusque-là en cas d'éviction."
+      "answer": "C'est une durée avant expiration d'une clé. L'expiration limite la durée de vie mais ne garantit pas que la clé restera présente jusque-là en cas d'éviction.",
+      "detail": "Pour un classement mis à jour toutes les cinq minutes, une expiration de 300 secondes peut suffire si le métier accepte ce retard. Si une correction doit être visible immédiatement, j’invalide la clé dès l’écriture. Je distingue donc durée de vie technique et exigence de fraîcheur."
     },
     {
       "id": "redis-009",
@@ -59,25 +67,29 @@
       "question": "Comment créer une valeur avec expiration en une commande ?",
       "answer": "SET accepte EX pour les secondes ou PX pour les millisecondes. Cette écriture atomique évite le risque d'un SET suivi d'un EXPIRE jamais exécuté.",
       "code": "SET session:abc \"user:42\" EX 900",
-      "language": "bash"
+      "language": "bash",
+      "detail": "J’utilise SET rapport:42 disponible EX 60 pour écrire la valeur et fixer son expiration ensemble. Avec deux commandes distinctes, une coupure après l’écriture pourrait laisser la clé sans durée de vie. Je teste aussi la réécriture, car un SET ordinaire peut retirer le TTL existant."
     },
     {
       "id": "redis-010",
       "level": "Débutant",
       "question": "Comment lire le temps restant avant expiration ?",
-      "answer": "TTL retourne les secondes restantes, -1 si la clé existe sans expiration et -2 si elle n'existe pas. PTTL exprime la durée en millisecondes."
+      "answer": "TTL retourne les secondes restantes, -1 si la clé existe sans expiration et -2 si elle n'existe pas. PTTL exprime la durée en millisecondes.",
+      "detail": "Si TTL retourne 45, la clé expire dans environ 45 secondes. Une réponse de −1 signale une clé persistante et −2 une clé absente. Pour diagnostiquer une accumulation mémoire, je vérifie notamment les clés censées expirer qui retournent −1 après mise à jour."
     },
     {
       "id": "redis-011",
       "level": "Débutant",
       "question": "Quelle différence entre expiration et éviction ?",
-      "answer": "L'expiration retire une donnée devenue trop ancienne selon sa durée de vie. L'éviction retire une donnée pour respecter une limite mémoire selon une politique configurée."
+      "answer": "L'expiration retire une donnée devenue trop ancienne selon sa durée de vie. L'éviction retire une donnée pour respecter une limite mémoire selon une politique configurée.",
+      "detail": "Une clé peut disparaître avant sa date prévue si la mémoire atteint sa limite et si la politique d’éviction le permet. Je surveille donc séparément les compteurs d’expiration et d’éviction. Une hausse des évictions peut expliquer un regain de charge SQL malgré un TTL élevé."
     },
     {
       "id": "redis-012",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un hash Redis ?",
-      "answer": "Un hash associe plusieurs champs à des valeurs sous une même clé. Il convient à un petit objet dont on veut modifier certains attributs sans remplacer tout le contenu."
+      "answer": "Un hash associe plusieurs champs à des valeurs sous une même clé. Il convient à un petit objet dont on veut modifier certains attributs sans remplacer tout le contenu.",
+      "detail": "Pour un profil, je peux conserver nom, ville et statut comme champs d’une même clé utilisateur:42. Une lecture HGET vise un champ précis. Cette structure convient quand les attributs évoluent indépendamment et évite de réécrire un document JSON complet pour un simple changement de ville."
     },
     {
       "id": "redis-013",
@@ -85,13 +97,15 @@
       "question": "Comment modifier un champ de hash ?",
       "answer": "HSET écrit un ou plusieurs champs et HGET lit un champ. HGETALL récupère l'ensemble, ce qui peut être coûteux sur un hash volumineux.",
       "code": "HSET user:42 name \"Samy\" role \"analyst\"\nHGET user:42 role",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Avec HSET utilisateur:42 ville Oujda, les autres champs du profil restent intacts. Le retour compte les nouveaux champs ajoutés. Une mise à jour d’un champ existant peut donc renvoyer zéro même si la ville a changé. Je relis ce champ pour vérifier le résultat."
     },
     {
       "id": "redis-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une liste Redis ?",
-      "answer": "C'est une séquence ordonnée de chaînes avec insertion et retrait aux extrémités. Elle convient à une file simple, mais pas à toutes les exigences d'une file de messages fiable."
+      "answer": "C'est une séquence ordonnée de chaînes avec insertion et retrait aux extrémités. Elle convient à une file simple, mais pas à toutes les exigences d'une file de messages fiable.",
+      "detail": "Je peux conserver les dix dernières recherches d’un utilisateur en insérant chaque recherche en tête puis en limitant la liste avec LTRIM. Deux recherches identiques peuvent coexister, car l’ordre et les répétitions comptent. Si seule l’appartenance importe, une autre structure serait plus simple."
     },
     {
       "id": "redis-015",
@@ -99,13 +113,15 @@
       "question": "Comment construire une file FIFO avec une liste ?",
       "answer": "Ajouter avec LPUSH et retirer avec RPOP, ou l'inverse. Pour attendre un élément sans boucle active, utiliser une variante de retrait bloquante.",
       "code": "LPUSH jobs \"job-123\"\nRPOP jobs",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Je pousse les tâches à droite avec RPUSH et je les retire à gauche avec LPOP. Les tâches A puis B sortent alors dans cet ordre. Si le consommateur s’arrête après le retrait, A risque d’être perdue. Pour une reprise garantie, je prévois un mécanisme d’acquittement."
     },
     {
       "id": "redis-016",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un set Redis ?",
-      "answer": "Un set stocke des membres uniques sans ordre défini. Il permet notamment de tester l'appartenance et de calculer unions ou intersections."
+      "answer": "Un set stocke des membres uniques sans ordre défini. Il permet notamment de tester l'appartenance et de calculer unions ou intersections.",
+      "detail": "Pour compter les visiteurs distincts d’un événement, j’ajoute les identifiants avec SADD puis je lis SCARD. Trois visites du même compte ajoutent un seul membre. Cette mesure répond à une question différente du nombre total de visites et consomme de la mémoire par identifiant conservé."
     },
     {
       "id": "redis-017",
@@ -113,13 +129,15 @@
       "question": "Comment tester l'appartenance à un ensemble ?",
       "answer": "SISMEMBER indique si un membre existe. SADD ajoute sans doublonner et SREM retire des membres.",
       "code": "SADD skills:42 python sql\nSISMEMBER skills:42 sql",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Avec SISMEMBER club:8:membres 42, je vérifie directement si l’étudiant appartient au club. Charger tous les membres dans l’application pour faire ce test transférerait bien plus de données. Je vérifie aussi la fraîcheur de l’ensemble si les inscriptions viennent d’une base externe."
     },
     {
       "id": "redis-018",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un sorted set ?",
-      "answer": "Il associe chaque membre unique à un score numérique et maintient un ordre par score. Il convient aux classements et aux files ordonnées par échéance."
+      "answer": "Il associe chaque membre unique à un score numérique et maintient un ordre par score. Il convient aux classements et aux files ordonnées par échéance.",
+      "detail": "Pour classer les participants, je prends leur identifiant comme membre et leur nombre de points comme score. Une nouvelle écriture du même membre peut changer sa position. Deux membres à égalité restent distincts et leur ordre secondaire dépend de la comparaison des membres."
     },
     {
       "id": "redis-019",
@@ -127,7 +145,8 @@
       "question": "Comment créer un classement simple ?",
       "answer": "ZADD associe les participants à leurs scores. ZRANGE avec REV et WITHSCORES peut lire les meilleurs résultats avec leur score.",
       "code": "ZADD scores 120 alice 95 bob\nZRANGE scores 0 9 REV WITHSCORES",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Après ZADD concours 80 alice 95 samir, ZRANGE concours 0 1 REV WITHSCORES retourne Samir puis Alice avec leurs scores. Les bornes sont inclusives. Pour afficher le rang humain, je tiens compte du fait que ZREVRANK commence à zéro."
     },
     {
       "id": "redis-020",
@@ -135,37 +154,43 @@
       "question": "Comment incrémenter un compteur atomiquement ?",
       "answer": "INCR incrémente une chaîne représentant un entier. Cette opération évite une lecture suivie d'une réécriture concurrente pouvant perdre une mise à jour.",
       "code": "INCR page:home:views",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Deux serveurs peuvent lire simultanément 10 puis écrire chacun 11, ce qui ferait perdre une visite. Avec deux INCR sur la même clé, Redis applique les deux incréments et obtient 12. Associer une expiration conditionnelle peut demander une opération atomique supplémentaire."
     },
     {
       "id": "redis-021",
       "level": "Débutant",
       "question": "Quelle différence entre INCR et INCRBY ?",
-      "answer": "INCR ajoute un, tandis qu'INCRBY ajoute un entier fourni. Pour des décimales, INCRBYFLOAT existe avec les limites habituelles des représentations flottantes."
+      "answer": "INCR ajoute un, tandis qu'INCRBY ajoute un entier fourni. Pour des décimales, INCRBYFLOAT existe avec les limites habituelles des représentations flottantes.",
+      "detail": "Pour chaque requête je compte une visite avec INCR. Si un traitement me transmet un lot de 50 lignes acceptées, INCRBY ajoute 50 en un appel. Une répétition du même lot ajouterait encore 50, donc je traite les doublons séparément si le compteur doit être exact."
     },
     {
       "id": "redis-022",
       "level": "Débutant",
       "question": "Que se passe-t-il si une commande vise un mauvais type ?",
-      "answer": "Redis retourne une erreur WRONGTYPE. Le nommage des clés et la validation des usages évitent qu'un composant traite une liste comme un hash."
+      "answer": "Redis retourne une erreur WRONGTYPE. Le nommage des clés et la validation des usages évitent qu'un composant traite une liste comme un hash.",
+      "detail": "Si une clé contient déjà une liste et que j’emploie GET comme pour une chaîne, Redis retourne WRONGTYPE. Je vérifie le contrat entre les producteurs et consommateurs. Je corrige le nom ou la structure attendue avant toute migration afin de conserver les données existantes."
     },
     {
       "id": "redis-023",
       "level": "Débutant",
       "question": "Comment connaître le type d'une valeur ?",
-      "answer": "TYPE retourne le type de la valeur associée à la clé. C'est utile pour le diagnostic, sans remplacer un contrat applicatif clair."
+      "answer": "TYPE retourne le type de la valeur associée à la clé. C'est utile pour le diagnostic, sans remplacer un contrat applicatif clair.",
+      "detail": "Avec TYPE utilisateur:42, je peux vérifier si la donnée est un hash, une chaîne ou une autre structure. La réponse none indique une clé absente. Pendant une évolution de format, j’utilise des clés versionnées pour éviter que deux versions de l’application interprètent différemment la même valeur."
     },
     {
       "id": "redis-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un cache hit ?",
-      "answer": "C'est une lecture servie depuis le cache. Un cache miss demande de chercher la donnée ailleurs puis éventuellement de la stocker pour les prochaines lectures."
+      "answer": "C'est une lecture servie depuis le cache. Un cache miss demande de chercher la donnée ailleurs puis éventuellement de la stocker pour les prochaines lectures.",
+      "detail": "Sur mille lectures, si 850 trouvent la donnée dans Redis, le taux de succès est de 85 %. J’examine aussi la latence des 150 autres, le coût des requêtes évitées et la fraîcheur. Un taux élevé peut masquer une mauvaise expérience si les données sont périmées."
     },
     {
       "id": "redis-025",
       "level": "Débutant",
       "question": "Comment fonctionne le cache-aside ?",
-      "answer": "L'application lit Redis, puis la source principale si la valeur manque. Elle met le résultat en cache avec une durée adaptée et gère l'invalidation lors des écritures."
+      "answer": "L'application lit Redis, puis la source principale si la valeur manque. Elle met le résultat en cache avec une durée adaptée et gère l'invalidation lors des écritures.",
+      "detail": "Le service consulte Redis, puis lit la base si la valeur manque et remet le résultat en cache avec une durée de vie. Après modification, il invalide la copie. Si beaucoup de requêtes arrivent à la même expiration, je peux regrouper les recalculs pour protéger la base."
     },
     {
       "id": "redis-026",

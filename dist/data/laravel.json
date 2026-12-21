@@ -7,49 +7,57 @@
       "id": "laravel-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Laravel ?",
-      "answer": "Un framework PHP pour applications web et API. Il propose routage, injection de dépendances, ORM, validation et outils de tests."
+      "answer": "Un framework PHP pour applications web et API. Il propose routage, injection de dépendances, ORM, validation et outils de tests.",
+      "detail": "Pour gérer des candidatures, je définis une route, je valide les champs dans une Form Request et je délègue la création à un service. Eloquent enregistre les données. Je peux tester la règle de candidature indépendamment de la page Blade qui affiche le résultat."
     },
     {
       "id": "laravel-002",
       "level": "Débutant",
       "question": "Quel est le rôle de Composer ?",
-      "answer": "Installer les dépendances PHP et générer l'autoload. composer.lock fixe leurs versions résolues."
+      "answer": "Installer les dépendances PHP et générer l'autoload. composer.lock fixe leurs versions résolues.",
+      "detail": "Si j’ajoute une bibliothèque de lecture Excel, Composer résout ses dépendances et prépare le chargement automatique des classes. Je versionne composer.lock pour déployer les versions testées. Une mise à jour des dépendances se fait séparément afin d’identifier la cause d’une éventuelle régression."
     },
     {
       "id": "laravel-003",
       "level": "Débutant",
       "question": "À quoi sert Artisan ?",
-      "answer": "C'est l'interface CLI de Laravel. Elle expose commandes de maintenance, génération de fichiers, migrations et commandes applicatives."
+      "answer": "C'est l'interface CLI de Laravel. Elle expose commandes de maintenance, génération de fichiers, migrations et commandes applicatives.",
+      "detail": "Pour comprendre pourquoi une URL échoue, je commence par php artisan route:list. Je retrouve le chemin, le verbe attendu et le contrôleur. Je peux aussi créer une commande métier pour importer les candidatures en réutilisant les services déjà appelés depuis les contrôleurs."
     },
     {
       "id": "laravel-004",
       "level": "Débutant",
       "question": "Quel rôle joue public/index.php ?",
-      "answer": "C'est le point d'entrée HTTP de l'application. Le serveur doit exposer public, pas la racine contenant configuration et secrets."
+      "answer": "C'est le point d'entrée HTTP de l'application. Le serveur doit exposer public, pas la racine contenant configuration et secrets.",
+      "detail": "Quand une requête arrive, le serveur web l’oriente vers ce point d’entrée. Laravel charge l’application, fait passer la requête par ses traitements communs et résout la route. Si toutes les pages hormis l’accueil échouent, je vérifie notamment la racine publique et la configuration de réécriture."
     },
     {
       "id": "laravel-005",
       "level": "Débutant",
       "question": "Où déclarer une route web ?",
-      "answer": "Dans les fichiers de routes chargés par la configuration de l'application, généralement routes/web.php pour les routes avec session et protection CSRF."
+      "answer": "Dans les fichiers de routes chargés par la configuration de l'application, généralement routes/web.php pour les routes avec session et protection CSRF.",
+      "detail": "Pour une page de profil qui utilise la session, je déclare une route nommée dans routes/web.php. Je construis ensuite les liens via son nom. Un changement du chemin public demande ainsi une modification de route sans reprendre les liens dans chaque template."
     },
     {
       "id": "laravel-006",
       "level": "Débutant",
       "question": "Quelle différence entre route GET et POST ?",
-      "answer": "GET lit une ressource sans effet métier demandé ; POST soumet une opération ou crée une ressource. Laravel permet d'associer des handlers distincts."
+      "answer": "GET lit une ressource sans effet métier demandé ; POST soumet une opération ou crée une ressource. Laravel permet d'associer des handlers distincts.",
+      "detail": "GET /candidatures affiche le formulaire ou la liste sans créer de dossier. POST transmet les champs à valider. Après enregistrement depuis une page web, je redirige vers le dossier créé afin qu’un rafraîchissement du navigateur ne soumette pas une deuxième fois le formulaire."
     },
     {
       "id": "laravel-007",
       "level": "Débutant",
       "question": "À quoi sert un contrôleur ?",
-      "answer": "À coordonner une requête : validation, appel métier et réponse. Éviter d'y concentrer toutes les règles de domaine."
+      "answer": "À coordonner une requête : validation, appel métier et réponse. Éviter d'y concentrer toutes les règles de domaine.",
+      "detail": "Dans store, je récupère les valeurs validées, j’appelle le service de dépôt puis je retourne une redirection ou une réponse JSON. La règle qui interdit une double candidature reste dans le métier pour être réutilisée lors d’un import depuis la console."
     },
     {
       "id": "laravel-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un middleware ?",
-      "answer": "Un traitement exécuté autour du handler, par exemple authentification, limitation de débit ou ajout d'en-têtes."
+      "answer": "Un traitement exécuté autour du handler, par exemple authentification, limitation de débit ou ajout d'en-têtes.",
+      "detail": "Je peux regrouper les routes du tableau de bord sous un middleware qui demande une session authentifiée. La requête est interrompue avant le contrôleur si cette condition manque. Je teste le parcours anonyme et le parcours connecté pour vérifier la réponse effectivement reçue."
     },
     {
       "id": "laravel-009",
@@ -57,79 +65,92 @@
       "question": "Comment retourner du JSON ?",
       "answer": "Retourner une structure sérialisable ou utiliser response()->json avec le statut adapté. Contrôler les champs exposés.",
       "code": "return response()->json(['status' => 'ok'], 200);",
-      "language": "php"
+      "language": "php",
+      "detail": "Pour une création, je peux utiliser response()->json avec le contenu du dossier et le statut 201. Une API Resource précise les champs publics et le format des dates. Une colonne ajoutée dans la base ne risque ainsi pas de modifier automatiquement le contrat de réponse."
     },
     {
       "id": "laravel-010",
       "level": "Débutant",
       "question": "Qu'est-ce que Blade ?",
-      "answer": "Le moteur de templates Laravel. Il compile ses directives en PHP et facilite héritage de layouts et composants."
+      "answer": "Le moteur de templates Laravel. Il compile ses directives en PHP et facilite héritage de layouts et composants.",
+      "detail": "Sur une liste d’offres, la vue Blade parcourt les offres et affiche un message quand la collection est vide. J’effectue les lectures en amont pour éviter une requête à chaque ligne. Le serveur renvoie une page HTML déjà construite au navigateur."
     },
     {
       "id": "laravel-011",
       "level": "Débutant",
       "question": "Comment Blade protège-t-il une interpolation ?",
-      "answer": "La syntaxe {{ }} échappe le HTML. La sortie non échappée doit être réservée à un contenu explicitement assaini et fiable."
+      "answer": "La syntaxe {{ }} échappe le HTML. La sortie non échappée doit être réservée à un contenu explicitement assaini et fiable.",
+      "detail": "Pour afficher le nom saisi par un étudiant, je garde la syntaxe échappée {{ $nom }}. Les caractères de balisage apparaissent comme du texte. Je teste avec un nom contenant des chevrons et une esperluette pour vérifier le rendu sans appliquer un deuxième échappement inutile."
     },
     {
       "id": "laravel-012",
       "level": "Débutant",
       "question": "Comment réutiliser une vue ?",
-      "answer": "Avec layouts, inclusions ou composants Blade. Les composants permettent de définir des données et des emplacements explicites."
+      "answer": "Avec layouts, inclusions ou composants Blade. Les composants permettent de définir des données et des emplacements explicites.",
+      "detail": "Je crée un composant Blade pour la carte de stage avec des propriétés pour le titre et l’entreprise. Un emplacement reçoit les actions propres à la page. Je peux alors présenter le même dossier dans les favoris et les résultats sans dupliquer sa structure."
     },
     {
       "id": "laravel-013",
       "level": "Débutant",
       "question": "À quoi sert Eloquent ?",
-      "answer": "C'est l'ORM de Laravel : les modèles représentent des enregistrements et exposent requêtes, relations et événements."
+      "answer": "C'est l'ORM de Laravel : les modèles représentent des enregistrements et exposent requêtes, relations et événements.",
+      "detail": "Une candidature appartient à un étudiant et à une offre. Sur une page de cinquante candidatures, accéder aux relations une à une peut déclencher de nombreuses requêtes. Je charge les relations nécessaires avec with et je compare le nombre de lectures avant et après."
     },
     {
       "id": "laravel-014",
       "level": "Débutant",
       "question": "Quelle différence entre modèle et migration ?",
-      "answer": "Le modèle décrit l'accès applicatif aux données ; la migration versionne des changements de schéma de base."
+      "answer": "Le modèle décrit l'accès applicatif aux données ; la migration versionne des changements de schéma de base.",
+      "detail": "Le modèle Candidature exprime ses relations et ses conversions de dates. Pour ajouter une colonne de statut dans la base, je crée une migration puis j’adapte le modèle. Changer simplement la classe PHP ne crée pas la colonne dans les bases déjà déployées."
     },
     {
       "id": "laravel-015",
       "level": "Débutant",
       "question": "Comment créer une migration ?",
-      "answer": "Utiliser une commande Artisan puis décrire le changement dans up et son éventuel inverse dans down. Relire le SQL pour les opérations risquées."
+      "answer": "Utiliser une commande Artisan puis décrire le changement dans up et son éventuel inverse dans down. Relire le SQL pour les opérations risquées.",
+      "detail": "Je génère une migration nommée avec php artisan make:migration puis je décris la modification du schéma. Pour une colonne obligatoire sur une table déjà remplie, je prévois d’abord le remplissage des anciennes lignes. Je teste la migration sur des données existantes ainsi que sur une base vide."
     },
     {
       "id": "laravel-016",
       "level": "Débutant",
       "question": "Pourquoi utiliser des seeders ?",
-      "answer": "Pour charger des données initiales ou de démonstration de façon reproductible. Ne pas injecter de mots de passe de production dans le dépôt."
+      "answer": "Pour charger des données initiales ou de démonstration de façon reproductible. Ne pas injecter de mots de passe de production dans le dépôt.",
+      "detail": "Pour une démonstration, je crée les catégories de stages et les statuts attendus avec un seeder déterministe. Une seconde exécution doit éviter les doublons si ces références existent déjà. Je sépare ces données de référence des faux candidats utilisés uniquement en développement."
     },
     {
       "id": "laravel-017",
       "level": "Débutant",
       "question": "À quoi sert une factory ?",
-      "answer": "À produire des modèles de test ou de démonstration avec des attributs cohérents, éventuellement via des états nommés."
+      "answer": "À produire des modèles de test ou de démonstration avec des attributs cohérents, éventuellement via des états nommés.",
+      "detail": "Avec une factory de candidatures, je génère vingt dossiers pour tester la pagination. Je définis aussi un état accepté et un état refusé pour vérifier les filtres. Les valeurs essentielles au scénario sont fixées explicitement afin que le test reste reproductible malgré les autres champs aléatoires."
     },
     {
       "id": "laravel-018",
       "level": "Débutant",
       "question": "Comment chercher un modèle par identifiant ?",
-      "answer": "Avec find pour obtenir un modèle ou null, ou findOrFail pour déclencher une exception traduite généralement en réponse 404."
+      "answer": "Avec find pour obtenir un modèle ou null, ou findOrFail pour déclencher une exception traduite généralement en réponse 404.",
+      "detail": "Pour une page de détail, findOrFail permet de traduire naturellement une absence en réponse 404. Pour une recherche facultative, find renvoie null et je peux afficher une alternative. Dans les deux cas, je vérifie ensuite si l’utilisateur peut consulter le dossier trouvé."
     },
     {
       "id": "laravel-019",
       "level": "Débutant",
       "question": "Qu'est-ce que le route model binding ?",
-      "answer": "Laravel résout un paramètre de route en modèle. L'absence provoque généralement une 404 ; l'autorisation d'accès reste à vérifier."
+      "answer": "Laravel résout un paramètre de route en modèle. L'absence provoque généralement une 404 ; l'autorisation d'accès reste à vérifier.",
+      "detail": "Une route contenant {offre} peut alimenter directement un argument Offre $offre du contrôleur. Laravel résout le modèle et gère le cas absent. Si la route utilise un slug, je précise la clé de résolution et je teste les slugs inconnus et les droits sur l’offre."
     },
     {
       "id": "laravel-020",
       "level": "Débutant",
       "question": "À quoi sert la validation ?",
-      "answer": "À vérifier forme et contraintes des données entrantes. Elle ne remplace ni l'autorisation ni les contraintes de base."
+      "answer": "À vérifier forme et contraintes des données entrantes. Elle ne remplace ni l'autorisation ni les contraintes de base.",
+      "detail": "Pour une offre, je vérifie que la date de fin suit la date de début et que les champs obligatoires sont présents. Les contrôles côté serveur s’appliquent aussi aux appels directs. Je teste chaque erreur ainsi qu’un exemple valide pour vérifier les données réellement enregistrées."
     },
     {
       "id": "laravel-021",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une Form Request ?",
-      "answer": "Une classe regroupant validation et autorisation d'une requête. Elle évite de surcharger le contrôleur."
+      "answer": "Une classe regroupant validation et autorisation d'une requête. Elle évite de surcharger le contrôleur.",
+      "detail": "Dans StoreCandidatureRequest, je regroupe les règles sur le CV et la lettre ainsi que la décision d’autorisation de la demande. Le contrôleur reçoit alors une requête déjà contrôlée. Je distingue un utilisateur non autorisé d’un fichier invalide dans mes tests HTTP."
     },
     {
       "id": "laravel-022",
@@ -137,25 +158,29 @@
       "question": "Comment récupérer uniquement les données validées ?",
       "answer": "Utiliser validated ou safe sur une Form Request, puis sélectionner les champs attendus par l'opération.",
       "code": "$data = $request->safe()->only(['nom', 'email']);\n$user->update($data);",
-      "language": "php"
+      "language": "php",
+      "detail": "Avec $request->validated(), je sélectionne les données couvertes par les règles. Je fixe séparément l’auteur depuis la session et le statut initial côté serveur. Pour des objets imbriqués, je précise aussi les clés admises afin de maîtriser la structure transmise au modèle."
     },
     {
       "id": "laravel-023",
       "level": "Débutant",
       "question": "Quelle différence entre authentification et autorisation ?",
-      "answer": "L'authentification identifie l'utilisateur ; l'autorisation décide s'il peut effectuer une action sur une ressource donnée."
+      "answer": "L'authentification identifie l'utilisateur ; l'autorisation décide s'il peut effectuer une action sur une ressource donnée.",
+      "detail": "Un étudiant connecté est identifié, mais il ne doit modifier que ses propres candidatures encore ouvertes. Je teste le propriétaire, un autre étudiant et le responsable autorisé. Cette séparation évite de déduire un droit de modification de la seule présence d’une session."
     },
     {
       "id": "laravel-024",
       "level": "Débutant",
       "question": "À quoi servent les policies ?",
-      "answer": "À centraliser les règles d'autorisation liées à un modèle. Les appeler sur toutes les routes sensibles, y compris API."
+      "answer": "À centraliser les règles d'autorisation liées à un modèle. Les appeler sur toutes les routes sensibles, y compris API.",
+      "detail": "Une policy CandidaturePolicy peut centraliser view, update et delete. La méthode update compare le propriétaire au compte courant et vérifie le statut. Je réutilise la décision dans la vue pour afficher le bouton et côté serveur pour contrôler l’opération elle-même."
     },
     {
       "id": "laravel-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un gate ?",
-      "answer": "Une règle d'autorisation nommée, souvent adaptée à une capacité globale. Une policy organise plutôt les actions autour d'une ressource."
+      "answer": "Une règle d'autorisation nommée, souvent adaptée à une capacité globale. Une policy organise plutôt les actions autour d'une ressource.",
+      "detail": "Pour ouvrir une page de statistiques générales sans objet particulier, je définis une capacité consulter-statistiques et j’évalue le rôle de l’utilisateur. Quand plusieurs décisions concernent toutes une candidature précise, je les regroupe plutôt dans une policy pour conserver une organisation cohérente."
     },
     {
       "id": "laravel-026",
