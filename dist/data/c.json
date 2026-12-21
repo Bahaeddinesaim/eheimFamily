@@ -7,19 +7,22 @@
       "id": "c-001",
       "level": "Débutant",
       "question": "Que produit le préprocesseur C ?",
-      "answer": "Il développe les macros, traite les directives conditionnelles et inclut les en-têtes avant la compilation."
+      "answer": "Il développe les macros, traite les directives conditionnelles et inclut les en-têtes avant la compilation.",
+      "detail": "Avec une directive #include, le contenu utile de l’en-tête est intégré à l’unité de traduction. Les macros sont développées avant les étapes suivantes de compilation. Pour comprendre pourquoi une option conditionnelle sélectionne le mauvais code, j’examine la sortie obtenue avec l’option -E du compilateur."
     },
     {
       "id": "c-002",
       "level": "Débutant",
       "question": "À quoi sert un fichier .h ?",
-      "answer": "Il expose des déclarations partagées : types, fonctions et constantes. Les définitions non inline restent généralement dans un .c."
+      "answer": "Il expose des déclarations partagées : types, fonctions et constantes. Les définitions non inline restent généralement dans un .c.",
+      "detail": "Si deux fichiers utilisent une fonction de calcul, je place son prototype dans un en-tête commun et sa définition dans un fichier source. J’inclus aussi cet en-tête dans le fichier qui définit la fonction. Le compilateur peut ainsi détecter une signature incohérente. Des gardes évitent les inclusions répétées."
     },
     {
       "id": "c-003",
       "level": "Débutant",
       "question": "Quelle différence entre déclaration et définition ?",
-      "answer": "Une déclaration décrit un symbole ; une définition crée son stockage ou son corps. extern int total; déclare, int total = 0; définit."
+      "answer": "Une déclaration décrit un symbole ; une définition crée son stockage ou son corps. extern int total; déclare, int total = 0; définit.",
+      "detail": "Une déclaration comme extern int compteur; indique que la variable existe avec ce type. La définition int compteur = 0; fournit le stockage correspondant. Si plusieurs unités de traduction définissent le même symbole externe, l’édition des liens peut échouer. J’organise les fichiers pour qu’une seule définition soit fournie."
     },
     {
       "id": "c-004",
@@ -27,37 +30,43 @@
       "question": "Quel est le rôle de main ?",
       "answer": "C'est le point d'entrée d'un programme hébergé. int main(void) renvoie un statut à l'environnement.",
       "code": "int main(void) {\n    return 0;\n}",
-      "language": "c"
+      "language": "c",
+      "detail": "Pour un outil de traitement CSV, main reçoit les arguments, vérifie le chemin fourni puis appelle une fonction de traitement. Je conserve la logique métier dans cette fonction pour la tester indépendamment. Le résultat de main permet au script appelant de savoir si le traitement s’est terminé correctement."
     },
     {
       "id": "c-005",
       "level": "Débutant",
       "question": "Que signifie retourner zéro depuis main ?",
-      "answer": "Cela indique une terminaison réussie. EXIT_SUCCESS et EXIT_FAILURE rendent l'intention explicite."
+      "answer": "Cela indique une terminaison réussie. EXIT_SUCCESS et EXIT_FAILURE rendent l'intention explicite.",
+      "detail": "Un ordonnanceur peut interpréter ce statut comme un succès et lancer la suite du pipeline. Si mon programme n’a pas pu lire son fichier, j’émets un diagnostic sur stderr et je retourne EXIT_FAILURE. Une sortie texte apparemment normale ne suffit pas à communiquer l’état final au processus appelant."
     },
     {
       "id": "c-006",
       "level": "Débutant",
       "question": "Pourquoi initialiser une variable locale ?",
-      "answer": "Une variable automatique non initialisée peut avoir une valeur indéterminée ; la lire peut provoquer un comportement indéfini."
+      "answer": "Une variable automatique non initialisée peut avoir une valeur indéterminée ; la lire peut provoquer un comportement indéfini.",
+      "detail": "Pour compter les lignes valides, j’initialise le compteur à zéro avant la boucle. Une variable automatique locale non initialisée ne possède pas une valeur de départ fiable. Je teste aussi le fichier vide, car dans ce cas la boucle n’écrit jamais dans le compteur avant son affichage."
     },
     {
       "id": "c-007",
       "level": "Débutant",
       "question": "Quelle différence entre char et chaîne ?",
-      "answer": "char représente un caractère entier ; une chaîne C est une suite de char terminée par un octet nul."
+      "answer": "char représente un caractère entier ; une chaîne C est une suite de char terminée par un octet nul.",
+      "detail": "Le caractère 'A' peut être stocké dans un char. La chaîne \"A\" nécessite aussi un caractère nul final et occupe donc deux emplacements de char. Pour copier un nom, je prévois cette place supplémentaire. Je distingue également la taille en octets du nombre de caractères visibles en UTF-8."
     },
     {
       "id": "c-008",
       "level": "Débutant",
       "question": "À quoi sert sizeof ?",
-      "answer": "Il donne une taille en octets de type size_t. sizeof(char) vaut toujours 1, sans garantir qu'un octet comporte exactement huit bits."
+      "answer": "Il donne une taille en octets de type size_t. sizeof(char) vaut toujours 1, sans garantir qu'un octet comporte exactement huit bits.",
+      "detail": "Avec int notes[10], sizeof notes donne la taille totale en octets et sizeof notes[0] celle d’un élément. Leur quotient donne dix dans la portée du tableau. Dans une fonction recevant un paramètre tableau ajusté en pointeur, ce même calcul ne donne plus la longueur d’origine."
     },
     {
       "id": "c-009",
       "level": "Débutant",
       "question": "Que désigne un pointeur ?",
-      "answer": "Une valeur permettant de référencer un objet ou une fonction. Son type détermine les opérations et les accès valides."
+      "answer": "Une valeur permettant de référencer un objet ou une fonction. Son type détermine les opérations et les accès valides.",
+      "detail": "Si p contient l’adresse d’un compteur valide, *p permet de lire ou modifier ce compteur. Je distingue la valeur du pointeur, la donnée désignée et la durée de vie de cette donnée. Conserver l’adresse d’une variable locale après la fin de sa fonction rend son utilisation invalide."
     },
     {
       "id": "c-010",
@@ -65,19 +74,22 @@
       "question": "Comment obtenir l'adresse d'une variable ?",
       "answer": "Avec l'opérateur &, par exemple int *p = &x;. L'opérateur * permet ensuite d'accéder à l'objet pointé.",
       "code": "int x = 42;\nint *p = &x;\n*p = 7;",
-      "language": "c"
+      "language": "c",
+      "detail": "Je peux déclarer int total = 0 puis int *p = &total. L’opérateur & fournit l’adresse de total et *p permet d’accéder à la valeur à cet emplacement. Une fonction qui reçoit cette adresse peut donc écrire son résultat dans la variable de l’appelant."
     },
     {
       "id": "c-011",
       "level": "Débutant",
       "question": "Que signifie NULL ?",
-      "answer": "C'est une constante de pointeur nul : elle ne désigne aucun objet utilisable. La déréférencer est invalide."
+      "answer": "C'est une constante de pointeur nul : elle ne désigne aucun objet utilisable. La déréférencer est invalide.",
+      "detail": "Une recherche peut retourner un pointeur vers l’élément trouvé ou NULL en cas d’absence. Je vérifie le résultat avant de lire l’élément. Un pointeur non nul peut néanmoins être invalide après libération de la mémoire, donc je définis aussi clairement qui possède et libère la ressource."
     },
     {
       "id": "c-012",
       "level": "Débutant",
       "question": "Différence entre tableau et pointeur ?",
-      "answer": "Un tableau contient ses éléments ; un pointeur contient une référence. Un tableau se convertit souvent en pointeur vers son premier élément."
+      "answer": "Un tableau contient ses éléments ; un pointeur contient une référence. Un tableau se convertit souvent en pointeur vers son premier élément.",
+      "detail": "Un tableau de dix entiers possède dix emplacements contigus. Un pointeur peut désigner le premier puis être avancé vers le suivant. Dans de nombreuses expressions le tableau est converti en pointeur vers son premier élément, ce qui explique leur syntaxe proche. Leur comportement avec sizeof reste différent."
     },
     {
       "id": "c-013",
@@ -85,13 +97,15 @@
       "question": "Comment parcourir un tableau sans dépasser ses bornes ?",
       "answer": "Conserver sa longueur et utiliser des indices de 0 à longueur exclue. Le C ne vérifie pas automatiquement les bornes.",
       "code": "for (size_t i = 0; i < n; ++i) {\n    printf(\"%d\\n\", values[i]);\n}",
-      "language": "c"
+      "language": "c",
+      "detail": "Je transmets au traitement le tableau et son nombre d’éléments, puis j’utilise i < n en partant de zéro. Pour cinq valeurs, les seuls indices valides vont de zéro à quatre. Je teste explicitement n égal à zéro et à un pour vérifier les conditions aux limites."
     },
     {
       "id": "c-014",
       "level": "Débutant",
       "question": "Pourquoi scanf exige souvent & ?",
-      "answer": "La fonction doit écrire dans les variables ; elle reçoit donc leurs adresses. Un tableau de caractères fournit déjà l'adresse de ses éléments."
+      "answer": "La fonction doit écrire dans les variables ; elle reçoit donc leurs adresses. Un tableau de caractères fournit déjà l'adresse de ses éléments.",
+      "detail": "Pour lire un entier avec le format %d, scanf doit recevoir un int* afin de pouvoir écrire dans la variable de l’appelant. Je passe donc &age puis je vérifie qu’une conversion a réussi. Si le texte est invalide, je n’utilise pas la variable comme si elle contenait une saisie correcte."
     },
     {
       "id": "c-015",
@@ -99,67 +113,78 @@
       "question": "Pourquoi préférer fgets pour lire une ligne ?",
       "answer": "fgets borne la lecture selon la capacité fournie et conserve éventuellement le retour à la ligne. Il faut vérifier son résultat.",
       "code": "char ligne[128];\nif (fgets(ligne, sizeof ligne, stdin) != NULL) {\n    puts(ligne);\n}",
-      "language": "c"
+      "language": "c",
+      "detail": "Pour lire un nom contenant des espaces, je donne à fgets le tampon et sa taille. Je contrôle le retour, puis la présence éventuelle du saut de ligne. S’il manque, je vérifie si la saisie dépasse la capacité prévue avant de prendre la suite pour une nouvelle réponse."
     },
     {
       "id": "c-016",
       "level": "Débutant",
       "question": "Quelle différence entre = et == ?",
-      "answer": "= effectue une affectation ; == compare deux valeurs et produit 0 ou 1."
+      "answer": "= effectue une affectation ; == compare deux valeurs et produit 0 ou 1.",
+      "detail": "Dans if (statut = 1), l’affectation modifie statut et la valeur obtenue rend la condition vraie. Avec statut == 1, je compare sans modifier la variable. J’active les avertissements du compilateur et je teste aussi un statut initial égal à zéro pour détecter une branche toujours prise."
     },
     {
       "id": "c-017",
       "level": "Débutant",
       "question": "Que font les opérateurs logiques ET et OU ?",
-      "answer": "Ils combinent des conditions avec court-circuit : le second opérande n'est évalué que si nécessaire."
+      "answer": "Ils combinent des conditions avec court-circuit : le second opérande n'est évalué que si nécessaire.",
+      "detail": "Dans p != NULL && *p > 0, la seconde expression n’est évaluée que si la première est vraie. Pour ||, une première condition vraie suffit à court-circuiter la seconde. Je garde cette évaluation conditionnelle en tête si une fonction appelée dans une condition a des effets de bord."
     },
     {
       "id": "c-018",
       "level": "Débutant",
       "question": "À quoi sert const ?",
-      "answer": "Il interdit la modification par cette expression qualifiée. Il ne garantit pas que l'objet sous-jacent soit une constante de compilation."
+      "answer": "Il interdit la modification par cette expression qualifiée. Il ne garantit pas que l'objet sous-jacent soit une constante de compilation.",
+      "detail": "Pour calculer une moyenne, un paramètre const int *notes indique que je ne modifie pas les éléments par ce pointeur. Avec int * const p, c’est l’adresse conservée dans p qui est fixe. Cette distinction permet de documenter séparément les données accessibles et le déplacement du pointeur."
     },
     {
       "id": "c-019",
       "level": "Débutant",
       "question": "Quelle différence entre i++ et ++i ?",
-      "answer": "Les deux incrémentent i ; le premier produit l'ancienne valeur, le second la nouvelle."
+      "answer": "Les deux incrémentent i ; le premier produit l'ancienne valeur, le second la nouvelle.",
+      "detail": "Si i vaut trois, affecter i++ à une autre variable lui donne trois puis i devient quatre. Avec ++i, la valeur récupérée est quatre. Dans une boucle où le résultat de l’expression est ignoré, les deux avancent le compteur. Je sépare les modifications des calculs complexes pour garder un ordre clair."
     },
     {
       "id": "c-020",
       "level": "Débutant",
       "question": "Quand utiliser une boucle do while ?",
-      "answer": "Lorsque le corps doit s'exécuter au moins une fois, par exemple pour demander puis vérifier une saisie."
+      "answer": "Lorsque le corps doit s'exécuter au moins une fois, par exemple pour demander puis vérifier une saisie.",
+      "detail": "Pour demander une quantité à l’utilisateur, je dois afficher le message et tenter une première lecture avant de décider si la valeur est valide. Une boucle do while correspond à cette logique. Je prévois aussi une sortie si la lecture échoue définitivement, afin de ne pas répéter indéfiniment la demande."
     },
     {
       "id": "c-021",
       "level": "Débutant",
       "question": "Que fait break ?",
-      "answer": "Il quitte la boucle ou le switch le plus proche. Il ne quitte pas automatiquement toutes les boucles imbriquées."
+      "answer": "Il quitte la boucle ou le switch le plus proche. Il ne quitte pas automatiquement toutes les boucles imbriquées.",
+      "detail": "Quand je cherche la première occurrence d’une référence, je mémorise son indice puis je quitte la boucle avec break. Cela évite de parcourir les éléments restants. Dans des boucles imbriquées, seule la boucle la plus proche est quittée. Une fonction dédiée peut simplifier une sortie complète."
     },
     {
       "id": "c-022",
       "level": "Débutant",
       "question": "Que fait continue ?",
-      "answer": "Il passe à l'itération suivante de la boucle ; dans un for, l'expression d'incrémentation reste exécutée."
+      "answer": "Il passe à l'itération suivante de la boucle ; dans un for, l'expression d'incrémentation reste exécutée.",
+      "detail": "Pour calculer une moyenne sur les mesures valides, je compte les rejets puis je passe directement à l’itération suivante pour les lignes invalides. La somme et le nombre de mesures retenues évoluent ensemble. Dans un while, je veille à avancer la lecture avant continue pour éviter de retraiter la même donnée."
     },
     {
       "id": "c-023",
       "level": "Débutant",
       "question": "Pourquoi terminer un case par break ?",
-      "answer": "Sans break ou autre sortie, l'exécution continue dans le case suivant : c'est le fallthrough."
+      "answer": "Sans break ou autre sortie, l'exécution continue dans le case suivant : c'est le fallthrough.",
+      "detail": "Dans un switch sur un menu, le traitement du choix 1 pourrait se poursuivre dans le choix 2 si rien ne l’arrête. Je termine donc les branches indépendantes par break ou return. Si plusieurs choix partagent volontairement la même action, je regroupe leurs étiquettes et rends cette intention visible."
     },
     {
       "id": "c-024",
       "level": "Débutant",
       "question": "Comment passer une variable à une fonction ?",
-      "answer": "Le C passe les arguments par valeur. Pour modifier l'objet appelant, transmettre un pointeur vers cet objet."
+      "answer": "Le C passe les arguments par valeur. Pour modifier l'objet appelant, transmettre un pointeur vers cet objet.",
+      "detail": "Pour une fonction doubler(int x), modifier x change uniquement la copie locale. Pour modifier un compteur fourni par l’appelant, je peux passer son adresse et écrire via le pointeur. Ce pointeur lui-même reste copié. Pour un résultat simple, retourner la nouvelle valeur est souvent plus lisible."
     },
     {
       "id": "c-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un prototype de fonction ?",
-      "answer": "Une déclaration précisant le type de retour et les paramètres ; elle permet au compilateur de contrôler les appels."
+      "answer": "Une déclaration précisant le type de retour et les paramètres ; elle permet au compilateur de contrôler les appels.",
+      "detail": "Le prototype double moyenne(const int *notes, size_t n) permet de contrôler le nombre et le type des arguments avant de voir le corps de la fonction. Je l’expose dans l’en-tête du module. Je documente aussi le comportement lorsque n vaut zéro, que la signature seule ne précise pas."
     },
     {
       "id": "c-026",

@@ -7,151 +7,176 @@
       "id": "reseaux-001",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un réseau informatique ?",
-      "answer": "Un ensemble d'équipements échangeant des données selon des protocoles et une infrastructure de communication."
+      "answer": "Un ensemble d'équipements échangeant des données selon des protocoles et une infrastructure de communication.",
+      "detail": "Dans une école, les ordinateurs peuvent partager une imprimante locale et accéder à un serveur distant. Je distingue le support physique ou Wi-Fi, l’adressage des équipements et les services utilisés. Une connexion au réseau local peut fonctionner alors que l’accès Internet est indisponible."
     },
     {
       "id": "reseaux-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un protocole ?",
-      "answer": "Un ensemble de règles définissant format, ordre et interprétation des échanges entre participants."
+      "answer": "Un ensemble de règles définissant format, ordre et interprétation des échanges entre participants.",
+      "detail": "Pour consulter une offre, le navigateur envoie une demande HTTP dont la méthode, les en-têtes et le statut de réponse ont un sens commun au serveur et au client. Ce contrat permet à deux logiciels différents de communiquer. Un problème de format applicatif peut subsister malgré une connexion réseau fonctionnelle."
     },
     {
       "id": "reseaux-003",
       "level": "Débutant",
       "question": "À quoi sert le modèle OSI ?",
-      "answer": "Il sépare les fonctions réseau en sept couches pour raisonner sur communication et diagnostic."
+      "answer": "Il sépare les fonctions réseau en sept couches pour raisonner sur communication et diagnostic.",
+      "detail": "Si une page ne charge pas, je distingue la liaison locale, le routage IP, le transport et la réponse applicative. Recevoir une réponse HTTP 404 montre déjà qu’un serveur a pu répondre. Je concentre alors le diagnostic sur le chemin demandé ou l’application qui sert cette route."
     },
     {
       "id": "reseaux-004",
       "level": "Débutant",
       "question": "Quelles sont les couches TCP/IP ?",
-      "answer": "Une représentation courante distingue accès réseau, Internet, transport et application."
+      "answer": "Une représentation courante distingue accès réseau, Internet, transport et application.",
+      "detail": "Lors d’une consultation web en HTTP sur TCP, HTTP décrit la requête, TCP transporte les octets, IP permet leur acheminement et Ethernet ou Wi-Fi assure la transmission locale. Ce découpage explique pourquoi je peux changer de connexion locale sans devoir réécrire le protocole de mon application."
     },
     {
       "id": "reseaux-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une adresse IP ?",
-      "answer": "Un identifiant logique d'interface utilisé pour acheminer les paquets dans un réseau IP."
+      "answer": "Un identifiant logique d'interface utilisé pour acheminer les paquets dans un réseau IP.",
+      "detail": "Un ordinateur connecté au Wi-Fi et à un réseau privé peut disposer de plusieurs adresses. L’adresse utilisée pour joindre un service dépend notamment de sa route. Je distingue donc l’adresse de l’interface locale, le nom de la machine et l’adresse observée après une traduction réseau."
     },
     {
       "id": "reseaux-006",
       "level": "Débutant",
       "question": "IPv4 et IPv6 diffèrent-ils ?",
-      "answer": "IPv4 utilise 32 bits d'adresse ; IPv6 en utilise 128 et modifie plusieurs mécanismes réseau."
+      "answer": "IPv4 utilise 32 bits d'adresse ; IPv6 en utilise 128 et modifie plusieurs mécanismes réseau.",
+      "detail": "Une adresse IPv4 comporte 32 bits et une adresse IPv6 128 bits. Un service peut publier les deux et des clients différents peuvent choisir des chemins différents. Quand une application fonctionne seulement sur certains réseaux, je compare la disponibilité réelle des deux familles d’adresses et la résolution du nom."
     },
     {
       "id": "reseaux-007",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un masque de sous-réseau ?",
-      "answer": "Il distingue la partie réseau de la partie hôte d'une adresse IPv4."
+      "answer": "Il distingue la partie réseau de la partie hôte d'une adresse IPv4.",
+      "detail": "Pour une interface 192.168.10.20 avec le masque 255.255.255.0, les 24 premiers bits définissent le préfixe local. Une destination 192.168.10.30 est donc normalement joignable directement. Pour 192.168.11.30, l’hôte cherche une route appropriée vers un autre réseau."
     },
     {
       "id": "reseaux-008",
       "level": "Débutant",
       "question": "Que signifie /24 en CIDR ?",
-      "answer": "Les 24 premiers bits identifient le réseau ; en IPv4, il reste 8 bits pour les adresses du bloc."
+      "answer": "Les 24 premiers bits identifient le réseau ; en IPv4, il reste 8 bits pour les adresses du bloc.",
+      "detail": "Sur le réseau IPv4 192.168.1.0/24, il reste huit bits pour les adresses, soit 256 combinaisons. Dans un sous-réseau classique, les adresses réseau et de diffusion laissent 254 adresses d’hôtes. Je déduis ensuite les réservations internes, comme la passerelle, pour dimensionner le parc disponible."
     },
     {
       "id": "reseaux-009",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une adresse privée ?",
-      "answer": "Une adresse réservée à un usage interne, non routable directement sur l'Internet public."
+      "answer": "Une adresse réservée à un usage interne, non routable directement sur l'Internet public.",
+      "detail": "Deux foyers peuvent employer simultanément 192.168.1.10 sans conflit puisqu’ils utilisent des réseaux séparés. Une traduction d’adresse permet couramment aux postes de sortir sur Internet en IPv4. En reliant deux réseaux privés qui se chevauchent, il faudra toutefois résoudre l’ambiguïté d’adressage."
     },
     {
       "id": "reseaux-010",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une adresse publique ?",
-      "answer": "Une adresse utilisable pour le routage Internet selon attribution, annonces et filtrage."
+      "answer": "Une adresse utilisable pour le routage Internet selon attribution, annonces et filtrage.",
+      "detail": "Une entreprise peut publier son portail sur une adresse publique tout en conservant ses bases sur des adresses internes. L’adresse publique est destinée au routage global. L’accès à un service précis dépend encore de la configuration du réseau, des règles de trafic et du processus qui doit répondre."
     },
     {
       "id": "reseaux-011",
       "level": "Débutant",
       "question": "À quoi sert une passerelle par défaut ?",
-      "answer": "Elle reçoit les paquets destinés à des réseaux sans route plus spécifique."
+      "answer": "Elle reçoit les paquets destinés à des réseaux sans route plus spécifique.",
+      "detail": "Un poste peut communiquer avec une imprimante de son sous-réseau malgré une passerelle par défaut incorrecte. Les destinations extérieures sans route plus spécifique deviennent en revanche inaccessibles. Cette différence aide à distinguer un problème de liaison locale d’un problème d’acheminement vers les autres réseaux."
     },
     {
       "id": "reseaux-012",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un routeur ?",
-      "answer": "Un équipement acheminant des paquets entre réseaux selon sa table de routage."
+      "answer": "Un équipement acheminant des paquets entre réseaux selon sa table de routage.",
+      "detail": "Pour joindre le réseau d’un autre établissement, le routeur examine l’adresse IP de destination et choisit la route dont le préfixe correspond le plus précisément. Il transmet ensuite le paquet au prochain saut. Plusieurs routeurs peuvent ainsi participer à un trajet sans connaître chaque équipement du réseau final."
     },
     {
       "id": "reseaux-013",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un switch ?",
-      "answer": "Un équipement reliant des interfaces au niveau liaison, généralement en transmettant selon les adresses MAC."
+      "answer": "Un équipement reliant des interfaces au niveau liaison, généralement en transmettant selon les adresses MAC.",
+      "detail": "Quand une trame arrive, le commutateur apprend l’association entre son adresse MAC source et son port dans le VLAN. Pour une destination connue, il dirige ensuite la trame vers le port approprié. Si la destination est inconnue, il peut diffuser la trame sur les autres ports du même VLAN."
     },
     {
       "id": "reseaux-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une adresse MAC ?",
-      "answer": "Une adresse de couche liaison utilisée notamment sur Ethernet ; elle n'est pas une identité de sécurité fiable."
+      "answer": "Une adresse de couche liaison utilisée notamment sur Ethernet ; elle n'est pas une identité de sécurité fiable.",
+      "detail": "Quand un poste contacte un serveur distant, la trame Ethernet locale vise généralement la MAC de la passerelle. Le paquet conserve comme destination IP celle du serveur tant qu’aucune traduction ne la modifie. Les adresses de liaison sont reconstruites à chaque segment, ce qui distingue leurs rôles."
     },
     {
       "id": "reseaux-015",
       "level": "Débutant",
       "question": "À quoi sert ARP ?",
-      "answer": "En IPv4, il découvre l'adresse MAC correspondant à une adresse IP locale."
+      "answer": "En IPv4, il découvre l'adresse MAC correspondant à une adresse IP locale.",
+      "detail": "Pour transmettre en IPv4 à une imprimante du même segment, le poste utilise ARP afin de retrouver l’adresse MAC associée à son IP et peut garder ce résultat temporairement. Pour un serveur distant, il cherche plutôt la MAC du prochain saut. IPv6 s’appuie sur Neighbor Discovery pour cette fonction."
     },
     {
       "id": "reseaux-016",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un port réseau ?",
-      "answer": "Un numéro utilisé par les protocoles de transport pour distinguer les services ou conversations sur une adresse."
+      "answer": "Un numéro utilisé par les protocoles de transport pour distinguer les services ou conversations sur une adresse.",
+      "detail": "Une machine peut héberger un serveur web et une base sur la même adresse IP. Le protocole de transport et le port permettent de diriger les données vers le bon service. Le client dispose également d’un port source, souvent temporaire, pour distinguer ses connexions simultanées."
     },
     {
       "id": "reseaux-017",
       "level": "Débutant",
       "question": "Qu'est-ce que TCP ?",
-      "answer": "Un transport connecté fournissant un flux d'octets fiable et ordonné avec contrôle de flux et congestion."
+      "answer": "Un transport connecté fournissant un flux d'octets fiable et ordonné avec contrôle de flux et congestion.",
+      "detail": "Pour transférer un rapport, l’application peut recevoir un flux ordonné malgré des pertes de segments, grâce aux acquittements et retransmissions de TCP. Une lecture applicative ne correspond pas nécessairement à un envoi unique. Je prévois donc une longueur ou un délimiteur quand mon protocole doit distinguer plusieurs messages."
     },
     {
       "id": "reseaux-018",
       "level": "Débutant",
       "question": "Qu'est-ce qu'UDP ?",
-      "answer": "Un transport de datagrammes sans garantie intégrée de livraison, d'ordre ou de retransmission."
+      "answer": "Un transport de datagrammes sans garantie intégrée de livraison, d'ordre ou de retransmission.",
+      "detail": "Un envoi UDP transmet un datagramme avec ses limites, sans garantie intégrée de livraison ni de réordonnancement. Si un capteur envoie une mesure par seconde, je peux inclure un numéro de séquence pour détecter les absences. L’application décide ensuite si la mesure perdue doit être redemandée."
     },
     {
       "id": "reseaux-019",
       "level": "Débutant",
       "question": "Quand choisir UDP ?",
-      "answer": "Lorsque l'application gère les pertes ou privilégie la latence, comme certains usages temps réel ou protocoles spécialisés."
+      "answer": "Lorsque l'application gère les pertes ou privilégie la latence, comme certains usages temps réel ou protocoles spécialisés.",
+      "detail": "Dans une conversation audio en direct, une trame arrivée trop tard peut être moins utile que la suivante. Je préfère alors une stratégie qui privilégie la latence et tolère certaines pertes. Je prévois tout de même la gestion de congestion, un tampon adapté et des indicateurs de qualité."
     },
     {
       "id": "reseaux-020",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une connexion TCP ?",
-      "answer": "Un état partagé entre extrémités, identifié par adresses et ports source et destination."
+      "answer": "Un état partagé entre extrémités, identifié par adresses et ports source et destination.",
+      "detail": "Deux connexions vers la même adresse et le même port serveur peuvent être distinguées par leurs adresses et ports source. Avant l’échange habituel, les deux extrémités synchronisent leur état. Une connexion établie confirme la disponibilité du transport mais ne prouve pas que le traitement métier réussira."
     },
     {
       "id": "reseaux-021",
       "level": "Débutant",
       "question": "À quoi sert DNS ?",
-      "answer": "Il résout des noms vers des données comme adresses IP, serveurs de courrier ou alias."
+      "answer": "Il résout des noms vers des données comme adresses IP, serveurs de courrier ou alias.",
+      "detail": "Pour ouvrir un portail, le client demande au résolveur les adresses associées à son nom. Une réponse peut provenir du cache pendant sa durée de validité. Après un changement d’hébergement, deux utilisateurs peuvent donc obtenir temporairement des résultats différents sans que la nouvelle configuration soit nécessairement incorrecte."
     },
     {
       "id": "reseaux-022",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un enregistrement A ?",
-      "answer": "Un enregistrement DNS associant un nom à une adresse IPv4."
+      "answer": "Un enregistrement DNS associant un nom à une adresse IPv4.",
+      "detail": "Si un nom de portail doit être associé à une adresse IPv4, je publie une entrée A. Plusieurs adresses peuvent être retournées pour un même nom. Je vérifie ensuite que l’application et le certificat correspondent aussi au nom prévu, car la résolution seule ne fournit pas le contenu web."
     },
     {
       "id": "reseaux-023",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un enregistrement AAAA ?",
-      "answer": "Un enregistrement DNS associant un nom à une adresse IPv6."
+      "answer": "Un enregistrement DNS associant un nom à une adresse IPv6.",
+      "detail": "Un domaine qui publie à la fois A et AAAA peut servir des clients IPv4 et IPv6. Je vérifie que le service est joignable sur les deux chemins. Publier une adresse IPv6 avant que l’infrastructure correspondante soit prête peut créer des délais ou des échecs pour certains utilisateurs."
     },
     {
       "id": "reseaux-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un CNAME ?",
-      "answer": "Un alias DNS vers un autre nom ; il est soumis à des contraintes de coexistence d'enregistrements."
+      "answer": "Un alias DNS vers un autre nom ; il est soumis à des contraintes de coexistence d'enregistrements.",
+      "detail": "Je peux faire de www un alias du nom attribué par un hébergeur. Le résolveur poursuit alors la recherche vers la cible. Le navigateur conserve l’URL saisie, contrairement à une redirection HTTP. Je configure donc aussi le nom personnalisé sur l’hébergeur et le certificat correspondant."
     },
     {
       "id": "reseaux-025",
       "level": "Débutant",
       "question": "Qu'est-ce que DHCP ?",
-      "answer": "Un protocole distribuant automatiquement des paramètres comme adresse IP, passerelle et serveurs DNS."
+      "answer": "Un protocole distribuant automatiquement des paramètres comme adresse IP, passerelle et serveurs DNS.",
+      "detail": "À son arrivée sur le Wi-Fi, un poste peut obtenir une adresse, un masque, une passerelle et des résolveurs DNS pour une durée donnée. Le bail permet de réutiliser les adresses disponibles. Si plusieurs nouveaux postes échouent à se connecter, je vérifie notamment la capacité restante de la plage attribuable."
     },
     {
       "id": "reseaux-026",

@@ -7,13 +7,15 @@
       "id": "cpp-001",
       "level": "Débutant",
       "question": "Qu'apporte C++ par rapport à C ?",
-      "answer": "Des abstractions comme classes, templates et RAII, tout en permettant un contrôle fin des ressources."
+      "answer": "Des abstractions comme classes, templates et RAII, tout en permettant un contrôle fin des ressources.",
+      "detail": "Pour traiter une suite de mesures, std::vector gère le stockage et std::sort fournit un tri générique. Je peux encapsuler les règles de validation dans une classe. Les destructeurs libèrent automatiquement les ressources détenues lorsque les objets locaux quittent leur portée, y compris lors de nombreuses sorties anticipées."
     },
     {
       "id": "cpp-002",
       "level": "Débutant",
       "question": "Que fait std::cout ?",
-      "answer": "Il écrit dans le flux de sortie standard avec des opérateurs typés."
+      "answer": "Il écrit dans le flux de sortie standard avec des opérateurs typés.",
+      "detail": "Pour afficher une référence et une quantité, je combine les valeurs avec l’opérateur << sans construire manuellement une chaîne de format. Je termine généralement la ligne avec '\\n'. std::endl ajoute aussi un vidage explicite du tampon, qui peut coûter cher si je l’utilise sur chaque ligne d’un export."
     },
     {
       "id": "cpp-003",
@@ -21,73 +23,85 @@
       "question": "Pourquoi préférer nullptr à NULL ?",
       "answer": "nullptr possède un type dédié et évite les ambiguïtés avec les surcharges entières.",
       "code": "void afficher(int);\nvoid afficher(const char*);\nafficher(nullptr); // Choisit le pointeur",
-      "language": "cpp"
+      "language": "cpp",
+      "detail": "Avec deux surcharges qui acceptent respectivement un entier et un pointeur, une constante entière représentant zéro peut sélectionner la version entière ou créer une ambiguïté selon le contexte. nullptr exprime directement l’absence de pointeur. Je l’utilise pour indiquer clairement quelle famille de paramètres je souhaite appeler."
     },
     {
       "id": "cpp-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une référence ?",
-      "answer": "Un alias d'objet qui doit être initialisé ; elle ne se réaffecte pas comme un pointeur."
+      "answer": "Un alias d'objet qui doit être initialisé ; elle ne se réaffecte pas comme un pointeur.",
+      "detail": "Si je déclare int& alias = total, modifier alias modifie total. Une référence doit être liée à son initialisation et ne peut pas être redirigée ensuite. Pour une lecture d’un gros objet sans copie, je prends une référence constante en vérifiant que l’objet reste vivant pendant toute son utilisation."
     },
     {
       "id": "cpp-005",
       "level": "Débutant",
       "question": "Quelle différence entre class et struct ?",
-      "answer": "Les accès et héritages sont privés par défaut pour class, publics pour struct."
+      "answer": "Les accès et héritages sont privés par défaut pour class, publics pour struct.",
+      "detail": "Avec struct, les membres et l’héritage sont publics par défaut, alors qu’avec class ils sont privés par défaut. Les deux peuvent avoir des constructeurs et des méthodes. J’utilise volontiers struct pour une paire de coordonnées simple et class pour un compte dont les opérations doivent préserver des règles."
     },
     {
       "id": "cpp-006",
       "level": "Débutant",
       "question": "À quoi sert un constructeur ?",
-      "answer": "Il initialise un objet et établit ses invariants avant utilisation."
+      "answer": "Il initialise un objet et établit ses invariants avant utilisation.",
+      "detail": "Pour une ligne de commande, j’initialise la référence et la quantité dans la liste d’initialisation. Je refuse ensuite les valeurs incompatibles avec les règles métier. Les membres sont construits dans leur ordre de déclaration, ce qui compte si l’initialisation d’un membre utilise la valeur d’un autre."
     },
     {
       "id": "cpp-007",
       "level": "Débutant",
       "question": "À quoi sert un destructeur ?",
-      "answer": "Il libère les ressources détenues quand la durée de vie de l'objet se termine."
+      "answer": "Il libère les ressources détenues quand la durée de vie de l'objet se termine.",
+      "detail": "Lorsqu’un flux de fichier local quitte sa portée, son destructeur libère la ressource. Cette gestion liée à la durée de vie de l’objet simplifie les retours anticipés. Si je dois signaler une erreur de finalisation d’écriture, je vérifie explicitement le flux avant de quitter la fonction."
     },
     {
       "id": "cpp-008",
       "level": "Débutant",
       "question": "Que signifie public ?",
-      "answer": "Les membres publics sont accessibles par les utilisateurs du type."
+      "answer": "Les membres publics sont accessibles par les utilisateurs du type.",
+      "detail": "Une méthode publique valider() est utilisable par le code client d’une commande. Elle forme une partie de son contrat. Je précise les états dans lesquels cet appel est valable et le comportement en cas d’échec afin que le reste du programme ne dépende pas de la représentation interne."
     },
     {
       "id": "cpp-009",
       "level": "Débutant",
       "question": "Que signifie private ?",
-      "answer": "Les membres privés sont accessibles par la classe et ses amis, pas directement par ses utilisateurs."
+      "answer": "Les membres privés sont accessibles par la classe et ses amis, pas directement par ses utilisateurs.",
+      "detail": "Si le solde d’un portefeuille est privé, le code extérieur passe par une opération de crédit ou de débit. La classe peut vérifier les montants et préserver ses invariants. L’accès privé agit au niveau du langage et sert à organiser le contrat entre les composants du programme."
     },
     {
       "id": "cpp-010",
       "level": "Débutant",
       "question": "Que signifie protected ?",
-      "answer": "Le membre est accessible dans la classe et ses classes dérivées selon les règles du langage."
+      "answer": "Le membre est accessible dans la classe et ses classes dérivées selon les règles du langage.",
+      "detail": "Dans une classe de base Exporteur, une méthode protégée peut préparer les métadonnées nécessaires aux classes dérivées. Je garde les détails de stockage privés et j’expose seulement les opérations dont les dérivations ont besoin. Cela réduit le couplage lorsque je modifie la représentation interne."
     },
     {
       "id": "cpp-011",
       "level": "Débutant",
       "question": "À quoi sert const sur une méthode ?",
-      "answer": "Elle interdit les modifications ordinaires des membres via this ; les membres mutable constituent une exception."
+      "answer": "Elle interdit les modifications ordinaires des membres via this ; les membres mutable constituent une exception.",
+      "detail": "Une méthode double total() const peut être appelée sur une référence constante à une facture. Elle s’engage à ne pas modifier directement les membres ordinaires de cette instance. Cette précision permet de transmettre les factures à des fonctions de lecture sans copie et de détecter des modifications involontaires à la compilation."
     },
     {
       "id": "cpp-012",
       "level": "Débutant",
       "question": "Qu'est-ce que la surcharge ?",
-      "answer": "Plusieurs fonctions partagent un nom avec des signatures distinctes ; la résolution choisit un candidat."
+      "answer": "Plusieurs fonctions partagent un nom avec des signatures distinctes ; la résolution choisit un candidat.",
+      "detail": "Pour afficher un entier ou une chaîne, je peux définir deux fonctions afficher dont les types de paramètres diffèrent. Le compilateur choisit la meilleure correspondance selon les arguments. Changer seulement le type de retour ne suffit pas pour créer deux surcharges, car l’appel peut ignorer le résultat."
     },
     {
       "id": "cpp-013",
       "level": "Débutant",
       "question": "Qu'est-ce que l'encapsulation ?",
-      "answer": "Une classe protège son état et expose des opérations qui préservent ses invariants."
+      "answer": "Une classe protège son état et expose des opérations qui préservent ses invariants.",
+      "detail": "Dans une classe Intervalle, je vérifie que la fin suit le début. Si les deux champs sont modifiables librement, un appelant peut créer une incohérence. Je propose une opération qui valide les deux nouvelles bornes ensemble avant de remplacer les anciennes valeurs et je teste les intervalles inversés."
     },
     {
       "id": "cpp-014",
       "level": "Débutant",
       "question": "Pourquoi utiliser std::string ?",
-      "answer": "Il gère la mémoire et la longueur d'une chaîne, contrairement à un simple pointeur de caractères."
+      "answer": "Il gère la mémoire et la longueur d'une chaîne, contrairement à un simple pointeur de caractères.",
+      "detail": "Avec std::string, la longueur et le stockage sont gérés par l’objet. Je peux concaténer un prénom et un nom sans dimensionner manuellement un tampon. Pour fournir c_str() à une API C, je m’assure que la chaîne reste vivante et ne subit pas de modification invalidant le pointeur."
     },
     {
       "id": "cpp-015",
@@ -95,37 +109,43 @@
       "question": "Pourquoi utiliser std::vector ?",
       "answer": "Il fournit un tableau dynamique contigu avec gestion automatique de mémoire.",
       "code": "std::vector<int> notes{12, 15};\nnotes.push_back(18);",
-      "language": "cpp"
+      "language": "cpp",
+      "detail": "Pour lire un fichier dont je ne connais pas le nombre de lignes, j’ajoute progressivement les valeurs au vector. Ses éléments sont contigus dans le cas général, ce qui facilite les parcours. Quand je connais une estimation fiable, reserve peut limiter les réallocations pendant le chargement."
     },
     {
       "id": "cpp-016",
       "level": "Débutant",
       "question": "Quelle différence entre size et capacity ?",
-      "answer": "size compte les éléments construits ; capacity indique le nombre stockable sans réallocation."
+      "answer": "size compte les éléments construits ; capacity indique le nombre stockable sans réallocation.",
+      "detail": "Après reserve(100), un vector initialement vide peut stocker au moins cent éléments avant une nouvelle allocation mais sa taille reste zéro. Écrire directement à l’indice cinq serait donc invalide. Je passe par push_back pour ajouter des éléments ou resize pour créer la taille logique souhaitée."
     },
     {
       "id": "cpp-017",
       "level": "Débutant",
       "question": "Que fait push_back ?",
-      "answer": "Il ajoute un élément en fin de vecteur, avec réallocation éventuelle."
+      "answer": "Il ajoute un élément en fin de vecteur, avec réallocation éventuelle.",
+      "detail": "À chaque appel, le vector construit un élément à la fin et augmente sa taille. Si la capacité est insuffisante, il peut déplacer les éléments vers une autre zone mémoire. Je ne conserve donc pas de pointeur vers une ancienne ligne pendant des ajouts susceptibles de réallouer le stockage."
     },
     {
       "id": "cpp-018",
       "level": "Débutant",
       "question": "Que fait at ?",
-      "answer": "Il accède avec vérification de borne et lance std::out_of_range en cas d'indice invalide."
+      "answer": "Il accède avec vérification de borne et lance std::out_of_range en cas d'indice invalide.",
+      "detail": "Pour un vector de trois éléments, at(3) lève std::out_of_range puisque les indices valides vont de zéro à deux. Cette vérification est utile quand la position provient d’un fichier. Je peux alors signaler l’enregistrement incorrect au lieu de poursuivre avec un accès hors limites."
     },
     {
       "id": "cpp-019",
       "level": "Débutant",
       "question": "Que signifie auto ?",
-      "answer": "Le compilateur déduit le type depuis l'initialiseur ; ce n'est pas un typage dynamique."
+      "answer": "Le compilateur déduit le type depuis l'initialiseur ; ce n'est pas un typage dynamique.",
+      "detail": "Avec auto copie = objet, je peux obtenir une copie même si l’expression d’origine désigne une référence. Avec auto& cible = objet, les modifications touchent l’original. Je choisis donc explicitement la référence et la constance lorsque je parcours une collection d’objets coûteux à copier."
     },
     {
       "id": "cpp-020",
       "level": "Débutant",
       "question": "À quoi sert une boucle range-for ?",
-      "answer": "Elle parcourt les éléments d'une plage sans gérer explicitement un indice."
+      "answer": "Elle parcourt les éléments d'une plage sans gérer explicitement un indice.",
+      "detail": "Pour parcourir toutes les mesures, j’écris for (auto& mesure : mesures) lorsque je veux normaliser les éléments en place. Avec auto seul, je modifierais une copie pour des valeurs ordinaires. Je garde une boucle indexée si le traitement doit comparer chaque mesure à la précédente."
     },
     {
       "id": "cpp-021",
@@ -133,31 +153,36 @@
       "question": "Pourquoi écrire const auto& dans une boucle ?",
       "answer": "Pour lire les éléments sans copie et sans permettre leur modification.",
       "code": "for (const auto& nom : noms) {\n    std::cout << nom << \"\\n\";\n}",
-      "language": "cpp"
+      "language": "cpp",
+      "detail": "Pour générer un rapport à partir d’un vector de commandes, const auto& commande évite de recopier chaque objet avec ses lignes. Le compilateur empêche aussi une modification accidentelle via la référence. Pour des entiers simples, une copie par valeur peut être tout aussi claire et peu coûteuse."
     },
     {
       "id": "cpp-022",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un namespace ?",
-      "answer": "Un espace de noms organise les symboles et réduit les collisions de noms."
+      "answer": "Un espace de noms organise les symboles et réduit les collisions de noms.",
+      "detail": "Deux bibliothèques peuvent déclarer une fonction lire sans conflit si elles vivent dans des espaces différents. Je peux donc appeler csv::lire puis json::lire dans le même fichier. Les noms qualifiés rendent aussi la provenance de chaque opération visible quand je relis le pipeline."
     },
     {
       "id": "cpp-023",
       "level": "Débutant",
       "question": "Pourquoi éviter using namespace std dans un en-tête ?",
-      "answer": "Il pollue tous les fichiers qui incluent l'en-tête et peut rendre des noms ambigus."
+      "answer": "Il pollue tous les fichiers qui incluent l'en-tête et peut rendre des noms ambigus.",
+      "detail": "Un en-tête est inclus dans plusieurs fichiers. Une directive globale peut importer des noms dans chacun et créer des ambiguïtés avec une autre bibliothèque. Je qualifie donc les types comme std::vector dans l’interface publique et je limite les éventuels raccourcis à la portée locale qui les utilise."
     },
     {
       "id": "cpp-024",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une exception ?",
-      "answer": "Un mécanisme de propagation d'erreur qui déroule la pile jusqu'à un gestionnaire compatible."
+      "answer": "Un mécanisme de propagation d'erreur qui déroule la pile jusqu'à un gestionnaire compatible.",
+      "detail": "Si un fichier obligatoire est illisible, la fonction de lecture peut signaler l’échec avec une exception documentée. La propagation remonte vers un niveau capable de choisir une autre source ou d’arrêter le traitement. Les objets locaux déjà construits libèrent leurs ressources pendant le déroulement de pile."
     },
     {
       "id": "cpp-025",
       "level": "Débutant",
       "question": "Comment intercepter une exception standard ?",
-      "answer": "Avec catch(const std::exception& e), afin d'éviter une copie et de conserver le polymorphisme."
+      "answer": "Avec catch(const std::exception& e), afin d'éviter une copie et de conserver le polymorphisme.",
+      "detail": "Avec catch (const std::exception& e), je peux lire e.what() sans recopier l’exception ni perdre son type dynamique par découpage. Je place les cas spécialisés avant le cas général. Si je dois simplement ajouter du contexte au journal, throw; permet de relancer l’exception d’origine."
     },
     {
       "id": "cpp-026",
