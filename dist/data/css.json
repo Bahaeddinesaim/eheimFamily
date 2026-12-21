@@ -7,25 +7,29 @@
       "id": "css-001",
       "level": "Débutant",
       "question": "Quel est le rôle de CSS ?",
-      "answer": "CSS définit la présentation du document : couleurs, typographie, espacements et mise en page. Le contenu et sa sémantique doivent rester compréhensibles sans ces styles."
+      "answer": "CSS définit la présentation du document : couleurs, typographie, espacements et mise en page. Le contenu et sa sémantique doivent rester compréhensibles sans ces styles.",
+      "detail": "Sur le site des clubs, une règle commune définit le fond, les espacements et la typographie de toutes les cartes. Une media query adapte la grille sur téléphone. Je peux ainsi modifier la présentation de l’ensemble de la rubrique en conservant le contenu et l’ordre de navigation existants."
     },
     {
       "id": "css-002",
       "level": "Débutant",
       "question": "Comment sélectionner une classe CSS ?",
-      "answer": "Le sélecteur .notice cible les éléments dont la liste de classes contient notice. Une classe peut être réutilisée sur plusieurs éléments."
+      "answer": "Le sélecteur .notice cible les éléments dont la liste de classes contient notice. Une classe peut être réutilisée sur plusieurs éléments.",
+      "detail": "Pour appliquer le même style aux huit fiches, j’utilise .club-card sur les éléments concernés. Le sélecteur .club-card .title vise un descendant alors que .club-card.active vise un élément portant les deux classes. Si une règle semble ignorée, je contrôle cette différence et les styles calculés."
     },
     {
       "id": "css-003",
       "level": "Débutant",
       "question": "Quelle différence entre classe et identifiant ?",
-      "answer": "Une classe représente un groupe réutilisable ; un id identifie un élément unique. Un sélecteur d'id a une spécificité plus élevée et devient plus difficile à surcharger."
+      "answer": "Une classe représente un groupe réutilisable ; un id identifie un élément unique. Un sélecteur d'id a une spécificité plus élevée et devient plus difficile à surcharger.",
+      "detail": "J’emploie une classe pour toutes les cartes et un id unique pour la zone ciblée par un lien interne. Un sélecteur par id a aussi une spécificité plus forte qu’une classe dans les mêmes conditions de cascade. Je privilégie donc les classes réutilisables pour faciliter les variantes du design."
     },
     {
       "id": "css-004",
       "level": "Débutant",
       "question": "Qu'est-ce que le modèle de boîte ?",
-      "answer": "Chaque boîte comprend contenu, padding, bordure et marge. La largeur totale dépend aussi de box-sizing."
+      "answer": "Chaque boîte comprend contenu, padding, bordure et marge. La largeur totale dépend aussi de box-sizing.",
+      "detail": "Pour une boîte content-box de 300 px, un padding horizontal de 20 px de chaque côté et deux bordures de 2 px donnent 344 px avant les marges. Si deux cartes dépassent leur conteneur, je vérifie cette décomposition dans les outils du navigateur avant de réduire le contenu."
     },
     {
       "id": "css-005",
@@ -33,79 +37,92 @@
       "question": "Que change box-sizing: border-box ?",
       "answer": "La largeur déclarée inclut le contenu, le padding et les bordures. Les marges restent extérieures à cette largeur.",
       "code": "*, *::before, *::after { box-sizing: border-box; }",
-      "language": "css"
+      "language": "css",
+      "detail": "Avec width:300px, deux bordures de 2 px et deux espacements internes de 20 px, le contenu dispose de 256 px lorsque border-box est actif. La largeur extérieure reste à 300 px hors marges. Cela facilite le calcul des colonnes et des champs qui occupent toute la largeur disponible."
     },
     {
       "id": "css-006",
       "level": "Débutant",
       "question": "Quelle différence entre margin et padding ?",
-      "answer": "padding espace le contenu à l'intérieur de la bordure ; margin sépare la boîte des éléments voisins. Leur comportement de fond et de fusion diffère."
+      "answer": "padding espace le contenu à l'intérieur de la bordure ; margin sépare la boîte des éléments voisins. Leur comportement de fond et de fusion diffère.",
+      "detail": "Sur un bouton, le padding donne de l’air entre le texte et la bordure et augmente la zone cliquable. La marge le sépare du bouton voisin sans agrandir sa cible interactive. Je contrôle les deux mesures sur un petit écran où les erreurs de toucher sont plus fréquentes."
     },
     {
       "id": "css-007",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un élément block ?",
-      "answer": "Il participe normalement au flux en formant une boîte de niveau bloc. Sa largeur automatique occupe l'espace disponible dans son conteneur."
+      "answer": "Il participe normalement au flux en formant une boîte de niveau bloc. Sa largeur automatique occupe l'espace disponible dans son conteneur.",
+      "detail": "Dans le flux normal, un paragraphe de largeur automatique commence généralement sur une nouvelle ligne et occupe la place horizontale disponible. Si je lui fixe une largeur plus petite, le bloc suivant commence encore en dessous. Pour juxtaposer ces éléments, je change plutôt la disposition de leur parent."
     },
     {
       "id": "css-008",
       "level": "Débutant",
       "question": "Quelle différence entre inline et inline-block ?",
-      "answer": "inline participe aux lignes sans accepter largeur et hauteur comme un bloc ordinaire. inline-block reste dans la ligne tout en acceptant des dimensions de boîte."
+      "answer": "inline participe aux lignes sans accepter largeur et hauteur comme un bloc ordinaire. inline-block reste dans la ligne tout en acceptant des dimensions de boîte.",
+      "detail": "Pour colorer un mot au milieu d’une phrase, inline conserve le flux du texte. Pour un badge qui doit accepter une largeur, une hauteur et des espacements précis tout en restant dans la ligne, inline-block convient mieux. Je vérifie aussi son alignement vertical avec la ligne de base."
     },
     {
       "id": "css-009",
       "level": "Débutant",
       "question": "Comment fonctionne display: none ?",
-      "answer": "L'élément ne génère plus de boîte et est généralement absent de l'arbre d'accessibilité. Son espace disparaît de la mise en page."
+      "answer": "L'élément ne génère plus de boîte et est généralement absent de l'arbre d'accessibilité. Son espace disparaît de la mise en page.",
+      "detail": "Quand je ferme un panneau de filtres avec display:none, les résultats reprennent sa place et ses champs ne participent normalement plus à la navigation clavier. Je garde le bouton d’ouverture visible. Si le focus était dans le panneau, je le replace sur ce bouton à la fermeture."
     },
     {
       "id": "css-010",
       "level": "Débutant",
       "question": "Quelle différence entre visibility: hidden et opacity: 0 ?",
-      "answer": "visibility masque le rendu tout en conservant l'espace et retire généralement l'élément de l'accessibilité. opacity rend transparent mais peut laisser l'élément interactif et exposé."
+      "answer": "visibility masque le rendu tout en conservant l'espace et retire généralement l'élément de l'accessibilité. opacity rend transparent mais peut laisser l'élément interactif et exposé.",
+      "detail": "Pour réserver la place d’une icône invisible, visibility:hidden peut convenir. Avec opacity:0, un bouton transparent peut encore capter les clics et le focus. Pour une transition de fermeture, je traite donc aussi l’interactivité et l’accessibilité de l’élément une fois l’animation terminée."
     },
     {
       "id": "css-011",
       "level": "Débutant",
       "question": "Comment appliquer une couleur de fond ?",
-      "answer": "background-color peint le fond de la boîte. Le contraste avec le texte doit rester suffisant dans chaque état d'interaction."
+      "answer": "background-color peint le fond de la boîte. Le contraste avec le texte doit rester suffisant dans chaque état d'interaction.",
+      "detail": "Je définis background-color sur la carte et je choisis une couleur de texte compatible. Avec une variable CSS partagée, je peux adapter les deux valeurs au thème sombre. Je contrôle aussi les liens, les états sélectionnés et le focus, car leurs couleurs peuvent perdre en lisibilité sur ce nouveau fond."
     },
     {
       "id": "css-012",
       "level": "Débutant",
       "question": "Pourquoi utiliser rem pour la typographie ?",
-      "answer": "rem est relatif à la taille de police racine et facilite une échelle cohérente. Il respecte mieux les ajustements utilisateur qu'une conception entièrement rigide."
+      "answer": "rem est relatif à la taille de police racine et facilite une échelle cohérente. Il respecte mieux les ajustements utilisateur qu'une conception entièrement rigide.",
+      "detail": "Avec une racine à 16 px, un titre de 2rem correspond à 32 px. Si l’utilisateur choisit une taille de base de 20 px, le titre peut atteindre 40 px. Je prévois donc une hauteur flexible et je vérifie que les libellés restent lisibles sur plusieurs lignes."
     },
     {
       "id": "css-013",
       "level": "Débutant",
       "question": "Quelle différence entre em et rem ?",
-      "answer": "rem dépend de la police racine. em dépend de la taille de police de l'élément, ou de celle du parent pour sa propre propriété font-size."
+      "answer": "rem dépend de la police racine. em dépend de la taille de police de l'élément, ou de celle du parent pour sa propre propriété font-size.",
+      "detail": "Un bouton avec un padding de 0,75em adapte ses espacements à la taille de son propre texte. Un espacement global en rem reste lié à la racine. Je surveille les tailles de police en em imbriquées, car deux niveaux à 1,2em peuvent produire un facteur cumulé de 1,44."
     },
     {
       "id": "css-014",
       "level": "Débutant",
       "question": "Quand utiliser un pourcentage ?",
-      "answer": "Lorsque la dimension doit dépendre d'une référence de mise en page. Cette référence varie selon la propriété ; une hauteur en pourcentage nécessite souvent une hauteur de référence déterminée."
+      "answer": "Lorsque la dimension doit dépendre d'une référence de mise en page. Cette référence varie selon la propriété ; une hauteur en pourcentage nécessite souvent une hauteur de référence déterminée.",
+      "detail": "Une image de largeur 100 % peut suivre la largeur du conteneur tandis que height:auto conserve son rapport d’aspect. Pour une hauteur en pourcentage, je vérifie si le parent fournit une hauteur de référence définie. Une valeur relative ne se résout pas toujours comme une largeur."
     },
     {
       "id": "css-015",
       "level": "Débutant",
       "question": "Que fait line-height ?",
-      "answer": "Il détermine la hauteur de ligne. Une valeur sans unité s'hérite comme un multiplicateur et s'adapte aux différentes tailles de texte."
+      "answer": "Il détermine la hauteur de ligne. Une valeur sans unité s'hérite comme un multiplicateur et s'adapte aux différentes tailles de texte.",
+      "detail": "Avec un texte de 16 px et line-height:1.5, la hauteur de ligne calculée vaut 24 px. Une valeur sans unité reste proportionnelle quand un enfant change de taille de police. Je teste une réponse d’entretien longue, car un interligne adapté à un titre peut rendre un paragraphe difficile à lire."
     },
     {
       "id": "css-016",
       "level": "Débutant",
       "question": "Comment supprimer le soulignement d'un lien avec prudence ?",
-      "answer": "text-decoration: none le retire visuellement, mais il faut conserver une distinction claire autre que la couleur seule si le lien est dans un paragraphe."
+      "answer": "text-decoration: none le retire visuellement, mais il faut conserver une distinction claire autre que la couleur seule si le lien est dans un paragraphe.",
+      "detail": "Dans un paragraphe, le soulignement aide à distinguer le lien même si la différence de couleur est difficile à percevoir. Dans une barre de navigation, la position peut déjà être explicite. Je conserve dans tous les cas un indicateur de focus visible et un état de survol identifiable."
     },
     {
       "id": "css-017",
       "level": "Débutant",
       "question": "À quoi sert max-width ?",
-      "answer": "Elle plafonne la largeur d'un élément. Associée à une largeur fluide, elle rend les colonnes lisibles sur les grands écrans."
+      "answer": "Elle plafonne la largeur d'un élément. Associée à une largeur fluide, elle rend les colonnes lisibles sur les grands écrans.",
+      "detail": "Un texte de réponse étalé sur tout un écran large demande de longs déplacements du regard. Avec une largeur maximale proche de 65ch, je limite la longueur des lignes tout en laissant la colonne rétrécir sur téléphone. Je vérifie les extraits de code séparément pour éviter les débordements horizontaux."
     },
     {
       "id": "css-018",
@@ -113,49 +130,57 @@
       "question": "Comment centrer un bloc horizontalement ?",
       "answer": "Définir une largeur ou max-width adaptée puis margin-inline: auto. Le résultat dépend du mode de mise en page et de l'espace disponible.",
       "code": ".contenu { width: min(100% - 2rem, 70rem); margin-inline: auto; }",
-      "language": "css"
+      "language": "css",
+      "detail": "Je donne au conteneur une largeur maximale puis margin-inline:auto. Quand l’écran devient plus large que cette limite, la place restante se répartit des deux côtés. Sur téléphone, j’ajoute un padding intérieur. Centrer le bloc de cette façon conserve l’alignement à gauche de ses paragraphes."
     },
     {
       "id": "css-019",
       "level": "Débutant",
       "question": "Comment fonctionne Flexbox ?",
-      "answer": "Le conteneur organise ses enfants directs sur un axe principal et un axe transversal. Il est adapté à l'alignement et à la distribution d'éléments sur une dimension."
+      "answer": "Le conteneur organise ses enfants directs sur un axe principal et un axe transversal. Il est adapté à l'alignement et à la distribution d'éléments sur une dimension.",
+      "detail": "Pour aligner un logo, un titre et un bouton dans un en-tête, je place display:flex sur leur parent. Le titre peut grandir et le bouton conserver sa largeur. Je teste ensuite un nom très long et je prévois un retour à la ligne ou une largeur minimale adaptée."
     },
     {
       "id": "css-020",
       "level": "Débutant",
       "question": "Comment fonctionne CSS Grid ?",
-      "answer": "Grid répartit ses enfants dans des lignes et colonnes. Il convient aux mises en page où les deux dimensions doivent être coordonnées."
+      "answer": "Grid répartit ses enfants dans des lignes et colonnes. Il convient aux mises en page où les deux dimensions doivent être coordonnées.",
+      "detail": "Pour l’annuaire, grid-template-columns:repeat(2,minmax(0,1fr)) crée deux colonnes égales qui peuvent rétrécir. Les cartes d’une même ligne partagent une hauteur cohérente. À petite largeur, je passe à une colonne. Je vérifie le cas du nom de club le plus long avant de fixer le seuil."
     },
     {
       "id": "css-021",
       "level": "Débutant",
       "question": "Quelle différence entre gap et margin ?",
-      "answer": "gap définit l'espace entre pistes ou éléments dans les modes compatibles sans ajouter d'espace extérieur. Une marge appartient à chaque boîte et peut affecter ses bords externes."
+      "answer": "gap définit l'espace entre pistes ou éléments dans les modes compatibles sans ajouter d'espace extérieur. Une marge appartient à chaque boîte et peut affecter ses bords externes.",
+      "detail": "Sur une grille de trois colonnes, gap:20px ajoute deux espaces internes par rangée. Le bord extérieur reste contrôlé par le padding du conteneur. Les marges individuelles sont utiles si un bloc doit être éloigné des autres de façon particulière, mais demandent davantage de gestion sur les extrémités."
     },
     {
       "id": "css-022",
       "level": "Débutant",
       "question": "Comment inverser la direction d'un Flexbox ?",
-      "answer": "flex-direction: column empile sur l'axe vertical dans l'écriture habituelle. row-reverse inverse visuellement l'ordre, ce qui peut diverger de l'ordre clavier."
+      "answer": "flex-direction: column empile sur l'axe vertical dans l'écriture habituelle. row-reverse inverse visuellement l'ordre, ce qui peut diverger de l'ordre clavier.",
+      "detail": "Avec flex-direction:row-reverse, l’ordre visuel change sans modifier automatiquement l’ordre du DOM et du clavier. Pour des boutons de formulaire, cela peut produire un parcours déroutant. Je garde d’abord un ordre logique dans le HTML et j’inverse uniquement des éléments dont la séquence reste compréhensible."
     },
     {
       "id": "css-023",
       "level": "Débutant",
       "question": "Que fait justify-content ?",
-      "answer": "Il distribue l'espace disponible sur l'axe principal d'un conteneur flex. En Grid, il aligne l'ensemble des pistes sur l'axe en ligne."
+      "answer": "Il distribue l'espace disponible sur l'axe principal d'un conteneur flex. En Grid, il aligne l'ensemble des pistes sur l'axe en ligne.",
+      "detail": "Dans une barre horizontale, space-between répartit l’espace disponible entre le logo et les actions. Si un élément utilise flex-grow pour absorber tout l’espace, il peut ne plus rien rester à distribuer. Je contrôle donc la direction du conteneur et les tailles flexibles avant de modifier l’alignement."
     },
     {
       "id": "css-024",
       "level": "Débutant",
       "question": "Que fait align-items ?",
-      "answer": "Il définit l'alignement transversal des enfants flex ou l'alignement dans leurs zones de grille. stretch est souvent le comportement initial."
+      "answer": "Il définit l'alignement transversal des enfants flex ou l'alignement dans leurs zones de grille. stretch est souvent le comportement initial.",
+      "detail": "Avec flex-direction:row, align-items:center centre verticalement un logo et un texte de hauteurs différentes. En colonne, le même réglage agit horizontalement. Pour des lignes mêlant prix et unités de tailles différentes, baseline peut mieux aligner les caractères que le centrage des boîtes."
     },
     {
       "id": "css-025",
       "level": "Débutant",
       "question": "À quoi sert une media query ?",
-      "answer": "Elle applique des règles selon des caractéristiques de l'environnement, comme la largeur ou la préférence de mouvement. Elle permet d'adapter la présentation sans changer le contenu."
+      "answer": "Elle applique des règles selon des caractéristiques de l'environnement, comme la largeur ou la préférence de mouvement. Elle permet d'adapter la présentation sans changer le contenu.",
+      "detail": "Quand les cartes deviennent trop étroites pour les titres et les boutons, je définis une règle @media qui réduit la grille à une seule colonne. Je choisis le seuil en observant le contenu. Je vérifie les largeurs juste avant et après le changement, ainsi que l’affichage avec une police agrandie."
     },
     {
       "id": "css-026",

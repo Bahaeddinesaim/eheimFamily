@@ -7,25 +7,29 @@
       "id": "html-001",
       "level": "Débutant",
       "question": "Quel est le rôle de HTML ?",
-      "answer": "HTML décrit la structure et le sens du contenu. CSS contrôle sa présentation et JavaScript son comportement ; ces responsabilités restent distinctes même dans un composant."
+      "answer": "HTML décrit la structure et le sens du contenu. CSS contrôle sa présentation et JavaScript son comportement ; ces responsabilités restent distinctes même dans un composant.",
+      "detail": "Sur la page des clubs, je décris chaque fiche avec un titre, un paragraphe et un lien de contact. Même sans les styles, le contenu reste compréhensible. Je peux ensuite changer le nombre de colonnes en CSS sans modifier la signification ni l’ordre de lecture des informations."
     },
     {
       "id": "html-002",
       "level": "Débutant",
       "question": "À quoi sert le doctype HTML ?",
-      "answer": "<!doctype html> demande au navigateur le mode de rendu standard. L'omettre peut déclencher un mode de compatibilité historique."
+      "answer": "<!doctype html> demande au navigateur le mode de rendu standard. L'omettre peut déclencher un mode de compatibilité historique.",
+      "detail": "Je place <!doctype html> au début du document pour obtenir le mode standard du navigateur. Sur une page ancienne dont les dimensions diffèrent du résultat attendu, je vérifie document.compatMode. La valeur CSS1Compat confirme que le document est interprété hors du mode de compatibilité historique."
     },
     {
       "id": "html-003",
       "level": "Débutant",
       "question": "Quelle différence entre head et body ?",
-      "answer": "head contient les métadonnées, liens vers ressources et titre du document. body contient le contenu destiné à être présenté et utilisé."
+      "answer": "head contient les métadonnées, liens vers ressources et titre du document. body contient le contenu destiné à être présenté et utilisé.",
+      "detail": "Je place dans head le titre utilisé pour l’onglet, la déclaration d’encodage et les liens vers les styles. Dans body, je construis la navigation et le contenu visible. Un h1 clair et un title précis se complètent, car ils interviennent à deux endroits différents du parcours."
     },
     {
       "id": "html-004",
       "level": "Débutant",
       "question": "Pourquoi déclarer lang sur html ?",
-      "answer": "lang=\"fr\" indique la langue principale aux lecteurs d'écran, moteurs de recherche et outils de traduction. On peut changer la langue localement avec un autre attribut lang."
+      "answer": "lang=\"fr\" indique la langue principale aux lecteurs d'écran, moteurs de recherche et outils de traduction. On peut changer la langue localement avec un autre attribut lang.",
+      "detail": "Pour un site en français, je déclare lang=\"fr\" sur la racine afin que les outils vocaux adaptent la prononciation. Si un passage est en anglais, je peux préciser lang=\"en\" sur cette partie. Le changement de langue est ainsi localisé sans modifier le reste du document."
     },
     {
       "id": "html-005",
@@ -33,7 +37,8 @@
       "question": "Que fait meta charset ?",
       "answer": "<meta charset=\"utf-8\"> indique l'encodage du document. Le déclarer tôt évite une mauvaise interprétation des caractères accentués.",
       "code": "<meta charset=\"utf-8\">",
-      "language": "html"
+      "language": "html",
+      "detail": "Je déclare UTF-8 tôt dans head et je vérifie que le fichier est réellement enregistré avec cet encodage. Si « ingénierie » apparaît déformé, je contrôle aussi le charset envoyé par le serveur. Modifier la déclaration seule ne répare pas des données déjà mal converties."
     },
     {
       "id": "html-006",
@@ -41,37 +46,43 @@
       "question": "Pourquoi ajouter une meta viewport ?",
       "answer": "width=device-width, initial-scale=1 adapte la fenêtre de mise en page aux appareils mobiles. Il faut conserver le zoom pour l'accessibilité.",
       "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
-      "language": "html"
+      "language": "html",
+      "detail": "Sur téléphone, je définis width=device-width et initial-scale=1 pour que la mise en page parte de la largeur logique de l’écran. Les règles CSS peuvent ensuite passer de deux cartes à une. Je conserve la possibilité de zoomer et je vérifie les libellés longs en mode portrait."
     },
     {
       "id": "html-007",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un élément sémantique ?",
-      "answer": "C'est un élément exprimant une fonction, comme nav pour une navigation ou main pour le contenu principal. Il apporte du sens au-delà de son apparence."
+      "answer": "C'est un élément exprimant une fonction, comme nav pour une navigation ou main pour le contenu principal. Il apporte du sens au-delà de son apparence.",
+      "detail": "Pour la navigation principale, nav communique directement le rôle du groupe de liens. Je réserve main au contenu principal et je donne des titres aux grandes sections. Une personne utilisant les régions d’un lecteur d’écran peut alors rejoindre la liste recherchée sans parcourir tout le menu."
     },
     {
       "id": "html-008",
       "level": "Débutant",
       "question": "Quand utiliser div ou span ?",
-      "answer": "div sert de conteneur générique en flux bloc, span de conteneur générique dans une ligne. Utiliser un élément plus précis lorsqu'il existe."
+      "answer": "div sert de conteneur générique en flux bloc, span de conteneur générique dans une ligne. Utiliser un élément plus précis lorsqu'il existe.",
+      "detail": "Pour aligner une icône et un texte dans une carte, un div peut servir de conteneur de disposition. Pour mettre en forme le code d’un dossier au milieu d’une phrase, un span suffit. Si le texte déclenche une action, je choisis plutôt un bouton natif qui fournit déjà le comportement clavier."
     },
     {
       "id": "html-009",
       "level": "Débutant",
       "question": "Quelle différence entre article et section ?",
-      "answer": "article regroupe un contenu autonome susceptible d'être réutilisé indépendamment. section organise une partie thématique d'un document, généralement avec un titre."
+      "answer": "article regroupe un contenu autonome susceptible d'être réutilisé indépendamment. section organise une partie thématique d'un document, généralement avec un titre.",
+      "detail": "Une fiche de club avec son nom, sa description et son contact reste compréhensible si elle apparaît ailleurs. Je peux donc en faire un article. La partie qui rassemble les clubs par thème peut être une section avec un titre. Je choisis la structure selon l’autonomie réelle du contenu."
     },
     {
       "id": "html-010",
       "level": "Débutant",
       "question": "Comment organiser les niveaux de titres ?",
-      "answer": "Employer h1 à h6 selon la hiérarchie réelle des sections, sans choisir un niveau pour sa taille visuelle. Une page doit avoir un titre principal clair."
+      "answer": "Employer h1 à h6 selon la hiérarchie réelle des sections, sans choisir un niveau pour sa taille visuelle. Une page doit avoir un titre principal clair.",
+      "detail": "Dans un annuaire, le h1 annonce les clubs, les h2 nomment chaque club et un éventuel h3 introduit ses activités. Je règle la taille visuelle en CSS. Je vérifie ensuite la liste des titres seule pour voir si elle décrit correctement le parcours sans les paragraphes."
     },
     {
       "id": "html-011",
       "level": "Débutant",
       "question": "Quelle différence entre lien et bouton ?",
-      "answer": "Un lien a avec href mène à une ressource ou une destination. button déclenche une action ; remplacer l'un par l'autre nuit aux attentes clavier et aux technologies d'assistance."
+      "answer": "Un lien a avec href mène à une ressource ou une destination. button déclenche une action ; remplacer l'un par l'autre nuit aux attentes clavier et aux technologies d'assistance.",
+      "detail": "Accéder à la page d’un club est une navigation, donc je fournis un lien avec href. Réinitialiser les filtres modifie la page actuelle, donc je crée un bouton. Je teste la navigation au clavier ainsi que l’ouverture d’une destination dans un nouvel onglet pour confirmer ce choix."
     },
     {
       "id": "html-012",
@@ -79,25 +90,29 @@
       "question": "À quoi sert l'attribut alt d'une image ?",
       "answer": "Il fournit une alternative textuelle correspondant à la fonction de l'image. Une image purement décorative doit généralement avoir alt=\"\".",
       "code": "<img src=\"schema.png\" alt=\"Les commandes passent du panier au paiement.\">\n<img src=\"ornement.svg\" alt=\"\">",
-      "language": "html"
+      "language": "html",
+      "detail": "Si un logo est le seul contenu d’un lien, son alternative précise la destination. Si le même nom est déjà écrit juste à côté dans le lien, un alt vide évite une annonce répétée. Pour un graphique essentiel, je fournis aussi les tendances et les données utiles en texte."
     },
     {
       "id": "html-013",
       "level": "Débutant",
       "question": "Comment créer une liste ordonnée ?",
-      "answer": "Utiliser ol avec des éléments li lorsque l'ordre est significatif. Pour une collection sans ordre, employer ul."
+      "answer": "Utiliser ol avec des éléments li lorsque l'ordre est significatif. Pour une collection sans ordre, employer ul.",
+      "detail": "Je place les étapes d’une candidature dans ol et chaque étape dans li. Le lecteur comprend que préparer le dossier précède son envoi. Si une nouvelle étape est ajoutée au milieu, la numérotation suit automatiquement. Une liste de clubs sans ordre imposé conviendrait davantage à ul."
     },
     {
       "id": "html-014",
       "level": "Débutant",
       "question": "Quand utiliser une liste de descriptions ?",
-      "answer": "dl, dt et dd conviennent à des associations terme-description, par exemple des propriétés et leurs valeurs."
+      "answer": "dl, dt et dd conviennent à des associations terme-description, par exemple des propriétés et leurs valeurs.",
+      "detail": "Pour résumer une offre, je peux placer « Durée », « Ville » et « Début » dans des éléments dt, chacun associé à sa valeur dans dd. Le groupe dl reste lisible sur mobile même si le CSS empile les valeurs. Une comparaison de plusieurs offres justifierait plutôt un tableau."
     },
     {
       "id": "html-015",
       "level": "Débutant",
       "question": "Comment relier un label à un champ ?",
-      "answer": "L'attribut for du label doit correspondre à l'id du champ. Cette association donne un nom accessible et rend le texte cliquable."
+      "answer": "L'attribut for du label doit correspondre à l'id du champ. Cette association donne un nom accessible et rend le texte cliquable.",
+      "detail": "Le label portant for=\"ville\" correspond au champ dont l’identifiant est ville. Cliquer sur son texte place le focus dans le champ et fournit son nom accessible. Je vérifie l’unicité des identifiants quand plusieurs formulaires similaires sont créés sur une page, notamment dans des fenêtres de modification."
     },
     {
       "id": "html-016",
@@ -105,25 +120,29 @@
       "question": "Pourquoi placeholder ne remplace-t-il pas label ?",
       "answer": "Le placeholder disparaît lors de la saisie et peut être peu contrasté. Le label reste visible et fournit une identification durable du champ.",
       "code": "<label for=\"email\">Adresse email</label>\n<input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required>",
-      "language": "html"
+      "language": "html",
+      "detail": "Un exemple de saisie comme nom@ecole.ma disparaît dès la première frappe. Je garde donc un libellé visible « Adresse universitaire » et je place la contrainte de domaine dans une aide persistante reliée par aria-describedby. Même après une erreur, la personne sait quelle information corriger."
     },
     {
       "id": "html-017",
       "level": "Débutant",
       "question": "À quoi sert name dans un formulaire ?",
-      "answer": "name définit la clé envoyée lors de la soumission. Un champ sans name n'est généralement pas inclus dans les données soumises."
+      "answer": "name définit la clé envoyée lors de la soumission. Un champ sans name n'est généralement pas inclus dans les données soumises.",
+      "detail": "Un champ peut avoir id=\"champ-ville\" pour son label et name=\"ville\" pour l’envoi. Avec la valeur Oujda, le serveur reçoit le couple ville=Oujda. Si le champ est désactivé ou sans nom, il peut manquer dans les données envoyées. Je contrôle donc le contenu réel de FormData."
     },
     {
       "id": "html-018",
       "level": "Débutant",
       "question": "Quelle différence entre GET et POST pour un formulaire ?",
-      "answer": "GET place les paramètres dans l'URL et convient à une recherche sans effet de bord. POST transmet les données dans le corps ; HTTPS reste nécessaire pour leur confidentialité."
+      "answer": "GET place les paramètres dans l'URL et convient à une recherche sans effet de bord. POST transmet les données dans le corps ; HTTPS reste nécessaire pour leur confidentialité.",
+      "detail": "Je choisis GET pour une recherche de stages, car l’URL peut être partagée avec les filtres. Pour enregistrer une candidature avec un fichier, j’utilise POST et multipart/form-data. Le choix du verbe exprime le type d’opération. La confidentialité du transport dépend de HTTPS."
     },
     {
       "id": "html-019",
       "level": "Débutant",
       "question": "Quel est le type implicite d'un bouton dans un formulaire ?",
-      "answer": "Un button sans type est généralement un bouton submit. Définir type=\"button\" pour une action locale évite une soumission accidentelle."
+      "answer": "Un button sans type est généralement un bouton submit. Définir type=\"button\" pour une action locale évite une soumission accidentelle.",
+      "detail": "Dans un formulaire, un bouton ordinaire sans type peut envoyer la saisie alors qu’il sert seulement à afficher un aperçu. Je précise type=\"button\" pour cet aperçu et type=\"submit\" pour l’envoi. Je teste aussi la touche Entrée dans les champs afin de confirmer l’action par défaut."
     },
     {
       "id": "html-020",
@@ -131,7 +150,8 @@
       "question": "Comment rendre un champ obligatoire ?",
       "answer": "Ajouter required sur un contrôle compatible. La validation navigateur aide l'utilisateur mais le serveur doit toujours vérifier les données.",
       "code": "<input name=\"nom\" required>",
-      "language": "html"
+      "language": "html",
+      "detail": "Je place required sur le champ et j’annonce clairement son caractère obligatoire dans le formulaire. Le navigateur peut bloquer une saisie vide. Pour un nom composé uniquement d’espaces ou une référence métier inexistante, je complète avec des règles adaptées côté serveur et un message de correction précis."
     },
     {
       "id": "html-021",
@@ -139,19 +159,22 @@
       "question": "À quoi servent fieldset et legend ?",
       "answer": "fieldset regroupe des champs liés, legend leur donne un intitulé commun. C'est particulièrement utile pour des groupes de boutons radio.",
       "code": "<fieldset>\n  <legend>Mode de contact</legend>\n  <label><input type=\"radio\" name=\"contact\" value=\"email\"> Email</label>\n  <label><input type=\"radio\" name=\"contact\" value=\"telephone\"> Téléphone</label>\n</fieldset>",
-      "language": "html"
+      "language": "html",
+      "detail": "Pour proposer plusieurs modes de stage, je place les options dans fieldset et la question « Quel rythme souhaites-tu ? » dans legend. Chaque option possède également son propre label. La personne qui navigue entre les boutons radio retrouve ainsi le contexte commun et le sens de chaque choix."
     },
     {
       "id": "html-022",
       "level": "Débutant",
       "question": "Comment regrouper des boutons radio ?",
-      "answer": "Leur donner le même name et des values distinctes. Un seul bouton de ce groupe pourra être sélectionné à la fois."
+      "answer": "Leur donner le même name et des values distinctes. Un seul bouton de ce groupe pourra être sélectionné à la fois.",
+      "detail": "Je donne aux options présentiel et hybride le même name mais des value et des id distincts. Le navigateur rend les sélections exclusives dans ce groupe. Je vérifie le couple transmis à l’envoi et j’utilise un nom différent pour une seconde question indépendante comme la durée du stage."
     },
     {
       "id": "html-023",
       "level": "Débutant",
       "question": "Quelle différence entre checkbox et radio ?",
-      "answer": "Une checkbox représente un choix indépendant, éventuellement multiple. Un groupe de radios représente un choix unique parmi plusieurs possibilités."
+      "answer": "Une checkbox représente un choix indépendant, éventuellement multiple. Un groupe de radios représente un choix unique parmi plusieurs possibilités.",
+      "detail": "Pour les technologies maîtrisées, une personne peut choisir Java et Python ensemble, donc j’utilise des cases à cocher. Pour une seule ville préférée, je crée un groupe radio. Je prévois aussi le cas où aucune case n’est cochée, car le navigateur peut alors omettre complètement le paramètre."
     },
     {
       "id": "html-024",
@@ -159,13 +182,15 @@
       "question": "Comment créer un tableau accessible simple ?",
       "answer": "Utiliser table, caption, tr, th et td. Des en-têtes avec scope=\"col\" ou scope=\"row\" rendent les associations explicites.",
       "code": "<table>\n  <caption>Commandes par mois</caption>\n  <tr><th scope=\"col\">Mois</th><th scope=\"col\">Nombre</th></tr>\n  <tr><th scope=\"row\">Janvier</th><td>42</td></tr>\n</table>",
-      "language": "html"
+      "language": "html",
+      "detail": "Dans un tableau de résultats, caption annonce l’objet du tableau et th scope=\"col\" identifie chaque indicateur. Je peux ajouter scope=\"row\" pour le fournisseur en début de ligne. Une cellule contenant 87 % reste ainsi associée au bon fournisseur et au bon critère pendant la lecture assistée."
     },
     {
       "id": "html-025",
       "level": "Débutant",
       "question": "Pourquoi éviter les tableaux pour la mise en page ?",
-      "answer": "Ils imposent une structure de données tabulaires aux technologies d'assistance. Flexbox ou Grid sont mieux adaptés à l'organisation visuelle."
+      "answer": "Ils imposent une structure de données tabulaires aux technologies d'assistance. Flexbox ou Grid sont mieux adaptés à l'organisation visuelle.",
+      "detail": "Pour deux colonnes de fiches indépendantes, une grille CSS peut passer à une seule colonne sur mobile en conservant l’ordre du document. Un tableau de présentation annoncerait des relations entre cellules qui n’existent pas et rendrait la lecture plus difficile. Je réserve table aux comparaisons structurées."
     },
     {
       "id": "html-026",

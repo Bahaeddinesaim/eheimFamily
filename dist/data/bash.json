@@ -7,13 +7,15 @@
       "id": "bash-001",
       "level": "Débutant",
       "question": "Qu'est-ce que Bash ?",
-      "answer": "Un interpréteur de commandes et langage de script, distinct des programmes qu'il lance."
+      "answer": "Un interpréteur de commandes et langage de script, distinct des programmes qu'il lance.",
+      "detail": "Pour automatiser un import quotidien, je peux vérifier la présence du fichier, lancer un programme Python puis publier un rapport si le traitement réussit. Bash coordonne ces commandes avec leurs statuts. Je garde les transformations de données complexes dans un langage disposant de bibliothèques adaptées."
     },
     {
       "id": "bash-002",
       "level": "Débutant",
       "question": "À quoi sert le shebang ?",
-      "answer": "Il indique l'interpréteur utilisé lors de l'exécution directe d'un script sur les systèmes compatibles."
+      "answer": "Il indique l'interpréteur utilisé lors de l'exécution directe d'un script sur les systèmes compatibles.",
+      "detail": "Avec #!/usr/bin/env bash en première ligne, un script exécutable lancé directement utilise le Bash trouvé dans le PATH. Si un collègue lance explicitement sh script.sh, ce choix peut changer. Une syntaxe spécifique à Bash, comme les tableaux, risque alors de ne plus être reconnue."
     },
     {
       "id": "bash-003",
@@ -21,61 +23,71 @@
       "question": "Comment définir une variable ?",
       "answer": "Écrire nom=valeur sans espaces autour de =.",
       "code": "nom=\"Ada\"\nprintf 'Bonjour %s\\n' \"$nom\"",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Je définis dossier=\"Rapports mensuels\" sans espaces autour du signe égal. Avec des espaces, le shell analyserait plusieurs mots et pourrait tenter d’exécuter une commande. Je donne ensuite un nom distinct au chemin du fichier pour rendre les diagnostics de l’import plus précis."
     },
     {
       "id": "bash-004",
       "level": "Débutant",
       "question": "Comment lire une variable ?",
-      "answer": "Utiliser $nom ou ${nom}, généralement entre guillemets doubles pour préserver sa valeur."
+      "answer": "Utiliser $nom ou ${nom}, généralement entre guillemets doubles pour préserver sa valeur.",
+      "detail": "Pour construire un chemin, je peux écrire \"${dossier}/${mois}.csv\". Les accolades distinguent le nom de la variable du texte voisin et les guillemets maintiennent le chemin en un seul argument. Je contrôle ensuite sa présence avant de démarrer la lecture."
     },
     {
       "id": "bash-005",
       "level": "Débutant",
       "question": "Pourquoi mettre les variables entre guillemets ?",
-      "answer": "Cela empêche le découpage en mots et l'expansion de motifs sur leur résultat."
+      "answer": "Cela empêche le découpage en mots et l'expansion de motifs sur leur résultat.",
+      "detail": "Si un dossier s’appelle Rapport mars, une expansion non protégée peut transmettre deux arguments. Des caractères comme l’astérisque peuvent aussi être interprétés comme des motifs de fichiers. Je teste les scripts avec un chemin contenant des espaces pour vérifier que chaque commande reçoit bien le chemin complet."
     },
     {
       "id": "bash-006",
       "level": "Débutant",
       "question": "Quelle différence entre quotes simples et doubles ?",
-      "answer": "Les simples empêchent les expansions ; les doubles autorisent notamment les expansions de variables."
+      "answer": "Les simples empêchent les expansions ; les doubles autorisent notamment les expansions de variables.",
+      "detail": "Avec les doubles guillemets, \"$mois\" fournit la valeur de la variable sans découpage en mots. Avec les simples, '$mois' reste du texte littéral. J’utilise cette seconde forme pour transmettre une expression qui doit être interprétée par un autre outil et non développée par Bash."
     },
     {
       "id": "bash-007",
       "level": "Débutant",
       "question": "À quoi sert export ?",
-      "answer": "Il transmet une variable dans l'environnement des processus enfants."
+      "answer": "Il transmet une variable dans l'environnement des processus enfants.",
+      "detail": "Je peux définir une variable de configuration puis l’exporter pour qu’un programme Python lancé ensuite la lise dans son environnement. Si elle doit concerner uniquement un traitement, je la définis devant sa commande. Cette portée évite de modifier les exécutions suivantes de la session."
     },
     {
       "id": "bash-008",
       "level": "Débutant",
       "question": "Une commande enfant peut-elle modifier l'environnement du parent ?",
-      "answer": "Non directement ; le parent doit explicitement appliquer une sortie ou sourcer un fichier contrôlé."
+      "answer": "Non directement ; le parent doit explicitement appliquer une sortie ou sourcer un fichier contrôlé.",
+      "detail": "Un programme enfant reçoit une copie de l’environnement du parent. S’il change son dossier courant ou une variable, la session appelante conserve normalement son état. Pour récupérer un résultat, je préfère lire la sortie du programme ou son statut et effectuer l’affectation dans le script parent."
     },
     {
       "id": "bash-009",
       "level": "Débutant",
       "question": "Que représente $? ?",
-      "answer": "Le statut de la dernière commande exécutée, à lire avant qu'une autre ne le remplace."
+      "answer": "Le statut de la dernière commande exécutée, à lire avant qu'une autre ne le remplace.",
+      "detail": "Après une validation, je mémorise immédiatement le statut avec code=$?. Un simple affichage exécuté entre les deux remplacerait cette valeur par son propre statut. Si mon objectif est uniquement de choisir entre succès et erreur, je place directement la commande dans la condition if."
     },
     {
       "id": "bash-010",
       "level": "Débutant",
       "question": "Que signifie un statut zéro ?",
-      "answer": "Une réussite selon la convention ; un statut non nul indique une autre issue ou erreur."
+      "answer": "Une réussite selon la convention ; un statut non nul indique une autre issue ou erreur.",
+      "detail": "Je consulte la convention de chaque programme. Pour grep, zéro signifie qu’une correspondance a été trouvée, un signifie qu’il n’y en a pas et un autre statut peut indiquer une erreur. Je distingue donc une recherche vide d’un fichier impossible à lire avant de produire mon rapport."
     },
     {
       "id": "bash-011",
       "level": "Débutant",
       "question": "À quoi correspondent $0 et $1 ?",
-      "answer": "$0 désigne le nom d'invocation ; $1 le premier argument positionnel."
+      "answer": "$0 désigne le nom d'invocation ; $1 le premier argument positionnel.",
+      "detail": "Dans un script lancé avec un chemin de fichier, je peux utiliser le nom du script dans un message d’aide et le premier argument pour la source. Je vérifie le nombre de paramètres avant la lecture et je garde le chemin entre guillemets pour accepter les noms avec espaces."
     },
     {
       "id": "bash-012",
       "level": "Débutant",
       "question": "Que représente $# ?",
-      "answer": "Le nombre d'arguments positionnels."
+      "answer": "Le nombre d'arguments positionnels.",
+      "detail": "Si mon import exige une source et un dossier de destination, je contrôle que le nombre d’arguments vaut deux. Une chaîne vide explicitement transmise compte tout de même comme argument. Je valide donc ensuite le contenu et l’accessibilité des chemins avant tout traitement."
     },
     {
       "id": "bash-013",
@@ -83,73 +95,85 @@
       "question": "Pourquoi utiliser \"$@\" ?",
       "answer": "Il conserve chaque argument comme un mot distinct, y compris les arguments vides.",
       "code": "traiter_arguments() {\n    printf '<%s>\\n' \"$@\"\n}\ntraiter_arguments \"deux mots\" \"\"",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Pour transmettre trois noms de fichiers à une fonction, je parcours les arguments avec for fichier in \"$@\". Chaque nom conserve ses espaces et même une chaîne vide reste un argument distinct. Cette propriété est essentielle quand le script sert d’intermédiaire entre plusieurs commandes."
     },
     {
       "id": "bash-014",
       "level": "Débutant",
       "question": "Quelle différence entre \"$*\" et \"$@\" ?",
-      "answer": "\"$*\" joint les arguments ; \"$@\" les préserve séparément."
+      "answer": "\"$*\" joint les arguments ; \"$@\" les préserve séparément.",
+      "detail": "Pour relayer des chemins vers un programme, je garde \"$@\" afin de préserver les frontières d’origine. Pour composer un seul message descriptif, \"$*\" peut réunir les arguments en utilisant le premier caractère de IFS. Ce texte réuni ne permet généralement plus de reconstruire les limites initiales."
     },
     {
       "id": "bash-015",
       "level": "Débutant",
       "question": "À quoi sert shift ?",
-      "answer": "Il retire les premiers arguments positionnels et décale les suivants."
+      "answer": "Il retire les premiers arguments positionnels et décale les suivants.",
+      "detail": "Si le premier paramètre indique le mois et les autres sont des fichiers, je conserve le mois puis j’exécute shift. Les fichiers deviennent les nouveaux paramètres positionnels et je peux les parcourir normalement. Je contrôle la présence du premier argument avant ce décalage."
     },
     {
       "id": "bash-016",
       "level": "Débutant",
       "question": "Comment afficher une valeur sans surprise de portabilité ?",
-      "answer": "Utiliser printf avec un format fixe plutôt que dépendre des variantes de echo."
+      "answer": "Utiliser printf avec un format fixe plutôt que dépendre des variantes de echo.",
+      "detail": "Je garde le format fixe avec printf '%s\\n' \"$message\". Une valeur commençant par un tiret ou contenant un pourcentage reste une donnée à afficher. Pour écrire plusieurs colonnes, je précise les séparateurs dans le format afin que le résultat soit prévisible entre environnements."
     },
     {
       "id": "bash-017",
       "level": "Débutant",
       "question": "Comment lire une ligne brute ?",
-      "answer": "IFS= read -r ligne évite suppression des espaces et interprétation des antislashs."
+      "answer": "IFS= read -r ligne évite suppression des espaces et interprétation des antislashs.",
+      "detail": "Avec IFS= read -r ligne, je conserve les espaces aux extrémités et les barres obliques inverses. C’est utile pour des chemins ou du texte brut. Pour un CSV contenant des séparateurs entre guillemets ou des champs multilignes, je passe à un véritable lecteur CSV."
     },
     {
       "id": "bash-018",
       "level": "Débutant",
       "question": "Que fait pwd ?",
-      "answer": "Il affiche le répertoire de travail courant."
+      "answer": "Il affiche le répertoire de travail courant.",
+      "detail": "Un script peut fonctionner depuis le terminal mais échouer dans une tâche planifiée parce que le dossier de départ diffère. J’affiche alors pwd dans les diagnostics et je vérifie le chemin effectivement résolu. Je rends les entrées indépendantes du répertoire de lancement si nécessaire."
     },
     {
       "id": "bash-019",
       "level": "Débutant",
       "question": "Que fait cd ?",
-      "answer": "Il change le répertoire du shell courant ; vérifier l'échec avant de poursuivre."
+      "answer": "Il change le répertoire du shell courant ; vérifier l'échec avant de poursuivre.",
+      "detail": "Avant de travailler dans un répertoire, je vérifie que cd a réussi. Si le dossier manque et que le script continue, les opérations suivantes pourraient viser le mauvais endroit. Pour limiter le changement de répertoire à quelques commandes, je peux les exécuter dans un sous-shell."
     },
     {
       "id": "bash-020",
       "level": "Débutant",
       "question": "Pourquoi utiliser mkdir -p ?",
-      "answer": "Il crée les parents manquants et accepte généralement un répertoire déjà présent."
+      "answer": "Il crée les parents manquants et accepte généralement un répertoire déjà présent.",
+      "detail": "Pour créer une arborescence de rapports par année et par mois, mkdir -p construit aussi les répertoires parents absents. Une seconde exécution accepte normalement les dossiers existants. Je contrôle le statut, car un fichier du même nom ou des droits insuffisants peuvent toujours empêcher la création."
     },
     {
       "id": "bash-021",
       "level": "Débutant",
       "question": "Quelle différence entre > et >> ?",
-      "answer": "> remplace le contenu de destination ; >> ajoute à la fin."
+      "answer": "> remplace le contenu de destination ; >> ajoute à la fin.",
+      "detail": "Je choisis la redirection simple pour produire un nouveau rapport et la double pour ajouter des événements successifs à un journal. La redirection simple peut vider la destination avant même le démarrage du programme. Je génère donc les résultats critiques dans un fichier temporaire avant remplacement validé."
     },
     {
       "id": "bash-022",
       "level": "Débutant",
       "question": "À quoi sert 2> ?",
-      "answer": "Il redirige la sortie d'erreur standard, descripteur 2."
+      "answer": "Il redirige la sortie d'erreur standard, descripteur 2.",
+      "detail": "Pour un export CSV, je sépare la sortie de données du flux de diagnostic grâce à 2> erreurs.log. Un avertissement ne se retrouve ainsi pas au milieu des lignes du fichier. Je contrôle aussi le statut de sortie, car un journal vide ne garantit pas la réussite métier."
     },
     {
       "id": "bash-023",
       "level": "Débutant",
       "question": "Que fait un pipeline ?",
-      "answer": "Il relie la sortie standard d'une commande à l'entrée standard de la suivante."
+      "answer": "Il relie la sortie standard d'une commande à l'entrée standard de la suivante.",
+      "detail": "Je peux filtrer un journal puis compter ses lignes sans créer un fichier intermédiaire. Par défaut, le statut final reflète généralement la dernière commande. Avec pipefail, je peux détecter un échec en amont et distinguer un comptage valide d’un fichier source qui n’a pas pu être lu."
     },
     {
       "id": "bash-024",
       "level": "Débutant",
       "question": "Quelle différence entre ; et && ?",
-      "answer": "; poursuit sans condition ; && exécute la suite seulement si la commande précédente réussit."
+      "answer": "; poursuit sans condition ; && exécute la suite seulement si la commande précédente réussit.",
+      "detail": "Je relie la validation du fichier et le chargement avec && afin que le second ne démarre qu’après le succès du premier. Pour deux affichages indépendants, une simple séquence peut convenir. Je traite explicitement l’échec si le script doit ensuite prévenir l’ordonnanceur."
     },
     {
       "id": "bash-025",
@@ -157,7 +181,8 @@
       "question": "Comment écrire une condition ?",
       "answer": "Utiliser if commande; then ...; fi ; le statut de commande détermine la branche.",
       "code": "if commande; then\n    printf 'Succès\\n'\nelse\n    printf 'Échec\\n' >&2\nfi",
-      "language": "bash"
+      "language": "bash",
+      "detail": "Pour un import, je vérifie avec [[ -s \"$fichier\" ]] que la source existe et contient des données. Dans le cas contraire, j’écris un diagnostic sur le flux d’erreur et je retourne un statut adapté. Je valide ensuite les colonnes, car un fichier non vide peut contenir uniquement un en-tête."
     },
     {
       "id": "bash-026",
