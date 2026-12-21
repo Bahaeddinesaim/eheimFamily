@@ -7,133 +7,155 @@
       "id": "cybersecurite-001",
       "level": "Débutant",
       "question": "Que couvre la cybersécurité ?",
-      "answer": "La protection des systèmes, données et opérations contre accès non autorisés, altérations et interruptions."
+      "answer": "La protection des systèmes, données et opérations contre accès non autorisés, altérations et interruptions.",
+      "detail": "Pour un portail étudiant, je commence par identifier les comptes, les dossiers et les services indispensables pendant les inscriptions. Je définis qui peut lire ou modifier les données, comment détecter un incident et comment restaurer le service. Je vérifie ces mesures par des tests de droits et de reprise."
     },
     {
       "id": "cybersecurite-002",
       "level": "Débutant",
       "question": "Quels sont les piliers confidentialité, intégrité et disponibilité ?",
-      "answer": "Limiter l'accès aux personnes autorisées, préserver l'exactitude des données et maintenir les services accessibles selon les besoins."
+      "answer": "Limiter l'accès aux personnes autorisées, préserver l'exactitude des données et maintenir les services accessibles selon les besoins.",
+      "detail": "Pour un relevé de notes, la confidentialité limite la lecture aux personnes autorisées. L’intégrité permet de détecter ou prévenir une modification injustifiée. La disponibilité garantit que les étudiants peuvent consulter leurs résultats au moment prévu. Chaque objectif demande donc des contrôles et des critères de vérification spécifiques."
     },
     {
       "id": "cybersecurite-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un actif ?",
-      "answer": "Un élément ayant de la valeur pour l'organisation : données, service, infrastructure ou compétence."
+      "answer": "Un élément ayant de la valeur pour l'organisation : données, service, infrastructure ou compétence.",
+      "detail": "Dans un projet de reporting, la base SQL, les exports, les comptes de service et les règles de calcul ont tous de la valeur. Je leur associe un propriétaire et un niveau de criticité. Une formule métier incorrecte peut causer un dommage même si le serveur reste accessible."
     },
     {
       "id": "cybersecurite-004",
       "level": "Débutant",
       "question": "Menace et vulnérabilité diffèrent-elles ?",
-      "answer": "La menace peut provoquer un dommage ; la vulnérabilité est une faiblesse susceptible d'être exploitée."
+      "answer": "La menace peut provoquer un dommage ; la vulnérabilité est une faiblesse susceptible d'être exploitée.",
+      "detail": "Une panne électrique est une menace pour la disponibilité. L’absence d’alimentation de secours ou de procédure de reprise augmente la vulnérabilité du service. Je sépare ces notions pour choisir une mesure qui réduit la probabilité d’interruption ou sa durée et vérifier son efficacité lors d’un exercice."
     },
     {
       "id": "cybersecurite-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un risque ?",
-      "answer": "Une combinaison de vraisemblance et d'impact d'un scénario sur les objectifs de l'organisation."
+      "answer": "Une combinaison de vraisemblance et d'impact d'un scénario sur les objectifs de l'organisation.",
+      "detail": "Une interruption de deux heures n’a pas les mêmes conséquences pendant les inscriptions et pendant une période creuse. Je documente le scénario, les personnes concernées, les protections existantes et l’impact attendu. Après mise en place d’une mesure, je réévalue le risque résiduel avec le responsable métier."
     },
     {
       "id": "cybersecurite-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une surface d'attaque ?",
-      "answer": "L'ensemble des interfaces et possibilités par lesquelles un adversaire peut interagir avec le système."
+      "answer": "L'ensemble des interfaces et possibilités par lesquelles un adversaire peut interagir avec le système.",
+      "detail": "Pour une application dont mon équipe assure la maintenance, je recense les interfaces prévues dans l’architecture, les comptes techniques et les dépendances exposées aux utilisateurs. Je retire les fonctions inutilisées et je limite chaque accès au besoin identifié. L’inventaire est revu quand un nouveau composant est ajouté."
     },
     {
       "id": "cybersecurite-007",
       "level": "Débutant",
       "question": "Authentification et autorisation diffèrent-elles ?",
-      "answer": "L'authentification vérifie l'identité ; l'autorisation décide des actions permises à cette identité."
+      "answer": "L'authentification vérifie l'identité ; l'autorisation décide des actions permises à cette identité.",
+      "detail": "Sur une plateforme de stages, la connexion établit l’identité de l’étudiant. Le serveur vérifie ensuite si la candidature consultée appartient à ce compte. Je prévois des tests automatisés avec deux étudiants et un responsable afin de confirmer les droits de chacun sur une même ressource de test."
     },
     {
       "id": "cybersecurite-008",
       "level": "Débutant",
       "question": "Qu'est-ce que MFA ?",
-      "answer": "L'utilisation de plusieurs facteurs indépendants, comme connaissance, possession ou caractéristique biométrique."
+      "answer": "L'utilisation de plusieurs facteurs indépendants, comme connaissance, possession ou caractéristique biométrique.",
+      "detail": "Une connexion peut associer un mot de passe à la validation sur un appareil enregistré. Si seul le mot de passe est compromis, il manque encore le second facteur. Je vérifie également le parcours de récupération du compte et la procédure à suivre en cas de perte du téléphone."
     },
     {
       "id": "cybersecurite-009",
       "level": "Débutant",
       "question": "Deux mots de passe constituent-ils MFA ?",
-      "answer": "Non. Ils relèvent du même facteur de connaissance."
+      "answer": "Non. Ils relèvent du même facteur de connaissance.",
+      "detail": "Un mot de passe et un code secret mémorisé appartiennent tous deux à la catégorie connaissance. Pour diversifier les preuves, on peut associer le mot de passe à une clé physique enregistrée. Je demande à l’utilisateur de prévoir une méthode de récupération approuvée avant de perdre son appareil principal."
     },
     {
       "id": "cybersecurite-010",
       "level": "Débutant",
       "question": "Pourquoi privilégier un gestionnaire de mots de passe ?",
-      "answer": "Il facilite des secrets uniques et robustes sans les mémoriser tous, sous protection adaptée du coffre."
+      "answer": "Il facilite des secrets uniques et robustes sans les mémoriser tous, sous protection adaptée du coffre.",
+      "detail": "Un gestionnaire permet de générer un secret distinct pour chaque service et de le retrouver sans conserver un tableau en clair. Je protège le coffre avec une phrase maîtresse unique et une authentification renforcée si disponible. Je prévois aussi une procédure de récupération adaptée au contexte personnel ou professionnel."
     },
     {
       "id": "cybersecurite-011",
       "level": "Débutant",
       "question": "Pourquoi réutiliser un mot de passe est-il dangereux ?",
-      "answer": "Une fuite sur un service peut permettre l'accès à d'autres comptes par réutilisation d'identifiants."
+      "answer": "Une fuite sur un service peut permettre l'accès à d'autres comptes par réutilisation d'identifiants.",
+      "detail": "Si un service tiers subit une fuite, un secret réutilisé expose aussi les autres comptes qui en dépendent. Je privilégie donc une valeur unique par service. En cas d’exposition confirmée, je change les secrets réutilisés depuis un appareil fiable et je vérifie les sessions actives des comptes concernés."
     },
     {
       "id": "cybersecurite-012",
       "level": "Débutant",
       "question": "Qu'est-ce que le phishing ?",
-      "answer": "Une tromperie visant à obtenir une action ou information sensible en usurpant une source de confiance."
+      "answer": "Une tromperie visant à obtenir une action ou information sensible en usurpant une source de confiance.",
+      "detail": "Un courriel peut reprendre les couleurs de l’école et annoncer une fermeture imminente du compte. L’urgence et la demande de connexion inattendue m’incitent à vérifier par un canal indépendant. J’ouvre directement le portail connu et je contacte le service concerné avec ses coordonnées habituelles."
     },
     {
       "id": "cybersecurite-013",
       "level": "Débutant",
       "question": "Comment réagir à un courriel suspect ?",
-      "answer": "Éviter liens et pièces jointes, vérifier par un canal connu et signaler selon la procédure de l'organisation."
+      "answer": "Éviter liens et pièces jointes, vérifier par un canal connu et signaler selon la procédure de l'organisation.",
+      "detail": "Je n’ouvre ni le lien ni la pièce jointe et j’utilise la procédure de signalement de l’organisation. Si j’ai déjà communiqué des informations, je précise au support ce que j’ai saisi et à quel moment. Ces faits lui permettent de choisir les mesures adaptées au compte ou au poste concerné."
     },
     {
       "id": "cybersecurite-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un logiciel malveillant ?",
-      "answer": "Un programme conçu pour compromettre confidentialité, intégrité ou disponibilité, ou réaliser une action non autorisée."
+      "answer": "Un programme conçu pour compromettre confidentialité, intégrité ou disponibilité, ou réaliser une action non autorisée.",
+      "detail": "Une alerte de protection sur un poste peut signaler un logiciel qui collecte des informations ou perturbe les fichiers. J’applique la procédure d’incident, je préviens l’équipe compétente et je conserve les éléments utiles au diagnostic. Un ralentissement isolé ne permet pas à lui seul d’identifier la cause."
     },
     {
       "id": "cybersecurite-015",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un ransomware ?",
-      "answer": "Un logiciel ou une opération d'extorsion bloquant ou volant des données, souvent avec chiffrement des systèmes."
+      "answer": "Un logiciel ou une opération d'extorsion bloquant ou volant des données, souvent avec chiffrement des systèmes.",
+      "detail": "Si des fichiers partagés deviennent soudain illisibles et qu’une demande de rançon apparaît, j’alerte immédiatement l’équipe informatique et j’isole du réseau le poste touché selon la procédure interne. Je préserve les éléments d’enquête. La reprise suppose des sauvegardes testées et une validation de l’environnement avant reconnexion."
     },
     {
       "id": "cybersecurite-016",
       "level": "Débutant",
       "question": "Pourquoi mettre à jour les logiciels ?",
-      "answer": "Les correctifs réduisent les vulnérabilités connues ; tester et prioriser selon exposition et criticité."
+      "answer": "Les correctifs réduisent les vulnérabilités connues ; tester et prioriser selon exposition et criticité.",
+      "detail": "Je tiens un inventaire des versions utilisées, je priorise les correctifs selon leur importance et l’exposition du service puis je vérifie leur compatibilité en test. Après déploiement, je contrôle la version réellement active. Un paquet téléchargé sans activation du nouveau composant peut laisser le problème initial entier."
     },
     {
       "id": "cybersecurite-017",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un pare-feu ?",
-      "answer": "Un contrôle filtrant des communications selon une politique ; il ne remplace pas les protections applicatives."
+      "answer": "Un contrôle filtrant des communications selon une politique ; il ne remplace pas les protections applicatives.",
+      "detail": "Dans une architecture web, je limite les échanges avec la base aux services qui en ont besoin. Je contrôle les flux autorisés et refusés dans un environnement de test. Une règle réseau ne décide toutefois pas si un étudiant a le droit de consulter un dossier particulier. Ce contrôle appartient à l’application."
     },
     {
       "id": "cybersecurite-018",
       "level": "Débutant",
       "question": "À quoi sert un antivirus ou EDR ?",
-      "answer": "À détecter et parfois bloquer des activités malveillantes ; ses alertes nécessitent analyse et réponse."
+      "answer": "À détecter et parfois bloquer des activités malveillantes ; ses alertes nécessitent analyse et réponse.",
+      "detail": "Une alerte fournit un point de départ pour comprendre ce qui s’est produit sur un poste. L’équipe examine la chronologie, les processus concernés et le contexte avant de décider d’une action. Je vérifie aussi la couverture des appareils et la remontée effective des événements vers l’équipe chargée du suivi."
     },
     {
       "id": "cybersecurite-019",
       "level": "Débutant",
       "question": "Qu'est-ce que le moindre privilège ?",
-      "answer": "Donner seulement les accès nécessaires, pour la durée utile, et les réviser régulièrement."
+      "answer": "Donner seulement les accès nécessaires, pour la durée utile, et les réviser régulièrement.",
+      "detail": "Un compte Power BI qui consulte des vues de reporting a généralement besoin de les lire. Je lui attribue ce périmètre et je réserve les modifications à un autre compte. Je vérifie régulièrement les accès après les changements de poste et je retire les autorisations temporaires devenues inutiles."
     },
     {
       "id": "cybersecurite-020",
       "level": "Débutant",
       "question": "Qu'est-ce que la défense en profondeur ?",
-      "answer": "La combinaison de protections indépendantes pour limiter l'impact de l'échec d'un seul contrôle."
+      "answer": "La combinaison de protections indépendantes pour limiter l'impact de l'échec d'un seul contrôle.",
+      "detail": "Pour protéger les dossiers étudiants, je combine des identités vérifiées, des droits par dossier, des journaux consultables et des sauvegardes restaurables. Si une permission est mal configurée, les autres contrôles peuvent limiter les conséquences ou aider à détecter l’incident. Je teste chaque mesure séparément et leur fonctionnement d’ensemble."
     },
     {
       "id": "cybersecurite-021",
       "level": "Débutant",
       "question": "Qu'est-ce que le chiffrement ?",
-      "answer": "Une transformation réversible avec une clé visant notamment à préserver la confidentialité des données."
+      "answer": "Une transformation réversible avec une clé visant notamment à préserver la confidentialité des données.",
+      "detail": "Pour transmettre des dossiers à une application, je protège les échanges avec TLS et je prévois aussi la protection des données stockées. Je sépare les autorisations de lecture des fichiers et la gestion des clés. Je teste la restauration avec les accès prévus pour éviter de perdre la capacité de relire les sauvegardes."
     },
     {
       "id": "cybersecurite-022",
       "level": "Débutant",
       "question": "Chiffrement et hachage diffèrent-ils ?",
-      "answer": "Le chiffrement est réversible avec une clé ; le hachage produit une empreinte non conçue pour être inversée."
+      "answer": "Le chiffrement est réversible avec une clé ; le hachage produit une empreinte non conçue pour être inversée.",
+      "detail": "Une facture archivée doit pouvoir être relue par les utilisateurs autorisés, ce qui justifie un chiffrement réversible avec la bonne clé. Pour vérifier un mot de passe, je préfère un mécanisme spécialisé de dérivation et de vérification proposé par une bibliothèque reconnue. Les deux besoins demandent des propriétés différentes."
     },
     {
       "id": "cybersecurite-023",
@@ -141,13 +163,15 @@
       "question": "À quoi sert une signature numérique ?",
       "answer": "À vérifier intégrité et provenance d'un message via une clé publique de confiance.",
       "language": "bash",
-      "code": "# Vérifier avec une clé publique obtenue par un canal fiable\nopenssl dgst -sha256 -verify cle-publique.pem -signature fichier.sig fichier.tar.gz"
+      "code": "# Vérifier avec une clé publique obtenue par un canal fiable\nopenssl dgst -sha256 -verify cle-publique.pem -signature fichier.sig fichier.tar.gz",
+      "detail": "Pour un document signé, la vérification porte sur le contenu exact et la clé publique associée au signataire. Si le document est modifié, la vérification doit échouer. Je contrôle aussi le lien de confiance entre la clé et l’identité annoncée. Le document peut rester lisible publiquement malgré sa signature."
     },
     {
       "id": "cybersecurite-024",
       "level": "Débutant",
       "question": "Pourquoi ne pas stocker les mots de passe en clair ?",
-      "answer": "Une fuite exposerait directement les comptes ; utiliser un algorithme dédié avec sel et paramètres adaptés."
+      "answer": "Une fuite exposerait directement les comptes ; utiliser un algorithme dédié avec sel et paramètres adaptés.",
+      "detail": "Si une sauvegarde de la base est divulguée, des mots de passe en clair sont immédiatement lisibles. Je confie la création et la vérification des empreintes à une bibliothèque adaptée, par exemple avec Argon2id. En cas d’oubli, l’application propose une réinitialisation sans pouvoir restituer l’ancien mot de passe."
     },
     {
       "id": "cybersecurite-025",
@@ -155,7 +179,8 @@
       "question": "Qu'est-ce qu'un sel de mot de passe ?",
       "answer": "Une valeur unique non secrète empêchant notamment les empreintes identiques et les précalculs partagés.",
       "language": "python",
-      "code": "from argon2 import PasswordHasher\n# Bibliothèque argon2-cffi ; sel géré par la bibliothèque.\nph = PasswordHasher()\nempreinte = ph.hash(mot_de_passe)\nph.verify(empreinte, candidat)"
+      "code": "from argon2 import PasswordHasher\n# Bibliothèque argon2-cffi ; sel géré par la bibliothèque.\nph = PasswordHasher()\nempreinte = ph.hash(mot_de_passe)\nph.verify(empreinte, candidat)",
+      "detail": "Deux comptes utilisant le même mot de passe doivent obtenir des empreintes distinctes grâce à un sel aléatoire propre à chaque enregistrement. La bibliothèque le conserve avec les paramètres nécessaires à la vérification. Il peut être stocké avec l’empreinte et ne remplace ni la robustesse du mot de passe ni une fonction adaptée."
     },
     {
       "id": "cybersecurite-026",

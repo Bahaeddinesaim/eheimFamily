@@ -22,7 +22,7 @@ C’est pour ça que les clubs ont leur place ici. [L’annuaire](https://eheim-
 
 [L’espace Entretiens](https://eheim-family.vercel.app/entretiens/) rassemble **3 531 questions dans 36 rubriques**. Tu peux choisir une technologie et un niveau, garder tes questions en favoris, suivre ta progression et lancer une simulation de dix questions. Le site fonctionne sans compte et garde ta progression dans ton navigateur.
 
-Si tu prépares ton PFE, commence par les 25 premières questions de ta spécialité. Dans les 11 rubriques approfondies, chaque réponse propose une explication à donner à l’oral et un cas pratique. Essaie d’abord de répondre sans ouvrir la fiche. Puis reprends l’exemple avec un projet que tu as vraiment réalisé.
+Si tu prépares ton PFE, commence par les 25 premières questions de ta spécialité. Dans chacune des 36 rubriques, les 25 premières fiches proposent une réponse détaillée et une mise en pratique. Essaie d’abord de répondre sans ouvrir la fiche. Puis reprends l’exemple avec un projet que tu as vraiment réalisé.
 
 [![Première fiche React ouverte avec une explication des Hooks et un exemple de recherche](dist/assets/apercus/entretiens-eheim.jpg)](https://eheim-family.vercel.app/entretiens/?section=react)
 
