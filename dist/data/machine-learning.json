@@ -7,85 +7,99 @@
       "id": "machine-learning-001",
       "level": "Débutant",
       "question": "Qu'est-ce que l'apprentissage supervisé ?",
-      "answer": "Apprendre une relation entre variables d'entrée et cible à partir d'exemples étiquetés, puis évaluer la généralisation sur des données non utilisées pour ajuster le modèle."
+      "answer": "Apprendre une relation entre variables d'entrée et cible à partir d'exemples étiquetés, puis évaluer la généralisation sur des données non utilisées pour ajuster le modèle.",
+      "detail": "Pour anticiper le départ d’un client, je construis des exemples historiques avec les informations disponibles à une date donnée et une étiquette indiquant son départ dans les trente jours suivants. Le modèle apprend à partir de ces exemples. Je l’évalue ensuite sur une période plus récente pour reproduire son usage réel."
     },
     {
       "id": "machine-learning-002",
       "level": "Débutant",
       "question": "Qu'est-ce que l'apprentissage non supervisé ?",
-      "answer": "Chercher une structure sans cible fournie, par exemple des groupes ou une représentation réduite ; la pertinence exige une validation adaptée au besoin."
+      "answer": "Chercher une structure sans cible fournie, par exemple des groupes ou une représentation réduite ; la pertinence exige une validation adaptée au besoin.",
+      "detail": "Pour segmenter des clients sans catégories prédéfinies, je regroupe des profils selon la fréquence d’achat et le panier moyen. Je contrôle l’échelle des variables et la stabilité des groupes. Je vérifie ensuite avec les équipes commerciales que les segments décrivent des comportements exploitables et suffisamment distincts."
     },
     {
       "id": "machine-learning-003",
       "level": "Débutant",
       "question": "Régression ou classification ?",
-      "answer": "La régression prédit une quantité ; la classification prédit une catégorie ou sa probabilité. Le choix dépend de la nature de la cible."
+      "answer": "La régression prédit une quantité ; la classification prédit une catégorie ou sa probabilité. Le choix dépend de la nature de la cible.",
+      "detail": "Prédire le délai de livraison en jours correspond à une régression. Prédire si la livraison dépassera quinze jours correspond à une classification. Une régression conserve la taille du retard, tandis qu’un classifieur permet d’optimiser directement la détection des dossiers à relancer selon le coût des erreurs."
     },
     {
       "id": "machine-learning-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une feature ?",
-      "answer": "Une variable utilisée en entrée du modèle, dont la disponibilité et la définition doivent correspondre au moment réel de prédiction."
+      "answer": "Une variable utilisée en entrée du modèle, dont la disponibilité et la définition doivent correspondre au moment réel de prédiction.",
+      "detail": "Pour une demande de prêt, le revenu et le nombre d’incidents antérieurs peuvent servir de variables explicatives. Je vérifie leur provenance et surtout leur date de disponibilité. Une information enregistrée après la décision donnerait un excellent score historique mais resterait indisponible au moment de la prédiction."
     },
     {
       "id": "machine-learning-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une cible ?",
-      "answer": "La variable à prédire. Sa qualité, son délai de disponibilité et son lien avec la décision sont déterminants."
+      "answer": "La variable à prédire. Sa qualité, son délai de disponibilité et son lien avec la décision sont déterminants.",
+      "detail": "Pour prédire l’attrition, je dois préciser ce qu’est un départ. Une résiliation et une absence d’activité pendant trois mois donnent des étiquettes différentes. Je fixe avec le métier la fenêtre d’observation et l’horizon de prédiction puis j’écarte les exemples trop récents pour connaître leur résultat."
     },
     {
       "id": "machine-learning-006",
       "level": "Débutant",
       "question": "Pourquoi séparer entraînement et test ?",
-      "answer": "Pour mesurer sur des observations non utilisées pour apprendre, afin d'estimer la généralisation plutôt que la mémorisation."
+      "answer": "Pour mesurer sur des observations non utilisées pour apprendre, afin d'estimer la généralisation plutôt que la mémorisation.",
+      "detail": "Une performance calculée sur les exemples déjà vus peut récompenser la mémorisation. Je réserve donc un jeu indépendant. Si plusieurs lignes décrivent le même patient ou client, je contrôle aussi la séparation des groupes quand l’objectif est de généraliser à de nouvelles personnes."
     },
     {
       "id": "machine-learning-007",
       "level": "Débutant",
       "question": "À quoi sert un jeu de validation ?",
-      "answer": "À choisir modèle et hyperparamètres sans utiliser le test final. Le test doit rester une évaluation de fin de processus."
+      "answer": "À choisir modèle et hyperparamètres sans utiliser le test final. Le test doit rester une évaluation de fin de processus.",
+      "detail": "Je compare plusieurs profondeurs d’arbre sur la validation et je choisis aussi le seuil de décision selon le coût métier. Une fois les choix arrêtés, j’utilise le test final. Consulter ce dernier à chaque essai finirait par adapter indirectement toute la stratégie à ses particularités."
     },
     {
       "id": "machine-learning-008",
       "level": "Débutant",
       "question": "Qu'est-ce que le surapprentissage ?",
-      "answer": "Un modèle apprend aussi le bruit ou les particularités de l'entraînement et fonctionne moins bien sur de nouvelles observations."
+      "answer": "Un modèle apprend aussi le bruit ou les particularités de l'entraînement et fonctionne moins bien sur de nouvelles observations.",
+      "detail": "Un arbre obtient 99 % sur l’entraînement et 72 % sur la validation. Je vérifie d’abord que les populations sont comparables. Si le modèle mémorise les exemples, je réduis la profondeur ou j’augmente la taille minimale des feuilles et je compare les résultats sur les mêmes partitions."
     },
     {
       "id": "machine-learning-009",
       "level": "Débutant",
       "question": "Qu'est-ce que le sous-apprentissage ?",
-      "answer": "Le modèle est trop contraint ou les variables trop pauvres pour représenter la relation, avec des erreurs élevées même sur l'entraînement."
+      "answer": "Le modèle est trop contraint ou les variables trop pauvres pour représenter la relation, avec des erreurs élevées même sur l'entraînement.",
+      "detail": "Si les erreurs restent fortes sur l’entraînement et la validation, je compare à une règle simple et j’examine les résidus. Une courbe dans les résidus peut signaler une relation ignorée par un modèle linéaire. Je teste une interaction ou une transformation avant d’augmenter fortement la complexité."
     },
     {
       "id": "machine-learning-010",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un hyperparamètre ?",
-      "answer": "Un choix de configuration défini avant l'ajustement, comme profondeur d'arbre ou force de régularisation, sélectionné avec une validation appropriée."
+      "answer": "Un choix de configuration défini avant l'ajustement, comme profondeur d'arbre ou force de régularisation, sélectionné avec une validation appropriée.",
+      "detail": "La profondeur maximale d’un arbre fixe une limite à sa complexité. Je compare plusieurs valeurs sur les mêmes plis de validation en observant la moyenne et la dispersion des scores. Si deux réglages sont équivalents, le plus simple peut réduire le temps de calcul et faciliter l’explication."
     },
     {
       "id": "machine-learning-011",
       "level": "Débutant",
       "question": "Paramètre et hyperparamètre : différence ?",
-      "answer": "Un paramètre est appris à partir des données, comme un coefficient ; un hyperparamètre gouverne l'algorithme ou l'espace de modèles."
+      "answer": "Un paramètre est appris à partir des données, comme un coefficient ; un hyperparamètre gouverne l'algorithme ou l'espace de modèles.",
+      "detail": "Dans une régression régularisée, les coefficients appliqués aux variables sont appris pendant l’ajustement. La force de la pénalisation est choisie en amont ou par validation croisée. Pour chaque valeur candidate, le modèle doit réapprendre ses coefficients uniquement sur les données d’entraînement du pli."
     },
     {
       "id": "machine-learning-012",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une baseline ?",
-      "answer": "Une référence simple, comme une prédiction constante ou une règle métier, que le modèle doit battre sur des critères utiles."
+      "answer": "Une référence simple, comme une prédiction constante ou une règle métier, que le modèle doit battre sur des critères utiles.",
+      "detail": "Pour prévoir les ventes de lundi, je commence par reprendre les ventes du lundi précédent. Si mon modèle complexe ne réduit pas suffisamment l’erreur face à cette prévision saisonnière sur plusieurs semaines, sa maintenance peut être difficile à justifier. J’analyse aussi les résultats pendant les jours fériés."
     },
     {
       "id": "machine-learning-013",
       "level": "Débutant",
       "question": "Pourquoi regarder la distribution de la cible ?",
-      "answer": "Pour repérer déséquilibre, valeurs extrêmes, erreurs d'étiquetage et choix de métriques inadaptés."
+      "answer": "Pour repérer déséquilibre, valeurs extrêmes, erreurs d'étiquetage et choix de métriques inadaptés.",
+      "detail": "Avec seulement 2 % de défauts, un échantillon trop petit peut contenir très peu de cas positifs. Je vérifie les effectifs de chaque partition et je considère une séparation stratifiée si les contraintes temporelles le permettent. Cette distribution guide également le choix des métriques et du seuil."
     },
     {
       "id": "machine-learning-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une matrice de confusion ?",
-      "answer": "Un tableau croisant classes réelles et prédites, permettant de distinguer faux positifs et faux négatifs."
+      "answer": "Un tableau croisant classes réelles et prédites, permettant de distinguer faux positifs et faux négatifs.",
+      "detail": "Sur cent dossiers, vingt sont réellement urgents. Le modèle en détecte quinze et émet cinq fausses alertes. J’obtiens quinze vrais positifs, cinq faux négatifs, cinq faux positifs et soixante-quinze vrais négatifs. Je peux alors chiffrer séparément les urgences manquées et les contrôles inutiles."
     },
     {
       "id": "machine-learning-015",
@@ -93,25 +107,29 @@
       "question": "Qu'est-ce que la précision positive ?",
       "answer": "La proportion de vrais positifs parmi les prédictions positives : VP / (VP + FP).",
       "code": "from sklearn.metrics import precision_score, recall_score\nprint(precision_score(y_test, predictions, zero_division=0))\nprint(recall_score(y_test, predictions, zero_division=0))",
-      "language": "python"
+      "language": "python",
+      "detail": "Si le système signale 40 dossiers dont 30 sont réellement problématiques, la précision vaut 30/40, soit 75 %. Elle renseigne sur la fiabilité des alertes envoyées à l’équipe. Pour savoir combien de dossiers problématiques ont échappé au modèle, je dois aussi examiner le rappel."
     },
     {
       "id": "machine-learning-016",
       "level": "Débutant",
       "question": "Qu'est-ce que le rappel ?",
-      "answer": "La proportion de positifs réels détectés : VP / (VP + FN). Il mesure les cas positifs manqués."
+      "answer": "La proportion de positifs réels détectés : VP / (VP + FN). Il mesure les cas positifs manqués.",
+      "detail": "Sur 50 défauts réellement présents, un modèle en repère 40. Son rappel atteint donc 80 % et dix défauts restent invisibles. Abaisser le seuil peut améliorer cette couverture, mais j’examine aussi les fausses alertes supplémentaires et la capacité de traitement de l’équipe."
     },
     {
       "id": "machine-learning-017",
       "level": "Débutant",
       "question": "Qu'est-ce que le F1 ?",
-      "answer": "La moyenne harmonique de précision et rappel. Il ne tient pas compte directement des vrais négatifs et impose un compromis particulier."
+      "answer": "La moyenne harmonique de précision et rappel. Il ne tient pas compte directement des vrais négatifs et impose un compromis particulier.",
+      "detail": "Avec une précision de 80 % et un rappel de 50 %, la moyenne harmonique vaut environ 61,5 %. Le score pénalise le déséquilibre entre ces deux dimensions. Si manquer un défaut coûte beaucoup plus qu’une vérification inutile, je compare aussi les coûts ou un score qui pondère davantage le rappel."
     },
     {
       "id": "machine-learning-018",
       "level": "Débutant",
       "question": "Pourquoi l'accuracy peut-elle tromper ?",
-      "answer": "Sur une population très déséquilibrée, prédire toujours la classe majoritaire peut donner une forte exactitude sans détecter les cas importants."
+      "answer": "Sur une population très déséquilibrée, prédire toujours la classe majoritaire peut donner une forte exactitude sans détecter les cas importants.",
+      "detail": "Sur mille pièces dont dix défectueuses, annoncer systématiquement « conforme » donne 99 % d’exactitude tout en manquant les dix défauts. J’analyse donc les erreurs par classe et la courbe précision-rappel. Je choisis ensuite un seuil compatible avec le nombre d’inspections réalisables."
     },
     {
       "id": "machine-learning-019",
@@ -119,43 +137,50 @@
       "question": "Qu'est-ce que la MAE ?",
       "answer": "La moyenne des erreurs absolues, exprimée dans l'unité de la cible et moins sensible aux fortes erreurs que l'erreur quadratique.",
       "code": "from sklearn.metrics import mean_absolute_error\nmae = mean_absolute_error(y_test, predictions)\nprint(mae)",
-      "language": "python"
+      "language": "python",
+      "detail": "Pour des écarts de −2, 1 et 6 jours, je prends les valeurs absolues puis leur moyenne. La MAE vaut trois jours. Je peux l’expliquer directement au responsable logistique, mais je regarde également les erreurs extrêmes et le signe des résidus pour repérer une sous-estimation systématique."
     },
     {
       "id": "machine-learning-020",
       "level": "Débutant",
       "question": "Qu'est-ce que la RMSE ?",
-      "answer": "La racine de l'erreur quadratique moyenne ; elle pénalise davantage les grandes erreurs et s'exprime dans l'unité de la cible."
+      "answer": "La racine de l'erreur quadratique moyenne ; elle pénalise davantage les grandes erreurs et s'exprime dans l'unité de la cible.",
+      "detail": "Pour les mêmes erreurs de −2, 1 et 6 jours, la moyenne des carrés est 41/3. Sa racine donne environ 3,70 jours. La grande erreur pèse davantage que dans la MAE. Je retiens cette métrique si les écarts importants ont un coût disproportionné."
     },
     {
       "id": "machine-learning-021",
       "level": "Débutant",
       "question": "Que mesure R² ?",
-      "answer": "L'amélioration de l'erreur quadratique par rapport à une référence constante moyenne, selon la convention d'évaluation ; il peut être négatif hors entraînement."
+      "answer": "L'amélioration de l'erreur quadratique par rapport à une référence constante moyenne, selon la convention d'évaluation ; il peut être négatif hors entraînement.",
+      "detail": "Si la somme des erreurs quadratiques vaut 20 contre 100 pour la prédiction constante égale à la moyenne des valeurs observées, R² vaut 0,8. Ce chiffre ne signifie pas que 80 % des prédictions sont exactes. Sur un test indépendant, le score peut même devenir négatif."
     },
     {
       "id": "machine-learning-022",
       "level": "Débutant",
       "question": "Pourquoi normaliser les variables ?",
-      "answer": "Pour les algorithmes sensibles aux échelles, comme voisins, modèles régularisés et méthodes à distance. Ce n'est pas nécessaire pour tous les modèles."
+      "answer": "Pour les algorithmes sensibles aux échelles, comme voisins, modèles régularisés et méthodes à distance. Ce n'est pas nécessaire pour tous les modèles.",
+      "detail": "Avec une distance euclidienne, un revenu exprimé en milliers peut dominer un âge exprimé en années uniquement à cause de son échelle. J’ajuste la standardisation sur l’entraînement puis je l’applique telle quelle aux autres jeux. Les arbres fondés sur des seuils nécessitent généralement moins cette préparation."
     },
     {
       "id": "machine-learning-023",
       "level": "Débutant",
       "question": "Comment encoder une catégorie nominale ?",
-      "answer": "One-hot encoding est une option classique ; l'encodage doit traiter les catégories inconnues sans imposer un ordre fictif."
+      "answer": "One-hot encoding est une option classique ; l'encodage doit traiter les catégories inconnues sans imposer un ordre fictif.",
+      "detail": "Attribuer 1 à Oujda, 2 à Rabat et 3 à Casablanca peut introduire une distance artificielle. Un encodage indicateur donne une colonne par catégorie. Je prévois le cas d’une ville inconnue au déploiement et je contrôle la taille de la matrice si les catégories sont nombreuses."
     },
     {
       "id": "machine-learning-024",
       "level": "Débutant",
       "question": "Comment gérer les valeurs manquantes ?",
-      "answer": "Utiliser un modèle compatible ou une imputation justifiée, apprise uniquement sur l'entraînement, avec éventuellement un indicateur d'absence."
+      "answer": "Utiliser un modèle compatible ou une imputation justifiée, apprise uniquement sur l'entraînement, avec éventuellement un indicateur d'absence.",
+      "detail": "Je cherche d’abord pourquoi la valeur manque. Pour un montant très asymétrique, je peux imputer la médiane apprise sur l’entraînement et ajouter un indicateur d’absence. Je compare cette stratégie à une alternative avec le même protocole de validation et je vérifie les performances sur les dossiers incomplets."
     },
     {
       "id": "machine-learning-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une régression linéaire ?",
-      "answer": "Un modèle exprimant la cible comme combinaison linéaire de variables et coefficients ; des transformations peuvent représenter certaines non-linéarités."
+      "answer": "Un modèle exprimant la cible comme combinaison linéaire de variables et coefficients ; des transformations peuvent représenter certaines non-linéarités.",
+      "detail": "Pour estimer un loyer à partir de la surface et du quartier, chaque coefficient décrit une variation estimée à autres variables constantes dans le modèle. Je vérifie les résidus et la performance hors échantillon. Une association entre surface et loyer ne suffit pas à démontrer une relation causale."
     },
     {
       "id": "machine-learning-026",

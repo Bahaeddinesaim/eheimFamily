@@ -7,49 +7,57 @@
       "id": "excel-001",
       "level": "Débutant",
       "question": "Quelle différence entre classeur et feuille ?",
-      "answer": "Le classeur est le fichier ; il contient des feuilles, des tableaux, des graphiques et éventuellement un modèle de données."
+      "answer": "Le classeur est le fichier ; il contient des feuilles, des tableaux, des graphiques et éventuellement un modèle de données.",
+      "detail": "Dans un suivi fournisseur, je conserve les données brutes dans une feuille, le référentiel dans une deuxième et la synthèse dans une troisième. Le classeur contient les trois. Transmettre uniquement une feuille peut casser les formules qui dépendent des deux autres."
     },
     {
       "id": "excel-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une référence relative ?",
-      "answer": "Une référence comme A1 qui se décale lors de la copie d'une formule selon la position de destination."
+      "answer": "Une référence comme A1 qui se décale lors de la copie d'une formule selon la position de destination.",
+      "detail": "Pour calculer le montant de chaque commande, je saisis =B2*C2 avec la quantité et le prix unitaire. En recopiant la formule vers le bas, elle devient =B3*C3. Je contrôle la première et la dernière ligne pour vérifier que chaque calcul utilise les cellules du bon article."
     },
     {
       "id": "excel-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une référence absolue ?",
-      "answer": "Une référence comme $A$1 dont la ligne et la colonne restent fixes lors d'une copie."
+      "answer": "Une référence comme $A$1 dont la ligne et la colonne restent fixes lors d'une copie.",
+      "detail": "Si le taux de remise commun figure en F1, j’écris =B2*(1-$F$1). En descendant, B2 suit la ligne du produit tandis que le taux reste fixe. Changer F1 recalcule alors tous les prix sans modifier une centaine de formules ni disperser la règle commerciale."
     },
     {
       "id": "excel-004",
       "level": "Débutant",
       "question": "Quand utiliser une référence mixte ?",
-      "answer": "Pour fixer une seule dimension : $A1 conserve la colonne, A$1 conserve la ligne, utile dans un tableau de calcul à deux axes."
+      "answer": "Pour fixer une seule dimension : $A1 conserve la colonne, A$1 conserve la ligne, utile dans un tableau de calcul à deux axes.",
+      "detail": "Pour construire une matrice de scénarios, je place les prix en colonne A et les taux en ligne 1. Dans B2, =$A2*(1-B$1) fixe la colonne des prix et la ligne des taux. Je recopie dans les deux directions pour comparer toutes les combinaisons."
     },
     {
       "id": "excel-005",
       "level": "Débutant",
       "question": "Comment commence une formule ?",
-      "answer": "Par le signe égal. Excel évalue ensuite les références, fonctions et opérateurs selon leur priorité."
+      "answer": "Par le signe égal. Excel évalue ensuite les références, fonctions et opérateurs selon leur priorité.",
+      "detail": "Je saisis =(B2+C2)*D2 pour additionner deux coûts avant d’appliquer la quantité. Sans parenthèses, seule la seconde valeur serait multipliée. Si la formule apparaît telle quelle dans une cellule, je contrôle aussi le format Texte et la présence éventuelle d’une apostrophe initiale."
     },
     {
       "id": "excel-006",
       "level": "Débutant",
       "question": "À quoi sert SOMME ?",
-      "answer": "À additionner des valeurs numériques ; les textes dans les cellules référencées ne sont pas additionnés comme des nombres."
+      "answer": "À additionner des valeurs numériques ; les textes dans les cellules référencées ne sont pas additionnés comme des nombres.",
+      "detail": "Pour totaliser les achats, j’utilise =SOMME(D2:D101). Si le résultat est inférieur au montant comptable, je contrôle les nombres importés comme texte. Je vérifie aussi le besoin lié aux filtres, car SOMME garde les lignes masquées tandis que SOUS.TOTAL peut se limiter aux lignes visibles."
     },
     {
       "id": "excel-007",
       "level": "Débutant",
       "question": "MOYENNE inclut-elle les cellules vides ?",
-      "answer": "Non, elle ignore les cellules vides et les textes référencés, mais inclut les zéros numériques."
+      "answer": "Non, elle ignore les cellules vides et les textes référencés, mais inclut les zéros numériques.",
+      "detail": "Avec des délais de 10 jours, 20 jours et une cellule vide, la moyenne vaut 15. Si je remplace la cellule vide par zéro, elle tombe à 10. Je demande donc si le délai manque car la livraison est encore ouverte ou si elle a réellement été immédiate."
     },
     {
       "id": "excel-008",
       "level": "Débutant",
       "question": "NB ou NBVAL ?",
-      "answer": "NB compte les cellules numériques ; NBVAL compte les cellules non vides, y compris certains résultats de formule qui semblent visuellement vides."
+      "answer": "NB compte les cellules numériques ; NBVAL compte les cellules non vides, y compris certains résultats de formule qui semblent visuellement vides.",
+      "detail": "Si une plage contient deux nombres, un statut et une cellule vide, NB donne deux et NBVAL donne trois. Une formule qui affiche une chaîne vide peut aussi être comptée par NBVAL. Pour mesurer la complétude, je contrôle donc la présence de vrais contenus dans la colonne métier."
     },
     {
       "id": "excel-009",
@@ -57,103 +65,120 @@
       "question": "Comment tester une condition ?",
       "answer": "Avec SI(test; valeur_si_vrai; valeur_si_faux). Choisir des branches dont le sens métier est clair.",
       "code": "=SI(B2>=100;\"Objectif atteint\";\"À suivre\")",
-      "language": "excel"
+      "language": "excel",
+      "detail": "Pour repérer les retards, je compare la date prévue à AUJOURDHUI() et je vérifie l’absence de date réelle. Avant ce calcul, j’isole les dates prévues manquantes. Sinon une cellule vide pourrait être interprétée comme une date ancienne et créer de faux retards."
     },
     {
       "id": "excel-010",
       "level": "Débutant",
       "question": "À quoi servent ET et OU ?",
-      "answer": "ET exige que toutes les conditions soient vraies ; OU exige qu'au moins une condition soit vraie."
+      "answer": "ET exige que toutes les conditions soient vraies ; OU exige qu'au moins une condition soit vraie.",
+      "detail": "Une commande est en retard si sa date est dépassée ET si elle reste ouverte. Elle doit être examinée si elle est en retard OU si le fournisseur manque. Je teste aussi les cas où un seul critère est vrai pour vérifier que la formule traduit bien le besoin."
     },
     {
       "id": "excel-011",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une plage nommée ?",
-      "answer": "Une référence identifiée par un nom lisible, utilisable dans les formules pour réduire les références opaques."
+      "answer": "Une référence identifiée par un nom lisible, utilisable dans les formules pour réduire les références opaques.",
+      "detail": "Je nomme une cellule SeuilRetard puis je l’utilise dans =SI(D2>SeuilRetard;\"Alerte\";\"OK\"). Une seule modification ajuste la règle du classeur. Je contrôle la portée du nom dans le gestionnaire, car une feuille peut avoir un nom local différent de celui défini globalement."
     },
     {
       "id": "excel-012",
       "level": "Débutant",
       "question": "Pourquoi convertir une plage en tableau ?",
-      "answer": "Pour obtenir des références structurées, des filtres et une extension automatique des formules et des plages associées."
+      "answer": "Pour obtenir des références structurées, des filtres et une extension automatique des formules et des plages associées.",
+      "detail": "Une colonne calculée avec =[@Quantité]*[@Prix] décrit directement le calcul par article. À l’ajout de nouvelles lignes, le tableau peut reprendre la formule et étendre les références structurées. Je vérifie ensuite que mon tableau croisé dynamique utilise bien ce tableau comme source et je l’actualise."
     },
     {
       "id": "excel-013",
       "level": "Débutant",
       "question": "Comment filtrer un tableau ?",
-      "answer": "Activer les filtres puis choisir les critères. Les lignes masquées restent présentes et certaines agrégations continuent de les inclure."
+      "answer": "Activer les filtres puis choisir les critères. Les lignes masquées restent présentes et certaines agrégations continuent de les inclure.",
+      "detail": "Je sélectionne une BU puis le statut ouvert pour isoler les dossiers à relancer. Les lignes exclues restent dans la source. Pour compter les références visibles et renseignées, je peux utiliser SOUS.TOTAL avec le code 103 sur la colonne de référence plutôt qu’un comptage de toute la feuille."
     },
     {
       "id": "excel-014",
       "level": "Débutant",
       "question": "Comment trier sans désaligner les données ?",
-      "answer": "Trier tout le tableau et identifier correctement les en-têtes ; trier une seule colonne peut rompre la correspondance entre les lignes."
+      "answer": "Trier tout le tableau et identifier correctement les en-têtes ; trier une seule colonne peut rompre la correspondance entre les lignes.",
+      "detail": "Si je trie uniquement les noms des fournisseurs, leurs montants peuvent rester à leur position initiale. Je sélectionne donc l’ensemble du tableau avec ses en-têtes puis je trie par date et par référence. Je vérifie ensuite quelques couples référence-fournisseur connus et le nombre total de lignes."
     },
     {
       "id": "excel-015",
       "level": "Débutant",
       "question": "À quoi sert la validation des données ?",
-      "answer": "À guider ou restreindre les saisies selon une liste ou une règle. Elle ne constitue pas une sécurité absolue contre les imports incorrects."
+      "answer": "À guider ou restreindre les saisies selon une liste ou une règle. Elle ne constitue pas une sécurité absolue contre les imports incorrects.",
+      "detail": "Pour un suivi partagé, je propose une liste de statuts autorisés au lieu de laisser chacun saisir sa propre variante. Je configure un message d’erreur et je contrôle aussi les données déjà présentes. Un collage ou une importation peut introduire des valeurs qui échappent au contrôle de saisie."
     },
     {
       "id": "excel-016",
       "level": "Débutant",
       "question": "Qu'est-ce que la mise en forme conditionnelle ?",
-      "answer": "Une règle visuelle dépendant d'une valeur ou d'une formule, utile pour repérer écarts et anomalies sans modifier les données."
+      "answer": "Une règle visuelle dépendant d'une valeur ou d'une formule, utile pour repérer écarts et anomalies sans modifier les données.",
+      "detail": "Je peux colorer une ligne entière avec une formule fondée sur le statut de la colonne D. Dans =$D2=\"En retard\", la colonne reste fixe et la ligne évolue. Je vérifie la première ligne de la plage et l’ordre des règles si plusieurs couleurs sont possibles."
     },
     {
       "id": "excel-017",
       "level": "Débutant",
       "question": "Comment figer les en-têtes ?",
-      "answer": "Utiliser Figer les volets à partir de la cellule appropriée pour garder visibles lignes ou colonnes pendant le défilement."
+      "answer": "Utiliser Figer les volets à partir de la cellule appropriée pour garder visibles lignes ou colonnes pendant le défilement.",
+      "detail": "Sur un tableau de plusieurs milliers de lignes, je sélectionne B2 avant de figer les volets pour garder visibles la première ligne et la première colonne. Même en consultant les derniers mois, je vois alors la référence du fournisseur et le libellé de la mesure."
     },
     {
       "id": "excel-018",
       "level": "Débutant",
       "question": "Pourquoi un nombre est-il stocké comme texte ?",
-      "answer": "Un import, une apostrophe ou un séparateur local peut provoquer ce type. Vérifier puis convertir explicitement avant les calculs."
+      "answer": "Un import, une apostrophe ou un séparateur local peut provoquer ce type. Vérifier puis convertir explicitement avant les calculs.",
+      "detail": "Après un import, je vérifie avec ESTNUM si les montants sont reconnus comme nombres et je corrige les espaces ou séparateurs décimaux selon la source. Pour les codes article, je conserve plutôt le texte afin de ne pas perdre les zéros en tête lors de la conversion."
     },
     {
       "id": "excel-019",
       "level": "Débutant",
       "question": "Comment concaténer des textes ?",
-      "answer": "Utiliser l'opérateur & ou une fonction adaptée comme JOINDRE.TEXTE pour inclure un séparateur et gérer les cellules vides."
+      "answer": "Utiliser l'opérateur & ou une fonction adaptée comme JOINDRE.TEXTE pour inclure un séparateur et gérer les cellules vides.",
+      "detail": "Pour former une clé lisible, je peux écrire =A2&\"|\"&B2. Le séparateur distingue le couple 1 et 23 du couple 12 et 3. Je contrôle que ce caractère ne figure pas dans les valeurs et je garde les deux colonnes originales pour les rapprochements complexes."
     },
     {
       "id": "excel-020",
       "level": "Débutant",
       "question": "À quoi sert SUPPRESPACE ?",
-      "answer": "À supprimer les espaces superflus ordinaires. Les espaces insécables provenant du web peuvent nécessiter un remplacement supplémentaire."
+      "answer": "À supprimer les espaces superflus ordinaires. Les espaces insécables provenant du web peuvent nécessiter un remplacement supplémentaire.",
+      "detail": "En rapprochant deux exports, « ACME » et « ACME  » peuvent produire des écarts. Je nettoie les espaces avant comparaison et je contrôle les caractères insécables importés depuis le web, que SUPPRESPACE ne retire pas toujours. Je conserve aussi la référence brute pour expliquer les corrections."
     },
     {
       "id": "excel-021",
       "level": "Débutant",
       "question": "Comment extraire le début d'un texte ?",
-      "answer": "GAUCHE retourne un nombre de caractères depuis le début ; STXT extrait une portion à partir d'une position donnée."
+      "answer": "GAUCHE retourne un nombre de caractères depuis le début ; STXT extrait une portion à partir d'une position donnée.",
+      "detail": "Avec =GAUCHE(A2;3), la référence PAR-2026-42 donne PAR. Cette règle fonctionne si le préfixe a toujours trois caractères. Si les agences utilisent des codes de longueurs différentes, je repère plutôt le premier tiret et j’extrais les caractères qui le précèdent."
     },
     {
       "id": "excel-022",
       "level": "Débutant",
       "question": "Comment Excel stocke-t-il les dates ?",
-      "answer": "Comme des numéros de série avec une partie décimale pour l'heure. Le format affiche une date sans changer cette valeur sous-jacente."
+      "answer": "Comme des numéros de série avec une partie décimale pour l'heure. Le format affiche une date sans changer cette valeur sous-jacente.",
+      "detail": "Une date reconnue permet de soustraire deux jours ou de trier chronologiquement. La partie décimale du numéro de série indique l’heure, donc midi correspond à une demi-journée. Je vérifie le système de dates utilisé si un transfert entre classeurs introduit un décalage inattendu."
     },
     {
       "id": "excel-023",
       "level": "Débutant",
       "question": "Comment afficher une date sans la convertir en texte ?",
-      "answer": "Appliquer un format de cellule. TEXTE produit une chaîne et peut compliquer les calculs et tris ultérieurs."
+      "answer": "Appliquer un format de cellule. TEXTE produit une chaîne et peut compliquer les calculs et tris ultérieurs.",
+      "detail": "Pour regrouper visuellement les dates par période, j’applique un format personnalisé comme mmmm aaaa. La valeur sous-jacente reste utilisable dans une soustraction. Deux dates de mars peuvent alors sembler identiques à l’écran tout en restant distinctes, ce qui compte pour les regroupements et les doublons."
     },
     {
       "id": "excel-024",
       "level": "Débutant",
       "question": "Comment calculer une durée entre deux dates ?",
-      "answer": "Soustraire les valeurs de dates puis choisir un format adapté. Pour les heures cumulées, un format comme [h]:mm évite un retour après 24 heures."
+      "answer": "Soustraire les valeurs de dates puis choisir un format adapté. Pour les heures cumulées, un format comme [h]:mm évite un retour après 24 heures.",
+      "detail": "Avec une entrée lundi à 8 h et une sortie mardi à 14 h, la différence vaut 1,25 jour, soit 30 heures après multiplication par 24. Je peux afficher [h]:mm pour conserver les heures cumulées. Pour un délai ouvré, je précise aussi le calendrier et les jours fériés."
     },
     {
       "id": "excel-025",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un tableau croisé dynamique ?",
-      "answer": "Un outil qui regroupe et agrège des données par dimensions, sans modifier les lignes sources."
+      "answer": "Un outil qui regroupe et agrège des données par dimensions, sans modifier les lignes sources.",
+      "detail": "Je place les BU en lignes, le statut en colonnes et le nombre de références en valeurs. Une référence répétée sur trois lignes sera comptée trois fois par un comptage classique. Si le besoin porte sur les dossiers uniques, je déduplique ou j’utilise un comptage distinct dans le modèle."
     },
     {
       "id": "excel-026",

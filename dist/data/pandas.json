@@ -7,13 +7,15 @@
       "id": "pandas-001",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un DataFrame ?",
-      "answer": "Une structure tabulaire bidimensionnelle avec index et colonnes, dont chaque colonne possède un type."
+      "answer": "Une structure tabulaire bidimensionnelle avec index et colonnes, dont chaque colonne possède un type.",
+      "detail": "Je représente les commandes avec une ligne par article et des colonnes pour le client, le prix et la quantité. Chaque colonne peut avoir son propre type. Je vérifie aussi l’index, car pandas aligne certaines opérations sur les étiquettes et non simplement sur la position physique."
     },
     {
       "id": "pandas-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une Series ?",
-      "answer": "Une structure unidimensionnelle associant valeurs et index ; une colonne de DataFrame est généralement une Series."
+      "answer": "Une structure unidimensionnelle associant valeurs et index ; une colonne de DataFrame est généralement une Series.",
+      "detail": "La sélection df['montant'] conserve les étiquettes des lignes et le type de la colonne. Si je l’additionne à une autre Series, pandas rapproche les index. Deux séries de même longueur mais indexées différemment peuvent donc produire des valeurs manquantes au lieu des sommes attendues."
     },
     {
       "id": "pandas-003",
@@ -21,49 +23,57 @@
       "question": "Comment lire un CSV ?",
       "answer": "Utiliser pd.read_csv en précisant types, délimiteur et encodage lorsque nécessaire ; vérifier le résultat après import.",
       "code": "import pandas as pd\ndf = pd.read_csv(\"ventes.csv\", dtype={\"client_id\": \"string\"})",
-      "language": "python"
+      "language": "python",
+      "detail": "Pour un export français, je peux utiliser pd.read_csv(chemin, sep=';', decimal=',', dtype={'code': 'string'}). Je garde les références avec leurs zéros initiaux. Je contrôle ensuite le nombre de colonnes et quelques montants pour détecter un mauvais séparateur ou une ligne d’en-tête décalée."
     },
     {
       "id": "pandas-004",
       "level": "Débutant",
       "question": "Comment lire un fichier Excel ?",
-      "answer": "pd.read_excel lit une feuille selon sheet_name et nécessite un moteur compatible avec le format du fichier."
+      "answer": "pd.read_excel lit une feuille selon sheet_name et nécessite un moteur compatible avec le format du fichier.",
+      "detail": "Si le classeur contient une synthèse avant les données, je sélectionne explicitement sheet_name='Commandes'. Je précise aussi les colonnes utiles et le numéro d’en-tête si le fichier commence par un titre. Je compare ensuite les totaux avec Excel pour repérer les lignes de sous-total déjà présentes."
     },
     {
       "id": "pandas-005",
       "level": "Débutant",
       "question": "Comment examiner les premières lignes ?",
-      "answer": "df.head() retourne les cinq premières lignes par défaut ; ce n'est pas un contrôle représentatif de tout le jeu."
+      "answer": "df.head() retourne les cinq premières lignes par défaut ; ce n'est pas un contrôle représentatif de tout le jeu.",
+      "detail": "Avec df.head(5), je repère rapidement des noms décalés ou un séparateur mal interprété. Je regarde aussi df.tail() pour détecter une ligne de total en fin de fichier et un échantillon réparti dans les données, car les premières lignes peuvent être atypiquement propres."
     },
     {
       "id": "pandas-006",
       "level": "Débutant",
       "question": "Comment connaître les dimensions ?",
-      "answer": "df.shape retourne le couple nombre de lignes, nombre de colonnes."
+      "answer": "df.shape retourne le couple nombre de lignes, nombre de colonnes.",
+      "detail": "Si df.shape passe de (1000, 8) à (1250, 11) après un enrichissement prévu en plusieurs-vers-un, je recherche des clés dupliquées dans le référentiel. Je peux demander validate='many_to_one' dans merge pour faire échouer explicitement une jointure qui ne respecte pas cette hypothèse."
     },
     {
       "id": "pandas-007",
       "level": "Débutant",
       "question": "Comment inspecter les types ?",
-      "answer": "df.dtypes affiche les types par colonne ; df.info() ajoute des informations de taille et de valeurs non nulles."
+      "answer": "df.dtypes affiche les types par colonne ; df.info() ajoute des informations de taille et de valeurs non nulles.",
+      "detail": "Je compare df.dtypes au schéma attendu, puis df.info() pour les volumes non nuls. Si le montant apparaît comme object, je cherche des symboles monétaires ou des séparateurs incohérents. Une conversion test sur une copie permet de compter les anomalies avant de modifier les données originales."
     },
     {
       "id": "pandas-008",
       "level": "Débutant",
       "question": "Comment sélectionner une colonne ?",
-      "answer": "df['nom'] retourne une Series ; df[['nom']] conserve un DataFrame à une colonne."
+      "answer": "df['nom'] retourne une Series ; df[['nom']] conserve un DataFrame à une colonne.",
+      "detail": "Avec df['prix'], je récupère une Series utile pour calculer une moyenne. Avec df[['prix']], je conserve une structure à deux dimensions. Je choisis la seconde forme quand un transformateur attend une matrice de caractéristiques, même avec une seule variable en entrée."
     },
     {
       "id": "pandas-009",
       "level": "Débutant",
       "question": "Comment sélectionner plusieurs colonnes ?",
-      "answer": "Passer une liste de noms : df[['client', 'montant']]. Les noms doivent exister dans le DataFrame."
+      "answer": "Passer une liste de noms : df[['client', 'montant']]. Les noms doivent exister dans le DataFrame.",
+      "detail": "Je définis les colonnes attendues puis j’utilise df[['reference', 'montant', 'date']]. L’ordre demandé devient celui de l’export. Une colonne absente provoque une erreur, utile pour détecter une rupture du contrat. Pour les champs facultatifs, je décide séparément comment représenter leur absence."
     },
     {
       "id": "pandas-010",
       "level": "Débutant",
       "question": "loc ou iloc ?",
-      "answer": "loc sélectionne par étiquettes ; iloc par positions entières. Les tranches loc incluent généralement la borne finale nommée."
+      "answer": "loc sélectionne par étiquettes ; iloc par positions entières. Les tranches loc incluent généralement la borne finale nommée.",
+      "detail": "Après filtrage, la première ligne peut avoir l’index 42. Dans ce cas df.iloc[0] la sélectionne par position et df.loc[42] par étiquette. Je vérifie l’unicité des étiquettes, car loc peut retourner plusieurs lignes. Une tranche loc inclut généralement la borne finale, contrairement à iloc."
     },
     {
       "id": "pandas-011",
@@ -71,7 +81,8 @@
       "question": "Comment filtrer des lignes ?",
       "answer": "Utiliser un masque booléen, par exemple df.loc[df['montant'] > 100].",
       "code": "selection = df.loc[df['montant'] > 100, ['client', 'montant']]",
-      "language": "python"
+      "language": "python",
+      "detail": "Pour retenir les ventes positives, j’applique df.loc[df['montant'] > 0]. Je compte séparément les montants manquants et les remboursements négatifs afin de justifier les exclusions. Je rapproche la somme des groupes avec la source avant de présenter un chiffre d’affaires net ou brut."
     },
     {
       "id": "pandas-012",
@@ -79,73 +90,85 @@
       "question": "Comment combiner deux conditions ?",
       "answer": "Utiliser & pour ET et des parenthèses autour de chaque condition ; and ne combine pas des Series élément par élément.",
       "code": "selection = df.loc[(df['montant'] > 100) & (df['statut'] == 'payé')]",
-      "language": "python"
+      "language": "python",
+      "detail": "Pour repérer les commandes ouvertes en retard, j’écris (df['statut'] == 'Ouvert') & (df['date'] < seuil). Les parenthèses isolent chaque comparaison. Les opérateurs Python and et or attendent une seule vérité, alors que je veux produire une décision pour chaque ligne."
     },
     {
       "id": "pandas-013",
       "level": "Débutant",
       "question": "Comment tester une liste de valeurs ?",
-      "answer": "La méthode isin produit un masque, par exemple df['statut'].isin(['A', 'B'])."
+      "answer": "La méthode isin produit un masque, par exemple df['statut'].isin(['A', 'B']).",
+      "detail": "Pour analyser deux régions, j’utilise df['region'].isin(['Oriental', 'Rabat']). Je vérifie les variantes d’écriture avant le filtre. Avec le masque inversé, je retrouve les régions exclues et je traite séparément les valeurs manquantes si elles doivent faire l’objet d’un rapport qualité."
     },
     {
       "id": "pandas-014",
       "level": "Débutant",
       "question": "Comment détecter les valeurs manquantes ?",
-      "answer": "isna() retourne un masque. Comparer directement à NaN n'est pas une méthode fiable."
+      "answer": "isna() retourne un masque. Comparer directement à NaN n'est pas une méthode fiable.",
+      "detail": "Je repère les dates absentes avec df['date'].isna(). Une chaîne contenant uniquement des espaces peut cependant être considérée comme présente. Je normalise les valeurs textuelles selon le contrat source et je garde le nombre de corrections pour distinguer les défauts de format des absences réelles."
     },
     {
       "id": "pandas-015",
       "level": "Débutant",
       "question": "Comment compter les valeurs manquantes ?",
-      "answer": "df.isna().sum() compte les valeurs absentes par colonne ; rapporter ces comptes aux volumes pour comparer les colonnes."
+      "answer": "df.isna().sum() compte les valeurs absentes par colonne ; rapporter ces comptes aux volumes pour comparer les colonnes.",
+      "detail": "Avec df.isna().sum(), je retrouve le volume par colonne. Pour comparer une agence de 100 lignes à une agence de 10 000 lignes, je calcule aussi la proportion avec isna().mean(). Dix absences représentent alors respectivement 10 % et 0,1 %, deux niveaux de qualité très différents."
     },
     {
       "id": "pandas-016",
       "level": "Débutant",
       "question": "Comment remplacer des valeurs absentes ?",
-      "answer": "fillna applique un remplacement choisi. Le sens métier doit justifier la valeur, notamment avant de remplacer par zéro."
+      "answer": "fillna applique un remplacement choisi. Le sens métier doit justifier la valeur, notamment avant de remplacer par zéro.",
+      "detail": "Je peux remplacer une remise absente par zéro si le contrat garantit qu’une absence signifie aucune remise. Pour un revenu inconnu, ce remplacement changerait la distribution. Je conserve un indicateur d’absence et je valide la stratégie d’imputation sur les données d’entraînement si un modèle doit les exploiter."
     },
     {
       "id": "pandas-017",
       "level": "Débutant",
       "question": "Comment supprimer des lignes incomplètes ?",
-      "answer": "dropna supprime selon les colonnes et règles indiquées ; mesurer la perte et vérifier qu'elle ne biaise pas l'analyse."
+      "answer": "dropna supprime selon les colonnes et règles indiquées ; mesurer la perte et vérifier qu'elle ne biaise pas l'analyse.",
+      "detail": "Pour un rapprochement, je limite dropna avec subset=['reference'] afin de garder les clients dont seul le téléphone manque. Je conserve les lignes écartées dans une table de rejets et je compare la proportion exclue par source pour éviter d’éliminer silencieusement une agence entière."
     },
     {
       "id": "pandas-018",
       "level": "Débutant",
       "question": "Comment renommer des colonnes ?",
-      "answer": "df.rename(columns={'ancien':'nouveau'}) retourne une version renommée par défaut."
+      "answer": "df.rename(columns={'ancien':'nouveau'}) retourne une version renommée par défaut.",
+      "detail": "Je renomme les colonnes de chaque source vers des noms communs avec rename(columns={'N° SAP': 'commande_id'}, errors='raise'). Je contrôle ensuite que les nouveaux noms sont uniques. Deux anciennes colonnes renommées de la même façon rendraient les sélections ambiguës au moment de consolider les fichiers."
     },
     {
       "id": "pandas-019",
       "level": "Débutant",
       "question": "Comment supprimer une colonne ?",
-      "answer": "df.drop(columns=['nom']) retourne un DataFrame sans cette colonne ; affecter le résultat si nécessaire."
+      "answer": "df.drop(columns=['nom']) retourne un DataFrame sans cette colonne ; affecter le résultat si nécessaire.",
+      "detail": "Après une fusion, je retire une colonne technique avec df.drop(columns=['_merge']) uniquement après avoir compté les correspondances et les rejets. Je conserve le résultat retourné par la méthode. Pour un export limité, une liste explicite de colonnes autorisées évite aussi de publier de nouveaux champs involontairement."
     },
     {
       "id": "pandas-020",
       "level": "Débutant",
       "question": "Comment trier les lignes ?",
-      "answer": "sort_values trie selon une ou plusieurs colonnes, avec un ordre et une politique pour les valeurs absentes."
+      "answer": "sort_values trie selon une ou plusieurs colonnes, avec un ordre et une politique pour les valeurs absentes.",
+      "detail": "Pour conserver la dernière version d’un dossier, je trie sur la référence, la date de modification puis le numéro de version. Je précise le traitement des dates absentes avant drop_duplicates. Sans critère de départage, deux versions reçues au même instant pourraient produire un résultat dépendant de l’ordre source."
     },
     {
       "id": "pandas-021",
       "level": "Débutant",
       "question": "Comment créer une colonne ?",
-      "answer": "Affecter une expression, par exemple df['total'] = df['prix'] * df['quantite']."
+      "answer": "Affecter une expression, par exemple df['total'] = df['prix'] * df['quantite'].",
+      "detail": "Je calcule df['total'] = df['prix'] * df['quantite'] sur les colonnes entières. Cette opération vectorisée évite une boucle Python explicite. Je vérifie les types avant multiplication, car répéter une chaîne trois fois peut aussi être une opération valide pour Python tout en étant fausse pour le métier."
     },
     {
       "id": "pandas-022",
       "level": "Débutant",
       "question": "Comment convertir un type ?",
-      "answer": "astype effectue une conversion explicite ; des données invalides peuvent provoquer une erreur, qu'il faut diagnostiquer."
+      "answer": "astype effectue une conversion explicite ; des données invalides peuvent provoquer une erreur, qu'il faut diagnostiquer.",
+      "detail": "Pour une quantité entière contenant des absences, je peux choisir le type nullable Int64 de pandas. Avant astype, je vérifie les décimales et les valeurs hors plage. Je garde les codes article en chaîne, même si tous les exemples reçus contiennent uniquement des chiffres."
     },
     {
       "id": "pandas-023",
       "level": "Débutant",
       "question": "Comment convertir un texte en nombre ?",
-      "answer": "pd.to_numeric accepte une politique d'erreur ; errors='coerce' transforme les valeurs invalides en absences, à contrôler."
+      "answer": "pd.to_numeric accepte une politique d'erreur ; errors='coerce' transforme les valeurs invalides en absences, à contrôler.",
+      "detail": "Je conserve la série initiale puis je teste pd.to_numeric(source, errors='coerce'). Les lignes où la source est renseignée et le résultat manquant signalent des conversions échouées. Je les examine avant de sommer la colonne, car pandas peut ignorer les absences et produire un total incomplet apparemment valide."
     },
     {
       "id": "pandas-024",
@@ -153,13 +176,15 @@
       "question": "Comment convertir une date ?",
       "answer": "pd.to_datetime avec format et politique d'erreur explicites ; traiter les fuseaux et dates ambiguës volontairement.",
       "code": "df['date'] = pd.to_datetime(df['date'], format='%Y-%m-%d', errors='coerce')\ninvalides = df.loc[df['date'].isna()]",
-      "language": "python"
+      "language": "python",
+      "detail": "Pour une date comme 03/04/2026, j’indique format='%d/%m/%Y' si le contrat est français. Je recense les dates invalides après conversion et je vérifie les bornes attendues. Pour des horodatages de plusieurs pays, je précise d’abord le fuseau d’origine puis la zone commune d’analyse."
     },
     {
       "id": "pandas-025",
       "level": "Débutant",
       "question": "Comment compter les catégories ?",
-      "answer": "value_counts compte les valeurs distinctes ; les valeurs manquantes sont exclues par défaut et peuvent être incluses avec dropna=False."
+      "answer": "value_counts compte les valeurs distinctes ; les valeurs manquantes sont exclues par défaut et peuvent être incluses avec dropna=False.",
+      "detail": "Avec value_counts(dropna=False), j’obtiens les effectifs de chaque statut en incluant les absences. Avec normalize=True, je vois leur poids relatif. Je compare la somme au volume total et j’inspecte les catégories rares pour identifier les différences de casse ou les erreurs de saisie."
     },
     {
       "id": "pandas-026",
