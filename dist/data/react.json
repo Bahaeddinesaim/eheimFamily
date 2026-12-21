@@ -4,50 +4,88 @@
   "category": "Web",
   "questions": [
     {
+      "id": "react-101",
+      "level": "Débutant",
+      "question": "Qu’est-ce qu’un Hook en React ?",
+      "answer": "Un Hook est une fonction qui permet à un composant fonctionnel d’utiliser des fonctionnalités de React, comme l’état avec useState.",
+      "detail": "Dans une liste de candidats, je stocke le texte de recherche avec useState. Quand l’utilisateur saisit un nom, le setter déclenche un nouveau rendu. Je calcule la liste filtrée à partir du texte et des candidats, sans stocker une deuxième liste.\n\nPour distinguer état et variable locale, je prends un compteur. Une variable déclarée dans le composant est recréée à chaque rendu. React conserve l’état du Hook tant que le même composant garde sa place et sa clé dans l’arbre. Une ref, elle, persiste sans déclencher de rendu."
+    },
+    {
       "id": "react-001",
       "level": "Débutant",
       "question": "Quel problème React résout-il ?",
       "answer": "React permet de décrire ce que l’utilisateur doit voir en fonction des données.",
-      "detail": "Sur un tableau de bord, je décris les états chargement, erreur et résultat. Quand les données arrivent, React recalcule la vue et applique les changements nécessaires au DOM. Je n’ai donc pas à synchroniser chaque élément à la main."
+      "detail": "Sur un tableau de bord, je décris les états chargement, erreur et résultat. Quand les données arrivent, React recalcule la vue et applique les changements nécessaires au DOM. Je n’ai donc pas à synchroniser chaque élément à la main.\n\nSi je marque une commande comme payée, son badge et le total des impayés dépendent de la même donnée. Je mets à jour la commande une seule fois et je dérive les deux affichages de cet état. Cette organisation évite qu’un badge soit à jour alors que le total reste ancien."
     },
     {
       "id": "react-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un composant fonctionnel ?",
       "answer": "C’est une fonction JavaScript qui reçoit des propriétés et renvoie ce que React doit afficher, généralement en JSX.",
-      "detail": "Pour une carte de KPI, je passe le libellé, la valeur et l’objectif en props. Le même composant affiche le chiffre d’affaires ou le taux de livraison, et le parent garde la responsabilité de charger les données."
+      "detail": "Pour une carte de KPI, je passe le libellé, la valeur et l’objectif en props. Le même composant affiche le chiffre d’affaires ou le taux de livraison, et le parent garde la responsabilité de charger les données.\n\nJe garde le calcul du rendu pur. Si la carte enregistre une consultation dans la base pendant le rendu, une seconde exécution peut doubler le compteur. Une action liée à un clic va dans le gestionnaire de cet événement."
     },
     {
       "id": "react-003",
       "level": "Débutant",
       "question": "Qu'est-ce que JSX ?",
       "answer": "JSX est une extension de syntaxe qui permet de décrire une interface directement dans le code JavaScript.",
-      "detail": "Quand j’écris <Kpi valeur={total} />, total est évalué comme une expression JavaScript. À la compilation, JSX devient un appel qui crée un élément React. C’est ensuite React qui se charge du rendu."
-    },
-    {
-      "id": "react-004",
-      "level": "Débutant",
-      "question": "Comment insérer une expression dans JSX ?",
-      "answer": "Utiliser des accolades, par exemple {user.name}. Les instructions comme if se placent dans la logique JavaScript, hors de l'expression JSX."
-    },
-    {
-      "id": "react-005",
-      "level": "Débutant",
-      "question": "Pourquoi un composant retourne-t-il un seul élément racine ?",
-      "answer": "Le retour est une expression JavaScript unique. Un Fragment, écrit <>...</>, regroupe plusieurs éléments sans ajouter de nœud DOM."
+      "detail": "Quand j’écris <Kpi valeur={total} />, total est évalué comme une expression JavaScript. À la compilation, JSX devient un appel qui crée un élément React. C’est ensuite React qui se charge du rendu.\n\nLes accolades permettent de composer des expressions. Par exemple, {stock > 0 ? 'Disponible' : 'Épuisé'} produit un texte différent selon le stock. Un bloc if complet se place avant le return, car une instruction ne peut pas occuper cet emplacement."
     },
     {
       "id": "react-006",
       "level": "Débutant",
       "question": "À quoi servent les props ?",
       "answer": "Les props sont les données et les fonctions qu’un parent transmet à un composant enfant.",
-      "detail": "Un tableau reçoit ses lignes et une fonction onSort. Quand on clique sur une colonne, le tableau signale le tri demandé au parent. Le parent fournit les nouvelles lignes, ce qui évite de modifier directement les props."
+      "detail": "Un tableau reçoit ses lignes et une fonction onSort. Quand on clique sur une colonne, le tableau signale le tri demandé au parent. Le parent fournit les nouvelles lignes, ce qui évite de modifier directement les props.\n\nSi le titre du tableau change, les nouvelles props arrivent au rendu suivant. Copier le titre dans useState dès le premier rendu créerait une valeur indépendante qui ne suivrait plus automatiquement les changements du parent."
+    },
+    {
+      "id": "react-015",
+      "level": "Débutant",
+      "question": "Pourquoi éviter l'index comme key d'une liste modifiable ?",
+      "answer": "Une key permet à React de reconnaître un élément entre deux rendus. L’index identifie une position qui peut changer.",
+      "detail": "Si je supprime la première ligne d’un formulaire, la deuxième prend son index. React peut alors lui associer la saisie de la ligne supprimée. Je choisis un identifiant métier stable et unique parmi les lignes.\n\nPour le vérifier, je saisis un commentaire sur la deuxième ligne puis je trie le tableau. Avec une clé stable, le commentaire reste associé au bon dossier. Une clé aléatoire recréerait au contraire tous les composants à chaque rendu."
+    },
+    {
+      "id": "react-024",
+      "level": "Débutant",
+      "question": "Comment réutiliser une logique avec un Hook personnalisé ?",
+      "answer": "J’extrais la logique commune dans une fonction dont le nom commence par use et qui peut appeler d’autres Hooks.",
+      "detail": "Par exemple, useOrders peut exposer les commandes, le chargement et l’erreur à un tableau et à un graphique. Chaque appel garde son propre état. Pour partager aussi les résultats, je remonte l’état ou j’utilise un cache commun.\n\nJe distingue aussi les paramètres du Hook de ses dépendances internes. Si useOrders reçoit un clientId, changer de client doit relancer la lecture et empêcher une ancienne réponse réseau de remplacer les commandes du nouveau client."
+    },
+    {
+      "id": "react-025",
+      "level": "Débutant",
+      "question": "Quelles sont les règles de base des Hooks ?",
+      "answer": "J’appelle les Hooks comme useState au premier niveau d’un composant fonctionnel ou d’un Hook personnalisé.",
+      "detail": "React associe ces appels à leur état grâce à leur ordre. Si un abonnement dépend d’une condition, je place la condition dans useEffect. Ainsi, le Hook reste appelé au même endroit à chaque rendu.\n\nLe problème se voit avec deux appels successifs à useState. Si le premier est conditionnel et disparaît, le deuxième change de position. Je place donc les retours anticipés après les Hooks ou je sépare la partie conditionnelle dans un composant enfant."
+    },
+    {
+      "id": "react-026",
+      "level": "Débutant",
+      "question": "À quoi sert useEffect ?",
+      "answer": "useEffect sert à synchroniser un composant avec un système extérieur après le rendu.",
+      "detail": "Pour suivre un traitement en temps réel, j’ouvre un abonnement dans l’effet avec l’identifiant du traitement en dépendance. Je retourne une fonction qui ferme l’abonnement avant de changer de traitement et au démontage. Ça évite de recevoir des événements en double.\n\nJe distingue l’effet de l’événement. Envoyer une commande relève du clic de confirmation, alors que maintenir une connexion tant qu’un dossier est affiché relève de l’effet. Cette distinction évite de relancer une action métier quand React resynchronise le composant."
+    },
+    {
+      "id": "react-004",
+      "level": "Débutant",
+      "question": "Comment insérer une expression dans JSX ?",
+      "answer": "Utiliser des accolades, par exemple {user.name}. Les instructions comme if se placent dans la logique JavaScript, hors de l'expression JSX.",
+      "detail": "Pour afficher le montant d’une facture, je prépare un formateur monétaire et j’écris {format.format(total)}. React évalue cette expression à chaque rendu. Si le montant peut manquer, je vérifie total == null avant le formatage pour distinguer une valeur absente d’une facture à zéro."
+    },
+    {
+      "id": "react-005",
+      "level": "Débutant",
+      "question": "Pourquoi un composant retourne-t-il un seul élément racine ?",
+      "answer": "Le retour est une expression JavaScript unique. Un Fragment, écrit <>...</>, regroupe plusieurs éléments sans ajouter de nœud DOM.",
+      "detail": "Le return d’une fonction produit une seule valeur JavaScript. Pour afficher un titre et un tableau côte à côte dans cette valeur, je les regroupe dans un Fragment <>…</>. Ce regroupement disparaît du DOM et laisse les deux éléments participer directement à la grille CSS du parent."
     },
     {
       "id": "react-007",
       "level": "Débutant",
       "question": "Quelle différence entre props et state ?",
-      "answer": "Les props proviennent du parent ; le state est une mémoire locale gérée par React. Les deux peuvent déclencher une nouvelle description de l'interface."
+      "answer": "Les props proviennent du parent ; le state est une mémoire locale gérée par React. Les deux peuvent déclencher une nouvelle description de l'interface.",
+      "detail": "Pour une recherche, le parent possède les commandes et les passe en props. Le champ conserve le texte saisi dans son état local. Si un autre composant doit piloter la recherche, je remonte cet état jusqu’au parent commun et je transmets la valeur et la fonction de modification aux deux enfants."
     },
     {
       "id": "react-008",
@@ -55,37 +93,43 @@
       "question": "Comment déclarer un état local ?",
       "answer": "Avec useState, qui retourne une valeur et une fonction de mise à jour : const [count, setCount] = useState(0).",
       "language": "javascript",
-      "code": "import { useState } from 'react';\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}"
+      "code": "import { useState } from 'react';\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}",
+      "detail": "Dans un sélecteur de période, const [mois, setMois] = useState('janvier') donne la sélection courante et la fonction qui demande son changement. Quand je choisis février, React rappelle le composant avec la nouvelle valeur. L’argument initial sert à l’initialisation et ne réinitialise pas le mois à chaque rendu."
     },
     {
       "id": "react-009",
       "level": "Débutant",
       "question": "Pourquoi ne faut-il pas modifier directement un état ?",
-      "answer": "React doit recevoir une nouvelle valeur via le setter pour planifier un rendu. La mutation directe rend les changements difficiles à détecter et corrompt les instantanés précédents."
+      "answer": "React doit recevoir une nouvelle valeur via le setter pour planifier un rendu. La mutation directe rend les changements difficiles à détecter et corrompt les instantanés précédents.",
+      "detail": "Pour corriger une quantité, je crée un nouveau tableau avec map et je copie seulement la ligne modifiée avec {...ligne, quantite: 3}. Les autres lignes gardent leur référence. Modifier la ligne en place toucherait aussi les anciens instantanés et pourrait empêcher un composant mémoïsé de détecter le changement."
     },
     {
       "id": "react-010",
       "level": "Débutant",
       "question": "Comment augmenter un compteur à partir de sa valeur précédente ?",
-      "answer": "Employer setCount(c => c + 1). La fonction de mise à jour est calculée sur la valeur en attente, utile lorsque plusieurs mises à jour sont regroupées."
+      "answer": "Employer setCount(c => c + 1). La fonction de mise à jour est calculée sur la valeur en attente, utile lorsque plusieurs mises à jour sont regroupées.",
+      "detail": "Si count vaut 5, deux appels à setCount(count + 1) dans le même clic demandent tous les deux 6. Avec deux appels à setCount(c => c + 1), la seconde fonction reçoit le résultat de la première. On arrive à 7. Je garde ces fonctions pures pour pouvoir les réévaluer sans effet indésirable."
     },
     {
       "id": "react-011",
       "level": "Débutant",
       "question": "Pourquoi la valeur lue juste après setState semble-t-elle ancienne ?",
-      "answer": "Un rendu voit un instantané d'état. Le setter demande un prochain rendu, sans modifier les variables déjà capturées par le gestionnaire courant."
+      "answer": "Un rendu voit un instantané d'état. Le setter demande un prochain rendu, sans modifier les variables déjà capturées par le gestionnaire courant.",
+      "detail": "Le gestionnaire du clic conserve les valeurs du rendu qui l’a créé. Si je fais setPage(page + 1) puis charge(page), je demande encore l’ancienne page. Je peux calculer prochainePage une fois et la transmettre aux deux appels, ou faire dépendre la lecture réseau de la page effectivement affichée."
     },
     {
       "id": "react-012",
       "level": "Débutant",
       "question": "Comment gérer un clic ?",
-      "answer": "Passer une fonction à onClick, par exemple onClick={handleClick}. Écrire onClick={handleClick()} appelle la fonction pendant le rendu."
+      "answer": "Passer une fonction à onClick, par exemple onClick={handleClick}. Écrire onClick={handleClick()} appelle la fonction pendant le rendu.",
+      "detail": "Dans une ligne de commande, onClick={() => ouvrir(id)} garde l’identifiant disponible jusqu’au clic. Écrire onClick={ouvrir(id)} exécuterait la fonction pendant le rendu. Si la ligne est elle-même cliquable, je décide aussi si l’événement du bouton doit remonter jusqu’à elle."
     },
     {
       "id": "react-013",
       "level": "Débutant",
       "question": "Comment afficher une condition ?",
-      "answer": "Utiliser une condition JavaScript, un ternaire ou &&. Attention à 0 && <Item /> : React peut afficher le nombre zéro."
+      "answer": "Utiliser une condition JavaScript, un ternaire ou &&. Attention à 0 && <Item /> : React peut afficher le nombre zéro.",
+      "detail": "Sur une page de résultats, je distingue chargement, erreur, liste vide et données disponibles. Les retours anticipés rendent chaque cas explicite. Pour un compteur numérique, je préfère nombre > 0 && <Liste /> car nombre && <Liste /> peut afficher le chiffre zéro à l’écran quand la liste est vide."
     },
     {
       "id": "react-014",
@@ -93,14 +137,52 @@
       "question": "Comment rendre une liste ?",
       "answer": "Transformer le tableau avec map et fournir une key stable pour chaque élément frère afin que React identifie les éléments entre les rendus.",
       "language": "jsx",
-      "code": "<ul>{users.map(user => <li key={user.id}>{user.name}</li>)}</ul>"
+      "code": "<ul>{users.map(user => <li key={user.id}>{user.name}</li>)}</ul>",
+      "detail": "Je pars d’un tableau de commandes, je filtre celles qui sont ouvertes puis je transforme chaque ligne en composant avec map. La clé va sur l’élément directement retourné par map. Si le composant a aussi besoin de l’identifiant, je le lui passe séparément, car key est utilisée par React."
     },
     {
-      "id": "react-015",
+      "id": "react-018",
       "level": "Débutant",
-      "question": "Pourquoi éviter l'index comme key d'une liste modifiable ?",
-      "answer": "Une key permet à React de reconnaître un élément entre deux rendus. L’index identifie une position qui peut changer.",
-      "detail": "Si je supprime la première ligne d’un formulaire, la deuxième prend son index. React peut alors lui associer la saisie de la ligne supprimée. Je choisis un identifiant métier stable et unique parmi les lignes."
+      "question": "Qu'est-ce qu'un champ contrôlé ?",
+      "answer": "Un champ dont value vient du state et dont onChange met cet état à jour. L'état React devient la source de vérité.",
+      "language": "jsx",
+      "code": "const [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;",
+      "detail": "Pour valider une quantité pendant la frappe, je relie value à une chaîne en état et onChange à sa mise à jour. Je conserve provisoirement la chaîne vide quand l’utilisateur efface le champ. La conversion en nombre intervient à la validation, sinon un champ vide risque de devenir artificiellement zéro."
+    },
+    {
+      "id": "react-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un champ non contrôlé ?",
+      "answer": "Un champ dont la valeur reste gérée par le DOM ; defaultValue initialise sa valeur et une ref permet de la lire si nécessaire.",
+      "detail": "Pour un formulaire de contact lu uniquement à l’envoi, je laisse le navigateur gérer la saisie et j’extrais les valeurs avec FormData. defaultValue définit la valeur initiale. Si je veux ensuite un aperçu qui suit chaque frappe, un champ contrôlé rend cette synchronisation plus simple."
+    },
+    {
+      "id": "react-020",
+      "level": "Débutant",
+      "question": "Comment éviter le rechargement lors d'un submit ?",
+      "answer": "Appeler event.preventDefault() dans le gestionnaire onSubmit du formulaire, puis traiter explicitement la soumission.",
+      "detail": "Je branche le traitement sur onSubmit du formulaire pour couvrir aussi la touche Entrée. Après event.preventDefault(), je valide les données, puis j’attends la réponse du serveur. Je bloque un deuxième envoi pendant cette attente et je conserve les valeurs saisies en cas d’erreur pour faciliter la correction."
+    },
+    {
+      "id": "react-021",
+      "level": "Débutant",
+      "question": "À quoi sert children ?",
+      "answer": "Cette prop représente le contenu imbriqué entre les balises d'un composant. Elle permet de concevoir des conteneurs et des mises en page réutilisables.",
+      "detail": "Je crée un composant Carte qui fournit le cadre, le titre et les espacements. Le parent place un graphique ou un tableau entre les balises de Carte. En rendant {children} à l’endroit prévu, je réutilise la mise en page sans ajouter une option spécifique à chaque nouveau type de contenu."
+    },
+    {
+      "id": "react-023",
+      "level": "Débutant",
+      "question": "Quand utiliser un Fragment ?",
+      "answer": "Pour retourner plusieurs éléments sans conteneur supplémentaire, notamment à l'intérieur d'un tableau ou d'une structure HTML contrainte.",
+      "detail": "Dans un tableau, un composant peut devoir renvoyer deux cellules td. Ajouter un div entre tr et td donnerait une structure HTML invalide. Un Fragment garde les cellules directement sous tr. Si je produis plusieurs groupes dans une boucle, j’emploie la forme explicite <Fragment key={id}> pour identifier chaque groupe."
+    },
+    {
+      "id": "react-017",
+      "level": "Débutant",
+      "question": "Comment appliquer un style inline ?",
+      "answer": "La prop style reçoit un objet JavaScript, avec des propriétés camelCase : style={{ backgroundColor: 'black' }}.",
+      "detail": "Pour afficher une barre de progression, je garde la couleur et la hauteur dans une classe CSS et je fournis la largeur calculée via style={{width: progression + '%'}}. Je borne la valeur entre zéro et cent. Les règles de survol et les adaptations mobiles restent dans la feuille de style."
     },
     {
       "id": "react-016",
@@ -109,69 +191,10 @@
       "answer": "C'est la prop JSX utilisée pour définir la classe CSS d'un élément DOM, par exemple className=\"button\"."
     },
     {
-      "id": "react-017",
-      "level": "Débutant",
-      "question": "Comment appliquer un style inline ?",
-      "answer": "La prop style reçoit un objet JavaScript, avec des propriétés camelCase : style={{ backgroundColor: 'black' }}."
-    },
-    {
-      "id": "react-018",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'un champ contrôlé ?",
-      "answer": "Un champ dont value vient du state et dont onChange met cet état à jour. L'état React devient la source de vérité.",
-      "language": "jsx",
-      "code": "const [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;"
-    },
-    {
-      "id": "react-019",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'un champ non contrôlé ?",
-      "answer": "Un champ dont la valeur reste gérée par le DOM ; defaultValue initialise sa valeur et une ref permet de la lire si nécessaire."
-    },
-    {
-      "id": "react-020",
-      "level": "Débutant",
-      "question": "Comment éviter le rechargement lors d'un submit ?",
-      "answer": "Appeler event.preventDefault() dans le gestionnaire onSubmit du formulaire, puis traiter explicitement la soumission."
-    },
-    {
-      "id": "react-021",
-      "level": "Débutant",
-      "question": "À quoi sert children ?",
-      "answer": "Cette prop représente le contenu imbriqué entre les balises d'un composant. Elle permet de concevoir des conteneurs et des mises en page réutilisables."
-    },
-    {
       "id": "react-022",
       "level": "Débutant",
       "question": "Pourquoi les noms de composants commencent-ils par une majuscule ?",
       "answer": "JSX traite un nom minuscule comme une balise DOM et un nom majuscule comme une référence à un composant JavaScript."
-    },
-    {
-      "id": "react-023",
-      "level": "Débutant",
-      "question": "Quand utiliser un Fragment ?",
-      "answer": "Pour retourner plusieurs éléments sans conteneur supplémentaire, notamment à l'intérieur d'un tableau ou d'une structure HTML contrainte."
-    },
-    {
-      "id": "react-024",
-      "level": "Débutant",
-      "question": "Comment réutiliser une logique avec un Hook personnalisé ?",
-      "answer": "J’extrais la logique commune dans une fonction dont le nom commence par use et qui peut appeler d’autres Hooks.",
-      "detail": "Par exemple, useOrders peut exposer les commandes, le chargement et l’erreur à un tableau et à un graphique. Chaque appel garde son propre état. Pour partager aussi les résultats, je remonte l’état ou j’utilise un cache commun."
-    },
-    {
-      "id": "react-025",
-      "level": "Débutant",
-      "question": "Quelles sont les règles de base des Hooks ?",
-      "answer": "J’appelle les Hooks comme useState au premier niveau d’un composant fonctionnel ou d’un Hook personnalisé.",
-      "detail": "React associe ces appels à leur état grâce à leur ordre. Si un abonnement dépend d’une condition, je place la condition dans useEffect. Ainsi, le Hook reste appelé au même endroit à chaque rendu."
-    },
-    {
-      "id": "react-026",
-      "level": "Débutant",
-      "question": "À quoi sert useEffect ?",
-      "answer": "useEffect sert à synchroniser un composant avec un système extérieur après le rendu.",
-      "detail": "Pour suivre un traitement en temps réel, j’ouvre un abonnement dans l’effet avec l’identifiant du traitement en dépendance. Je retourne une fonction qui ferme l’abonnement avant de changer de traitement et au démontage. Ça évite de recevoir des événements en double."
     },
     {
       "id": "react-027",
@@ -622,13 +645,6 @@
       "level": "Avancé",
       "question": "Comment expliquer un choix React lors d'un entretien d'architecture ?",
       "answer": "Relier composants, gestion d'état et rendu aux besoins réels : interactivité, SEO, équipe, maintenance et performance. Exposer aussi les coûts de livraison JavaScript et de complexité."
-    },
-    {
-      "id": "react-101",
-      "level": "Débutant",
-      "question": "Qu’est-ce qu’un Hook en React ?",
-      "answer": "Un Hook est une fonction qui permet à un composant fonctionnel d’utiliser des fonctionnalités de React, comme l’état avec useState.",
-      "detail": "Dans une liste de candidats, je stocke le texte de recherche avec useState. Quand l’utilisateur saisit un nom, le setter déclenche un nouveau rendu. Je calcule la liste filtrée à partir du texte et des candidats, sans stocker une deuxième liste."
     }
   ]
 }

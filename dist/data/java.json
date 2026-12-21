@@ -4,37 +4,39 @@
   "category": "Langages",
   "questions": [
     {
+      "id": "java-101",
+      "level": "Intermédiaire",
+      "question": "Qu’apporte Spring Boot à une application Java ?",
+      "answer": "Spring Boot simplifie le démarrage d’une application Spring grâce aux starters et à une configuration automatique adaptée aux dépendances présentes.",
+      "detail": "Pour une API REST, le starter web fournit les briques HTTP et un serveur embarqué par défaut. Je peux démarrer un JAR autonome et externaliser les paramètres qui changent entre développement et production.\n\nJe distingue Spring, qui gère notamment les composants et leur injection, de Spring Boot, qui propose les choix de configuration initiaux. Si je fournis mon propre composant pour une configuration conditionnelle, je vérifie quelles conditions restent satisfaites avant de supposer que le comportement par défaut est conservé."
+    },
+    {
+      "id": "java-102",
+      "level": "Intermédiaire",
+      "question": "Comment séparer Controller, Service et Repository avec Spring Boot ?",
+      "answer": "Le contrôleur gère les échanges HTTP, le service porte les règles métier et le repository encapsule l’accès aux données.",
+      "detail": "Pour valider une commande, le contrôleur reçoit le DTO, le service vérifie le stock et le repository enregistre les changements. Je place la transaction autour de l’opération métier pour éviter qu’un échec laisse un stock modifié sans commande.\n\nJe teste chaque niveau pour une raison précise. Un test du contrôleur vérifie le contrat JSON et les statuts HTTP. Un test du service couvre le stock insuffisant. Un test d’intégration vérifie que la requête persiste réellement les lignes attendues et qu’un échec annule le mouvement."
+    },
+    {
       "id": "java-001",
       "level": "Débutant",
       "question": "Qu'est-ce que la JVM ?",
       "answer": "La JVM est la machine virtuelle qui exécute le bytecode Java et gère notamment la mémoire et la compilation à la volée.",
-      "detail": "Je peux compiler une application en JAR une fois puis l’exécuter sous Linux ou Windows avec une JVM compatible. Je vérifie la version cible du bytecode et les éventuelles dépendances natives avant le déploiement."
+      "detail": "Je peux compiler une application en JAR une fois puis l’exécuter sous Linux ou Windows avec une JVM compatible. Je vérifie la version cible du bytecode et les éventuelles dépendances natives avant le déploiement.\n\nLorsqu’une méthode est fréquemment exécutée, le compilateur JIT peut la traduire en code machine optimisé. C’est pourquoi je distingue le démarrage à froid du débit après échauffement quand je compare les performances de deux traitements Java."
     },
     {
       "id": "java-002",
       "level": "Débutant",
       "question": "Quelle différence entre JDK et JRE ?",
       "answer": "Le JDK regroupe les outils de développement et de quoi exécuter Java. Le JRE désigne l’environnement nécessaire à l’exécution.",
-      "detail": "Pour compiler mon projet, j’ai besoin du compilateur javac fourni avec le JDK. En production, je peux utiliser une image d’exécution réduite aux modules nécessaires, à condition de vérifier que toutes mes dépendances fonctionnent."
-    },
-    {
-      "id": "java-003",
-      "level": "Débutant",
-      "question": "Qu'est-ce que le bytecode ?",
-      "answer": "Un code intermédiaire portable produit par le compilateur et interprété ou compilé par la JVM."
-    },
-    {
-      "id": "java-004",
-      "level": "Débutant",
-      "question": "Pourquoi main est-il static ?",
-      "answer": "La JVM peut appeler ce point d'entrée classique sans construire une instance."
+      "detail": "Pour compiler mon projet, j’ai besoin du compilateur javac fourni avec le JDK. En production, je peux utiliser une image d’exécution réduite aux modules nécessaires, à condition de vérifier que toutes mes dépendances fonctionnent.\n\nSi le serveur refuse une classe avec UnsupportedClassVersionError, je compare java -version sur la cible au niveau de compilation du projet. Je peux alors aligner le runtime ou compiler avec --release pour la cible si les API utilisées y existent."
     },
     {
       "id": "java-005",
       "level": "Débutant",
       "question": "Java passe-t-il les objets par référence ?",
       "answer": "Java passe toujours les arguments par valeur. Pour un objet, la valeur copiée est une référence vers cet objet.",
-      "detail": "Si une méthode reçoit une liste et appelle add, l’appelant voit le nouvel élément. Si elle réaffecte son paramètre à une nouvelle liste, seule la copie locale de la référence change. La variable de l’appelant pointe toujours vers la liste initiale."
+      "detail": "Si une méthode reçoit une liste et appelle add, l’appelant voit le nouvel élément. Si elle réaffecte son paramètre à une nouvelle liste, seule la copie locale de la référence change. La variable de l’appelant pointe toujours vers la liste initiale.\n\nPour protéger une liste de configuration, je peux prendre un instantané avec List.copyOf avant de la conserver. La structure ne peut ensuite plus être modifiée par son utilisateur, mais des objets mutables à l’intérieur restent partagés. Je vérifie donc aussi la mutabilité des éléments."
     },
     {
       "id": "java-006",
@@ -43,49 +45,146 @@
       "answer": "Pour les objets, == compare l’identité des références et equals compare selon la règle d’égalité définie par la classe.",
       "code": "String a = new String(\"IT\");\nString b = new String(\"IT\");\nSystem.out.println(a.equals(b)); // true",
       "language": "java",
-      "detail": "Deux chaînes issues de fichiers différents peuvent contenir le même identifiant sans être le même objet. Je compare leur contenu avec equals, ou Objects.equals si une valeur peut être nulle. Pour une clé métier personnalisée, je rends hashCode cohérent avec equals."
+      "detail": "Deux chaînes issues de fichiers différents peuvent contenir le même identifiant sans être le même objet. Je compare leur contenu avec equals, ou Objects.equals si une valeur peut être nulle. Pour une clé métier personnalisée, je rends hashCode cohérent avec equals.\n\nL’impact apparaît avec une HashMap. Deux clés métier égales doivent fournir le même hashCode pour qu’une recherche retrouve l’entrée attendue. Je teste l’insertion avec une première instance et la lecture avec une deuxième instance représentant le même identifiant."
+    },
+    {
+      "id": "java-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une interface ?",
+      "answer": "Une interface Java formalise un contrat que plusieurs classes peuvent implémenter.",
+      "detail": "Je peux définir une interface de stockage avec une méthode enregistrer. Une implémentation écrit en local et une autre dans le cloud. Le service d’import reçoit l’implémentation par son constructeur, ce qui facilite aussi les tests.\n\nSi une méthode promet de sauvegarder un document, je précise ce qui arrive quand le fichier existe déjà. Toutes les implémentations doivent respecter cette règle. Remplacer un stockage local par un stockage distant doit préserver le comportement observé par le service."
+    },
+    {
+      "id": "java-030",
+      "level": "Débutant",
+      "question": "À quoi sert HashMap ?",
+      "answer": "Une HashMap associe des clés à des valeurs avec un coût moyen constant pour la recherche et l’insertion si le hachage répartit bien les clés.",
+      "detail": "Pour rapprocher deux fichiers, j’indexe les fournisseurs par référence puis je parcours les commandes une fois. J’évite une double boucle, au prix de mémoire supplémentaire. Si une référence apparaît plusieurs fois, je définis au préalable comment traiter les doublons.\n\nUne collision de hachage signifie que plusieurs clés aboutissent au même compartiment. La comparaison d’égalité permet encore de les distinguer. En revanche, modifier après insertion un champ qui participe au hashCode peut rendre la valeur introuvable. Je privilégie donc une clé immuable."
+    },
+    {
+      "id": "java-003",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le bytecode ?",
+      "answer": "Un code intermédiaire portable produit par le compilateur et interprété ou compilé par la JVM.",
+      "detail": "Le compilateur javac transforme une source .java en un ou plusieurs fichiers .class. Je peux inspecter les instructions avec javap -c. Une même séquence de bytecode peut ensuite être exécutée sur deux architectures, car la JVM adaptée à chaque machine prend en charge l’interprétation et la compilation locale."
     },
     {
       "id": "java-007",
       "level": "Débutant",
       "question": "Pourquoi String est-il immuable ?",
-      "answer": "Son contenu ne change pas ; partage, cache et utilisation comme clé sont ainsi facilités."
+      "answer": "Son contenu ne change pas ; partage, cache et utilisation comme clé sont ainsi facilités.",
+      "detail": "Si deux objets référencent la chaîne « oujda », appeler toUpperCase() renvoie une chaîne en majuscules et laisse les références initiales intactes. Cette stabilité permet de partager les chaînes et de les utiliser comme clés de tables de hachage. Pour conserver le résultat de la transformation, je dois récupérer la valeur retournée."
     },
     {
       "id": "java-008",
       "level": "Débutant",
       "question": "À quoi sert StringBuilder ?",
-      "answer": "Il accumule efficacement des modifications de texte dans un objet mutable."
+      "answer": "Il accumule efficacement des modifications de texte dans un objet mutable.",
+      "detail": "Lors de la génération d’un rapport texte, je crée un StringBuilder avant la boucle, j’ajoute les champs avec append puis j’appelle toString une fois à la fin. J’évite ainsi de recopier à chaque tour tout le texte déjà produit. Pour un fichier très volumineux, écrire directement dans un flux limite encore la mémoire."
     },
     {
       "id": "java-009",
       "level": "Débutant",
       "question": "Quelle différence entre int et Integer ?",
-      "answer": "int est primitif ; Integer est un objet enveloppe pouvant aussi valoir null."
+      "answer": "int est primitif ; Integer est un objet enveloppe pouvant aussi valoir null.",
+      "detail": "Je choisis int pour un compteur obligatoire initialisé à zéro. Pour un âge facultatif reçu d’une API, Integer peut représenter l’absence avec null. Les collections génériques utilisent également le type objet, par exemple List<Integer>. Avant une addition, je vérifie que le nombre nullable est effectivement renseigné."
     },
     {
       "id": "java-010",
       "level": "Débutant",
       "question": "Qu'est-ce que l'autoboxing ?",
-      "answer": "Une conversion automatique entre primitif et wrapper, avec coûts et risques de null associés."
+      "answer": "Une conversion automatique entre primitif et wrapper, avec coûts et risques de null associés.",
+      "detail": "Quand j’ajoute 12 dans une List<Integer>, le compilateur organise la conversion du int en Integer. À la lecture dans un int, il fait la conversion inverse. Si la liste contient null, cette seconde opération provoque une NullPointerException. Je traite donc les données manquantes avant de sommer la liste."
     },
     {
       "id": "java-011",
       "level": "Débutant",
       "question": "Que signifie final sur une variable ?",
-      "answer": "Elle ne peut être réaffectée après initialisation ; l'objet référencé peut rester mutable."
+      "answer": "Elle ne peut être réaffectée après initialisation ; l'objet référencé peut rester mutable.",
+      "detail": "Avec final List<String> noms = new ArrayList<>(), la variable garde sa référence mais noms.add reste autorisé. Pour publier une configuration stable, je combine une référence finale avec une copie non modifiable et des éléments immuables. Chaque mécanisme protège ainsi un niveau différent de la structure."
     },
     {
       "id": "java-012",
       "level": "Débutant",
       "question": "Que signifie static ?",
-      "answer": "Le membre appartient à la classe plutôt qu'à une instance."
+      "answer": "Le membre appartient à la classe plutôt qu'à une instance.",
+      "detail": "Un compteur static appartient à la classe chargée et peut être vu par plusieurs requêtes dans la même JVM. Une opération comme compteur++ peut perdre des incréments concurrents. Pour des statistiques locales, je choisis un compteur adapté à la concurrence. Entre plusieurs instances du serveur, je dois agréger les mesures ailleurs."
     },
     {
       "id": "java-013",
       "level": "Débutant",
       "question": "Que signifie private ?",
-      "answer": "L'accès est limité par les règles du type contenant, notamment ses classes imbriquées."
+      "answer": "L'accès est limité par les règles du type contenant, notamment ses classes imbriquées.",
+      "detail": "Dans une commande, je garde le statut privé et j’expose une méthode expédier qui vérifie le paiement avant de changer l’état. Un setter public permettant de choisir n’importe quel statut annulerait cette protection métier. Je teste que la commande reste inchangée quand la transition est refusée."
+    },
+    {
+      "id": "java-016",
+      "level": "Débutant",
+      "question": "À quoi sert un constructeur ?",
+      "answer": "Il initialise l'état d'une instance ; il ne déclare aucun type de retour.",
+      "detail": "Je demande la référence et la quantité dès la construction d’une ligne de commande. Si la quantité est négative, je refuse la création immédiatement. L’objet obtenu respecte ainsi ses invariants dès sa première utilisation. Pour une dépendance obligatoire comme un repository, l’injection par constructeur rend cette exigence visible et testable."
+    },
+    {
+      "id": "java-017",
+      "level": "Débutant",
+      "question": "Peut-on surcharger un constructeur ?",
+      "answer": "Oui, plusieurs signatures permettent différents modes d'initialisation.",
+      "detail": "Une commande peut être créée avec une devise explicite ou avec la devise par défaut du magasin. Je fais déléguer le constructeur court au constructeur complet via this(...) pour centraliser la validation. Si deux variantes ont la même liste de types, je préfère des méthodes de création nommées pour expliquer leur intention."
+    },
+    {
+      "id": "java-018",
+      "level": "Débutant",
+      "question": "Qu'est-ce que l'héritage simple ?",
+      "answer": "Une classe Java n'étend qu'une seule classe, mais peut implémenter plusieurs interfaces.",
+      "detail": "Une facture peut étendre Document et implémenter plusieurs interfaces telles que Exportable et Archivable. Je vérifie que tout code acceptant Document peut manipuler une facture sans traitement spécial. Si je veux simplement réutiliser un calcul de taxe, je préfère lui fournir un calculateur par composition."
+    },
+    {
+      "id": "java-020",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une classe abstraite ?",
+      "answer": "Une classe non instanciable directement, pouvant partager état et implémentation.",
+      "detail": "Pour différents traitements de fichiers, une classe abstraite peut ouvrir la source, parcourir les entrées et fermer les ressources. Chaque spécialisation fournit la méthode qui interprète une ligne. J’utilise ce modèle quand les étapes communes sont stables et qu’un état partagé est réellement utile aux sous-classes."
+    },
+    {
+      "id": "java-021",
+      "level": "Débutant",
+      "question": "Quelle différence entre surcharge et redéfinition ?",
+      "answer": "La surcharge change les paramètres ; la redéfinition spécialise une méthode héritée.",
+      "detail": "Pour la surcharge, le compilateur choisit entre afficher(String) et afficher(Object) à partir du type déclaré de l’argument. Pour la redéfinition, une référence de type Document contenant une Facture appelle la version de Facture de la méthode d’instance redéfinie. Le moment du choix explique les différences de comportement."
+    },
+    {
+      "id": "java-022",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser @Override ?",
+      "answer": "Le compilateur vérifie qu'une méthode redéfinit bien un contrat existant.",
+      "detail": "Si je tape equals(Client) au lieu de equals(Object), je crée une surcharge. Avec @Override, le compilateur me signale immédiatement que la signature ne redéfinit aucune méthode correspondante. C’est particulièrement utile quand des collections appellent la méthode définie par Object et que mes tests directs semblaient fonctionner."
+    },
+    {
+      "id": "java-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le polymorphisme ?",
+      "answer": "Une référence de base peut appeler l'implémentation redéfinie du type réel.",
+      "detail": "Dans un traitement d’exports, je reçois un Exporteur et j’appelle exporter(lignes). L’objet réel peut produire du CSV ou du PDF. Le choix du format se fait à la construction du service. Je peux ajouter un exporteur Excel sans modifier la boucle métier et vérifier le contrat sur chaque format."
+    },
+    {
+      "id": "java-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une exception ?",
+      "answer": "Un objet signalant une rupture du flux normal et pouvant être intercepté.",
+      "detail": "Une ligne CSV contenant une date impossible peut provoquer une exception de conversion. Je la capture à l’endroit où je connais le numéro de ligne pour produire un rejet exploitable. Une panne de la base doit en revanche interrompre le lot. Une capture générale qui ignore les deux situations ferait croire à un import réussi."
+    },
+    {
+      "id": "java-025",
+      "level": "Débutant",
+      "question": "À quoi sert finally ?",
+      "answer": "Il exécute un nettoyage à la sortie du try dans les situations ordinaires.",
+      "detail": "Pour libérer un verrou acquis explicitement, je place unlock dans finally afin qu’il soit exécuté même si le calcul échoue ou retourne prématurément. Pour les ressources AutoCloseable, je préfère try-with-resources qui gère aussi les erreurs de fermeture. Je ne retourne rien depuis finally pour préserver l’exception initiale."
+    },
+    {
+      "id": "java-004",
+      "level": "Débutant",
+      "question": "Pourquoi main est-il static ?",
+      "answer": "La JVM peut appeler ce point d'entrée classique sans construire une instance."
     },
     {
       "id": "java-014",
@@ -98,67 +197,6 @@
       "level": "Débutant",
       "question": "Qu'est-ce qu'un package ?",
       "answer": "Un espace de noms organisant les types et participant au contrôle d'accès."
-    },
-    {
-      "id": "java-016",
-      "level": "Débutant",
-      "question": "À quoi sert un constructeur ?",
-      "answer": "Il initialise l'état d'une instance ; il ne déclare aucun type de retour."
-    },
-    {
-      "id": "java-017",
-      "level": "Débutant",
-      "question": "Peut-on surcharger un constructeur ?",
-      "answer": "Oui, plusieurs signatures permettent différents modes d'initialisation."
-    },
-    {
-      "id": "java-018",
-      "level": "Débutant",
-      "question": "Qu'est-ce que l'héritage simple ?",
-      "answer": "Une classe Java n'étend qu'une seule classe, mais peut implémenter plusieurs interfaces."
-    },
-    {
-      "id": "java-019",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une interface ?",
-      "answer": "Une interface Java formalise un contrat que plusieurs classes peuvent implémenter.",
-      "detail": "Je peux définir une interface de stockage avec une méthode enregistrer. Une implémentation écrit en local et une autre dans le cloud. Le service d’import reçoit l’implémentation par son constructeur, ce qui facilite aussi les tests."
-    },
-    {
-      "id": "java-020",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une classe abstraite ?",
-      "answer": "Une classe non instanciable directement, pouvant partager état et implémentation."
-    },
-    {
-      "id": "java-021",
-      "level": "Débutant",
-      "question": "Quelle différence entre surcharge et redéfinition ?",
-      "answer": "La surcharge change les paramètres ; la redéfinition spécialise une méthode héritée."
-    },
-    {
-      "id": "java-022",
-      "level": "Débutant",
-      "question": "Pourquoi utiliser @Override ?",
-      "answer": "Le compilateur vérifie qu'une méthode redéfinit bien un contrat existant."
-    },
-    {
-      "id": "java-023",
-      "level": "Débutant",
-      "question": "Qu'est-ce que le polymorphisme ?",
-      "answer": "Une référence de base peut appeler l'implémentation redéfinie du type réel."
-    },
-    {
-      "id": "java-024",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une exception ?",
-      "answer": "Un objet signalant une rupture du flux normal et pouvant être intercepté."
-    },
-    {
-      "id": "java-025",
-      "level": "Débutant",
-      "question": "À quoi sert finally ?",
-      "answer": "Il exécute un nettoyage à la sortie du try dans les situations ordinaires."
     },
     {
       "id": "java-026",
@@ -185,13 +223,6 @@
       "level": "Débutant",
       "question": "Quand choisir ArrayList ?",
       "answer": "Pour un accès indexé rapide et des ajouts en fin généralement efficaces."
-    },
-    {
-      "id": "java-030",
-      "level": "Débutant",
-      "question": "À quoi sert HashMap ?",
-      "answer": "Une HashMap associe des clés à des valeurs avec un coût moyen constant pour la recherche et l’insertion si le hachage répartit bien les clés.",
-      "detail": "Pour rapprocher deux fichiers, j’indexe les fournisseurs par référence puis je parcours les commandes une fois. J’évite une double boucle, au prix de mémoire supplémentaire. Si une référence apparaît plusieurs fois, je définis au préalable comment traiter les doublons."
     },
     {
       "id": "java-031",
@@ -618,20 +649,6 @@
       "level": "Avancé",
       "question": "Comment rendre une API Java testable ?",
       "answer": "Injecter dépendances externes et horloge, limiter l'état global et exprimer les contrats d'erreur."
-    },
-    {
-      "id": "java-101",
-      "level": "Intermédiaire",
-      "question": "Qu’apporte Spring Boot à une application Java ?",
-      "answer": "Spring Boot simplifie le démarrage d’une application Spring grâce aux starters et à une configuration automatique adaptée aux dépendances présentes.",
-      "detail": "Pour une API REST, le starter web fournit les briques HTTP et un serveur embarqué par défaut. Je peux démarrer un JAR autonome et externaliser les paramètres qui changent entre développement et production."
-    },
-    {
-      "id": "java-102",
-      "level": "Intermédiaire",
-      "question": "Comment séparer Controller, Service et Repository avec Spring Boot ?",
-      "answer": "Le contrôleur gère les échanges HTTP, le service porte les règles métier et le repository encapsule l’accès aux données.",
-      "detail": "Pour valider une commande, le contrôleur reçoit le DTO, le service vérifie le stock et le repository enregistre les changements. Je place la transaction autour de l’opération métier pour éviter qu’un échec laisse un stock modifié sans commande."
     }
   ]
 }

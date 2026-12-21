@@ -4,95 +4,109 @@
   "category": "Data",
   "questions": [
     {
+      "id": "power-bi-035",
+      "level": "Intermédiaire",
+      "question": "Que fait CALCULATE ?",
+      "answer": "CALCULATE évalue une expression dans un contexte de filtre modifié.",
+      "detail": "Avec CALCULATE([Nb dossiers], Dossiers[Statut] = \"Clos\"), je compte les dossiers clos tout en conservant les filtres de période et de fournisseur. Le filtre sur Statut remplace celui de la même colonne. Pour prendre leur intersection, j’utilise KEEPFILTERS.\n\nPrenons 80 dossiers clos sur 100 pour un fournisseur. Le numérateur reçoit le filtre « Clos » et le dénominateur doit conserver le périmètre fournisseur tout en retirant uniquement le filtre de statut si le métier veut tous les dossiers. Retirer tous les filtres de la table changerait la population et fausserait le taux."
+    },
+    {
       "id": "power-bi-001",
       "level": "Débutant",
       "question": "À quoi sert Power BI ?",
       "answer": "Power BI permet de transformer des données de plusieurs sources en indicateurs interactifs qui aident à prendre une décision.",
-      "detail": "Pour suivre la qualité fournisseur, je rapproche les commandes et les écarts, puis je définis le taux de clôture avec le métier. Je vérifie le résultat sur un mois connu avant de permettre l’analyse par fournisseur et par unité."
+      "detail": "Pour suivre la qualité fournisseur, je rapproche les commandes et les écarts, puis je définis le taux de clôture avec le métier. Je vérifie le résultat sur un mois connu avant de permettre l’analyse par fournisseur et par unité.\n\nJe précise ce qui doit se passer après lecture du rapport. Si un responsable observe une baisse du taux de clôture, il doit pouvoir retrouver les dossiers concernés, leur ancienneté et leur pilote. Je vérifie donc qu’un total sélectionné correspond aux lignes accessibles dans le détail."
     },
     {
       "id": "power-bi-002",
       "level": "Débutant",
       "question": "Que contient Power BI Desktop ?",
       "answer": "Power BI Desktop réunit la préparation des données avec Power Query, la modélisation, les calculs DAX et la création de pages de rapport.",
-      "detail": "Je peux y importer les commandes, les relier à un calendrier et construire une mesure de retard. Après publication dans le Service, je vérifie séparément les droits et l’actualisation, car l’accès aux sources peut différer de mon poste."
+      "detail": "Je peux y importer les commandes, les relier à un calendrier et construire une mesure de retard. Après publication dans le Service, je vérifie séparément les droits et l’actualisation, car l’accès aux sources peut différer de mon poste.\n\nSi le rapport fonctionne sur mon poste mais reste figé après publication, je compare les dates de dernière donnée et de dernière actualisation réussie. Je contrôle ensuite les paramètres de source et les identifiants du modèle publié avant de modifier les mesures."
     },
     {
       "id": "power-bi-003",
       "level": "Débutant",
       "question": "Quelle différence entre rapport et tableau de bord ?",
       "answer": "Un rapport permet d’explorer plusieurs pages interactives autour d’un modèle sémantique. Un tableau de bord Power BI regroupe des vignettes sur une page du Service.",
-      "detail": "Pour une direction, je peux épingler des indicateurs de production et de qualité issus de rapports différents. Si un taux se dégrade, l’utilisateur ouvre le rapport associé pour analyser les lignes responsables."
+      "detail": "Pour une direction, je peux épingler des indicateurs de production et de qualité issus de rapports différents. Si un taux se dégrade, l’utilisateur ouvre le rapport associé pour analyser les lignes responsables.\n\nSi plusieurs visuels doivent réagir à un même segment de période, je privilégie une page de rapport. Pour des vignettes de synthèse issues de modèles distincts, je précise aussi la date d’actualisation de chaque source afin d’éviter de comparer deux périodes différentes."
     },
     {
       "id": "power-bi-004",
       "level": "Débutant",
       "question": "Qu'est-ce que Power Query ?",
       "answer": "Power Query sert à connecter, nettoyer et transformer les données au moyen d’étapes rejouées à l’actualisation en mode Import.",
-      "detail": "Sur des exports fournisseurs, je conserve les références en texte pour préserver les zéros initiaux, j’uniformise les dates et je contrôle les clés avant fusion. Je compare ensuite le nombre de lignes pour détecter une multiplication involontaire."
+      "detail": "Sur des exports fournisseurs, je conserve les références en texte pour préserver les zéros initiaux, j’uniformise les dates et je contrôle les clés avant fusion. Je compare ensuite le nombre de lignes pour détecter une multiplication involontaire.\n\nUne fusion entre 100 commandes et un référentiel devrait conserver 100 lignes si chaque commande correspond à un seul fournisseur et si la jointure garde toutes les commandes. Si j’obtiens 108 lignes après développement, je regroupe le référentiel par clé et je recherche les correspondances multiples."
     },
     {
       "id": "power-bi-005",
       "level": "Débutant",
       "question": "Quel langage utilise Power Query ?",
       "answer": "Power Query utilise le langage M. Les étapes créées dans l’interface correspondent à des expressions M qu’on peut modifier dans l’éditeur avancé.",
-      "detail": "Pour consolider douze fichiers mensuels, je crée une fonction de transformation qui reçoit un fichier et renvoie une table normalisée. Je peux ensuite appliquer la même logique à chaque fichier du dossier."
+      "detail": "Pour consolider douze fichiers mensuels, je crée une fonction de transformation qui reçoit un fichier et renvoie une table normalisée. Je peux ensuite appliquer la même logique à chaque fichier du dossier.\n\nUne expression let définit les étapes nommées et in indique le résultat retourné. Je peux temporairement retourner une étape intermédiaire pour isoler une conversion qui échoue. Pour une source SQL, je vérifie aussi quelles transformations peuvent être exécutées par le serveur grâce au repliement de requête."
     },
     {
       "id": "power-bi-006",
       "level": "Débutant",
       "question": "À quoi sert DAX ?",
       "answer": "DAX est le langage de calcul du modèle Power BI. Une mesure DAX est évaluée dans le contexte des filtres actifs.",
-      "detail": "Pour un taux de clôture, je divise le nombre de dossiers clôturés par le nombre de dossiers éligibles avec DIVIDE. Au total, la mesure recalcule ce rapport sur l’ensemble des dossiers, ce qui évite une moyenne trompeuse des taux par fournisseur."
-    },
-    {
-      "id": "power-bi-007",
-      "level": "Débutant",
-      "question": "Mesure ou colonne calculée ?",
-      "answer": "Une mesure est calculée selon le contexte de la requête ; une colonne calculée est évaluée au traitement du modèle et stockée en mode Import."
-    },
-    {
-      "id": "power-bi-008",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une table de faits ?",
-      "answer": "Une table qui décrit des événements à un grain défini, avec des mesures numériques et des clés vers les dimensions."
-    },
-    {
-      "id": "power-bi-009",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une dimension ?",
-      "answer": "Une table descriptive, par exemple Client ou Produit, utilisée pour filtrer et regrouper les faits."
-    },
-    {
-      "id": "power-bi-010",
-      "level": "Débutant",
-      "question": "Pourquoi définir le grain ?",
-      "answer": "Pour savoir ce que représente chaque ligne et éviter doubles comptages et jointures ambiguës, par exemple une ligne de commande plutôt qu'une commande."
+      "detail": "Pour un taux de clôture, je divise le nombre de dossiers clôturés par le nombre de dossiers éligibles avec DIVIDE. Au total, la mesure recalcule ce rapport sur l’ensemble des dossiers, ce qui évite une moyenne trompeuse des taux par fournisseur.\n\nAvec 9 dossiers clos sur 10 chez A et 1 sur 90 chez B, la moyenne simple des pourcentages approche 45,6 %. Le vrai taux global est de 10 sur 100, soit 10 %. Cet exemple me sert de test avant de publier une mesure de ratio."
     },
     {
       "id": "power-bi-011",
       "level": "Débutant",
       "question": "Quelle relation utilise un schéma en étoile ?",
       "answer": "Dans un modèle en étoile, une dimension est généralement reliée à la table de faits par une relation un-à-plusieurs, avec filtrage de la dimension vers les faits.",
-      "detail": "Un fournisseur apparaît une fois dans la dimension et peut figurer sur plusieurs lignes de commande. Je vérifie donc l’unicité de sa clé et le niveau de détail des faits avant de construire les mesures."
+      "detail": "Un fournisseur apparaît une fois dans la dimension et peut figurer sur plusieurs lignes de commande. Je vérifie donc l’unicité de sa clé et le niveau de détail des faits avant de construire les mesures.\n\nSi je relie aussi les dates de commande et de livraison à un seul calendrier, je choisis laquelle doit piloter les visuels par défaut. Une mesure peut activer temporairement la seconde relation avec USERELATIONSHIP pour calculer les commandes livrées sur la période."
+    },
+    {
+      "id": "power-bi-007",
+      "level": "Débutant",
+      "question": "Mesure ou colonne calculée ?",
+      "answer": "Une mesure est calculée selon le contexte de la requête ; une colonne calculée est évaluée au traitement du modèle et stockée en mode Import.",
+      "detail": "En mode Import, une colonne calculée est évaluée ligne par ligne au traitement du modèle et stockée. Une mesure répond aux filtres de la requête. Je peux donc créer une classe de montant par ligne pour un segment et une mesure de chiffre d’affaires pour le visuel. Si les seuils doivent suivre une sélection utilisateur, une colonne fixe serait inadaptée."
+    },
+    {
+      "id": "power-bi-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une table de faits ?",
+      "answer": "Une table qui décrit des événements à un grain défini, avec des mesures numériques et des clés vers les dimensions.",
+      "detail": "Une table de ventes peut contenir une ligne par article vendu, avec la quantité, le prix et les clés du client, du produit et de la date. Si une facture a trois lignes, je retrouve trois faits. J’additionne les quantités, mais je compte les identifiants de facture distincts pour mesurer le nombre de factures."
+    },
+    {
+      "id": "power-bi-009",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une dimension ?",
+      "answer": "Une table descriptive, par exemple Client ou Produit, utilisée pour filtrer et regrouper les faits.",
+      "detail": "Une dimension Fournisseur contient une ligne par fournisseur dans un modèle sans historique, avec sa région et son activité. Un segment sur la région sélectionne plusieurs fournisseurs et la relation transmet leurs clés aux achats. Je place ces attributs dans la dimension pour que plusieurs tables de faits puissent partager la même définition de région."
+    },
+    {
+      "id": "power-bi-010",
+      "level": "Débutant",
+      "question": "Pourquoi définir le grain ?",
+      "answer": "Pour savoir ce que représente chaque ligne et éviter doubles comptages et jointures ambiguës, par exemple une ligne de commande plutôt qu'une commande.",
+      "detail": "Une commande de 300 € comportant trois lignes peut répéter son total sur chacune. Une somme naïve afficherait alors 900 €. Je cherche si la source expose les montants de ligne ou seulement le total d’en-tête. Je sépare éventuellement les deux tables et je vérifie mon indicateur sur une commande connue avant de l’agréger."
     },
     {
       "id": "power-bi-012",
       "level": "Débutant",
       "question": "Pourquoi une clé unique côté dimension ?",
-      "answer": "Elle garantit qu'une ligne de fait correspond au plus à une ligne de dimension dans une relation plusieurs-à-un."
+      "answer": "Elle garantit qu'une ligne de fait correspond au plus à une ligne de dimension dans une relation plusieurs-à-un.",
+      "detail": "Si le code F01 désigne deux enregistrements dans la dimension, Power BI ne peut pas les utiliser tels quels comme côté un de la relation. Je recherche si le doublon vient d’une erreur ou de deux versions historiques valides. Dans ce dernier cas, je rattache chaque fait à la bonne version via une clé technique."
     },
     {
       "id": "power-bi-013",
       "level": "Débutant",
       "question": "Que fait un segment ?",
-      "answer": "Il permet à l'utilisateur de sélectionner un filtre interactif, par exemple une année ou une région."
+      "answer": "Il permet à l'utilisateur de sélectionner un filtre interactif, par exemple une année ou une région.",
+      "detail": "Quand je sélectionne une BU, les visuels concernés réévaluent leurs mesures dans ce périmètre. Si un KPI reste fixe, je vérifie les interactions entre visuels, le chemin de relations jusqu’aux faits, puis les éventuels REMOVEFILTERS de la mesure. Un tableau temporaire par BU permet de distinguer un problème de modèle d’un problème d’affichage."
     },
     {
       "id": "power-bi-014",
       "level": "Débutant",
       "question": "Quels types de filtres existent ?",
-      "answer": "Des filtres de visuel, de page et de rapport ; les interactions et segments ajoutent également un contexte de filtre."
+      "answer": "Des filtres de visuel, de page et de rapport ; les interactions et segments ajoutent également un contexte de filtre.",
+      "detail": "Dans un rapport de qualité, je peux limiter tout le rapport à une entité, une page à l’année en cours et un visuel aux fournisseurs en retard. Ces restrictions se combinent. Quand une ligne manque, je remonte ces niveaux puis je contrôle les segments synchronisés. Pour restreindre réellement l’accès par utilisateur, j’étudie la sécurité au niveau des lignes."
     },
     {
       "id": "power-bi-015",
@@ -100,19 +114,22 @@
       "question": "Comment sommer un montant en DAX ?",
       "answer": "Une mesure simple est CA = SUM(Ventes[Montant]). Elle agrège uniquement les lignes visibles dans le contexte courant.",
       "code": "CA = SUM(Ventes[Montant])",
-      "language": "dax"
+      "language": "dax",
+      "detail": "Si le montant existe déjà par ligne, CA = SUM(Ventes[Montant]) suffit. Si je possède uniquement quantité et prix, je calcule SUMX(Ventes, Ventes[Quantite] * Ventes[Prix]). Deux unités à 10 et trois à 20 donnent 80. Multiplier la somme des quantités par la somme des prix donnerait 150, car les prix seraient croisés."
     },
     {
       "id": "power-bi-016",
       "level": "Débutant",
       "question": "COUNT ou DISTINCTCOUNT ?",
-      "answer": "COUNT compte les valeurs non vides d'une colonne compatible. DISTINCTCOUNT compte les valeurs distinctes et inclut BLANK ; DISTINCTCOUNTNOBLANK l'exclut."
+      "answer": "COUNT compte les valeurs non vides d'une colonne compatible. DISTINCTCOUNT compte les valeurs distinctes et inclut BLANK ; DISTINCTCOUNTNOBLANK l'exclut.",
+      "detail": "Si la commande A apparaît sur trois lignes et B sur deux, COUNTROWS renvoie 5 et DISTINCTCOUNT sur la référence renvoie 2. COUNT compte les valeurs non vides de la colonne compatible choisie. Je vérifie également les références absentes, car DISTINCTCOUNT peut compter BLANK comme une valeur distincte. Je peux alors utiliser DISTINCTCOUNTNOBLANK."
     },
     {
       "id": "power-bi-017",
       "level": "Débutant",
       "question": "Comment calculer une moyenne ?",
-      "answer": "AVERAGE calcule la moyenne d'une colonne numérique en ignorant les valeurs vides. Une moyenne de ratios nécessite de vérifier la pondération métier."
+      "answer": "AVERAGE calcule la moyenne d'une colonne numérique en ignorant les valeurs vides. Une moyenne de ratios nécessite de vérifier la pondération métier.",
+      "detail": "Pour un délai moyen de livraison, je vérifie si chaque ligne représente une commande ou un article. Une commande de dix lignes pèserait dix fois plus qu’une commande simple. Si le métier attend une voix par commande, je calcule d’abord un délai unique par commande puis je prends la moyenne avec AVERAGEX sur leurs identifiants."
     },
     {
       "id": "power-bi-018",
@@ -120,49 +137,56 @@
       "question": "Pourquoi utiliser DIVIDE ?",
       "answer": "DIVIDE(numérateur, dénominateur) gère zéro et BLANK au dénominateur, et retourne BLANK ou un résultat alternatif explicite.",
       "code": "TauxMarge = DIVIDE([Marge], [CA])",
-      "language": "dax"
+      "language": "dax",
+      "detail": "Avec DIVIDE([Clos], [Eligibles]), une division par zéro renvoie BLANK par défaut. Une BU sans dossier éligible reste alors distincte d’une BU qui a dix dossiers et aucune clôture. Retourner zéro dans les deux cas dégraderait artificiellement la première BU. Je valide donc avec le métier la manière de représenter les périodes sans activité."
     },
     {
       "id": "power-bi-019",
       "level": "Débutant",
       "question": "Qu'est-ce que BLANK ?",
-      "answer": "La valeur vide de DAX. Elle ne doit pas être assimilée systématiquement à zéro, car elle peut signifier absence de données."
+      "answer": "La valeur vide de DAX. Elle ne doit pas être assimilée systématiquement à zéro, car elle peut signifier absence de données.",
+      "detail": "Une absence de données peut signifier que le fichier du mois manque, alors que zéro peut indiquer qu’aucun incident n’a été constaté. J’utilise ISBLANK pour distinguer ces cas puis COALESCE uniquement si la règle autorise le remplacement. Je surveille aussi les visuels, car convertir les valeurs absentes en zéro peut faire apparaître des catégories sans activité."
     },
     {
       "id": "power-bi-020",
       "level": "Débutant",
       "question": "Pourquoi créer une table de dates ?",
-      "answer": "Pour disposer d'un calendrier cohérent et de périodes complètes, réutilisables entre faits et calculs temporels."
+      "answer": "Pour disposer d'un calendrier cohérent et de périodes complètes, réutilisables entre faits et calculs temporels.",
+      "detail": "Je crée un calendrier continu avec une ligne par date, une colonne année, un mois et son numéro de tri. Je relie la date aux ventes après avoir retiré l’heure si nécessaire. Je peux alors afficher les mois sans transaction et comparer une période à l’année précédente. Je vérifie les bornes du calendrier à chaque nouvel exercice."
     },
     {
       "id": "power-bi-021",
       "level": "Débutant",
       "question": "Comment choisir un graphique ?",
-      "answer": "Courbe pour une tendance, barres pour comparer des catégories, nuage pour une relation ; le choix suit la question métier."
+      "answer": "Courbe pour une tendance, barres pour comparer des catégories, nuage pour une relation ; le choix suit la question métier.",
+      "detail": "Pour comparer les retards entre fournisseurs, des barres horizontales triées facilitent le classement. Pour suivre leur évolution mensuelle, je choisis une courbe et je rends la cible visible. Si le responsable doit ensuite appeler un fournisseur, j’ajoute un tableau de détail filtrable. Le choix dépend de la décision que le lecteur doit prendre."
+    },
+    {
+      "id": "power-bi-023",
+      "level": "Débutant",
+      "question": "Que signifie Import ?",
+      "answer": "Les données sont copiées dans le modèle compressé ; les analyses sont rapides mais reflètent la dernière actualisation réussie.",
+      "detail": "Les visuels interrogent les données chargées et compressées dans le modèle. Une nouvelle commande saisie à 10 h reste absente si la dernière actualisation date de 8 h. Je définis donc la fréquence nécessaire avec le métier, je limite les colonnes inutiles et j’envisage une actualisation incrémentielle quand l’historique devient volumineux."
+    },
+    {
+      "id": "power-bi-024",
+      "level": "Débutant",
+      "question": "Que signifie DirectQuery ?",
+      "answer": "Le modèle envoie des requêtes à la source pendant la consultation. Les performances dépendent de la source, du modèle et des requêtes générées.",
+      "detail": "Chaque interaction peut générer des requêtes vers la source. Une page de douze graphiques complexes peut donc être lente même si la base répond vite à une requête isolée. Je mesure les temps dans l’analyseur de performances puis j’examine les requêtes SQL. Je tiens aussi compte des caches avant de promettre une fraîcheur instantanée."
+    },
+    {
+      "id": "power-bi-025",
+      "level": "Débutant",
+      "question": "À quoi sert une passerelle ?",
+      "answer": "À permettre au service d'accéder de façon sécurisée à des sources situées dans un réseau privé, selon le connecteur et la configuration.",
+      "detail": "Pour un SQL Server accessible seulement depuis le réseau de l’entreprise, Desktop peut fonctionner sur mon poste alors que le Service ne joint pas la source. Je vérifie que la passerelle est en ligne, que le serveur et la base correspondent, puis les droits et les identifiants. Je déclenche une actualisation et compare la date maximale chargée à la source."
     },
     {
       "id": "power-bi-022",
       "level": "Débutant",
       "question": "Pourquoi limiter les camemberts ?",
       "answer": "La comparaison de secteurs proches est difficile. Des barres permettent souvent une lecture plus précise des écarts."
-    },
-    {
-      "id": "power-bi-023",
-      "level": "Débutant",
-      "question": "Que signifie Import ?",
-      "answer": "Les données sont copiées dans le modèle compressé ; les analyses sont rapides mais reflètent la dernière actualisation réussie."
-    },
-    {
-      "id": "power-bi-024",
-      "level": "Débutant",
-      "question": "Que signifie DirectQuery ?",
-      "answer": "Le modèle envoie des requêtes à la source pendant la consultation. Les performances dépendent de la source, du modèle et des requêtes générées."
-    },
-    {
-      "id": "power-bi-025",
-      "level": "Débutant",
-      "question": "À quoi sert une passerelle ?",
-      "answer": "À permettre au service d'accéder de façon sécurisée à des sources situées dans un réseau privé, selon le connecteur et la configuration."
     },
     {
       "id": "power-bi-026",
@@ -217,13 +241,6 @@
       "level": "Débutant",
       "question": "Comment partager un rapport professionnel ?",
       "answer": "Le publier dans un espace de travail et distribuer une application ou un accès contrôlé, en vérifiant licences et permissions applicables."
-    },
-    {
-      "id": "power-bi-035",
-      "level": "Intermédiaire",
-      "question": "Que fait CALCULATE ?",
-      "answer": "CALCULATE évalue une expression dans un contexte de filtre modifié.",
-      "detail": "Avec CALCULATE([Nb dossiers], Dossiers[Statut] = \"Clos\"), je compte les dossiers clos tout en conservant les filtres de période et de fournisseur. Le filtre sur Statut remplace celui de la même colonne. Pour prendre leur intersection, j’utilise KEEPFILTERS."
     },
     {
       "id": "power-bi-036",

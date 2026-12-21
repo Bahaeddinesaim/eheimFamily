@@ -20,7 +20,7 @@
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const levels = ['Débutant', 'Intermédiaire', 'Avancé'];
   const specialSections = ['all', 'favorites', 'mastered'];
-  const pageSize = 30;
+  const pageSize = 25;
   const loaded = new Map();
   const inFlight = new Map();
   let catalog = [], total = 0, validIds = new Set(), idTechnology = new Map();
@@ -197,7 +197,7 @@
   }
   function answerContent(q, actions = false) {
     const fragment = document.createDocumentFragment();
-    if (q.detail) fragment.append(make('strong', 'pfe-label', 'Réponse courte'));
+    if (q.detail) fragment.append(make('strong', 'pfe-label', 'Réponse en entretien'));
     fragment.append(make('p', '', q.answer));
     if (q.detail) {
       fragment.append(make('strong', 'pfe-label', 'En pratique'), make('p', '', q.detail));

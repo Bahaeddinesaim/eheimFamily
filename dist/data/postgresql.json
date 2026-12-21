@@ -4,159 +4,188 @@
   "category": "Data",
   "questions": [
     {
+      "id": "postgresql-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une transaction ?",
+      "answer": "Un ensemble d'opérations validées ou annulées ensemble, avec des garanties d'atomicité et d'isolation selon le niveau choisi.",
+      "detail": "Pour transférer dix unités entre deux dépôts, j’ouvre une transaction, je débite le premier sous condition de stock suffisant puis je crédite le second. Si une étape échoue, j’annule les écritures. Pour deux transferts simultanés, je contrôle les lignes touchées et je garde un ordre de verrouillage cohérent pour limiter les interblocages."
+    },
+    {
+      "id": "postgresql-060",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index partiel ?",
+      "answer": "Un index partiel couvre uniquement les lignes qui satisfont une condition définie à sa création.",
+      "code": "CREATE INDEX commandes_attente_idx\nON commandes (date_creation)\nWHERE statut = 'en_attente';",
+      "language": "sql",
+      "detail": "Si les traitements en attente représentent 2 % des lignes, je peux indexer leur date avec WHERE statut = 'attente'. Pour que le planificateur envisage cet index, il doit pouvoir déduire que la requête respecte cette condition.\n\nPrenons un million de tâches dont 20 000 en attente. L’index partiel évite de maintenir une entrée pour les 980 000 autres. Je compare EXPLAIN (ANALYZE, BUFFERS) sur une lecture représentative avant et après création, en observant notamment les pages lues et les lignes réellement retournées."
+    },
+    {
       "id": "postgresql-001",
       "level": "Débutant",
       "question": "Qu'est-ce que PostgreSQL ?",
       "answer": "PostgreSQL est un système de gestion de bases de données relationnelles open source qui prend en charge SQL, les transactions et des types avancés comme JSONB.",
-      "detail": "Pour importer des événements, je peux garder le contenu brut en JSONB et extraire l’identifiant et la date dans des colonnes typées. Je garde ainsi la souplesse de la source tout en facilitant les contrôles et les recherches fréquentes."
+      "detail": "Pour importer des événements, je peux garder le contenu brut en JSONB et extraire l’identifiant et la date dans des colonnes typées. Je garde ainsi la souplesse de la source tout en facilitant les contrôles et les recherches fréquentes.\n\nSi je filtre très souvent par date et par client, je privilégie des colonnes typées et des index adaptés à ces comparaisons. Pour des attributs rares et variables, JSONB reste intéressant. Je mesure la fréquence des lectures et le coût des mises à jour avant de créer des index supplémentaires."
     },
     {
       "id": "postgresql-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une base dans PostgreSQL ?",
       "answer": "Une base PostgreSQL regroupe des schémas et leurs objets. Une connexion vise une base précise au sein d’une instance.",
-      "detail": "Si mes données brutes et mes tables de reporting doivent être jointes fréquemment, je peux les placer dans deux schémas de la même base. Cela simplifie les requêtes tout en permettant de gérer les droits séparément."
+      "detail": "Si mes données brutes et mes tables de reporting doivent être jointes fréquemment, je peux les placer dans deux schémas de la même base. Cela simplifie les requêtes tout en permettant de gérer les droits séparément.\n\nUne même instance PostgreSQL peut héberger les bases de test et de formation avec des droits distincts. Avant une migration, je vérifie current_database() et l’utilisateur courant. Séparer les bases ne sépare toutefois pas les ressources de la machine, ce qui compte pendant les imports intensifs."
     },
     {
       "id": "postgresql-003",
       "level": "Débutant",
       "question": "À quoi sert un schéma ?",
       "answer": "Un schéma est un espace de noms à l’intérieur d’une base qui permet de regrouper les objets et d’organiser les permissions.",
-      "detail": "Je peux avoir raw.commandes pour les données reçues et reporting.commandes pour les données nettoyées. J’accorde au compte Power BI l’usage du schéma reporting et la lecture des tables nécessaires."
-    },
-    {
-      "id": "postgresql-004",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une table ?",
-      "answer": "Un ensemble de lignes défini par des colonnes et contraintes. L'ordre des lignes n'est pas garanti sans ORDER BY."
+      "detail": "Je peux avoir raw.commandes pour les données reçues et reporting.commandes pour les données nettoyées. J’accorde au compte Power BI l’usage du schéma reporting et la lecture des tables nécessaires.\n\nUn nom non qualifié est résolu via le search_path. Deux rôles peuvent donc lire des tables homonymes différentes. Dans un traitement automatisé, je précise le schéma dans les requêtes critiques pour rendre l’origine des données explicite et reproductible."
     },
     {
       "id": "postgresql-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé primaire ?",
       "answer": "Une clé primaire identifie chaque ligne de façon unique et interdit les valeurs nulles. Elle peut combiner plusieurs colonnes.",
-      "detail": "Dans une table de lignes de commande, le numéro de ligne peut recommencer à 1 pour chaque commande. Je peux donc choisir le couple commande_id et numero_ligne. PostgreSQL crée automatiquement un index unique pour cette clé."
+      "detail": "Dans une table de lignes de commande, le numéro de ligne peut recommencer à 1 pour chaque commande. Je peux donc choisir le couple commande_id et numero_ligne. PostgreSQL crée automatiquement un index unique pour cette clé.\n\nSi les lignes sont souvent recherchées par commande, commencer la clé composée par commande_id facilite ce parcours. Une recherche sur le numéro de ligne seul répond à un autre besoin et peut nécessiter un autre plan. Je vérifie les requêtes réelles avant d’ajouter un index."
     },
     {
       "id": "postgresql-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé étrangère ?",
       "answer": "Une clé étrangère impose qu’une référence renseignée corresponde à une clé valide de la table cible.",
-      "detail": "Si une commande arrive avant son fournisseur, la contrainte empêche d’insérer une référence orpheline. Je peux conserver la ligne en zone temporaire et la rejouer après chargement du référentiel, en gardant la trace du rejet."
+      "detail": "Si une commande arrive avant son fournisseur, la contrainte empêche d’insérer une référence orpheline. Je peux conserver la ligne en zone temporaire et la rejouer après chargement du référentiel, en gardant la trace du rejet.\n\nPostgreSQL n’ajoute pas automatiquement un index sur les colonnes de la table qui porte la référence. Si je charge régulièrement toutes les commandes d’un fournisseur, je vérifie si un index sur fournisseur_id réduit les lectures et facilite les contrôles lors des suppressions."
+    },
+    {
+      "id": "postgresql-004",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une table ?",
+      "answer": "Un ensemble de lignes défini par des colonnes et contraintes. L'ordre des lignes n'est pas garanti sans ORDER BY.",
+      "detail": "Pour historiser des mesures, je définis une colonne capteur_id, un instant en timestamptz et une valeur numérique. Je choisis une contrainte unique sur le capteur et l’instant si une seule mesure est admise. L’ordre physique des insertions reste indépendant de l’ordre de restitution, que je précise avec ORDER BY."
     },
     {
       "id": "postgresql-007",
       "level": "Débutant",
       "question": "Que fait NOT NULL ?",
-      "answer": "Il interdit la valeur nulle sur une colonne ; il ne vérifie pas qu'une chaîne soit non vide."
+      "answer": "Il interdit la valeur nulle sur une colonne ; il ne vérifie pas qu'une chaîne soit non vide.",
+      "detail": "Si un événement doit toujours avoir une date de réception, je peux déclarer cette colonne NOT NULL avec DEFAULT now(). Le défaut est utilisé quand la colonne est omise lors de l’insertion. Une valeur NULL fournie explicitement reste refusée. Cette différence est utile pour diagnostiquer un connecteur qui transmet des champs vides."
     },
     {
       "id": "postgresql-008",
       "level": "Débutant",
       "question": "À quoi sert CHECK ?",
-      "answer": "À imposer une condition sur une ligne. Une condition inconnue à cause de NULL n'équivaut pas à un rejet ; ajouter NOT NULL si nécessaire."
+      "answer": "À imposer une condition sur une ligne. Une condition inconnue à cause de NULL n'équivaut pas à un rejet ; ajouter NOT NULL si nécessaire.",
+      "detail": "Pour un taux exprimé en pourcentage, CHECK(taux BETWEEN 0 AND 100) bloque les valeurs hors plage. Si les taux manquants sont interdits, j’ajoute NOT NULL. Sur un historique volumineux, je peux installer un CHECK avec NOT VALID puis valider les lignes historiques après correction, tout en contrôlant les nouvelles écritures."
     },
     {
       "id": "postgresql-009",
       "level": "Débutant",
       "question": "NULL et chaîne vide sont-ils identiques ?",
-      "answer": "Non. NULL représente une absence ou un inconnu ; une chaîne vide est une valeur textuelle connue de longueur zéro."
+      "answer": "Non. NULL représente une absence ou un inconnu ; une chaîne vide est une valeur textuelle connue de longueur zéro.",
+      "detail": "Dans un fichier, un commentaire vide peut signifier « aucun commentaire » alors que NULL peut indiquer qu’on ne l’a pas encore collecté. COUNT(commentaire) inclut les chaînes vides. Si le métier assimile les deux cas, je transforme NULLIF(btrim(commentaire), '') pendant la préparation et je conserve la donnée brute pour audit."
     },
     {
       "id": "postgresql-010",
       "level": "Débutant",
       "question": "Comment sélectionner des colonnes ?",
-      "answer": "Utiliser SELECT avec une liste explicite et FROM. Une liste explicite rend le contrat plus stable que SELECT *."
+      "answer": "Utiliser SELECT avec une liste explicite et FROM. Une liste explicite rend le contrat plus stable que SELECT *.",
+      "detail": "Pour alimenter un export, je sélectionne id, date_commande et montant dans la table explicitement qualifiée. Je donne un alias stable aux expressions calculées. Si une nouvelle colonne apparaît côté source, les destinataires gardent le même ordre de champs. Je vérifie aussi les types attendus, notamment numeric pour les montants."
     },
     {
       "id": "postgresql-011",
       "level": "Débutant",
       "question": "Comment filtrer les lignes ?",
-      "answer": "WHERE conserve les lignes dont la condition est vraie ; faux et inconnu sont écartés."
+      "answer": "WHERE conserve les lignes dont la condition est vraie ; faux et inconnu sont écartés.",
+      "detail": "Pour extraire les événements d’une journée, je fournis un intervalle semi-ouvert avec deux bornes adaptées au fuseau métier. Comparer directement la colonne aux bornes permet au moteur d’envisager un index classique. Convertir chaque horodatage en date peut demander un autre index et introduire une dépendance au fuseau de session."
     },
     {
       "id": "postgresql-012",
       "level": "Débutant",
       "question": "Comment tester NULL ?",
-      "answer": "Utiliser IS NULL ou IS NOT NULL, pas une comparaison avec le signe égal."
+      "answer": "Utiliser IS NULL ou IS NOT NULL, pas une comparaison avec le signe égal.",
+      "detail": "Je recherche les dossiers sans date de clôture avec date_cloture IS NULL. Pour comparer une ancienne valeur et une nouvelle pendant un import, j’utilise IS DISTINCT FROM. Deux valeurs nulles sont alors considérées comme identiques et le passage de NULL à une date est détecté. Cela évite de réécrire les lignes inchangées."
     },
     {
       "id": "postgresql-013",
       "level": "Débutant",
       "question": "Comment trier un résultat ?",
-      "answer": "ORDER BY définit l'ordre, avec ASC ou DESC et une politique de placement des NULL ; ajouter une clé pour départager les égalités."
+      "answer": "ORDER BY définit l'ordre, avec ASC ou DESC et une politique de placement des NULL ; ajouter une clé pour départager les égalités.",
+      "detail": "Pour afficher les livraisons les plus récentes puis les dossiers sans date, j’utilise ORDER BY livraison DESC NULLS LAST, id DESC. Dans PostgreSQL, un tri décroissant place par défaut les valeurs nulles en premier. La précision NULLS LAST est donc importante pour ne pas présenter un dossier non livré comme le plus récent."
     },
     {
       "id": "postgresql-014",
       "level": "Débutant",
       "question": "Comment limiter un résultat ?",
-      "answer": "LIMIT restreint le nombre de lignes. Sans ORDER BY déterministe, les lignes retournées ne sont pas garanties."
+      "answer": "LIMIT restreint le nombre de lignes. Sans ORDER BY déterministe, les lignes retournées ne sont pas garanties.",
+      "detail": "Pour la première page, je combine un tri stable sur created_at et id avec LIMIT 50. Pour la page suivante en ordre décroissant, je peux filtrer sur (created_at, id) < (derniere_date, dernier_id). Cette approche évite de parcourir un décalage croissant et gère les lignes qui ont la même date si les clés sont renseignées."
     },
     {
       "id": "postgresql-015",
       "level": "Débutant",
       "question": "Que fait DISTINCT ?",
-      "answer": "Il élimine les doublons sur l'ensemble des expressions sélectionnées, ce qui peut avoir un coût de tri ou de hachage."
+      "answer": "Il élimine les doublons sur l'ensemble des expressions sélectionnées, ce qui peut avoir un coût de tri ou de hachage.",
+      "detail": "Si un capteur possède plusieurs mesures, SELECT DISTINCT capteur_id retourne les capteurs présents. Pour récupérer la dernière mesure complète de chacun, PostgreSQL propose DISTINCT ON (capteur_id) avec ORDER BY capteur_id, instant DESC, id DESC. L’ordre sélectionne la ligne retenue et l’identifiant départage les mesures simultanées."
     },
     {
       "id": "postgresql-016",
       "level": "Débutant",
       "question": "COUNT(*) ou COUNT(colonne) ?",
-      "answer": "COUNT(*) compte les lignes ; COUNT(colonne) compte les valeurs non nulles de cette colonne."
+      "answer": "COUNT(*) compte les lignes ; COUNT(colonne) compte les valeurs non nulles de cette colonne.",
+      "detail": "Sur mille candidatures dont 720 ont une date de réponse, COUNT(*) vaut mille et COUNT(date_reponse) vaut 720. La différence donne les 280 dates absentes. Pour distinguer les candidatures en attente des dossiers incomplets, j’ajoute un agrégat avec FILTER (WHERE statut = 'En attente') et je compare les deux populations."
     },
     {
       "id": "postgresql-017",
       "level": "Débutant",
       "question": "WHERE ou HAVING ?",
-      "answer": "WHERE filtre avant l'agrégation ; HAVING filtre les groupes après agrégation."
+      "answer": "WHERE filtre avant l'agrégation ; HAVING filtre les groupes après agrégation.",
+      "detail": "Pour identifier les clients ayant dépassé 5 000 € cette année, je limite d’abord les dates dans WHERE. Je groupe ensuite par client et j’applique HAVING SUM(montant) > 5000. Un filtre WHERE montant > 5000 exclurait par erreur les clients qui ont dépassé le seuil grâce à plusieurs petits achats."
     },
     {
       "id": "postgresql-018",
       "level": "Débutant",
       "question": "Comment regrouper les données ?",
-      "answer": "GROUP BY regroupe selon des expressions, puis des fonctions comme SUM ou COUNT agrègent chaque groupe."
+      "answer": "GROUP BY regroupe selon des expressions, puis des fonctions comme SUM ou COUNT agrègent chaque groupe.",
+      "detail": "Pour établir une série mensuelle, je groupe les ventes par date_trunc('month', date_vente) et je calcule SUM(montant). La clé conserve l’année. Les mois sans vente ne seront pas produits par GROUP BY. Pour un graphique continu, je génère les mois avec generate_series puis je rattache les agrégats par jointure externe."
     },
     {
       "id": "postgresql-019",
       "level": "Débutant",
       "question": "INNER JOIN ou LEFT JOIN ?",
-      "answer": "INNER conserve les correspondances ; LEFT conserve toutes les lignes de gauche et ajoute des NULL lorsque la droite ne correspond pas."
+      "answer": "INNER conserve les correspondances ; LEFT conserve toutes les lignes de gauche et ajoute des NULL lorsque la droite ne correspond pas.",
+      "detail": "Si je cherche les étudiants sans candidature, je pars de la table des étudiants et je fais un LEFT JOIN vers les candidatures, puis je garde les lignes où la clé primaire de candidature est nulle. Un INNER JOIN aurait déjà éliminé ces étudiants. Je peux vérifier le résultat avec une requête équivalente en NOT EXISTS."
     },
     {
       "id": "postgresql-020",
       "level": "Débutant",
       "question": "Pourquoi une jointure multiplie-t-elle les lignes ?",
-      "answer": "Plusieurs correspondances existent sur la clé jointe. Vérifier grain et cardinalité avant de tenter une déduplication."
+      "answer": "Plusieurs correspondances existent sur la clé jointe. Vérifier grain et cardinalité avant de tenter une déduplication.",
+      "detail": "Une commande avec trois articles et deux paiements produit six combinaisons si je joins les deux tables de détail directement à l’en-tête. Les paiements apparaissent trois fois. Je calcule séparément le total des articles et le total payé par commande, puis je joins ces deux résultats. SUM(DISTINCT montant) serait incorrect pour deux versements identiques."
     },
     {
       "id": "postgresql-021",
       "level": "Débutant",
       "question": "Comment insérer des lignes ?",
-      "answer": "INSERT INTO avec colonnes explicites et valeurs ou une requête SELECT, en respectant contraintes et permissions."
+      "answer": "INSERT INTO avec colonnes explicites et valeurs ou une requête SELECT, en respectant contraintes et permissions.",
+      "detail": "Pour un import récurrent, j’ajoute une contrainte unique sur la référence source. Avec INSERT ... ON CONFLICT, je peux ignorer une répétition ou mettre à jour les champs pertinents. Je compare aussi les dates de version pour qu’un fichier arrivé en retard ne remplace pas une correction plus récente. RETURNING indique les lignes effectivement écrites."
     },
     {
       "id": "postgresql-022",
       "level": "Débutant",
       "question": "Comment modifier des lignes ?",
-      "answer": "UPDATE applique des valeurs aux lignes sélectionnées par WHERE ; vérifier d'abord le périmètre avec une requête de lecture."
+      "answer": "UPDATE applique des valeurs aux lignes sélectionnées par WHERE ; vérifier d'abord le périmètre avec une requête de lecture.",
+      "detail": "Pour mettre à jour un tarif depuis une table temporaire avec UPDATE ... FROM, je vérifie que chaque produit correspond à une seule ligne source. Sinon, le tarif effectivement retenu peut être imprévisible. Je résous les doublons en amont et je contrôle les identifiants modifiés grâce à RETURNING avant de valider la transaction."
     },
     {
       "id": "postgresql-023",
       "level": "Débutant",
       "question": "DELETE ou TRUNCATE ?",
-      "answer": "DELETE retire des lignes avec un filtre possible ; TRUNCATE vide une table avec un verrou fort et des règles distinctes de références et de déclencheurs."
-    },
-    {
-      "id": "postgresql-024",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une transaction ?",
-      "answer": "Un ensemble d'opérations validées ou annulées ensemble, avec des garanties d'atomicité et d'isolation selon le niveau choisi."
+      "answer": "DELETE retire des lignes avec un filtre possible ; TRUNCATE vide une table avec un verrou fort et des règles distinctes de références et de déclencheurs.",
+      "detail": "Je privilégie DELETE avec un prédicat pour retirer les seuls événements arrivés à expiration. Pour vider intégralement une table de transit, TRUNCATE évite le parcours ligne par ligne mais exige un verrou exclusif fort. Dans PostgreSQL, il peut être annulé dans une transaction. Je vérifie les clés étrangères et les traitements concurrents avant de le choisir."
     },
     {
       "id": "postgresql-025",
       "level": "Débutant",
       "question": "COMMIT ou ROLLBACK ?",
-      "answer": "COMMIT valide la transaction ; ROLLBACK annule ses changements non validés."
+      "answer": "COMMIT valide la transaction ; ROLLBACK annule ses changements non validés.",
+      "detail": "Après un import, je contrôle dans la même transaction le volume chargé et les contraintes métier. Si les résultats correspondent au lot attendu, COMMIT valide les changements. Si une instruction échoue, la transaction reste généralement en erreur jusqu’au ROLLBACK ou au retour à un SAVEPOINT prévu pour isoler cette étape."
     },
     {
       "id": "postgresql-026",
@@ -371,15 +400,6 @@
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'un index composite ?",
       "answer": "Un index sur plusieurs colonnes ; l'ordre et les prédicats influencent son utilité, notamment pour recherche et tri."
-    },
-    {
-      "id": "postgresql-060",
-      "level": "Intermédiaire",
-      "question": "Qu'est-ce qu'un index partiel ?",
-      "answer": "Un index partiel couvre uniquement les lignes qui satisfont une condition définie à sa création.",
-      "code": "CREATE INDEX commandes_attente_idx\nON commandes (date_creation)\nWHERE statut = 'en_attente';",
-      "language": "sql",
-      "detail": "Si les traitements en attente représentent 2 % des lignes, je peux indexer leur date avec WHERE statut = 'attente'. Pour que le planificateur envisage cet index, il doit pouvoir déduire que la requête respecte cette condition."
     },
     {
       "id": "postgresql-061",

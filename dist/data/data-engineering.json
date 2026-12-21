@@ -8,132 +8,163 @@
       "level": "Débutant",
       "question": "Quel est le rôle d'un data engineer ?",
       "answer": "Le rôle d’un data engineer est de rendre les données fiables, accessibles et disponibles au moment où les équipes en ont besoin.",
-      "detail": "Pour un rapport de ventes attendu à 8 h, je pars du niveau de détail attendu et des règles métier. J’automatise la collecte, je rapproche les montants avec la source et je déclenche une alerte si un fichier manque ou si le traitement prend du retard."
+      "detail": "Pour un rapport de ventes attendu à 8 h, je pars du niveau de détail attendu et des règles métier. J’automatise la collecte, je rapproche les montants avec la source et je déclenche une alerte si un fichier manque ou si le traitement prend du retard.\n\nPour vérifier la fiabilité, je définis une heure de disponibilité, une règle de complétude et un responsable à prévenir. Une exécution réussie à 7 h 50 avec seulement huit agences sur dix reste un incident si le rapport doit couvrir tout le réseau."
     },
     {
       "id": "data-engineering-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un pipeline de données ?",
       "answer": "Un pipeline est un ensemble d’étapes coordonnées qui amènent les données depuis leurs sources jusqu’à un usage précis.",
-      "detail": "Pour alimenter Power BI, je conserve les exports bruts, je normalise les références puis je charge les tables de reporting. Avant publication, je vérifie le nombre de lignes et les montants. En cas d’écart, je peux repartir de l’export d’origine."
+      "detail": "Pour alimenter Power BI, je conserve les exports bruts, je normalise les références puis je charge les tables de reporting. Avant publication, je vérifie le nombre de lignes et les montants. En cas d’écart, je peux repartir de l’export d’origine.\n\nJe rends chaque étape observable en enregistrant l’identifiant du lot, les volumes lus, écrits et rejetés ainsi que la dernière date métier. Si le chargement échoue après la transformation, je peux reprendre au bon endroit et vérifier que le rejeu ne duplique rien."
     },
     {
       "id": "data-engineering-003",
       "level": "Débutant",
       "question": "ETL ou ELT ?",
       "answer": "En ETL, je transforme les données avant de les charger dans la cible. En ELT, je les charge d’abord et j’utilise la puissance de calcul de la plateforme cible.",
-      "detail": "Je privilégie l’ELT si plusieurs équipes doivent recalculer leurs indicateurs à partir du même historique. Si certains champs ne doivent jamais entrer dans la cible, je les retire ou les masque en amont. Les deux approches peuvent coexister."
+      "detail": "Je privilégie l’ELT si plusieurs équipes doivent recalculer leurs indicateurs à partir du même historique. Si certains champs ne doivent jamais entrer dans la cible, je les retire ou les masque en amont. Les deux approches peuvent coexister.\n\nPrenons une source de tickets clients qui contient des coordonnées. Je peux retirer les champs non nécessaires pendant l’extraction puis charger les tickets pseudonymisés. Les calculs de durée et de satisfaction sont ensuite réalisés dans l’entrepôt et peuvent être recalculés après une évolution métier."
     },
     {
       "id": "data-engineering-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un data warehouse ?",
       "answer": "Un entrepôt de données consolide et historise des données de plusieurs sources pour l’analyse.",
-      "detail": "Pour comparer les ventes de deux applications, je commence par harmoniser leurs notions de client et de commande. Je construis ensuite une table de faits au niveau de la ligne vendue, reliée aux dimensions client, produit et date."
+      "detail": "Pour comparer les ventes de deux applications, je commence par harmoniser leurs notions de client et de commande. Je construis ensuite une table de faits au niveau de la ligne vendue, reliée aux dimensions client, produit et date.\n\nSi un magasin change de région, je demande si les ventes historiques doivent rester affectées à l’ancienne région. La réponse détermine si je conserve plusieurs versions de la dimension ou si je remplace la valeur. Ce choix influence directement les comparaisons annuelles."
     },
     {
       "id": "data-engineering-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un data lake ?",
       "answer": "Un data lake centralise des données de formats variés, souvent sur du stockage objet, en conservant si besoin leur forme d’origine.",
-      "detail": "Je peux y déposer les fichiers CSV d’un ERP et les événements JSON d’une application. Pour les rendre exploitables, je documente les schémas, les propriétaires et les dates de chargement, puis je prépare des tables contrôlées pour les analystes."
+      "detail": "Je peux y déposer les fichiers CSV d’un ERP et les événements JSON d’une application. Pour les rendre exploitables, je documente les schémas, les propriétaires et les dates de chargement, puis je prépare des tables contrôlées pour les analystes.\n\nPour retrouver un fichier précis, je garde l’origine, la date d’extraction et l’identifiant du lot. Je contrôle aussi les autorisations et la durée de conservation de la zone brute. La possibilité de rejouer un traitement doit rester compatible avec les règles de conservation."
     },
     {
       "id": "data-engineering-006",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un lakehouse ?",
       "answer": "Un lakehouse combine le stockage de fichiers d’un data lake avec des fonctionnalités de gestion de tables comme les transactions et le contrôle de schéma.",
-      "detail": "Sur Databricks avec Delta Lake, je peux conserver les événements bruts en Bronze, dédupliquer en Silver et agréger en Gold. Le journal de transactions permet aux lecteurs de consulter une version cohérente pendant une mise à jour."
+      "detail": "Sur Databricks avec Delta Lake, je peux conserver les événements bruts en Bronze, dédupliquer en Silver et agréger en Gold. Le journal de transactions permet aux lecteurs de consulter une version cohérente pendant une mise à jour.\n\nBronze, Silver et Gold décrivent une façon d’organiser les traitements. Ce qui apporte les garanties de table dans cet exemple est Delta Lake. Je peux donc expliquer séparément le rôle de chaque couche et la façon de revenir à une version antérieure pour analyser une anomalie."
+    },
+    {
+      "id": "data-engineering-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que l'idempotence ?",
+      "answer": "Un traitement est idempotent si rejouer la même entrée produit le même état final pour les données métier.",
+      "detail": "Si le chargement de lundi s’interrompt après l’écriture mais avant la confirmation de succès, l’orchestrateur peut le relancer. Je vérifie qu’après cette reprise, le nombre de commandes et le chiffre d’affaires restent identiques.\n\nJe teste le même lot deux fois puis une reprise après une écriture partielle. Le nombre de lignes seul ne suffit pas. Je compare aussi les clés et montants au résultat attendu, car une ligne manquante et une ligne dupliquée peuvent se compenser dans le comptage."
+    },
+    {
+      "id": "data-engineering-036",
+      "level": "Intermédiaire",
+      "question": "Comment rendre un chargement idempotent ?",
+      "answer": "Je définis d’abord ce qui identifie une ligne, puis je choisis une écriture qui remplace ou met à jour les données déjà chargées.",
+      "code": "BEGIN;\nDELETE FROM ventes WHERE date_vente = DATE '2026-10-01';\nINSERT INTO ventes SELECT * FROM staging_ventes\nWHERE date_vente = DATE '2026-10-01';\nCOMMIT;\n-- Le staging doit être validé ; utiliser des colonnes explicites en production.",
+      "language": "sql",
+      "detail": "Pour un flux de commandes, je déduplique le lot par identifiant et version, puis je fais un MERGE qui ignore les versions plus anciennes. Je teste aussi la reprise après une coupure et l’arrivée tardive d’un ancien fichier.\n\nUne autre stratégie convient aux extractions quotidiennes complètes. Je reconstruis la partition du jour à part, je valide sa couverture puis je remplace uniquement cette partition de manière atomique si la plateforme le permet. Avec un lot partiel, ce remplacement pourrait supprimer des données valides."
     },
     {
       "id": "data-engineering-007",
       "level": "Débutant",
       "question": "Batch ou streaming ?",
-      "answer": "Le batch traite des ensembles périodiques ; le streaming traite un flux continu ou en micro-lots, avec des contraintes de latence et d'état."
+      "answer": "Le batch traite des ensembles périodiques ; le streaming traite un flux continu ou en micro-lots, avec des contraintes de latence et d'état.",
+      "detail": "Pour une facturation mensuelle, un lot nocturne est souvent suffisant. Pour détecter une panne sur une machine en quelques secondes, je traite les événements en continu. Je demande quelle décision devient impossible si la donnée arrive plus tard. Le streaming implique aussi de gérer les événements en retard, les doublons et la reprise de l’état."
     },
     {
       "id": "data-engineering-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une source de données ?",
-      "answer": "Un système produisant ou exposant les données : application, base, fichier, API ou événement. Son contrat et ses limites doivent être connus."
+      "answer": "Un système produisant ou exposant les données : application, base, fichier, API ou événement. Son contrat et ses limites doivent être connus.",
+      "detail": "Pour des ventes issues d’un ERP, je précise le propriétaire de la source, la table de référence, la fréquence d’extraction et la signification des statuts. Je demande aussi comment sont signalées les suppressions. Si un export quotidien omet une commande, cette absence peut venir du périmètre d’extraction et ne signifie pas automatiquement une annulation."
     },
     {
       "id": "data-engineering-009",
       "level": "Débutant",
       "question": "Qu'est-ce que l'ingestion ?",
-      "answer": "Le transfert contrôlé des données depuis les sources vers une zone de traitement ou stockage, avec traçabilité et contrôles."
+      "answer": "Le transfert contrôlé des données depuis les sources vers une zone de traitement ou stockage, avec traçabilité et contrôles.",
+      "detail": "Pour une API paginée, je récupère chaque page, j’enregistre le lot brut et je conserve un point de reprise après écriture durable. En cas de coupure, je reprends à partir du dernier point confirmé. Si deux événements ont la même date de modification, j’ajoute un identifiant à la clé de reprise pour ne pas en perdre."
     },
     {
       "id": "data-engineering-010",
       "level": "Débutant",
       "question": "Pourquoi définir un schéma ?",
-      "answer": "Pour préciser champs, types et contraintes et détecter les changements qui peuvent casser les usages en aval."
+      "answer": "Pour préciser champs, types et contraintes et détecter les changements qui peuvent casser les usages en aval.",
+      "detail": "Si une source renvoie soudain « N/A » dans un montant numérique, une conversion silencieuse en zéro modifierait les ventes. Je définis les types, les colonnes obligatoires et la règle de rejet avant chargement. Je distingue un champ facultatif ajouté, souvent compatible, d’un changement de type qui exige une décision et une alerte."
     },
     {
       "id": "data-engineering-011",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un format colonnaire ?",
-      "answer": "Un format stockant ensemble les valeurs d'une colonne, favorisant compression et lectures analytiques sélectives."
+      "answer": "Un format stockant ensemble les valeurs d'une colonne, favorisant compression et lectures analytiques sélectives.",
+      "detail": "Sur une table de cent colonnes, un calcul de chiffre d’affaires par région peut ne lire que la région, la date et le montant. Un lecteur Parquet peut limiter les lectures à ces colonnes et ignorer certains groupes de lignes grâce aux statistiques. Je compare les octets lus pour mesurer le gain réel."
     },
     {
       "id": "data-engineering-012",
       "level": "Débutant",
       "question": "CSV ou Parquet ?",
-      "answer": "CSV est textuel et largement lisible mais peu typé ; Parquet conserve types et métadonnées et facilite les lectures par colonnes."
+      "answer": "CSV est textuel et largement lisible mais peu typé ; Parquet conserve types et métadonnées et facilite les lectures par colonnes.",
+      "detail": "Un partenaire peut facilement livrer un CSV, mais je dois fixer son encodage, son séparateur et l’interprétation des dates. Je conserve l’original, je valide les types puis je convertis en Parquet pour les analyses répétées. Je mesure le coût de conversion face au nombre de lectures prévues et à la réduction de volume."
     },
     {
       "id": "data-engineering-013",
       "level": "Débutant",
       "question": "Pourquoi compresser les données ?",
-      "answer": "Pour réduire stockage et transfert, au prix d'un coût de calcul ; choisir un codec adapté au moteur et aux usages."
+      "answer": "Pour réduire stockage et transfert, au prix d'un coût de calcul ; choisir un codec adapté au moteur et aux usages.",
+      "detail": "Si un traitement passe surtout son temps à lire des données sur le réseau, réduire les octets transférés peut compenser largement le temps de décompression. Je compare plusieurs codecs sur le même lot avec la taille obtenue, la durée de lecture et la consommation CPU. Le fichier le plus petit ne donne pas forcément le traitement le plus rapide."
     },
     {
       "id": "data-engineering-014",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une partition de table ?",
-      "answer": "Une division logique ou physique des données selon des clés, permettant d'éviter certaines lectures et de gérer les volumes."
+      "answer": "Une division logique ou physique des données selon des clés, permettant d'éviter certaines lectures et de gérer les volumes.",
+      "detail": "Je peux organiser les événements par date métier. Une requête limitée à novembre peut alors ignorer les autres partitions si son filtre est exploitable par le moteur. Je vérifie le plan et le nombre de fichiers lus. Un événement de novembre reçu en décembre oblige à prévoir la mise à jour de la partition historique."
     },
     {
       "id": "data-engineering-015",
       "level": "Débutant",
       "question": "Comment choisir une clé de partition ?",
-      "answer": "Selon les filtres fréquents, volumes et cardinalité ; une date est souvent utile, un identifiant quasi unique produit trop de petites partitions."
+      "answer": "Selon les filtres fréquents, volumes et cardinalité ; une date est souvent utile, un identifiant quasi unique produit trop de petites partitions.",
+      "detail": "Je regarde les filtres fréquents, le volume quotidien et la répartition des valeurs. Une partition par client avec des millions de clients créerait souvent une multitude de petits fichiers. Une partition mensuelle peut suffire si chaque jour produit peu de données. Je compare la quantité lue et le temps de planification sur des requêtes représentatives."
     },
     {
       "id": "data-engineering-016",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un orchestrateur ?",
-      "answer": "Un outil qui gère dépendances, planification, exécution et suivi des tâches ; il n'est pas nécessairement le moteur qui transforme les données."
+      "answer": "Un outil qui gère dépendances, planification, exécution et suivi des tâches ; il n'est pas nécessairement le moteur qui transforme les données.",
+      "detail": "Pour un tableau de bord quotidien, l’orchestrateur déclenche l’extraction, attend la disponibilité des fichiers puis lance les transformations et les contrôles. Je configure des reprises limitées sur les erreurs temporaires. Si un contrôle métier échoue, je bloque la publication et j’indique quelle source a échoué pour éviter de remplacer le dernier résultat valide."
     },
     {
       "id": "data-engineering-017",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un DAG ?",
-      "answer": "Un graphe orienté acyclique représentant les dépendances entre tâches ; une tâche devient exécutable quand ses prérequis sont satisfaits."
+      "answer": "Un graphe orienté acyclique représentant les dépendances entre tâches ; une tâche devient exécutable quand ses prérequis sont satisfaits.",
+      "detail": "Dans un DAG, les imports clients et commandes peuvent démarrer en parallèle. La construction du chiffre d’affaires par région attend les deux, puis le contrôle des totaux autorise la publication. Je représente les dépendances réelles pour éviter d’attendre inutilement une tâche indépendante. Un cycle rendrait impossible le choix de la première étape à exécuter."
     },
     {
       "id": "data-engineering-018",
       "level": "Débutant",
       "question": "Pourquoi conserver une zone brute ?",
-      "answer": "Pour pouvoir auditer, rejouer et corriger les transformations à partir d'une source conservée, selon les règles de rétention et confidentialité."
+      "answer": "Pour pouvoir auditer, rejouer et corriger les transformations à partir d'une source conservée, selon les règles de rétention et confidentialité.",
+      "detail": "Si une règle de conversion monétaire est corrigée en juin, je peux retraiter les fichiers de janvier avec la nouvelle version sans redemander les exports. Je garde pour chaque lot sa date, sa provenance et la version du traitement. Je contrôle aussi l’accès aux fichiers et je limite leur conservation aux besoins autorisés."
     },
     {
       "id": "data-engineering-019",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé métier ?",
-      "answer": "Un identifiant interprétable dans le domaine, comme un numéro client, dont stabilité et unicité doivent être vérifiées."
+      "answer": "Un identifiant interprétable dans le domaine, comme un numéro client, dont stabilité et unicité doivent être vérifiées.",
+      "detail": "La référence commande peut être unique dans un ERP et réutilisée par un autre. Avant de rapprocher deux sources, je mesure les doublons par système. Le couple système et référence peut alors constituer la clé métier. Je conserve les zéros en tête et je valide les normalisations avec les utilisateurs pour éviter de fusionner deux commandes distinctes."
     },
     {
       "id": "data-engineering-020",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé de substitution ?",
-      "answer": "Un identifiant technique indépendant de la clé métier, utile notamment pour les dimensions et leur historique."
+      "answer": "Un identifiant technique indépendant de la clé métier, utile notamment pour les dimensions et leur historique.",
+      "detail": "Si un fournisseur change de région, je peux créer une nouvelle ligne de dimension avec une nouvelle clé technique et une date de début de validité. Sa référence métier reste identique. Chaque achat pointe vers la version valable à sa date. Je peux ainsi analyser les régions telles qu’elles étaient lors de chaque vente."
     },
     {
       "id": "data-engineering-021",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un grain de table ?",
-      "answer": "La signification d'une ligne, par exemple un événement ou une commande ; il conditionne clés, jointures et agrégations correctes."
+      "answer": "La signification d'une ligne, par exemple un événement ou une commande ; il conditionne clés, jointures et agrégations correctes.",
+      "detail": "Une ligne par relevé de compteur et une ligne par compteur et par jour décrivent deux niveaux différents. Si je joins directement le total quotidien aux 24 relevés horaires, le total est répété 24 fois. Je documente le grain dans la définition de table et j’agrège les deux sources au niveau demandé avant la jointure."
     },
     {
       "id": "data-engineering-022",
@@ -141,7 +172,8 @@
       "question": "Pourquoi contrôler l'unicité ?",
       "answer": "Des doublons inattendus peuvent multiplier les jointures et fausser les agrégations. Le contrôle doit porter sur une clé adaptée au grain.",
       "code": "SELECT commande_id, COUNT(*) AS occurrences\nFROM commandes\nGROUP BY commande_id\nHAVING COUNT(*) > 1;",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Si une livraison de 100 € est présente deux fois, le pipeline peut terminer sans erreur tout en annonçant 200 €. Je groupe les lignes par clé attendue et je distingue les copies exactes des versions contradictoires. Pour celles-ci, je choisis la version selon une règle validée ou je mets les données de côté pour analyse."
     },
     {
       "id": "data-engineering-023",
@@ -149,7 +181,8 @@
       "question": "Qu'est-ce qu'un contrôle de complétude ?",
       "answer": "Une vérification des données attendues : partitions, colonnes, lignes ou champs nécessaires, pas seulement un compte global de valeurs nulles.",
       "code": "SELECT COUNT(*) AS lignes,\n       COUNT(*) - COUNT(client_id) AS clients_manquants\nFROM ventes;",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Pour dix agences attendues, neuf fichiers reçus donnent une couverture de 90 %, même si les neuf fichiers sont parfaitement remplis. Je contrôle aussi la présence des colonnes obligatoires et les taux de valeurs nulles. Je distingue une agence qui a déclaré zéro vente d’une agence dont le fichier manque."
     },
     {
       "id": "data-engineering-024",
@@ -157,7 +190,8 @@
       "question": "Qu'est-ce qu'un contrôle de fraîcheur ?",
       "answer": "Une mesure du retard entre disponibilité ou événement source et données utilisables ; son seuil doit correspondre au besoin métier.",
       "code": "SELECT MAX(ingestion_at) AS derniere_ingestion,\n       CURRENT_TIMESTAMP - MAX(ingestion_at) AS retard\nFROM evenements;",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Un pipeline exécuté à 7 h peut charger sans erreur le fichier de la veille déjà traité. Je compare donc la dernière période métier reçue à celle attendue, en tenant compte du calendrier et du fuseau horaire. Je surveille séparément l’heure d’arrivée et la date des événements pour localiser le retard."
     },
     {
       "id": "data-engineering-025",
@@ -220,22 +254,6 @@
       "level": "Débutant",
       "question": "Pourquoi tester les données en plus du code ?",
       "answer": "Un code correct peut recevoir des données invalides ou un schéma modifié ; les invariants métier et contrats doivent aussi être vérifiés."
-    },
-    {
-      "id": "data-engineering-035",
-      "level": "Intermédiaire",
-      "question": "Qu'est-ce que l'idempotence ?",
-      "answer": "Un traitement est idempotent si rejouer la même entrée produit le même état final pour les données métier.",
-      "detail": "Si le chargement de lundi s’interrompt après l’écriture mais avant la confirmation de succès, l’orchestrateur peut le relancer. Je vérifie qu’après cette reprise, le nombre de commandes et le chiffre d’affaires restent identiques."
-    },
-    {
-      "id": "data-engineering-036",
-      "level": "Intermédiaire",
-      "question": "Comment rendre un chargement idempotent ?",
-      "answer": "Je définis d’abord ce qui identifie une ligne, puis je choisis une écriture qui remplace ou met à jour les données déjà chargées.",
-      "code": "BEGIN;\nDELETE FROM ventes WHERE date_vente = DATE '2026-10-01';\nINSERT INTO ventes SELECT * FROM staging_ventes\nWHERE date_vente = DATE '2026-10-01';\nCOMMIT;\n-- Le staging doit être validé ; utiliser des colonnes explicites en production.",
-      "language": "sql",
-      "detail": "Pour un flux de commandes, je déduplique le lot par identifiant et version, puis je fais un MERGE qui ignore les versions plus anciennes. Je teste aussi la reprise après une coupure et l’arrivée tardive d’un ancien fichier."
     },
     {
       "id": "data-engineering-037",

@@ -8,46 +8,63 @@
       "level": "Débutant",
       "question": "Quelle différence entre liste et tuple ?",
       "answer": "Une liste est modifiable alors qu’un tuple garde les mêmes éléments dans le même ordre une fois créé.",
-      "detail": "Pour regrouper des ventes, j’utilise le tuple (client_id, mois) comme clé de dictionnaire et une liste comme valeur pour accumuler les transactions. Le tuple peut servir de clé à condition que ses éléments soient eux-mêmes hachables."
+      "detail": "Pour regrouper des ventes, j’utilise le tuple (client_id, mois) comme clé de dictionnaire et une liste comme valeur pour accumuler les transactions. Le tuple peut servir de clé à condition que ses éléments soient eux-mêmes hachables.\n\nUn tuple peut contenir une liste modifiable. Je peux alors ajouter des éléments à cette liste même si le tuple conserve exactement les mêmes références. Un tel tuple ne pourra pas servir de clé de dictionnaire. Je privilégie donc des valeurs simples et stables pour mes clés composites."
     },
     {
       "id": "python-002",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un dictionnaire ?",
       "answer": "Un dictionnaire associe des clés uniques à des valeurs et permet une recherche par clé en temps constant en moyenne.",
-      "detail": "Pour enrichir un flux de commandes, je peux charger un petit référentiel de fournisseurs dans un dictionnaire indexé par code. Je traite à part les codes absents et je vérifie les doublons à la construction pour éviter les écrasements silencieux."
+      "detail": "Pour enrichir un flux de commandes, je peux charger un petit référentiel de fournisseurs dans un dictionnaire indexé par code. Je traite à part les codes absents et je vérifie les doublons à la construction pour éviter les écrasements silencieux.\n\nAvec 100 000 commandes et 5 000 fournisseurs, une recherche séquentielle répétée pourrait effectuer jusqu’à 500 millions de comparaisons. Construire l’index puis faire une recherche par commande ramène le coût moyen à un parcours de chaque jeu de données, à condition que l’index tienne en mémoire."
     },
     {
       "id": "python-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un set ?",
       "answer": "Un set est une collection d’éléments distincts et hachables qui permet de tester rapidement l’appartenance.",
-      "detail": "Pour contrôler deux exports, je calcule la différence entre les références attendues et les références reçues. Je retrouve ainsi les références manquantes. Pour vérifier aussi le nombre d’occurrences, j’utilise plutôt Counter."
-    },
-    {
-      "id": "python-004",
-      "level": "Débutant",
-      "question": "Que signifie typage dynamique ?",
-      "answer": "Les objets ont des types ; un nom peut référencer successivement des objets de types différents."
-    },
-    {
-      "id": "python-005",
-      "level": "Débutant",
-      "question": "Pourquoi l'indentation compte-t-elle ?",
-      "answer": "Elle délimite les blocs syntaxiques ; utiliser une convention cohérente, généralement quatre espaces."
+      "detail": "Pour contrôler deux exports, je calcule la différence entre les références attendues et les références reçues. Je retrouve ainsi les références manquantes. Pour vérifier aussi le nombre d’occurrences, j’utilise plutôt Counter.\n\nSi les données attendues contiennent A, B et C et que je reçois A, A et C, la différence des ensembles révèle B. Le doublon de A explique pourquoi le nombre total de lignes semblait pourtant correct. Ce cas justifie de contrôler séparément la couverture et l’unicité."
     },
     {
       "id": "python-006",
       "level": "Débutant",
       "question": "Quelle différence entre == et is ?",
       "answer": "L’opérateur == compare les valeurs selon les règles du type. L’opérateur is vérifie si deux références désignent exactement le même objet.",
-      "detail": "Deux listes créées séparément avec les mêmes lignes peuvent être égales tout en restant indépendantes. Pour détecter une valeur absente représentée par None, j’écris is None. Un simple test booléen écarterait aussi zéro, qui peut être une mesure valide."
+      "detail": "Deux listes créées séparément avec les mêmes lignes peuvent être égales tout en restant indépendantes. Pour détecter une valeur absente représentée par None, j’écris is None. Un simple test booléen écarterait aussi zéro, qui peut être une mesure valide.\n\nPour reproduire la différence, je crée a = [1] et b = [1]. L’égalité est vraie et l’identité est fausse. Après c = a, une modification de c devient visible dans a. Ce test simple m’aide à repérer les effets de bord d’une affectation."
+    },
+    {
+      "id": "python-039",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un générateur ?",
+      "answer": "Un générateur produit les valeurs à la demande. À chaque yield, Python suspend la fonction et conserve son état jusqu’à la prochaine itération.",
+      "detail": "Pour traiter un journal, je peux produire uniquement les événements valides au fil de la lecture. Le traitement suivant commence immédiatement. Une fois le générateur épuisé, je dois en recréer un pour refaire le parcours.\n\nLe moment où l’erreur survient change aussi. Appeler une fonction génératrice crée le générateur et son corps commence à la première itération. Si une ligne est invalide, je dois gérer cette erreur pendant la consommation et prévoir ce que deviennent les lots déjà écrits."
+    },
+    {
+      "id": "python-040",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser un générateur sur un gros fichier ?",
+      "answer": "Un générateur permet de parcourir un gros fichier sans avoir à charger toutes les lignes simultanément en mémoire.",
+      "detail": "Je lis le fichier ligne par ligne et j’écris les résultats par lots de taille limitée. Je surveille aussi les opérations en aval. Convertir le générateur en liste ou conserver toutes les clés distinctes peut redevenir coûteux.\n\nSi je traite un million de lignes par lots de mille, je peux garder environ un lot en mémoire pour l’écriture, en plus des tampons et structures auxiliaires. Je compare le pic mémoire et la durée sur un fichier réaliste pour ajuster ce compromis."
+    },
+    {
+      "id": "python-004",
+      "level": "Débutant",
+      "question": "Que signifie typage dynamique ?",
+      "answer": "Les objets ont des types ; un nom peut référencer successivement des objets de types différents.",
+      "detail": "Une même variable peut d’abord référencer la chaîne '12' puis l’entier 12 après conversion. L’opération '12' + '3' produit '123', alors que 12 + 3 produit 15. Je valide les types dès la lecture du fichier. Les annotations aident les outils d’analyse mais ne convertissent pas automatiquement les données à l’exécution."
+    },
+    {
+      "id": "python-005",
+      "level": "Débutant",
+      "question": "Pourquoi l'indentation compte-t-elle ?",
+      "answer": "Elle délimite les blocs syntaxiques ; utiliser une convention cohérente, généralement quatre espaces.",
+      "detail": "Dans un import, décaler l’écriture d’un lot à l’intérieur de la boucle peut transformer une insertion groupée en milliers de petits appels. Le code peut rester syntaxiquement correct tout en changeant de comportement. Je vérifie donc les limites des blocs et je teste le nombre d’appels au dépôt sur un petit échantillon."
     },
     {
       "id": "python-007",
       "level": "Débutant",
       "question": "Que représente None ?",
-      "answer": "Le singleton exprimant habituellement l'absence de valeur ; le tester avec is None."
+      "answer": "Le singleton exprimant habituellement l'absence de valeur ; le tester avec is None.",
+      "detail": "Une fonction qui cherche une mesure peut retourner None si le capteur n’a rien envoyé. Une température de 0 °C constitue en revanche une observation valide. Je teste mesure is None avant le calcul et je compte séparément les absences. Une condition if mesure écarterait à tort les valeurs nulles au sens numérique."
     },
     {
       "id": "python-008",
@@ -55,19 +72,22 @@
       "question": "Comment fonctionne un slicing ?",
       "answer": "sequence[debut:fin:pas] sélectionne une plage dont la borne finale est exclue.",
       "code": "valeurs = [0, 1, 2, 3, 4]\nprint(valeurs[1:4])  # [1, 2, 3]",
-      "language": "python"
+      "language": "python",
+      "detail": "Avec lignes[10:20], je récupère les indices 10 à 19. La borne finale exclue permet d’enchaîner avec lignes[20:30] sans chevauchement. Sur une liste, le résultat est une copie superficielle. Les objets internes restent partagés et une tranche très volumineuse consomme de la mémoire, contrairement à un parcours progressif avec itertools.islice."
     },
     {
       "id": "python-009",
       "level": "Débutant",
       "question": "Que fait range ?",
-      "answer": "Il représente paresseusement une progression d'entiers, sans créer une liste complète."
+      "answer": "Il représente paresseusement une progression d'entiers, sans créer une liste complète.",
+      "detail": "Pour traiter 2 300 lignes par paquets de mille, range(0, 2300, 1000) produit les départs 0, 1000 et 2000. Les tranches correspondantes contiennent mille, mille puis trois cents lignes. range représente la progression sans construire une liste de tous ses entiers, ce qui le rend adapté aux grands intervalles."
     },
     {
       "id": "python-010",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une compréhension de liste ?",
-      "answer": "Une syntaxe de construction avec transformation et éventuellement filtrage des éléments."
+      "answer": "Une syntaxe de construction avec transformation et éventuellement filtrage des éléments.",
+      "detail": "Pour préparer un référentiel, je peux écrire [code.strip().upper() for code in codes if code and code.strip()]. Je filtre les absences et je normalise les codes en une lecture. Si les règles comportent plusieurs motifs de rejet à enregistrer, je préfère une boucle explicite. Pour un parcours unique volumineux, une expression génératrice évite la liste intermédiaire."
     },
     {
       "id": "python-011",
@@ -75,73 +95,85 @@
       "question": "À quoi sert enumerate ?",
       "answer": "Il produit les couples index-valeur pendant un parcours.",
       "code": "for index, nom in enumerate(noms, start=1):\n    print(index, nom)",
-      "language": "python"
+      "language": "python",
+      "detail": "Si la première ligne du CSV contient les en-têtes, enumerate(lecteur, start=2) associe au premier enregistrement le numéro 2. Je peux ainsi indiquer quelle entrée contient un prix incorrect. Sur un CSV avec des champs multilignes, ce compteur représente des enregistrements logiques et peut différer du numéro de ligne physique du fichier."
     },
     {
       "id": "python-012",
       "level": "Débutant",
       "question": "À quoi sert zip ?",
-      "answer": "Il regroupe les éléments correspondants de plusieurs itérables et s'arrête au plus court par défaut."
+      "answer": "Il regroupe les éléments correspondants de plusieurs itérables et s'arrête au plus court par défaut.",
+      "detail": "Pour associer les noms de colonnes à une ligne de valeurs, je peux écrire dict(zip(entetes, valeurs, strict=True)) avec Python 3.10 ou plus récent. Si une valeur manque, une exception signale le décalage. Sans ce contrôle, zip s’arrête au plus court. Je vérifie aussi que les noms de colonnes sont uniques."
     },
     {
       "id": "python-013",
       "level": "Débutant",
       "question": "Comment fusionner deux dictionnaires ?",
-      "answer": "Utiliser a | b ou un déballage ; en cas de collision, la valeur de droite gagne."
+      "answer": "Utiliser a | b ou un déballage ; en cas de collision, la valeur de droite gagne.",
+      "detail": "Je peux composer une configuration avec {**defauts, **parametres}. Une clé présente dans les deux reçoit la valeur du second dictionnaire. La fusion reste superficielle. Si les deux dictionnaires possèdent une clé connexion contenant des sous-champs, je dois fusionner cette branche séparément pour conserver le port par défaut quand seul le serveur change."
     },
     {
       "id": "python-014",
       "level": "Débutant",
       "question": "Que fait in sur un dictionnaire ?",
-      "answer": "Il teste l'existence d'une clé, et non d'une valeur."
+      "answer": "Il teste l'existence d'une clé, et non d'une valeur.",
+      "detail": "Si prix = {'A': 0}, l’expression 'A' in prix est vraie même si le produit est gratuit. Tester if prix.get('A') confondrait un tarif nul et une référence absente. Pour chercher un prix parmi les valeurs, il faut consulter prix.values(), ce qui implique généralement de parcourir les données."
     },
     {
       "id": "python-015",
       "level": "Débutant",
       "question": "Comment lire une clé facultative ?",
-      "answer": "dict.get permet une valeur par défaut ; il distingue mal absence et valeur identique au défaut."
+      "answer": "dict.get permet une valeur par défaut ; il distingue mal absence et valeur identique au défaut.",
+      "detail": "Pour un champ facultatif, client.get('ville', 'Inconnue') fournit le défaut si la clé manque. Si la clé existe avec None, la méthode conserve None. Quand le contrat distingue une absence de mise à jour et un effacement volontaire, je teste la présence de la clé ou j’utilise un objet sentinelle unique comme défaut."
     },
     {
       "id": "python-016",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une fonction ?",
-      "answer": "Un objet appelable défini notamment avec def, pouvant recevoir des arguments et retourner une valeur."
+      "answer": "Un objet appelable défini notamment avec def, pouvant recevoir des arguments et retourner une valeur.",
+      "detail": "Je conçois une fonction normaliser_reference qui reçoit une chaîne et retourne sa version nettoyée. Je définis comment elle traite les espaces, la casse et les zéros en tête. En séparant la transformation de la lecture du fichier, je peux la tester avec plusieurs sources et vérifier qu’une seconde normalisation conserve le même résultat."
     },
     {
       "id": "python-017",
       "level": "Débutant",
       "question": "Que retourne une fonction sans return ?",
-      "answer": "None est retourné implicitement."
+      "answer": "None est retourné implicitement.",
+      "detail": "Une erreur courante consiste à écrire resultat = lignes.sort(). La liste est triée sur place et resultat reçoit None. Si je veux garder la source intacte et récupérer le résultat, j’utilise sorted(lignes). Je veille aussi à couvrir tous les chemins de retour de mes fonctions pour éviter un None implicite sur les cas limites."
     },
     {
       "id": "python-018",
       "level": "Débutant",
       "question": "À quoi servent *args ?",
-      "answer": "Ils regroupent les arguments positionnels supplémentaires dans un tuple."
+      "answer": "Ils regroupent les arguments positionnels supplémentaires dans un tuple.",
+      "detail": "Dans def consolider(*lots), Python regroupe les arguments positionnels supplémentaires dans un tuple. Je peux ensuite parcourir chaque lot et vérifier son schéma avant de le fusionner. Si les lots arrivent déjà sous forme de flux, j’accepte plutôt un itérable unique afin de les traiter progressivement et de garder une signature lisible."
     },
     {
       "id": "python-019",
       "level": "Débutant",
       "question": "À quoi servent **kwargs ?",
-      "answer": "Ils regroupent les arguments nommés supplémentaires dans un dictionnaire."
+      "answer": "Ils regroupent les arguments nommés supplémentaires dans un dictionnaire.",
+      "detail": "Dans une fonction qui encapsule une lecture CSV, **options rassemble les paramètres nommés supplémentaires dans un dictionnaire. Je peux ensuite les transmettre au lecteur avec **options. Je garde explicites les paramètres obligatoires et je vérifie les noms acceptés pour qu’une faute de frappe sur le séparateur ne passe pas inaperçue."
     },
     {
       "id": "python-020",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une lambda ?",
-      "answer": "Une petite fonction anonyme limitée à une expression."
+      "answer": "Une petite fonction anonyme limitée à une expression.",
+      "detail": "Pour trier une liste de dossiers par date puis par identifiant, je fournis à sorted une clé lambda d: (d['date'], d['id']). La fonction produit la clé de comparaison de chaque élément. Si les dates peuvent manquer ou utiliser plusieurs formats, je déplace la conversion vers une fonction nommée que je peux tester séparément."
     },
     {
       "id": "python-021",
       "level": "Débutant",
       "question": "Comment gérer une exception ?",
-      "answer": "Entourer l'opération pertinente de try et intercepter des exceptions précises avec except."
+      "answer": "Entourer l'opération pertinente de try et intercepter des exceptions précises avec except.",
+      "detail": "Pendant un import, je limite le bloc try à la conversion qui peut échouer et je capture ValueError pour signaler le champ et le numéro de ligne. Je mets ces lignes en quarantaine puis je contrôle leur proportion. Une erreur de lecture du fichier doit interrompre le traitement pour éviter de publier un résultat partiel."
     },
     {
       "id": "python-022",
       "level": "Débutant",
       "question": "À quoi sert finally ?",
-      "answer": "Il exécute un nettoyage à la sortie du bloc, même en présence d'exception."
+      "answer": "Il exécute un nettoyage à la sortie du bloc, même en présence d'exception.",
+      "detail": "Un bloc finally permet de restaurer un état temporaire même si la fonction retourne tôt ou si une exception remonte. Par exemple, je peux remettre une option de traitement à sa valeur précédente après un essai. Je laisse les exceptions se propager et j’évite tout return dans finally, car il risquerait de masquer l’erreur initiale."
     },
     {
       "id": "python-023",
@@ -149,13 +181,15 @@
       "question": "Comment ouvrir un fichier proprement ?",
       "answer": "Utiliser with open(...) pour fermer le fichier de façon déterministe.",
       "code": "with open(\"notes.txt\", encoding=\"utf-8\") as fichier:\n    texte = fichier.read()",
-      "language": "python"
+      "language": "python",
+      "detail": "Avec with open(chemin, encoding='utf-8', newline='') as fichier, le gestionnaire de contexte ferme le fichier à la sortie du bloc, y compris si une conversion échoue. Pour un CSV, je parcours csv.DictReader dans ce bloc. Retourner directement le lecteur hors du with conduirait à lire une ressource déjà fermée."
     },
     {
       "id": "python-024",
       "level": "Débutant",
       "question": "Quelle différence entre texte et bytes ?",
-      "answer": "str représente du texte Unicode ; bytes représente une séquence d'octets à décoder explicitement."
+      "answer": "str représente du texte Unicode ; bytes représente une séquence d'octets à décoder explicitement.",
+      "detail": "Les octets représentent le contenu transmis ou stocké. Le type str représente du texte Unicode. Par exemple, « é » occupe un caractère mais deux octets en UTF-8. Je décode à la lecture puis je travaille sur le texte. Pour une limite exprimée en octets, je mesure la taille après encodage afin de respecter le format cible."
     },
     {
       "id": "python-025",
@@ -242,20 +276,6 @@
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'un itérateur ?",
       "answer": "Un objet produisant des valeurs via next jusqu'à StopIteration."
-    },
-    {
-      "id": "python-039",
-      "level": "Intermédiaire",
-      "question": "Qu'est-ce qu'un générateur ?",
-      "answer": "Un générateur produit les valeurs à la demande. À chaque yield, Python suspend la fonction et conserve son état jusqu’à la prochaine itération.",
-      "detail": "Pour traiter un journal, je peux produire uniquement les événements valides au fil de la lecture. Le traitement suivant commence immédiatement. Une fois le générateur épuisé, je dois en recréer un pour refaire le parcours."
-    },
-    {
-      "id": "python-040",
-      "level": "Intermédiaire",
-      "question": "Pourquoi utiliser un générateur sur un gros fichier ?",
-      "answer": "Un générateur permet de parcourir un gros fichier sans avoir à charger toutes les lignes simultanément en mémoire.",
-      "detail": "Je lis le fichier ligne par ligne et j’écris les résultats par lots de taille limitée. Je surveille aussi les opérations en aval. Convertir le générateur en liste ou conserver toutes les clés distinctes peut redevenir coûteux."
     },
     {
       "id": "python-041",

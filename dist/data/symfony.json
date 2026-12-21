@@ -8,56 +8,175 @@
       "level": "Débutant",
       "question": "Qu’est-ce que Symfony et pourquoi le choisir pour une API ?",
       "answer": "Symfony est un framework PHP modulaire qui fournit notamment le routage, la validation et la gestion des services.",
-      "detail": "Pour une API d’import, je confie la requête HTTP au contrôleur et le traitement à un service. Je peux alors lancer le même import depuis une commande console et tester les règles métier sans serveur web."
+      "detail": "Pour une API d’import, je confie la requête HTTP au contrôleur et le traitement à un service. Je peux alors lancer le même import depuis une commande console et tester les règles métier sans serveur web.\n\nLe choix dépend aussi du projet. Si les mêmes règles sont appelées depuis une API, des tâches planifiées et des tests, le conteneur et les composants partagés évitent de les réécrire. Je garde les règles métier indépendantes de la Request pour faciliter ces différents usages."
     },
     {
       "id": "symfony-002",
       "level": "Débutant",
       "question": "Comment Symfony traite-t-il une requête HTTP ?",
       "answer": "Le noyau reçoit une Request, le routeur identifie la route et Symfony appelle le contrôleur correspondant pour produire une Response.",
-      "detail": "Pour GET /commandes/42, la route fournit l’identifiant 42. Le contrôleur demande la commande au service puis renvoie du JSON. Si elle est introuvable, je traduis ce cas en réponse HTTP 404."
+      "detail": "Pour GET /commandes/42, la route fournit l’identifiant 42. Le contrôleur demande la commande au service puis renvoie du JSON. Si elle est introuvable, je traduis ce cas en réponse HTTP 404.\n\nDes événements du noyau permettent aussi d’intervenir avant et après le contrôleur. Un listener peut par exemple convertir une exception métier en réponse JSON homogène. Pour diagnostiquer une erreur, je vérifie d’abord la route résolue puis les arguments reçus par le contrôleur."
     },
     {
       "id": "symfony-003",
       "level": "Intermédiaire",
       "question": "À quoi sert l’injection de dépendances dans Symfony ?",
       "answer": "Le conteneur construit les services et leur fournit les dépendances dont ils ont besoin. L’autowiring s’appuie notamment sur les types déclarés.",
-      "detail": "Si mon service attend un lecteur de fichiers, je déclare son interface dans le constructeur. Quand plusieurs lecteurs existent, je configure lequel injecter. En test, je fournis un lecteur en mémoire avec quelques lignes bien choisies."
+      "detail": "Si mon service attend un lecteur de fichiers, je déclare son interface dans le constructeur. Quand plusieurs lecteurs existent, je configure lequel injecter. En test, je fournis un lecteur en mémoire avec quelques lignes bien choisies.\n\nL’autoconfiguration joue un rôle distinct. Elle peut enregistrer automatiquement un service comme gestionnaire de message selon ses attributs. Pour comprendre pourquoi une dépendance ne se résout pas, j’inspecte le type attendu, les services disponibles et l’alias configuré pour cette interface."
     },
     {
       "id": "symfony-004",
       "level": "Intermédiaire",
       "question": "Quel est le rôle de Doctrine ORM ?",
       "answer": "Doctrine fait le lien entre les objets PHP de l’application et les tables relationnelles.",
-      "detail": "Une commande devient une entité et son client une association. Je regroupe les requêtes dans un repository. Pour un rapport agrégé, je demande directement les totaux à la base afin d’éviter de charger chaque commande en mémoire."
+      "detail": "Une commande devient une entité et son client une association. Je regroupe les requêtes dans un repository. Pour un rapport agrégé, je demande directement les totaux à la base afin d’éviter de charger chaque commande en mémoire.\n\nLe cycle de vie compte beaucoup. Après une lecture, Doctrine suit les objets gérés et détecte leurs changements au flush. Pour une extraction en lecture seule de milliers de lignes, une projection de quelques colonnes limite le nombre d’objets suivis et la mémoire consommée."
     },
     {
       "id": "symfony-005",
       "level": "Intermédiaire",
       "question": "Quelle différence entre persist et flush dans Doctrine ?",
       "answer": "persist indique à Doctrine qu’une nouvelle entité doit être gérée. flush synchronise les changements suivis avec la base.",
-      "detail": "Pour une facture et ses lignes, je prépare les entités puis je fais un flush commun. Cela peut produire plusieurs requêtes SQL. Si j’ai ouvert une transaction explicite, je dois encore la valider."
+      "detail": "Pour une facture et ses lignes, je prépare les entités puis je fais un flush commun. Cela peut produire plusieurs requêtes SQL. Si j’ai ouvert une transaction explicite, je dois encore la valider.\n\nSi je sauvegarde les lignes via la facture, je vérifie aussi la cascade persist et le côté propriétaire de l’association. Sans cette configuration, j’appelle persist sur les nouvelles lignes explicitement. Je teste ensuite la relecture depuis la base après avoir vidé le contexte Doctrine."
     },
     {
       "id": "symfony-006",
       "level": "Intermédiaire",
       "question": "Comment valider les données d’une API Symfony ?",
       "answer": "Je représente la saisie dans un DTO et j’applique les contraintes du composant Validator avant d’appeler le service métier.",
-      "detail": "Pour une commande, je vérifie que la quantité est positive puis je contrôle la disponibilité du stock dans le service. Je renvoie les erreurs par champ afin que le front puisse indiquer précisément ce que l’utilisateur doit corriger."
+      "detail": "Pour une commande, je vérifie que la quantité est positive puis je contrôle la disponibilité du stock dans le service. Je renvoie les erreurs par champ afin que le front puisse indiquer précisément ce que l’utilisateur doit corriger.\n\nLe type du champ et sa validité métier sont deux questions différentes. Une quantité entière de −3 est correctement décodée mais invalide pour une commande. Je teste séparément le JSON mal formé, les champs invalides et le conflit de stock pour que le client sache comment réagir."
     },
     {
       "id": "symfony-007",
       "level": "Avancé",
       "question": "Comment traiter un import long avec Messenger ?",
       "answer": "Je configure un transport asynchrone pour confier le traitement à un worker et libérer la requête HTTP.",
-      "detail": "Je sauvegarde le fichier, puis j’envoie un message avec l’identifiant de l’import. L’API renvoie 202 et un lien de suivi. Comme un message peut être rejoué, je protège les écritures contre les doublons avec une clé unique."
+      "detail": "Je sauvegarde le fichier, puis j’envoie un message avec l’identifiant de l’import. L’API renvoie 202 et un lien de suivi. Comme un message peut être rejoué, je protège les écritures contre les doublons avec une clé unique.\n\nPour les erreurs transitoires, je configure des tentatives espacées et une file d’échec. Si le fichier est structurellement invalide, le rejouer à l’identique est inutile. J’enregistre alors la cause et le numéro de ligne pour permettre une correction ciblée."
     },
     {
       "id": "symfony-008",
       "level": "Avancé",
       "question": "Comment diagnostiquer un problème N+1 avec Doctrine ?",
       "answer": "Je cherche dans le profiler une requête initiale suivie de nombreuses requêtes similaires déclenchées par le chargement des associations.",
-      "detail": "Si 50 commandes provoquent 50 lectures de clients, je sélectionne aussi les clients dans la jointure. Je compare ensuite le nombre de requêtes et le temps de réponse sur la même page, en vérifiant que la pagination reste correcte."
+      "detail": "Si 50 commandes provoquent 50 lectures de clients, je sélectionne aussi les clients dans la jointure. Je compare ensuite le nombre de requêtes et le temps de réponse sur la même page, en vérifiant que la pagination reste correcte.\n\nJ’évite de charger systématiquement toutes les associations. Une jointure vers plusieurs collections peut multiplier les lignes et coûter plus cher que quelques requêtes groupées. Je mesure aussi le volume transféré, surtout sur une liste paginée."
+    },
+    {
+      "id": "symfony-009",
+      "level": "Intermédiaire",
+      "question": "Comment distinguer une route et un contrôleur ?",
+      "answer": "Une route décrit comment une URL et une méthode HTTP correspondent à une action. Le contrôleur exécute cette action en coordonnant les services nécessaires au traitement.",
+      "detail": "GET /commandes/42 consulte une commande alors que PATCH sur le même chemin peut la modifier. Je limite les méthodes sur chaque route et je contraints l’identifiant au format attendu. Pour comprendre pourquoi une URL donne 404 ou 405, je vérifie le chemin puis les méthodes autorisées avec debug:router."
+    },
+    {
+      "id": "symfony-010",
+      "level": "Intermédiaire",
+      "question": "Comment organiser la configuration entre développement et production ?",
+      "answer": "Je conserve la configuration commune dans les fichiers du projet et j’injecte les valeurs propres à l’environnement au déploiement. Symfony permet aussi de surcharger certains réglages par environnement.",
+      "detail": "Une même application peut envoyer les courriels vers un collecteur local en développement et vers le service réel en production. Je garde les identifiants hors du dépôt. Je contrôle la configuration effectivement chargée, car une variable définie sur le serveur peut prendre le dessus sur une valeur locale."
+    },
+    {
+      "id": "symfony-011",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser un DTO au lieu d’exposer une entité ?",
+      "answer": "Un DTO définit les données échangées par une opération. Une entité représente un objet du domaine avec son identité et ses relations persistées. Les deux évoluent à des rythmes différents.",
+      "detail": "Pour créer un dossier, je reçois un titre et une description. Le propriétaire vient de l’utilisateur connecté et la date du serveur. Le DTO rend explicites les champs acceptés. Une évolution de la base, comme l’ajout d’une relation interne, ne change donc pas automatiquement le contrat de l’API."
+    },
+    {
+      "id": "symfony-012",
+      "level": "Intermédiaire",
+      "question": "Comment gérer les migrations Doctrine en équipe ?",
+      "answer": "Une migration versionne une modification du schéma et décrit les opérations à exécuter. Je génère une proposition à partir du mapping, je relis le SQL puis je la teste sur une base représentative.",
+      "detail": "Pour ajouter un code obligatoire à une table remplie, je crée d’abord une colonne nullable, je renseigne les anciens enregistrements et je vérifie les valeurs restantes avant d’imposer NOT NULL. Cette progression permet de garder les anciennes lignes utilisables pendant le déploiement."
+    },
+    {
+      "id": "symfony-013",
+      "level": "Intermédiaire",
+      "question": "Pourquoi écrire une requête dans un repository ?",
+      "answer": "Un repository regroupe les lectures spécifiques d’un type d’entité. Il expose des opérations nommées selon le besoin métier et isole les détails de construction de la requête.",
+      "detail": "Pour retrouver les factures échues, je passe une date de référence et une limite au repository. Je lie les paramètres dans QueryBuilder et je trie sur la date puis l’identifiant. Je teste notamment une facture qui arrive exactement à échéance pour valider la règle de comparaison."
+    },
+    {
+      "id": "symfony-014",
+      "level": "Intermédiaire",
+      "question": "Comment gérer une transaction métier avec Doctrine ?",
+      "answer": "Quand plusieurs écritures doivent réussir ensemble, je définis la transaction autour de l’opération métier complète. Doctrine peut regrouper les écritures d’un flush et permet aussi de délimiter explicitement une transaction.",
+      "detail": "Pour déplacer du stock, je débite le dépôt source, je crédite le dépôt cible et je crée le mouvement. Je simule un échec au crédit pour vérifier le retour à l’état initial. Si deux demandes concurrentes sont possibles, je prévois aussi un contrôle de version ou un verrou adapté."
+    },
+    {
+      "id": "symfony-015",
+      "level": "Intermédiaire",
+      "question": "À quoi servent les groupes de sérialisation ?",
+      "answer": "Ils sélectionnent les attributs exposés ou acceptés dans un contexte de sérialisation donné. Je peux ainsi proposer plusieurs représentations du même objet sans dupliquer sa structure.",
+      "detail": "Pour une liste de projets, je retourne le nom et le responsable. La vue détaillée inclut aussi les tâches. Je surveille les références circulaires entre projet et tâches ainsi que les requêtes déclenchées par ces relations. Les autorisations d’accès restent contrôlées séparément."
+    },
+    {
+      "id": "symfony-016",
+      "level": "Intermédiaire",
+      "question": "Quelle différence entre authentification et autorisation dans Symfony ?",
+      "answer": "L’authentification établit l’identité de l’utilisateur. L’autorisation décide ensuite s’il peut effectuer une action sur une ressource donnée. Symfony sépare la gestion de l’identité et les décisions d’accès.",
+      "detail": "Un étudiant connecté peut consulter son dossier sans pouvoir modifier celui d’un camarade. Je contrôle le droit sur le dossier chargé côté serveur et je teste trois situations avec le client de test Symfony, en couvrant le visiteur anonyme, le propriétaire et un autre étudiant."
+    },
+    {
+      "id": "symfony-017",
+      "level": "Intermédiaire",
+      "question": "Quand utiliser un Voter ?",
+      "answer": "Un Voter centralise une décision d’autorisation qui dépend d’une opération, d’un utilisateur et d’un objet. Il indique les opérations qu’il prend en charge avant de rendre sa décision.",
+      "detail": "Pour modifier un rapport, le responsable doit appartenir à l’équipe du projet et le rapport doit rester en brouillon. Je regroupe ces règles dans un Voter appelé depuis le contrôleur. Je vérifie que le passage au statut validé retire immédiatement le droit de modification."
+    },
+    {
+      "id": "symfony-018",
+      "level": "Intermédiaire",
+      "question": "À quoi sert une commande Symfony Console ?",
+      "answer": "Une commande fournit un point d’entrée en ligne de commande pour des traitements tels que les imports ou les reprises de données. Elle lit les arguments, appelle les services métier et renvoie un code de sortie.",
+      "detail": "Pour retraiter les ventes du mois de mars, je fournis une période et une option de simulation qui calcule les changements attendus. Le service reste commun au traitement planifié. Un code de sortie d’échec permet à l’ordonnanceur de déclencher une alerte."
+    },
+    {
+      "id": "symfony-019",
+      "level": "Intermédiaire",
+      "question": "Comment distinguer un événement Symfony d’un message asynchrone ?",
+      "answer": "Le dispatcher appelle les abonnés d’un événement dans le processus courant. Messenger peut acheminer un message vers un transport pour qu’un worker le traite plus tard, selon la configuration choisie.",
+      "detail": "Pour enrichir un journal pendant la requête, un listener synchrone suffit. Pour générer un PDF volumineux, je préfère un message asynchrone. Je m’assure que les données sont validées en base avant que le worker tente de les lire et je prévois une gestion des échecs."
+    },
+    {
+      "id": "symfony-020",
+      "level": "Intermédiaire",
+      "question": "Comment mettre en cache une lecture coûteuse ?",
+      "answer": "Je définis une clé qui identifie précisément le résultat et une durée de validité adaptée à la fréquence des changements. Le composant Cache peut recalculer la valeur au premier accès après expiration.",
+      "detail": "Un total mensuel dépend du mois, du périmètre et parfois des droits de l’utilisateur. J’inclus ces dimensions dans la clé. Après correction d’une facture, j’invalide la valeur concernée ou je documente le délai de mise à jour accepté, puis je mesure le taux de succès du cache."
+    },
+    {
+      "id": "symfony-021",
+      "level": "Intermédiaire",
+      "question": "Comment choisir entre test unitaire, intégration et fonctionnel ?",
+      "answer": "Je choisis le test selon le risque à couvrir. Un test unitaire isole une règle, un test d’intégration vérifie la collaboration avec un composant réel et un test fonctionnel exerce le parcours HTTP.",
+      "detail": "Pour une remise, je teste d’abord les seuils dans le service seul. Je vérifie ensuite sur une base de test que le repository sélectionne les bons clients. Enfin, avec WebTestCase, je poste une commande et je contrôle le statut, le JSON et le montant réellement enregistré."
+    },
+    {
+      "id": "symfony-022",
+      "level": "Intermédiaire",
+      "question": "Comment paginer une liste Doctrine de façon stable ?",
+      "answer": "Je fixe un ordre déterministe et une taille maximale. La pagination par décalage convient aux petites listes. Pour des volumes importants ou des ajouts fréquents, je peux poursuivre à partir de la dernière clé lue.",
+      "detail": "Si plusieurs dossiers partagent la même date, je trie aussi par identifiant. Le curseur contient ces deux valeurs. La page suivante reprend strictement après ce couple dans l’ordre choisi. Je vérifie sur des dates identiques que chaque dossier apparaît une seule fois."
+    },
+    {
+      "id": "symfony-023",
+      "level": "Intermédiaire",
+      "question": "Comment traiter les erreurs métier dans une API Symfony ?",
+      "answer": "Je donne un sens précis aux erreurs du domaine, puis je les convertis à la frontière HTTP en réponses cohérentes. Le service métier reste réutilisable depuis une commande ou un worker.",
+      "detail": "Une commande déjà expédiée ne peut plus être annulée. Je traduis ce conflit d’état en HTTP 409 avec un code exploitable par le client. Une erreur technique inattendue reçoit un message générique et une référence de journal pour permettre l’investigation sans exposer de détails internes."
+    },
+    {
+      "id": "symfony-024",
+      "level": "Intermédiaire",
+      "question": "Comment exploiter le profiler Symfony pour une page lente ?",
+      "answer": "Je reproduis le problème en développement avec un volume réaliste. Le profiler aide à répartir le temps entre SQL, contrôleur, rendu et appels externes afin de choisir la première piste à tester.",
+      "detail": "Si une page prend deux secondes dont seulement 80 ms en SQL, j’examine la chronologie des services externes avant de modifier les index. Je compare ensuite plusieurs exécutions identiques, en distinguant le premier appel à froid des suivants et en contrôlant que le résultat reste identique."
+    },
+    {
+      "id": "symfony-025",
+      "level": "Intermédiaire",
+      "question": "Comment structurer un formulaire Symfony avec validation ?",
+      "answer": "Un type de formulaire décrit les champs et leur transformation entre données HTTP et objet PHP. Le contrôleur traite la soumission et vérifie que le formulaire a été soumis et validé avant toute écriture.",
+      "detail": "Dans un formulaire de candidature, je rattache les champs à un DTO. Une date mal saisie est signalée au niveau du champ et les autres valeurs restent affichées. Après une création réussie, je redirige vers la fiche pour qu’un rafraîchissement du navigateur ne renvoie pas le formulaire."
     }
   ]
 }

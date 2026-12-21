@@ -4,18 +4,34 @@
   "category": "Langages",
   "questions": [
     {
+      "id": "sql-007",
+      "level": "Débutant",
+      "question": "Quelle différence entre INNER et LEFT JOIN ?",
+      "answer": "INNER JOIN garde les correspondances entre les deux tables. LEFT JOIN conserve aussi les lignes de gauche sans correspondance, avec des valeurs NULL à droite.",
+      "code": "SELECT c.nom, e.date_entretien\nFROM candidats c\nLEFT JOIN entretiens e ON e.candidat_id = c.id;",
+      "language": "sql",
+      "detail": "Pour compter les commandes validées de chaque fournisseur, je pars des fournisseurs et je mets le filtre de statut dans le ON du LEFT JOIN. Je compte l’identifiant de commande avec COUNT(c.id). Ainsi, un fournisseur sans commande validée ressort avec zéro.\n\nPrenons A avec deux commandes validées et B sans commande. La jointure produit trois lignes, dont une pour B avec des colonnes de commande nulles. COUNT(*) donnerait donc 1 pour B. COUNT(c.id) donne 0 puisque cet identifiant est absent, ce qui correspond à la question métier."
+    },
+    {
+      "id": "sql-035",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un index ?",
+      "answer": "Un index est une structure auxiliaire qui permet au moteur de retrouver des lignes sans parcourir systématiquement toute la table.",
+      "detail": "Pour retrouver les commandes d’un client sur une période, je teste un index composé sur client_id puis date_commande. Je compare les plans avant et après, car chaque index consomme de l’espace et ajoute du travail aux écritures.\n\nJe place d’abord le client car il est testé par égalité, puis la date utilisée en intervalle. Si une autre requête cherche toutes les commandes du mois sans préciser le client, elle peut nécessiter un autre accès. Je mesure les deux usages avant de multiplier les index."
+    },
+    {
       "id": "sql-001",
       "level": "Débutant",
       "question": "À quoi sert SQL ?",
       "answer": "SQL est un langage déclaratif qui permet de définir, interroger et modifier des données relationnelles.",
-      "detail": "Pour obtenir le chiffre d’affaires mensuel, je décris les lignes à retenir et le regroupement voulu. Le moteur choisit le plan d’exécution. Si le résultat est lent, j’examine ce plan et le volume de lignes parcourues."
+      "detail": "Pour obtenir le chiffre d’affaires mensuel, je décris les lignes à retenir et le regroupement voulu. Le moteur choisit le plan d’exécution. Si le résultat est lent, j’examine ce plan et le volume de lignes parcourues.\n\nJe précise aussi ce que représente chaque ligne du résultat. Si je demande un total par client et par mois, un client actif sur trois mois doit donner trois lignes. Je compare ensuite la somme des résultats au montant brut des ventes admissibles."
     },
     {
       "id": "sql-002",
       "level": "Débutant",
       "question": "Que fait SELECT ?",
       "answer": "SELECT définit les expressions ou colonnes que la requête doit renvoyer.",
-      "detail": "Pour alimenter un rapport, je sélectionne explicitement la référence, la date et le montant. Ça réduit les données transférées et stabilise le format de sortie si une nouvelle colonne apparaît dans la table source."
+      "detail": "Pour alimenter un rapport, je sélectionne explicitement la référence, la date et le montant. Ça réduit les données transférées et stabilise le format de sortie si une nouvelle colonne apparaît dans la table source.\n\nJe peux également nommer un calcul avec un alias, par exemple quantite * prix AS montant_ligne. Cette projection conserve une ligne par article. Pour obtenir une ligne par commande, je dois ajouter une agrégation et définir le regroupement correspondant."
     },
     {
       "id": "sql-003",
@@ -24,72 +40,70 @@
       "answer": "WHERE limite les lignes qui participent au résultat avant les agrégations.",
       "code": "SELECT id, nom\nFROM candidats\nWHERE actif = TRUE;",
       "language": "sql",
-      "detail": "Pour analyser janvier sur une colonne horodatée, je prends les dates à partir du 1er janvier inclus et avant le 1er février. Cette borne exclusive évite de perdre les ventes réalisées le dernier jour après minuit."
+      "detail": "Pour analyser janvier sur une colonne horodatée, je prends les dates à partir du 1er janvier inclus et avant le 1er février. Cette borne exclusive évite de perdre les ventes réalisées le dernier jour après minuit.\n\nDans une clause WHERE, seules les conditions vraies conservent une ligne. Une date NULL est donc écartée par les comparaisons. Si le besoin inclut aussi les commandes non planifiées, je dois l’indiquer explicitement avec OR date_prevue IS NULL et regrouper les conditions."
     },
     {
       "id": "sql-004",
       "level": "Débutant",
       "question": "Quelle différence entre WHERE et HAVING ?",
       "answer": "WHERE filtre les lignes avant le regroupement. HAVING filtre les groupes après le calcul des agrégats.",
-      "detail": "Pour identifier les clients ayant passé au moins cinq commandes validées, je filtre le statut dans WHERE, je regroupe par client puis j’applique HAVING COUNT(*) >= 5. Je vérifie que chaque ligne représente bien une commande."
-    },
-    {
-      "id": "sql-005",
-      "level": "Débutant",
-      "question": "À quoi sert ORDER BY ?",
-      "answer": "Il impose un ordre au résultat ; sans lui, aucun ordre stable n'est garanti."
+      "detail": "Pour identifier les clients ayant passé au moins cinq commandes validées, je filtre le statut dans WHERE, je regroupe par client puis j’applique HAVING COUNT(*) >= 5. Je vérifie que chaque ligne représente bien une commande.\n\nSi je joins les lignes d’articles avant le regroupement, une seule commande de cinq articles pourrait suffire à franchir le seuil. Je corrige ce cas avec COUNT(DISTINCT commande_id) ou en regroupant les lignes au niveau commande avant la jointure."
     },
     {
       "id": "sql-006",
       "level": "Débutant",
       "question": "Que fait DISTINCT ?",
       "answer": "DISTINCT supprime les doublons sur l’ensemble des colonnes sélectionnées.",
-      "detail": "Pour obtenir les clients ayant commandé, je peux sélectionner DISTINCT client_id. Si j’ajoute la date, je récupère les couples client-date. Quand des doublons apparaissent après une jointure, je vérifie d’abord la cardinalité pour éviter de masquer une erreur."
+      "detail": "Pour obtenir les clients ayant commandé, je peux sélectionner DISTINCT client_id. Si j’ajoute la date, je récupère les couples client-date. Quand des doublons apparaissent après une jointure, je vérifie d’abord la cardinalité pour éviter de masquer une erreur.\n\nJe vérifie le résultat sur un client ayant passé deux commandes le même jour. DISTINCT sur le client et la date retourne une ligne, ce qui convient pour compter les jours actifs. Pour compter les commandes, la référence doit rester dans la clé analysée."
     },
     {
-      "id": "sql-007",
+      "id": "sql-005",
       "level": "Débutant",
-      "question": "Quelle différence entre INNER et LEFT JOIN ?",
-      "answer": "INNER JOIN garde les correspondances entre les deux tables. LEFT JOIN conserve aussi les lignes de gauche sans correspondance, avec des valeurs NULL à droite.",
-      "code": "SELECT c.nom, e.date_entretien\nFROM candidats c\nLEFT JOIN entretiens e ON e.candidat_id = c.id;",
-      "language": "sql",
-      "detail": "Pour compter les commandes validées de chaque fournisseur, je pars des fournisseurs et je mets le filtre de statut dans le ON du LEFT JOIN. Je compte l’identifiant de commande avec COUNT(c.id). Ainsi, un fournisseur sans commande validée ressort avec zéro."
+      "question": "À quoi sert ORDER BY ?",
+      "answer": "Il impose un ordre au résultat ; sans lui, aucun ordre stable n'est garanti.",
+      "detail": "Pour récupérer les dix dernières commandes, je trie avec ORDER BY date_creation DESC, id DESC avant de limiter les lignes. L’identifiant départage les commandes créées au même instant. Sans ce second critère, la frontière entre deux pages peut changer selon le plan choisi et faire réapparaître un résultat."
     },
     {
       "id": "sql-008",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé primaire ?",
-      "answer": "Une contrainte identifiant chaque ligne, avec unicité et absence de null."
+      "answer": "Une contrainte identifiant chaque ligne, avec unicité et absence de null.",
+      "detail": "Dans une table de lignes de facture, le numéro de ligne 1 peut exister sur plusieurs factures. Le couple facture_id et numero_ligne identifie chaque ligne sans ambiguïté. Je choisis une clé stable et je conserve une contrainte métier unique si j’introduis aussi un identifiant technique généré."
     },
     {
       "id": "sql-009",
       "level": "Débutant",
       "question": "Qu'est-ce qu'une clé étrangère ?",
-      "answer": "Une contrainte reliant des valeurs à une clé référencée pour préserver l'intégrité."
+      "answer": "Une contrainte reliant des valeurs à une clé référencée pour préserver l'intégrité.",
+      "detail": "Dans la table Commande, client_id référence la clé de Client. Avant d’ajouter cette contrainte sur des données historiques, je recherche les commandes orphelines avec une jointure externe. Je choisis ensuite ce qui doit se passer lors de la suppression d’un client. Pour garder l’historique des ventes, je peux bloquer la suppression physique."
     },
     {
       "id": "sql-010",
       "level": "Débutant",
       "question": "Que signifie NULL ?",
-      "answer": "Une information absente ou inconnue ; la tester avec IS NULL plutôt que = NULL."
+      "answer": "Une information absente ou inconnue ; la tester avec IS NULL plutôt que = NULL.",
+      "detail": "Si une date de livraison vaut NULL, cela peut vouloir dire que la commande est encore ouverte ou que la source est incomplète. Je vérifie le statut avant d’interpréter cette absence. Pour un délai moyen, je distingue les livraisons terminées des dossiers en cours, car leur attribuer un délai nul ferait baisser artificiellement la moyenne."
     },
     {
       "id": "sql-011",
       "level": "Débutant",
       "question": "Pourquoi NULL = NULL n'est-il pas true ?",
-      "answer": "La comparaison produit UNKNOWN dans la logique SQL à trois valeurs."
+      "answer": "La comparaison produit UNKNOWN dans la logique SQL à trois valeurs.",
+      "detail": "SQL utilise une logique à trois valeurs. Comparer une valeur inconnue à une autre donne un résultat inconnu et WHERE ne conserve que les résultats vrais. Même statut <> 'Clos' écarte les statuts absents. Si le métier demande de les compter parmi les cas à examiner, j’ajoute explicitement OR statut IS NULL."
     },
     {
       "id": "sql-012",
       "level": "Débutant",
       "question": "Comment compter les lignes ?",
-      "answer": "COUNT(*) compte les lignes ; COUNT(colonne) ignore celles dont cette colonne vaut null."
+      "answer": "COUNT(*) compte les lignes ; COUNT(colonne) ignore celles dont cette colonne vaut null.",
+      "detail": "Sur cinq lignes de commande, trois ont un numéro de suivi et deux partagent le même numéro. COUNT(*) retourne cinq, COUNT(suivi) retourne trois et COUNT(DISTINCT suivi) retourne deux si le troisième numéro est différent. Je choisis donc le calcul après avoir précisé si je compte les lignes, les valeurs renseignées ou les colis distincts."
     },
     {
       "id": "sql-013",
       "level": "Débutant",
       "question": "Que font SUM et AVG ?",
-      "answer": "Elles agrègent les valeurs non nulles ; un ensemble sans valeur peut produire null."
+      "answer": "Elles agrègent les valeurs non nulles ; un ensemble sans valeur peut produire null.",
+      "detail": "Avec les montants 10, 20 et NULL, SUM vaut 30 et AVG vaut 15. Si la dernière valeur signifie réellement zéro, AVG(COALESCE(montant, 0)) vaut 10. Quand aucune valeur exploitable ne reste, les deux agrégats peuvent renvoyer NULL. Je documente le sens retenu avant d’envoyer le résultat au tableau de bord."
     },
     {
       "id": "sql-014",
@@ -97,73 +111,84 @@
       "question": "À quoi sert GROUP BY ?",
       "answer": "Il regroupe des lignes selon des expressions pour calculer des agrégats par groupe.",
       "code": "SELECT technologie, COUNT(*) AS nombre\nFROM questions\nGROUP BY technologie;",
-      "language": "sql"
+      "language": "sql",
+      "detail": "Pour obtenir le montant par fournisseur et par mois, je groupe sur l’identifiant du fournisseur et le mois complet incluant l’année. Utiliser uniquement le numéro de mois mélangerait deux exercices. Une fois les groupes construits, chaque expression sélectionnée doit être compatible avec ce niveau de détail. J’utilise SUM pour le montant."
     },
     {
       "id": "sql-015",
       "level": "Débutant",
       "question": "À quoi sert COALESCE ?",
-      "answer": "Il retourne le premier argument non null selon les règles de type du moteur."
+      "answer": "Il retourne le premier argument non null selon les règles de type du moteur.",
+      "detail": "Dans un export de contacts, COALESCE(email_pro, email_perso, 'Non renseigné') choisit la première valeur disponible. Une chaîne vide reste une valeur et bloque la recherche suivante. Si la source utilise des espaces pour signaler une absence, je normalise d’abord avec NULLIF(TRIM(email_pro), '') pour obtenir le comportement attendu."
     },
     {
       "id": "sql-016",
       "level": "Débutant",
       "question": "Comment filtrer plusieurs valeurs possibles ?",
-      "answer": "Utiliser IN avec une liste ou une sous-requête, en traitant correctement les null."
+      "answer": "Utiliser IN avec une liste ou une sous-requête, en traitant correctement les null.",
+      "detail": "Pour isoler les dossiers actifs d’une agence, je combine agence_id = 4 AND statut IN ('Ouvert', 'En cours'). IN évite de répéter plusieurs égalités reliées par OR. Si la liste vient d’une autre table, je peux utiliser une sous-requête. Pour exclure des références potentiellement nulles, je vérifie la pertinence de NOT EXISTS."
     },
     {
       "id": "sql-017",
       "level": "Débutant",
       "question": "Que fait BETWEEN ?",
-      "answer": "Il teste un intervalle inclusif ; pour les dates-heures, des bornes semi-ouvertes sont souvent plus sûres."
+      "answer": "Il teste un intervalle inclusif ; pour les dates-heures, des bornes semi-ouvertes sont souvent plus sûres.",
+      "detail": "Pour des notes entières, BETWEEN 10 AND 12 inclut 10, 11 et 12. Pour des horodatages, la borne de fin demande plus de soin. Le dernier jour d’un mois écrit sans heure désigne généralement minuit. Je préfère alors une borne de début incluse et une borne strictement inférieure au premier jour du mois suivant."
     },
     {
       "id": "sql-018",
       "level": "Débutant",
       "question": "À quoi sert LIKE ?",
-      "answer": "Il cherche selon un motif, avec % pour une suite et _ pour un caractère selon le moteur."
+      "answer": "Il cherche selon un motif, avec % pour une suite et _ pour un caractère selon le moteur.",
+      "detail": "Pour rechercher les articles dont le code commence par ABC, j’utilise LIKE 'ABC%'. Le caractère % accepte une suite éventuellement vide et le soulignement correspond à un caractère. Si le code contient un véritable soulignement, je l’échappe selon le dialecte SQL. Une recherche contenant un joker initial peut coûter davantage sur un index ordinaire."
     },
     {
       "id": "sql-019",
       "level": "Débutant",
       "question": "Comment ajouter une ligne ?",
-      "answer": "INSERT ajoute des données ; préciser les colonnes évite une dépendance à leur ordre physique."
+      "answer": "INSERT ajoute des données ; préciser les colonnes évite une dépendance à leur ordre physique.",
+      "detail": "Pour enregistrer une commande, je nomme les colonnes dans INSERT INTO commandes (client_id, montant) VALUES (42, 150). La base peut générer elle-même l’identifiant. Si je dois également créer les lignes associées, j’effectue les opérations dans une transaction et je récupère la clé générée par le mécanisme prévu par le moteur."
     },
     {
       "id": "sql-020",
       "level": "Débutant",
       "question": "Comment modifier une ligne ?",
-      "answer": "UPDATE affecte de nouvelles valeurs ; vérifier la condition WHERE et le nombre de lignes affectées."
+      "answer": "UPDATE affecte de nouvelles valeurs ; vérifier la condition WHERE et le nombre de lignes affectées.",
+      "detail": "Pour fermer le dossier 42 uniquement s’il est ouvert, je précise WHERE id = 42 AND statut = 'Ouvert'. Je contrôle ensuite le nombre de lignes affectées. Zéro peut indiquer que le dossier a déjà changé d’état entre la lecture et l’écriture. Cette condition évite d’écraser aveuglément une modification concurrente."
     },
     {
       "id": "sql-021",
       "level": "Débutant",
       "question": "Comment supprimer certaines lignes ?",
-      "answer": "DELETE avec une condition ; tester préalablement le périmètre lorsque l'opération est sensible."
+      "answer": "DELETE avec une condition ; tester préalablement le périmètre lorsque l'opération est sensible.",
+      "detail": "Pour purger des données temporaires expirées, je commence par compter les lignes avec exactement le prédicat prévu et je vérifie les dépendances. Dans une base transactionnelle, je peux contrôler le résultat avant validation. Sur un grand volume, je traite par lots pour réduire la durée des verrous et la taille de chaque transaction."
+    },
+    {
+      "id": "sql-023",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une contrainte UNIQUE ?",
+      "answer": "Elle impose l'unicité selon les règles du moteur, notamment son traitement des null.",
+      "detail": "Si chaque client possède un identifiant technique mais que son numéro de contrat doit être unique dans une agence, je pose UNIQUE(agence_id, numero_contrat). Deux créations simultanées sont alors arbitrées par la base. Je traite le conflit dans l’application et je déclare les champs obligatoires si les valeurs absentes sont interdites."
+    },
+    {
+      "id": "sql-024",
+      "level": "Débutant",
+      "question": "À quoi sert CHECK ?",
+      "answer": "Il impose une condition sur les données ; UNKNOWN peut être accepté selon la règle standard.",
+      "detail": "Dans une table de réservations, CHECK(fin > debut) empêche d’enregistrer un intervalle inversé, quelle que soit l’application qui écrit. Si les dates sont obligatoires, j’ajoute NOT NULL car une condition inconnue peut satisfaire CHECK. Éviter les chevauchements entre plusieurs réservations exige une règle qui compare aussi les lignes entre elles."
+    },
+    {
+      "id": "sql-025",
+      "level": "Débutant",
+      "question": "Pourquoi ajouter NOT NULL ?",
+      "answer": "Il interdit l'absence de valeur indépendamment des autres contraintes.",
+      "detail": "Une ligne de commande sans identifiant de commande ne peut pas être correctement rattachée à sa facture. J’impose donc NOT NULL sur cette colonne et une clé étrangère pour garantir que la commande existe. Avant la migration, j’identifie les anciennes lignes incomplètes pour les corriger ou les isoler sans inventer de référence."
     },
     {
       "id": "sql-022",
       "level": "Débutant",
       "question": "Quelle différence entre DELETE et DROP ?",
       "answer": "DELETE retire des lignes ; DROP supprime un objet de base comme une table."
-    },
-    {
-      "id": "sql-023",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une contrainte UNIQUE ?",
-      "answer": "Elle impose l'unicité selon les règles du moteur, notamment son traitement des null."
-    },
-    {
-      "id": "sql-024",
-      "level": "Débutant",
-      "question": "À quoi sert CHECK ?",
-      "answer": "Il impose une condition sur les données ; UNKNOWN peut être accepté selon la règle standard."
-    },
-    {
-      "id": "sql-025",
-      "level": "Débutant",
-      "question": "Pourquoi ajouter NOT NULL ?",
-      "answer": "Il interdit l'absence de valeur indépendamment des autres contraintes."
     },
     {
       "id": "sql-026",
@@ -218,13 +243,6 @@
       "level": "Débutant",
       "question": "Pourquoi paramétrer les requêtes ?",
       "answer": "Pour séparer valeurs et syntaxe, empêchant l'injection sur les paramètres correctement liés."
-    },
-    {
-      "id": "sql-035",
-      "level": "Intermédiaire",
-      "question": "Qu'est-ce qu'un index ?",
-      "answer": "Un index est une structure auxiliaire qui permet au moteur de retrouver des lignes sans parcourir systématiquement toute la table.",
-      "detail": "Pour retrouver les commandes d’un client sur une période, je teste un index composé sur client_id puis date_commande. Je compare les plans avant et après, car chaque index consomme de l’espace et ajoute du travail aux écritures."
     },
     {
       "id": "sql-036",

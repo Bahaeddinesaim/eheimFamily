@@ -4,48 +4,90 @@
   "category": "Langages",
   "questions": [
     {
-      "id": "csharp-001",
-      "level": "Débutant",
-      "question": "Qu'est-ce que le CLR ?",
-      "answer": "Le CLR est le moteur d’exécution de .NET. Il gère notamment l’exécution du code managé, la mémoire et les exceptions.",
-      "detail": "Dans le cas courant, le compilateur C# produit un langage intermédiaire que le compilateur JIT transforme en code machine à l’exécution. Le ramasse-miettes récupère la mémoire des objets inaccessibles, mais je ferme quand même mes fichiers avec using."
-    },
-    {
       "id": "csharp-002",
       "level": "Débutant",
       "question": "Quelle différence entre C# et .NET ?",
       "answer": "C# est le langage dans lequel j’écris le code. .NET est la plateforme qui fournit le moteur d’exécution, les bibliothèques et les outils.",
-      "detail": "Pour exposer un modèle de données, j’écris mes classes en C#, je construis l’API avec ASP.NET Core et je peux utiliser Entity Framework Core pour interroger la base. Ces briques ont chacune une responsabilité précise."
+      "detail": "Pour exposer un modèle de données, j’écris mes classes en C#, je construis l’API avec ASP.NET Core et je peux utiliser Entity Framework Core pour interroger la base. Ces briques ont chacune une responsabilité précise.\n\nJe peux aussi réutiliser le même calcul de tarification écrit en C# dans un traitement console et dans l’API. Je le place dans une bibliothèque compatible avec leurs versions cibles et je teste ce calcul indépendamment de l’hébergement web."
+    },
+    {
+      "id": "csharp-001",
+      "level": "Débutant",
+      "question": "Qu'est-ce que le CLR ?",
+      "answer": "Le CLR est le moteur d’exécution de .NET. Il gère notamment l’exécution du code managé, la mémoire et les exceptions.",
+      "detail": "Dans le cas courant, le compilateur C# produit un langage intermédiaire que le compilateur JIT transforme en code machine à l’exécution. Le ramasse-miettes récupère la mémoire des objets inaccessibles, mais je ferme quand même mes fichiers avec using.\n\nLe ramasse-miettes suit les références encore accessibles. Un cache statique qui conserve indéfiniment chaque fichier traité peut donc faire croître la mémoire malgré le GC. Je limite la taille du cache et je contrôle son évolution après plusieurs imports."
+    },
+    {
+      "id": "csharp-014",
+      "level": "Débutant",
+      "question": "À quoi sert une interface ?",
+      "answer": "Une interface décrit les opérations qu’un composant doit fournir. Elle permet au code appelant de dépendre d’un contrat.",
+      "detail": "Pour un export, mon service reçoit un IReportWriter. Je peux injecter une implémentation CSV en production et une version en mémoire pour vérifier les lignes produites dans un test.\n\nLe contrat inclut aussi le comportement attendu en cas d’erreur. Si une écriture est partielle, l’appelant doit pouvoir le détecter. Je définis cette règle dans l’interface et je vérifie que chaque implémentation la respecte avec les mêmes tests."
+    },
+    {
+      "id": "csharp-044",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce que LINQ ?",
+      "answer": "LINQ permet d’exprimer des filtres, des projections et des agrégations directement en C#.",
+      "code": "var noms = personnes\n    .Where(p => p.Actif)\n    .Select(p => p.Nom)\n    .ToList();",
+      "language": "csharp",
+      "detail": "Avec EF Core, je compose Where et Select sur un IQueryable avant ToListAsync. Le fournisseur peut ainsi traduire la requête en SQL et ne ramener que les colonnes utiles. Je vérifie le SQL généré quand le volume augmente.\n\nL’exécution est souvent différée. Construire la requête ne charge pas encore les lignes. Si je l’énumère deux fois, je peux envoyer deux requêtes. Quand je veux réutiliser un résultat limité sans refaire la lecture, je le matérialise une fois."
+    },
+    {
+      "id": "csharp-101",
+      "level": "Intermédiaire",
+      "question": "Comment fonctionne un middleware ASP.NET Core ?",
+      "answer": "Un middleware intervient dans la chaîne de traitement HTTP. Il peut appeler le composant suivant ou produire directement une réponse.",
+      "detail": "Pour mesurer la durée d’une requête, je démarre un chronomètre avant await next(context) et je journalise la durée dans un bloc finally. L’ordre compte, car je mesure uniquement les traitements situés après ce middleware.\n\nSi je place un middleware de traitement d’erreurs au début de la chaîne, il peut intercepter les exceptions des composants suivants. Je teste aussi les requêtes refusées avant le contrôleur pour vérifier que mes mesures couvrent bien tous les chemins."
+    },
+    {
+      "id": "csharp-102",
+      "level": "Intermédiaire",
+      "question": "Pourquoi utiliser async et await dans une API .NET ?",
+      "answer": "Ils permettent d’attendre une opération d’entrée-sortie sans bloquer un thread pendant toute l’attente.",
+      "detail": "Quand une API attend une requête SQL avec ToListAsync, le serveur peut utiliser le thread disponible pour d’autres requêtes. Le gain concerne surtout la capacité à servir plusieurs clients. Une requête SQL lente reste à optimiser.\n\nJe propage le CancellationToken de la requête jusqu’au fournisseur de données. Si l’utilisateur quitte la page pendant le chargement, l’opération peut être annulée quand le fournisseur le permet. Je distingue cette annulation d’un incident applicatif dans les journaux."
+    },
+    {
+      "id": "csharp-103",
+      "level": "Intermédiaire",
+      "question": "Comment choisir entre Scoped, Transient et Singleton ?",
+      "answer": "Transient crée une instance à chaque résolution, Scoped en partage une par portée et Singleton en conserve une pour toute la durée du conteneur.",
+      "detail": "Dans ASP.NET Core, une requête HTTP constitue généralement une portée. Je garde le DbContext en Scoped pour isoler les changements de chaque requête. Un singleton qui conserverait ce contexte risquerait de le partager entre plusieurs traitements concurrents.\n\nPour un traitement planifié hébergé dans un service singleton, je crée une portée pour chaque lot, j’y résous les services Scoped et je libère cette portée à la fin. Le contexte de données cesse ainsi de suivre les objets des lots précédents."
     },
     {
       "id": "csharp-003",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un assembly ?",
-      "answer": "Une unité de déploiement .NET contenant code IL, métadonnées et éventuellement ressources."
+      "answer": "Une unité de déploiement .NET contenant code IL, métadonnées et éventuellement ressources.",
+      "detail": "Je peux compiler les règles de facturation dans une bibliothèque .dll puis la référencer depuis une API et un service de traitement. L’assembly contient notamment le code intermédiaire et les métadonnées des types. En cas de problème de chargement, je vérifie la version réellement déployée et ses dépendances."
     },
     {
       "id": "csharp-004",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un type valeur ?",
-      "answer": "Un type dont les variables contiennent la valeur ; son emplacement mémoire dépend du contexte."
+      "answer": "Un type dont les variables contiennent la valeur ; son emplacement mémoire dépend du contexte.",
+      "detail": "Si je déclare int a = 10 puis int b = a, modifier b ne modifie pas a. Pour une structure contenant une référence vers une liste, la copie de la structure copie cette référence et les deux valeurs peuvent encore désigner la même liste. La distinction se comprend donc par la copie effectuée lors de l’affectation."
     },
     {
       "id": "csharp-005",
       "level": "Débutant",
       "question": "Qu'est-ce qu'un type référence ?",
-      "answer": "Un type dont les variables contiennent une référence vers un objet."
+      "answer": "Un type dont les variables contiennent une référence vers un objet.",
+      "detail": "Si clientB reçoit clientA, les deux variables désignent initialement la même instance de classe. Modifier le nom via clientB est visible via clientA. En revanche, affecter un nouveau Client à clientB laisse clientA inchangé. Je tiens compte de cette distinction quand je prépare un formulaire d’édition annulable."
     },
     {
       "id": "csharp-006",
       "level": "Débutant",
       "question": "Quelle différence entre class et struct ?",
-      "answer": "class définit un type référence ; struct définit un type valeur avec sémantique de copie."
+      "answer": "class définit un type référence ; struct définit un type valeur avec sémantique de copie.",
+      "detail": "Pour une coordonnée à deux nombres, je peux choisir un petit readonly struct dont la copie a un sens naturel. Pour un dossier partagé entre plusieurs services, je privilégie une classe avec une identité stable. Une grande structure copiée fréquemment peut coûter cher et une structure mutable peut produire des modifications sur des copies temporaires."
     },
     {
       "id": "csharp-007",
       "level": "Débutant",
       "question": "Que signifie var ?",
-      "answer": "Le type local est déduit à la compilation ; il reste statique."
+      "answer": "Le type local est déduit à la compilation ; il reste statique.",
+      "detail": "Avec var total = 0, le compilateur déduit int. Une division ultérieure entre deux entiers reste donc entière, même si je déclare aussi le résultat avec var. Pour calculer un prix moyen, je choisis explicitement une opération en decimal et je traite le cas où le nombre de ventes vaut zéro."
     },
     {
       "id": "csharp-008",
@@ -53,68 +95,101 @@
       "question": "Qu'est-ce qu'une propriété ?",
       "answer": "Un membre exposant un accès get/set ou init, éventuellement avec validation.",
       "code": "public int Age { get; private set; }\npublic void Anniversaire() => Age++;",
-      "language": "csharp"
+      "language": "csharp",
+      "detail": "Pour un compte client, public decimal Solde { get; private set; } permet de lire le solde de l’extérieur tout en réservant l’écriture à la classe. Une méthode de débit peut alors vérifier le montant avant modification. Si je veux fixer une valeur à l’initialisation uniquement, je peux envisager un accesseur init."
     },
     {
       "id": "csharp-009",
       "level": "Débutant",
       "question": "À quoi sert un constructeur ?",
-      "answer": "Il initialise une instance et établit ses invariants."
+      "answer": "Il initialise une instance et établit ses invariants.",
+      "detail": "Un service qui calcule des factures reçoit son fournisseur de tarifs dans le constructeur. Le conteneur peut lui injecter l’implémentation réelle et mes tests un fournisseur déterministe. Une dépendance obligatoire est ainsi visible dès l’instanciation et je peux empêcher la création du service dans un état incomplet."
     },
     {
       "id": "csharp-010",
       "level": "Débutant",
       "question": "Que représente this ?",
-      "answer": "L'instance courante dans un membre non statique."
+      "answer": "L'instance courante dans un membre non statique.",
+      "detail": "Quand un constructeur reçoit un paramètre nommé nom et que le champ porte le même nom, this.nom = nom désigne explicitement le champ à gauche et le paramètre à droite. Chaque instance conserve ainsi sa propre valeur. Dans une méthode statique, aucune instance courante n’est disponible pour utiliser this."
     },
     {
       "id": "csharp-011",
       "level": "Débutant",
       "question": "À quoi sert static ?",
-      "answer": "Le membre appartient au type plutôt qu'à une instance."
+      "answer": "Le membre appartient au type plutôt qu'à une instance.",
+      "detail": "Une méthode statique de conversion de kilomètres en mètres convient si son résultat dépend uniquement de son paramètre. Un champ statique mutable serait en revanche partagé par les requêtes du processus. Je n’y stocke donc pas l’utilisateur courant, car deux requêtes simultanées pourraient se retrouver avec un état commun."
     },
     {
       "id": "csharp-012",
       "level": "Débutant",
       "question": "Quelle différence entre public et private ?",
-      "answer": "public expose un membre aux appelants autorisés ; private limite l'accès au type contenant."
+      "answer": "public expose un membre aux appelants autorisés ; private limite l'accès au type contenant.",
+      "detail": "Je laisse publique l’opération ValiderCommande et je garde privés les calculs intermédiaires. Le reste de l’application dépend alors d’une opération stable. Je peux remplacer le calcul interne des remises en conservant le contrat public et vérifier les résultats métier sans lier mes tests aux méthodes privées."
     },
     {
       "id": "csharp-013",
       "level": "Débutant",
       "question": "Que signifie internal ?",
-      "answer": "L'accès est limité à l'assembly, avec des exceptions explicites comme les assemblies amis."
-    },
-    {
-      "id": "csharp-014",
-      "level": "Débutant",
-      "question": "À quoi sert une interface ?",
-      "answer": "Une interface décrit les opérations qu’un composant doit fournir. Elle permet au code appelant de dépendre d’un contrat.",
-      "detail": "Pour un export, mon service reçoit un IReportWriter. Je peux injecter une implémentation CSV en production et une version en mémoire pour vérifier les lignes produites dans un test."
+      "answer": "L'accès est limité à l'assembly, avec des exceptions explicites comme les assemblies amis.",
+      "detail": "Si ma bibliothèque expose un service de lecture CSV, je peux rendre internal la classe qui découpe les lignes. Les autres composants du même assembly peuvent l’utiliser mais les projets consommateurs utilisent seulement le service public. Je peux ainsi modifier le découpage sans changer l’API utilisée par les applications clientes."
     },
     {
       "id": "csharp-015",
       "level": "Débutant",
       "question": "Qu'est-ce que l'héritage ?",
-      "answer": "Une classe dérivée réutilise et spécialise une classe de base ; une classe n'a qu'une base directe."
+      "answer": "Une classe dérivée réutilise et spécialise une classe de base ; une classe n'a qu'une base directe.",
+      "detail": "Un ExportPdf peut hériter d’un ExportDocument qui centralise le traitement des métadonnées et propose une méthode virtuelle de rendu. Je vérifie que l’export PDF respecte les garanties du parent. Pour partager seulement la génération d’un en-tête entre plusieurs services indépendants, je préfère injecter un composant commun."
     },
     {
       "id": "csharp-016",
       "level": "Débutant",
       "question": "Quelle différence entre override et new ?",
-      "answer": "override redéfinit une méthode virtuelle ; new masque un membre selon le type statique utilisé."
+      "answer": "override redéfinit une méthode virtuelle ; new masque un membre selon le type statique utilisé.",
+      "detail": "Si une variable déclarée Document référence une Facture et que la méthode virtuelle Afficher est redéfinie avec override, l’appel exécute la version de Facture. Avec new, la méthode est masquée et le type déclaré de la variable détermine laquelle est appelée. Je vérifie donc les appels via le type parent."
     },
     {
       "id": "csharp-017",
       "level": "Débutant",
       "question": "À quoi sert sealed ?",
-      "answer": "Il empêche la dérivation d'une classe ou une redéfinition supplémentaire."
+      "answer": "Il empêche la dérivation d'une classe ou une redéfinition supplémentaire.",
+      "detail": "Si une classe représente un montant dont les règles de devise doivent rester fixes, sealed empêche de créer une sous-classe qui modifierait son comportement. Sur une méthode déjà redéfinie, sealed override bloque seulement les redéfinitions suivantes. Je réserve ce choix aux extensions que le contrat ne peut pas garantir."
     },
     {
       "id": "csharp-018",
       "level": "Débutant",
       "question": "Que signifie abstract ?",
-      "answer": "Le type ne s'instancie pas directement et peut imposer des membres à implémenter."
+      "answer": "Le type ne s'instancie pas directement et peut imposer des membres à implémenter.",
+      "detail": "Une classe abstraite de génération de documents peut imposer une méthode ProduireContenu tout en fournissant une méthode commune Enregistrer. Les classes concrètes fournissent le contenu adapté au format. Je choisis une interface si plusieurs types sans parent commun doivent simplement proposer la même opération."
+    },
+    {
+      "id": "csharp-020",
+      "level": "Débutant",
+      "question": "Pourquoi string est-il immuable ?",
+      "answer": "Son contenu ne change pas après création ; les opérations produisent de nouvelles chaînes.",
+      "detail": "Si je fais var b = a puis a = a.Trim(), b conserve le texte initial. Trim produit la valeur nettoyée sans modifier la chaîne partagée. C’est utile pour conserver simultanément la donnée brute et sa version normalisée lors d’un import. Oublier de récupérer le retour de Trim laisserait la donnée inchangée."
+    },
+    {
+      "id": "csharp-021",
+      "level": "Débutant",
+      "question": "Quand utiliser StringBuilder ?",
+      "answer": "Pour accumuler de nombreuses modifications de chaîne sans créer chaque résultat intermédiaire.",
+      "detail": "Pour construire un rapport à partir de milliers de lignes, j’ajoute progressivement le texte avec AppendLine puis je récupère la chaîne finale avec ToString. Pour trois champs fixes, une interpolation reste plus lisible. Si la sortie doit aller directement sur disque, un StreamWriter évite de conserver tout le rapport en mémoire."
+    },
+    {
+      "id": "csharp-023",
+      "level": "Débutant",
+      "question": "À quoi sert Dictionary<TKey,TValue> ?",
+      "answer": "Il associe des clés à des valeurs avec recherche moyenne efficace par hash.",
+      "detail": "Je construis un dictionnaire qui associe chaque référence produit à son prix pour enrichir des lignes de commande. La recherche est en moyenne constante avec un bon hachage. Je choisis aussi explicitement la comparaison des clés et je détecte les doublons à la construction pour éviter de remplacer un prix silencieusement."
+    },
+    {
+      "id": "csharp-024",
+      "level": "Débutant",
+      "question": "Pourquoi utiliser TryGetValue ?",
+      "answer": "Il récupère une valeur absente sans exception et évite une recherche séparée ContainsKey.",
+      "code": "if (scores.TryGetValue(\"Ada\", out int score))\n    Console.WriteLine(score);",
+      "language": "csharp",
+      "detail": "Si TryGetValue(code, out var prix) retourne true avec prix égal à zéro, le produit existe et il est gratuit. Si la méthode retourne false, le prix par défaut peut aussi valoir zéro. Je teste donc le booléen retourné pour distinguer ces deux situations et signaler les références inconnues."
     },
     {
       "id": "csharp-019",
@@ -123,36 +198,10 @@
       "answer": "string est l'alias C# de System.String ; ils désignent le même type."
     },
     {
-      "id": "csharp-020",
-      "level": "Débutant",
-      "question": "Pourquoi string est-il immuable ?",
-      "answer": "Son contenu ne change pas après création ; les opérations produisent de nouvelles chaînes."
-    },
-    {
-      "id": "csharp-021",
-      "level": "Débutant",
-      "question": "Quand utiliser StringBuilder ?",
-      "answer": "Pour accumuler de nombreuses modifications de chaîne sans créer chaque résultat intermédiaire."
-    },
-    {
       "id": "csharp-022",
       "level": "Débutant",
       "question": "Quelle différence entre tableau et List<T> ?",
       "answer": "Le tableau a une longueur fixe ; List<T> gère une collection redimensionnable."
-    },
-    {
-      "id": "csharp-023",
-      "level": "Débutant",
-      "question": "À quoi sert Dictionary<TKey,TValue> ?",
-      "answer": "Il associe des clés à des valeurs avec recherche moyenne efficace par hash."
-    },
-    {
-      "id": "csharp-024",
-      "level": "Débutant",
-      "question": "Pourquoi utiliser TryGetValue ?",
-      "answer": "Il récupère une valeur absente sans exception et évite une recherche séparée ContainsKey.",
-      "code": "if (scores.TryGetValue(\"Ada\", out int score))\n    Console.WriteLine(score);",
-      "language": "csharp"
     },
     {
       "id": "csharp-025",
@@ -269,15 +318,6 @@
       "level": "Intermédiaire",
       "question": "Qu'est-ce qu'une lambda ?",
       "answer": "Une expression ou un bloc anonyme convertible vers un delegate ou un arbre d'expression."
-    },
-    {
-      "id": "csharp-044",
-      "level": "Intermédiaire",
-      "question": "Qu'est-ce que LINQ ?",
-      "answer": "LINQ permet d’exprimer des filtres, des projections et des agrégations directement en C#.",
-      "code": "var noms = personnes\n    .Where(p => p.Actif)\n    .Select(p => p.Nom)\n    .ToList();",
-      "language": "csharp",
-      "detail": "Avec EF Core, je compose Where et Select sur un IQueryable avant ToListAsync. Le fournisseur peut ainsi traduire la requête en SQL et ne ramener que les colonnes utiles. Je vérifie le SQL généré quand le volume augmente."
     },
     {
       "id": "csharp-045",
@@ -616,27 +656,6 @@
       "level": "Avancé",
       "question": "Pourquoi un singleton mutable exige-t-il une attention particulière ?",
       "answer": "Il est partagé entre appels et threads ; protéger ses invariants ou préférer un état immuable."
-    },
-    {
-      "id": "csharp-101",
-      "level": "Intermédiaire",
-      "question": "Comment fonctionne un middleware ASP.NET Core ?",
-      "answer": "Un middleware intervient dans la chaîne de traitement HTTP. Il peut appeler le composant suivant ou produire directement une réponse.",
-      "detail": "Pour mesurer la durée d’une requête, je démarre un chronomètre avant await next(context) et je journalise la durée dans un bloc finally. L’ordre compte, car je mesure uniquement les traitements situés après ce middleware."
-    },
-    {
-      "id": "csharp-102",
-      "level": "Intermédiaire",
-      "question": "Pourquoi utiliser async et await dans une API .NET ?",
-      "answer": "Ils permettent d’attendre une opération d’entrée-sortie sans bloquer un thread pendant toute l’attente.",
-      "detail": "Quand une API attend une requête SQL avec ToListAsync, le serveur peut utiliser le thread disponible pour d’autres requêtes. Le gain concerne surtout la capacité à servir plusieurs clients. Une requête SQL lente reste à optimiser."
-    },
-    {
-      "id": "csharp-103",
-      "level": "Intermédiaire",
-      "question": "Comment choisir entre Scoped, Transient et Singleton ?",
-      "answer": "Transient crée une instance à chaque résolution, Scoped en partage une par portée et Singleton en conserve une pour toute la durée du conteneur.",
-      "detail": "Dans ASP.NET Core, une requête HTTP constitue généralement une portée. Je garde le DbContext en Scoped pour isoler les changements de chaque requête. Un singleton qui conserverait ce contexte risquerait de le partager entre plusieurs traitements concurrents."
     }
   ]
 }

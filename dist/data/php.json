@@ -4,11 +4,183 @@
   "category": "Langages",
   "questions": [
     {
+      "id": "php-056",
+      "level": "Intermédiaire",
+      "question": "À quoi sert PDO ?",
+      "answer": "PDO fournit une interface commune pour interroger plusieurs moteurs de bases de données depuis PHP.",
+      "code": "$stmt = $pdo->prepare(\"SELECT id FROM users WHERE email = :email\");\n$stmt->execute([\"email\" => $email]);",
+      "language": "php",
+      "detail": "Pour rechercher les commandes d’un client, je prépare une requête avec un paramètre :client et je passe sa valeur à execute(). Les valeurs restent séparées du SQL. Pour un nom de colonne de tri, je choisis parmi des colonnes autorisées.\n\nSi je dois écrire une commande puis ses lignes, je démarre une transaction avec beginTransaction. Je valide après la dernière insertion et j’annule en cas d’exception. Cela évite de retrouver une commande sans détail si une ligne est refusée par la base."
+    },
+    {
       "id": "php-001",
       "level": "Débutant",
       "question": "Quel rôle joue PHP sur un serveur web ?",
       "answer": "PHP exécute la logique de l’application côté serveur et produit une réponse HTTP, par exemple du HTML ou du JSON.",
-      "detail": "Pour une API de commandes, je récupère les paramètres de pagination, je valide leurs limites et j’interroge la base. Je renvoie ensuite seulement les champs utiles au client, avec un statut HTTP adapté."
+      "detail": "Pour une API de commandes, je récupère les paramètres de pagination, je valide leurs limites et j’interroge la base. Je renvoie ensuite seulement les champs utiles au client, avec un statut HTTP adapté.\n\nUne application PHP classique traite les requêtes séparément. Si un client appelle deux fois la même route, je ne compte donc pas sur une variable locale pour retrouver sa sélection. Je la stocke en session ou en base selon la durée de conservation nécessaire."
+    },
+    {
+      "id": "php-003",
+      "level": "Débutant",
+      "question": "Quelle différence entre echo et return ?",
+      "answer": "echo écrit dans la sortie courante, tandis que return termine la fonction et transmet une valeur à son appelant.",
+      "detail": "Dans un service de facturation, je retourne le montant calculé. Le contrôleur décide ensuite de l’afficher en HTML ou de le sérialiser en JSON. Je peux ainsi tester le calcul indépendamment de l’affichage.\n\nSi plusieurs fonctions écrivent directement avec echo pendant la préparation d’une réponse JSON, le moindre texte de diagnostic peut rendre le document illisible pour le client. Je centralise donc la sérialisation à la sortie et j’envoie les diagnostics vers les journaux."
+    },
+    {
+      "id": "php-005",
+      "level": "Débutant",
+      "question": "Quelle différence entre == et === ?",
+      "answer": "En PHP, == autorise des conversions de types alors que === exige aussi le même type.",
+      "detail": "Avec strpos, une correspondance au début d’une chaîne renvoie 0 et une absence renvoie false. Je teste donc le résultat avec !== false pour conserver les correspondances à la première position.\n\nEn test, je couvre trois cas pour strpos avec le même motif. Une occurrence au début donne 0, une occurrence plus loin donne un entier positif et l’absence donne false. Le premier cas révèle immédiatement une condition écrite comme if ($position)."
+    },
+    {
+      "id": "php-024",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une interface ?",
+      "answer": "Une interface définit un contrat que plusieurs classes peuvent implémenter.",
+      "detail": "Pour importer des ventes, je peux définir un lecteur avec une méthode lire() qui retourne un iterable. Les lecteurs CSV et JSON respectent ce contrat. Le service d’import traite les lignes de la même façon quelle que soit leur origine.\n\nJe précise aussi ce que le contrat garantit. Par exemple, chaque ligne doit exposer un code article et un montant normalisé. J’exécute les mêmes tests de contrat sur les deux lecteurs pour vérifier qu’ils traitent de la même façon les champs manquants."
+    },
+    {
+      "id": "php-046",
+      "level": "Intermédiaire",
+      "question": "Qu'est-ce qu'un générateur PHP ?",
+      "answer": "Un générateur PHP fournit des valeurs à la demande avec yield, en conservant sa position entre deux appels.",
+      "detail": "Pour importer un CSV volumineux, je lis une ligne avec fgetcsv puis je la transmets avec yield. Le consommateur écrit par lots. Je surveille aussi la taille de ces lots, car accumuler toutes les lignes annulerait le gain mémoire.\n\nLe générateur est consommé progressivement et ne fournit pas un accès aléatoire. Si la validation a besoin de comparer chaque ligne à toutes les autres, je dois prévoir un index ou une table temporaire. Le simple recours à yield ne résout pas cette dépendance."
+    },
+    {
+      "id": "php-004",
+      "level": "Débutant",
+      "question": "Quels types scalaires PHP possède-t-il ?",
+      "answer": "bool, int, float et string ; d'autres types couvrent tableaux, objets, null et ressources.",
+      "detail": "Une quantité de produits tient dans un int, une température dans un float, un code postal dans une string et un indicateur de disponibilité dans un bool. Je choisis selon le sens métier. Pour un prix exact, j’utilise par exemple un entier en centimes afin d’éviter les écarts d’arrondi des flottants binaires."
+    },
+    {
+      "id": "php-006",
+      "level": "Débutant",
+      "question": "Pourquoi les comparaisons faibles sont-elles risquées ?",
+      "answer": "Les conversions peuvent rapprocher des entrées différentes ; valider puis comparer strictement.",
+      "detail": "Si une recherche par array_search trouve le premier produit, elle peut retourner la clé entière 0. Une condition faible l’assimilerait à false. Je teste donc le résultat avec !== false et j’active le troisième argument strict pour distinguer aussi un identifiant numérique de sa représentation textuelle."
+    },
+    {
+      "id": "php-007",
+      "level": "Débutant",
+      "question": "À quoi sert declare(strict_types=1) ?",
+      "answer": "Il renforce les contrôles scalaires pour les appels émis depuis le fichier ; il ne désactive pas toute conversion.",
+      "detail": "Dans un fichier appelant en mode strict, passer la chaîne '42' à une fonction qui exige un int peut déclencher une TypeError. Je valide ainsi le texte reçu du formulaire avant d’appeler le domaine métier. Le mode strict concerne notamment les conversions scalaires et laisse possible le passage d’un int à un paramètre float."
+    },
+    {
+      "id": "php-008",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'un tableau PHP ?",
+      "answer": "Une table ordonnée associant des clés entières ou chaînes à des valeurs.",
+      "code": "$scores = [\"Ada\" => 18, \"Linus\" => 17];\nforeach ($scores as $nom => $score) {\n    echo \"$nom : $score\\n\";\n}",
+      "language": "php",
+      "detail": "Je peux représenter une ligne de commande par ['article' => 'A7', 'quantite' => 3] et une commande par une liste de ces lignes. PHP conserve l’ordre d’insertion. Lors d’une sérialisation JSON, je surveille les indices numériques discontinus, car un tableau filtré peut alors être encodé comme un objet."
+    },
+    {
+      "id": "php-009",
+      "level": "Débutant",
+      "question": "Comment ajouter un élément à un tableau ?",
+      "answer": "Utiliser $tableau[] = $valeur pour une nouvelle clé entière disponible.",
+      "detail": "Avec $erreurs[] = $message, PHP affecte une nouvelle clé entière. Après suppression d’une ligne, les indices précédents ne sont pas automatiquement recalculés. Si le consommateur attend une liste JSON ordonnée de zéro à n−1, j’appelle array_values sur le résultat avant de l’envoyer."
+    },
+    {
+      "id": "php-010",
+      "level": "Débutant",
+      "question": "Quelle différence entre isset et array_key_exists ?",
+      "answer": "isset vaut false pour une valeur null ; array_key_exists teste la présence effective de la clé.",
+      "detail": "Pour une modification partielle du téléphone, une clé absente signifie « conserver » tandis qu’une clé présente avec null signifie « effacer ». Je commence donc par array_key_exists('telephone', $data), puis je valide la valeur. Un simple isset donnerait false dans les deux cas et empêcherait l’utilisateur d’effacer son numéro."
+    },
+    {
+      "id": "php-011",
+      "level": "Débutant",
+      "question": "Que fait empty ?",
+      "answer": "Il teste une absence ou une valeur considérée vide, incluant notamment la chaîne '0'.",
+      "detail": "La chaîne '0' et l’entier 0 sont considérés comme vides par empty. Sur un inventaire, déclarer zéro unité doit pourtant enregistrer une rupture de stock. Je vérifie d’abord la présence du champ, puis son format et sa plage de valeurs. Je distingue ainsi l’absence, le zéro valide et une quantité négative."
+    },
+    {
+      "id": "php-012",
+      "level": "Débutant",
+      "question": "À quoi sert l'opérateur ?? ?",
+      "answer": "Il fournit un défaut quand l'opérande n'existe pas ou vaut null.",
+      "detail": "Pour une pagination, $taille = $params['taille'] ?? 20 utilise 20 si la clé manque ou vaut null. Une valeur zéro ou une chaîne vide passe telle quelle. Je convertis et valide donc la taille séparément, puis je fixe une limite supérieure pour maîtriser le nombre de lignes chargées."
+    },
+    {
+      "id": "php-013",
+      "level": "Débutant",
+      "question": "Comment concaténer des chaînes ?",
+      "answer": "Avec le point ; les guillemets doubles permettent aussi l'interpolation de certaines variables.",
+      "detail": "Pour produire une référence lisible, je peux combiner le préfixe et le numéro avec 'CMD-' . $numero. Je calcule séparément les expressions numériques avant de les incorporer. Si la chaîne doit ensuite être insérée dans du HTML, j’applique l’échappement adapté au moment de l’affichage."
+    },
+    {
+      "id": "php-015",
+      "level": "Débutant",
+      "question": "Comment parcourir un tableau ?",
+      "answer": "foreach expose chaque valeur et éventuellement sa clé, sans gérer un index manuel.",
+      "detail": "Avec foreach ($lignes as $index => $ligne), je garde le numéro de ligne pour localiser une erreur d’import. Pour transformer les données, je peux remplir un nouveau tableau. Si j’utilise une référence &$ligne pour modifier les valeurs en place, je fais unset($ligne) après la boucle pour éviter une modification accidentelle du dernier élément."
+    },
+    {
+      "id": "php-016",
+      "level": "Débutant",
+      "question": "À quoi sert une fonction ?",
+      "answer": "Elle regroupe un comportement avec paramètres, portée locale et valeur de retour éventuelle.",
+      "detail": "Je sépare une fonction de calcul de remise de la lecture des formulaires. Elle reçoit un montant en centimes et un taux validé, puis retourne le montant remisé selon une règle d’arrondi explicite. Je peux tester les limites zéro et cent pour cent avec les mêmes entrées, sans requête HTTP ni connexion à la base."
+    },
+    {
+      "id": "php-017",
+      "level": "Débutant",
+      "question": "Comment typer un paramètre nullable ?",
+      "answer": "Avec ?T ou T|null, selon le type et le style retenu.",
+      "detail": "Avec function chercher(?int $id), l’appelant doit fournir soit un entier, soit null. Pour permettre aussi un appel sans argument, je déclare ?int $id = null. Cette distinction est utile si une absence d’identifiant demande une recherche globale alors qu’un zéro doit être rejeté."
+    },
+    {
+      "id": "php-018",
+      "level": "Débutant",
+      "question": "Que signifie un retour void ?",
+      "answer": "La fonction ne retourne pas de valeur utile ; un return sans expression reste possible.",
+      "detail": "Une méthode enregistrerEvenement(): void indique que l’appelant n’a aucune valeur métier à récupérer. Elle peut effectuer une écriture et quitter tôt avec return seul. Si l’écriture échoue, je laisse remonter une exception documentée. Si l’appelant a besoin du numéro créé, je choisis un type de retour explicite."
+    },
+    {
+      "id": "php-019",
+      "level": "Débutant",
+      "question": "Qu'est-ce qu'une classe ?",
+      "answer": "Une définition d'objets regroupant propriétés et méthodes.",
+      "detail": "Pour modéliser une commande, je regroupe ses lignes et les opérations qui leur sont permises. La méthode ajouterLigne vérifie la quantité et l’état de la commande avant de la modifier. Deux commandes sont deux instances indépendantes, chacune responsable du respect des mêmes règles."
+    },
+    {
+      "id": "php-020",
+      "level": "Débutant",
+      "question": "Que représente $this ?",
+      "answer": "L'objet courant dans une méthode d'instance ; il n'existe pas dans une méthode static.",
+      "detail": "Dans $this->total += $montant, la modification concerne uniquement l’objet qui a reçu l’appel. Si deux paniers existent dans la même requête, ajouter un produit au premier laisse le second intact. Une méthode statique n’a pas d’instance courante et ne peut donc pas accéder directement à $this."
+    },
+    {
+      "id": "php-021",
+      "level": "Débutant",
+      "question": "À quoi sert __construct ?",
+      "answer": "Il initialise une instance lors de sa construction.",
+      "detail": "Pour un service de facturation, je demande le dépôt des factures dans le constructeur. Une fois le service instancié, cette dépendance est disponible pour toutes ses méthodes. Je garde les opérations coûteuses, comme l’envoi d’une facture, dans des méthodes explicites afin que la construction reste prévisible et facile à tester."
+    },
+    {
+      "id": "php-022",
+      "level": "Débutant",
+      "question": "Quelle différence entre public et private ?",
+      "answer": "public expose le membre ; private réserve son accès à la classe qui le déclare.",
+      "detail": "Je rends le solde d’un compte privé et j’expose une méthode publique debiter. Celle-ci valide le montant puis vérifie la disponibilité avant de mettre à jour le solde. Une propriété publique modifiable permettrait de contourner ces règles. Je peux exposer une méthode de lecture si le montant doit être affiché."
+    },
+    {
+      "id": "php-023",
+      "level": "Débutant",
+      "question": "Que signifie protected ?",
+      "answer": "Le membre est accessible dans la classe et ses classes dérivées selon les règles du langage.",
+      "detail": "Dans une classe mère d’import, je peux déclarer une méthode protégée qui normalise une date. Les lecteurs spécialisés la réutilisent sans l’exposer à tout le code appelant. Je limite ce qui est protégé aux points d’extension utiles, car chaque membre accessible devient une dépendance possible des sous-classes."
+    },
+    {
+      "id": "php-025",
+      "level": "Débutant",
+      "question": "À quoi sert une classe abstraite ?",
+      "answer": "Elle partage une base et peut imposer des méthodes sans être instanciable directement.",
+      "detail": "Je peux définir une classe abstraite Importeur qui ouvre un fichier, parcourt les lignes et centralise les erreurs tout en laissant la méthode convertirLigne abstraite. Les sous-classes CSV et texte fournissent cette conversion. Quand je veux seulement imposer la signature sans imposer cette structure commune, une interface suffit."
     },
     {
       "id": "php-002",
@@ -17,147 +189,10 @@
       "answer": "Son nom commence par $, suivi d'un identifiant valide ; les noms sont sensibles à la casse."
     },
     {
-      "id": "php-003",
-      "level": "Débutant",
-      "question": "Quelle différence entre echo et return ?",
-      "answer": "echo écrit dans la sortie courante, tandis que return termine la fonction et transmet une valeur à son appelant.",
-      "detail": "Dans un service de facturation, je retourne le montant calculé. Le contrôleur décide ensuite de l’afficher en HTML ou de le sérialiser en JSON. Je peux ainsi tester le calcul indépendamment de l’affichage."
-    },
-    {
-      "id": "php-004",
-      "level": "Débutant",
-      "question": "Quels types scalaires PHP possède-t-il ?",
-      "answer": "bool, int, float et string ; d'autres types couvrent tableaux, objets, null et ressources."
-    },
-    {
-      "id": "php-005",
-      "level": "Débutant",
-      "question": "Quelle différence entre == et === ?",
-      "answer": "En PHP, == autorise des conversions de types alors que === exige aussi le même type.",
-      "detail": "Avec strpos, une correspondance au début d’une chaîne renvoie 0 et une absence renvoie false. Je teste donc le résultat avec !== false pour conserver les correspondances à la première position."
-    },
-    {
-      "id": "php-006",
-      "level": "Débutant",
-      "question": "Pourquoi les comparaisons faibles sont-elles risquées ?",
-      "answer": "Les conversions peuvent rapprocher des entrées différentes ; valider puis comparer strictement."
-    },
-    {
-      "id": "php-007",
-      "level": "Débutant",
-      "question": "À quoi sert declare(strict_types=1) ?",
-      "answer": "Il renforce les contrôles scalaires pour les appels émis depuis le fichier ; il ne désactive pas toute conversion."
-    },
-    {
-      "id": "php-008",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'un tableau PHP ?",
-      "answer": "Une table ordonnée associant des clés entières ou chaînes à des valeurs.",
-      "code": "$scores = [\"Ada\" => 18, \"Linus\" => 17];\nforeach ($scores as $nom => $score) {\n    echo \"$nom : $score\\n\";\n}",
-      "language": "php"
-    },
-    {
-      "id": "php-009",
-      "level": "Débutant",
-      "question": "Comment ajouter un élément à un tableau ?",
-      "answer": "Utiliser $tableau[] = $valeur pour une nouvelle clé entière disponible."
-    },
-    {
-      "id": "php-010",
-      "level": "Débutant",
-      "question": "Quelle différence entre isset et array_key_exists ?",
-      "answer": "isset vaut false pour une valeur null ; array_key_exists teste la présence effective de la clé."
-    },
-    {
-      "id": "php-011",
-      "level": "Débutant",
-      "question": "Que fait empty ?",
-      "answer": "Il teste une absence ou une valeur considérée vide, incluant notamment la chaîne '0'."
-    },
-    {
-      "id": "php-012",
-      "level": "Débutant",
-      "question": "À quoi sert l'opérateur ?? ?",
-      "answer": "Il fournit un défaut quand l'opérande n'existe pas ou vaut null."
-    },
-    {
-      "id": "php-013",
-      "level": "Débutant",
-      "question": "Comment concaténer des chaînes ?",
-      "answer": "Avec le point ; les guillemets doubles permettent aussi l'interpolation de certaines variables."
-    },
-    {
       "id": "php-014",
       "level": "Débutant",
       "question": "Quelle différence entre quotes simples et doubles ?",
       "answer": "Les doubles interprètent interpolation et plusieurs séquences ; les simples restent plus littérales."
-    },
-    {
-      "id": "php-015",
-      "level": "Débutant",
-      "question": "Comment parcourir un tableau ?",
-      "answer": "foreach expose chaque valeur et éventuellement sa clé, sans gérer un index manuel."
-    },
-    {
-      "id": "php-016",
-      "level": "Débutant",
-      "question": "À quoi sert une fonction ?",
-      "answer": "Elle regroupe un comportement avec paramètres, portée locale et valeur de retour éventuelle."
-    },
-    {
-      "id": "php-017",
-      "level": "Débutant",
-      "question": "Comment typer un paramètre nullable ?",
-      "answer": "Avec ?T ou T|null, selon le type et le style retenu."
-    },
-    {
-      "id": "php-018",
-      "level": "Débutant",
-      "question": "Que signifie un retour void ?",
-      "answer": "La fonction ne retourne pas de valeur utile ; un return sans expression reste possible."
-    },
-    {
-      "id": "php-019",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une classe ?",
-      "answer": "Une définition d'objets regroupant propriétés et méthodes."
-    },
-    {
-      "id": "php-020",
-      "level": "Débutant",
-      "question": "Que représente $this ?",
-      "answer": "L'objet courant dans une méthode d'instance ; il n'existe pas dans une méthode static."
-    },
-    {
-      "id": "php-021",
-      "level": "Débutant",
-      "question": "À quoi sert __construct ?",
-      "answer": "Il initialise une instance lors de sa construction."
-    },
-    {
-      "id": "php-022",
-      "level": "Débutant",
-      "question": "Quelle différence entre public et private ?",
-      "answer": "public expose le membre ; private réserve son accès à la classe qui le déclare."
-    },
-    {
-      "id": "php-023",
-      "level": "Débutant",
-      "question": "Que signifie protected ?",
-      "answer": "Le membre est accessible dans la classe et ses classes dérivées selon les règles du langage."
-    },
-    {
-      "id": "php-024",
-      "level": "Débutant",
-      "question": "Qu'est-ce qu'une interface ?",
-      "answer": "Une interface définit un contrat que plusieurs classes peuvent implémenter.",
-      "detail": "Pour importer des ventes, je peux définir un lecteur avec une méthode lire() qui retourne un iterable. Les lecteurs CSV et JSON respectent ce contrat. Le service d’import traite les lignes de la même façon quelle que soit leur origine."
-    },
-    {
-      "id": "php-025",
-      "level": "Débutant",
-      "question": "À quoi sert une classe abstraite ?",
-      "answer": "Elle partage une base et peut imposer des méthodes sans être instanciable directement."
     },
     {
       "id": "php-026",
@@ -282,13 +317,6 @@
       "answer": "Des modifications ultérieures partagent le même état et peuvent produire des effets de bord difficiles à suivre."
     },
     {
-      "id": "php-046",
-      "level": "Intermédiaire",
-      "question": "Qu'est-ce qu'un générateur PHP ?",
-      "answer": "Un générateur PHP fournit des valeurs à la demande avec yield, en conservant sa position entre deux appels.",
-      "detail": "Pour importer un CSV volumineux, je lis une ligne avec fgetcsv puis je la transmets avec yield. Le consommateur écrit par lots. Je surveille aussi la taille de ces lots, car accumuler toutes les lignes annulerait le gain mémoire."
-    },
-    {
       "id": "php-047",
       "level": "Intermédiaire",
       "question": "À quoi sert iterable ?",
@@ -341,15 +369,6 @@
       "level": "Intermédiaire",
       "question": "Comment sécuriser une requête SQL ?",
       "answer": "Utiliser des requêtes préparées et lier les valeurs ; les noms de colonnes exigent une liste autorisée."
-    },
-    {
-      "id": "php-056",
-      "level": "Intermédiaire",
-      "question": "À quoi sert PDO ?",
-      "answer": "PDO fournit une interface commune pour interroger plusieurs moteurs de bases de données depuis PHP.",
-      "code": "$stmt = $pdo->prepare(\"SELECT id FROM users WHERE email = :email\");\n$stmt->execute([\"email\" => $email]);",
-      "language": "php",
-      "detail": "Pour rechercher les commandes d’un client, je prépare une requête avec un paramètre :client et je passe sa valeur à execute(). Les valeurs restent séparées du SQL. Pour un nom de colonne de tri, je choisis parmi des colonnes autorisées."
     },
     {
       "id": "php-057",
