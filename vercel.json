@@ -58,11 +58,6 @@
       "source": "/guide.html",
       "destination": "/guide/",
       "permanent": true
-    },
-    {
-      "source": "/entretien-it-source.zip",
-      "destination": "/eheim-family-source.zip",
-      "permanent": true
     }
   ]
 }

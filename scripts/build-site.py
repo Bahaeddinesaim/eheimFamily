@@ -1,7 +1,7 @@
 """Assemble le site statique, valide les données et actualise le référencement.
 
 SITE_URL est l'origine HTTPS de production, sans chemin (non secrète).
-Aucune dépendance externe. Le code source ZIP est une étape séparée.
+Aucune dépendance externe. Les archives et documents internes ne sont pas publiés.
 """
 from pathlib import Path
 import os,json,re,shutil,subprocess,sys,html
@@ -25,7 +25,8 @@ for c in clubs:
 shutil.copyfile(root/'public/data/clubs.json',dist/'data/clubs.json')
 if (root/'public/clubs').exists():shutil.copytree(root/'public/clubs',dist/'public/clubs',dirs_exist_ok=True)
 subprocess.run([sys.executable,str(root/'scripts/build-data.py'),'--complete'],check=True)
-for filename in ('README.md','DEPLOIEMENT.md'):shutil.copyfile(root/filename,dist/filename)
+for filename in ('README.md','DEPLOIEMENT.md','eheim-family-source.zip','entretien-it-source.zip'):
+ (dist/filename).unlink(missing_ok=True)
 paths={'index.html':'/','clubs/index.html':'/clubs/','entretiens/index.html':'/entretiens/','guide/index.html':'/guide/','exercices/index.html':'/exercices/','404.html':'/404.html'}
 for filename,path in paths.items():
  p=dist/filename;s=p.read_text()

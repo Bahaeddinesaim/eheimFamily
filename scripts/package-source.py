@@ -1,13 +1,13 @@
-"""Archive les sources publiques, sans métadonnées d'hébergement ni récursion.
+"""Archive les sources pour sauvegarde locale, sans métadonnées d'hébergement ni récursion.
 
 À lancer après scripts/build-site.py, depuis n'importe quel répertoire.
-L'archive publiée se trouve dans dist/eheim-family-source.zip.
+L'archive privée se trouve hors de dist, dans .private-backups/.
 """
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
-out = root / 'dist' / 'eheim-family-source.zip'
+out = root / '.private-backups' / 'eheim-family-source.zip'
 out.parent.mkdir(parents=True, exist_ok=True)
 exclude_suffixes = {'.zip', '.tar', '.gz', '.pyc'}
 exclude_parts = {'.git', '.openai', '__pycache__', 'node_modules', '.venv', '.vercel', '.netlify'}

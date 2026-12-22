@@ -4,7 +4,7 @@ Le projet est statique : aucune base de données, aucune clé API et aucun compt
 
 ## 1. Préparer les sources
 
-Décompresser l’archive `eheim-family-source.zip`. Le dossier racine doit contenir `vercel.json`, `README.md`, `scripts/`, `public/` et `dist/`. Ne pas importer uniquement le dossier `dist` : la configuration de sécurité et le script de build sont à la racine du projet.
+Cloner le dépôt GitHub privé ou décompresser une sauvegarde privée `eheim-family-source.zip`. Le dossier racine doit contenir `vercel.json`, `README.md`, `scripts/`, `public/` et `dist/`. Ne pas importer uniquement le dossier `dist` : la configuration de sécurité et le script de build sont à la racine du projet.
 
 Si vous modifiez les sources avant publication, construire puis vérifier localement :
 
@@ -17,7 +17,7 @@ Ouvrir `http://localhost:8000/`, puis visiter `/clubs/`, `/entretiens/` et une a
 
 ## 2. Créer le dépôt GitHub
 
-Créer un dépôt GitHub vide, public ou privé, par exemple `eheim-family`. Pour un dépôt vide sans README initial :
+Créer un dépôt GitHub vide et privé, par exemple `eheim-family`. Pour un dépôt vide sans README initial :
 
 ```sh
 git init
@@ -88,7 +88,7 @@ git commit -m "Mise à jour EHEIM Family"
 git push
 ```
 
-La connexion Git de Vercel lance un nouveau déploiement. Attendre sa réussite avant de le considérer comme publié. Le ZIP contient les sources à la date de sa génération ; le recréer après modification garde le téléchargement cohérent avec le site.
+La connexion Git de Vercel lance un nouveau déploiement. Attendre sa réussite avant de le considérer comme publié. Le ZIP est une sauvegarde privée locale, hors du dossier publié. Ne pas le mettre en ligne.
 
 Pour une correction urgente, utiliser un nouveau commit plutôt que modifier directement le dossier déployé. Pour revenir à une version connue, utiliser le mécanisme de rollback d’un déploiement réussi dans Vercel ou publier un commit de retour, puis vérifier l’URL de production.
 
