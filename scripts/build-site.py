@@ -26,7 +26,7 @@ shutil.copyfile(root/'public/data/clubs.json',dist/'data/clubs.json')
 if (root/'public/clubs').exists():shutil.copytree(root/'public/clubs',dist/'public/clubs',dirs_exist_ok=True)
 subprocess.run([sys.executable,str(root/'scripts/build-data.py'),'--complete'],check=True)
 for filename in ('README.md','DEPLOIEMENT.md'):shutil.copyfile(root/filename,dist/filename)
-paths={'index.html':'/','clubs/index.html':'/clubs/','entretiens/index.html':'/entretiens/','guide/index.html':'/guide/','404.html':'/404.html'}
+paths={'index.html':'/','clubs/index.html':'/clubs/','entretiens/index.html':'/entretiens/','guide/index.html':'/guide/','exercices/index.html':'/exercices/','404.html':'/404.html'}
 for filename,path in paths.items():
  p=dist/filename;s=p.read_text()
  values={'og:url':origin+path,'og:image':origin+'/assets/og-eheim.jpg'}
@@ -40,6 +40,6 @@ for filename,path in paths.items():
  else:s=s.replace('</head>',tag+'</head>')
  p.write_text(s)
 (dist/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /404.html\nSitemap: {origin}/sitemap.xml\n')
-locations=''.join(f'<url><loc>{html.escape(origin+p)}</loc></url>' for p in ('/','/clubs/','/entretiens/','/guide/'))
+locations=''.join(f'<url><loc>{html.escape(origin+p)}</loc></url>' for p in ('/','/clubs/','/entretiens/','/guide/','/exercices/'))
 (dist/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+locations+'</urlset>\n')
 print(f'Site prêt : {len(clubs)} clubs ; origine SEO {origin}')

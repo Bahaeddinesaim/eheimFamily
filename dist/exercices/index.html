@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercices pratiques — EHEIM Family</title><meta name="description" content="Pratiquez Python, C, C++ et JavaScript avec 40 exercices interactifs et un éditeur de code."><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="./style.css"><script src="/shared.js" defer></script><script type="module" src="./app.js"></script><meta property="og:url" content="https://atelier-entretien-it.bahaeddine4info.chatgpt.site/exercices/"><meta property="og:image" content="https://atelier-entretien-it.bahaeddine4info.chatgpt.site/assets/og-eheim.jpg"><link rel="canonical" href="https://atelier-entretien-it.bahaeddine4info.chatgpt.site/exercices/"></head>
+<body><a class="skip-link" href="#main">Aller au contenu</a><div data-site-header></div>
+<main id="main" class="site-main practice">
+<noscript>Activez JavaScript pour consulter les exercices et l’IDE.</noscript>
+<section id="catalogue">
+<header class="directory-head"><p class="kicker">APPRENDRE PAR LA PRATIQUE</p><h1 class="editorial-title">Exercices <em>pratiques.</em></h1><p class="lead">Écrivez, exécutez et testez votre code. Avancez à votre rythme, sans compte.</p></header>
+<div id="progress" class="practice-progress" aria-label="Progression par langage"></div>
+<div class="practice-filters">
+<label class="field-label">Langage<select id="language"><option value="">Tous les langages</option></select></label>
+<label class="field-label">Difficulté<select id="difficulty"><option value="">Tous les niveaux</option><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select></label>
+<label class="field-label">Thème<select id="category"><option value="">Tous les thèmes</option></select></label>
+<button class="button" id="clear" type="button">Réinitialiser</button>
+</div>
+<p id="count" role="status">Chargement des exercices…</p><div id="exercise-list" class="practice-list"></div>
+<p class="local-notice">Votre code et vos exercices réussis restent dans ce navigateur. Ils ne font pas partie de l’export des entretiens.</p>
+</section>
+<section id="exercise" hidden>
+<a class="text-link" href="./" id="back">← Tous les exercices</a>
+<div class="practice-workspace">
+<article class="practice-statement">
+<p class="kicker" id="meta"></p><h1 class="editorial-title" id="title" tabindex="-1"></h1><p id="statement"></p>
+<h2>Exemples</h2><div id="examples"></div>
+<p class="local-notice">Lisez les données depuis stdin et affichez uniquement le résultat demandé, sans message d’invite. Les tests comparent la sortie en ignorant les espaces superflus.</p>
+<details><summary>Voir la solution expliquée</summary><p id="explanation"></p><pre id="solution"></pre></details>
+</article>
+<section class="practice-ide" aria-label="IDE de programmation">
+<div class="ide-toolbar"><label class="field-label">Langage<select id="ide-language"></select></label><span id="completed" role="status"></span></div>
+<label for="source" class="field-label">Code source</label>
+<div class="editor"><pre id="highlight" aria-hidden="true"></pre><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="20000" aria-label="Code source"></textarea></div>
+<label class="field-label">Entrée standard (stdin)<textarea id="stdin" rows="3" maxlength="10000" spellcheck="false"></textarea></label>
+<p id="engine-note" class="micro-note"></p>
+<div class="ide-actions"><button class="button primary" id="run">Exécuter</button><button class="button" id="test">Tester ma solution</button><button class="button" id="reset">Réinitialiser</button></div>
+<h2>Console</h2><p id="run-status" role="status"></p><pre id="console" aria-live="polite">La sortie du programme apparaîtra ici.</pre>
+<h2>Résultats des tests</h2><div id="test-results" aria-live="polite">Aucun test lancé.</div><p id="save-status" role="status" class="micro-note"></p>
+</section></div></section>
+</main><div data-site-footer></div></body></html>
