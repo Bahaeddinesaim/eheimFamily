@@ -34,7 +34,16 @@ function paint(){
 }
 function syncScroll(){highlight.scrollTop=source.scrollTop;highlight.scrollLeft=source.scrollLeft;}
 function setSave(ok){$('save-status').textContent=ok?'Code enregistré dans ce navigateur.':'Stockage local indisponible : votre progression pourrait être perdue.';}
-function updateComplete(){$('completed').textContent=progress.done(current.id)?'✅ Exercice réussi':'';}
+function updateComplete(){
+ const done=progress.done(current.id),next=$('next-exercise');
+ $('completed').textContent=done?'✅ Exercice réussi':'';
+ next.hidden=!done;
+ const sameLanguage=exercises.filter(e=>e.language===current.language);
+ const following=sameLanguage[sameLanguage.findIndex(e=>e.id===current.id)+1];
+ next.href=following?'?id='+encodeURIComponent(following.id):'?lang='+encodeURIComponent(current.language);
+ next.textContent=following?'Exercice suivant →':'Terminer et revenir au catalogue →';
+ next.setAttribute('aria-label',following?'Exercice suivant : '+following.title:'Revenir au catalogue '+languages[current.language].label);
+}
 function show(e){
  current=e;$('catalogue').hidden=true;$('exercise').hidden=false;
  document.title=e.title+' — EHEIM Family';$('title').textContent=e.title;$('meta').textContent=languages[e.language].label+' · '+e.difficulty+' · '+e.category;
