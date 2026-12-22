@@ -7,7 +7,7 @@ from pathlib import Path
 import os,json,re,shutil,subprocess,sys,html
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1];dist=root/'dist'
-origin=os.environ.get('SITE_URL','https://atelier-entretien-it.bahaeddine4info.chatgpt.site').rstrip('/')
+origin=os.environ.get('SITE_URL','https://eheim-family.vercel.app').rstrip('/')
 u=urlsplit(origin)
 if u.scheme!='https' or not u.netloc or u.path or u.query or u.fragment or u.username or u.password:
  raise ValueError('SITE_URL doit être une origine HTTPS, sans chemin ni identifiants.')
