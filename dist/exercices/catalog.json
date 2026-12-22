@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "python-sum",
+    "language": "python",
+    "title": "Somme de deux entiers",
+    "difficulty": "Débutant",
+    "category": "Variables",
+    "statement": "Lire deux entiers sur une ligne, séparés par un espace, puis afficher leur somme.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "a,b = map(int,input().split())\nprint(a+b)\n",
+    "tests": [
+      {
+        "stdin": "2 3",
+        "expected": "5"
+      },
+      {
+        "stdin": "-8 3",
+        "expected": "-5"
+      },
+      {
+        "stdin": "0 0",
+        "expected": "0"
+      }
+    ],
+    "explanation": "split sépare les valeurs ; map(int, ...) les convertit avant l’addition."
+  },
+  {
+    "id": "python-parity",
+    "language": "python",
+    "title": "Pair ou impair",
+    "difficulty": "Débutant",
+    "category": "Conditions",
+    "statement": "Lire un entier et afficher pair s’il est divisible par 2, sinon impair.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "n=int(input())\nprint(\"pair\" if n%2==0 else \"impair\")\n",
+    "tests": [
+      {
+        "stdin": "6",
+        "expected": "pair"
+      },
+      {
+        "stdin": "0",
+        "expected": "pair"
+      },
+      {
+        "stdin": "-3",
+        "expected": "impair"
+      }
+    ],
+    "explanation": "Le reste modulo 2 vaut zéro pour tous les entiers pairs."
+  },
+  {
+    "id": "python-max",
+    "language": "python",
+    "title": "Maximum d’une liste",
+    "difficulty": "Débutant",
+    "category": "Tableaux / listes",
+    "statement": "Lire une liste non vide d’entiers séparés par des espaces. Afficher le maximum.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "values=list(map(int,input().split()))\nprint(max(values))\n",
+    "tests": [
+      {
+        "stdin": "2 9 1",
+        "expected": "9"
+      },
+      {
+        "stdin": "-8 -2 -5",
+        "expected": "-2"
+      },
+      {
+        "stdin": "7",
+        "expected": "7"
+      }
+    ],
+    "explanation": "max parcourt la liste et renvoie le plus grand élément, même négatif."
+  },
+  {
+    "id": "python-vowels",
+    "language": "python",
+    "title": "Compter les voyelles",
+    "difficulty": "Débutant",
+    "category": "Chaînes de caractères",
+    "statement": "Lire une ligne ASCII, compter a, e, i, o, u (majuscules incluses).",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "print(sum(c.lower() in \"aeiou\" for c in input()))\n",
+    "tests": [
+      {
+        "stdin": "Bonjour",
+        "expected": "3"
+      },
+      {
+        "stdin": "AEIOU",
+        "expected": "5"
+      },
+      {
+        "stdin": "xyz",
+        "expected": "0"
+      }
+    ],
+    "explanation": "Normaliser la casse puis additionner les booléens indiquant une voyelle."
+  },
+  {
+    "id": "python-palindrome",
+    "language": "python",
+    "title": "Palindrome",
+    "difficulty": "Intermédiaire",
+    "category": "Chaînes de caractères",
+    "statement": "Lire un mot ASCII non vide et afficher oui s’il se lit dans les deux sens, sans tenir compte de la casse, sinon non.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "s=input().lower()\nprint(\"oui\" if s==s[::-1] else \"non\")\n",
+    "tests": [
+      {
+        "stdin": "Radar",
+        "expected": "oui"
+      },
+      {
+        "stdin": "python",
+        "expected": "non"
+      },
+      {
+        "stdin": "a",
+        "expected": "oui"
+      }
+    ],
+    "explanation": "Le slicing avec un pas de -1 inverse la chaîne."
+  },
+  {
+    "id": "python-fizzbuzz",
+    "language": "python",
+    "title": "FizzBuzz",
+    "difficulty": "Intermédiaire",
+    "category": "Boucles",
+    "statement": "Lire n (1 à 100). Afficher de 1 à n, séparés par des espaces ; remplacer les multiples de 3 par Fizz, de 5 par Buzz et des deux par FizzBuzz.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "n=int(input())\nprint(\" \".join(\"FizzBuzz\" if i%15==0 else \"Fizz\" if i%3==0 else \"Buzz\" if i%5==0 else str(i) for i in range(1,n+1)))\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expected": "1 2 Fizz 4 Buzz"
+      },
+      {
+        "stdin": "1",
+        "expected": "1"
+      },
+      {
+        "stdin": "15",
+        "expected": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz"
+      }
+    ],
+    "explanation": "Tester le multiple de 15 en premier évite de masquer le cas commun."
+  },
+  {
+    "id": "python-factorial",
+    "language": "python",
+    "title": "Factorielle récursive",
+    "difficulty": "Intermédiaire",
+    "category": "Récursivité",
+    "statement": "Lire n entre 0 et 12, afficher n!. Utiliser une fonction récursive.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "def fact(n):\n    return 1 if n<=1 else n*fact(n-1)\nprint(fact(int(input())))\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expected": "120"
+      },
+      {
+        "stdin": "0",
+        "expected": "1"
+      },
+      {
+        "stdin": "10",
+        "expected": "3628800"
+      }
+    ],
+    "explanation": "Le cas de base vaut 1 ; chaque appel multiplie n par la factorielle de n−1."
+  },
+  {
+    "id": "python-prime",
+    "language": "python",
+    "title": "Nombre premier",
+    "difficulty": "Intermédiaire",
+    "category": "Algorithmes",
+    "statement": "Lire n (0 à 100000), afficher oui s’il est premier, sinon non.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "from math import isqrt\nn=int(input())\nprint(\"oui\" if n>=2 and all(n%d for d in range(2,isqrt(n)+1)) else \"non\")\n",
+    "tests": [
+      {
+        "stdin": "97",
+        "expected": "oui"
+      },
+      {
+        "stdin": "1",
+        "expected": "non"
+      },
+      {
+        "stdin": "49",
+        "expected": "non"
+      }
+    ],
+    "explanation": "Un nombre composé possède un diviseur inférieur ou égal à sa racine carrée."
+  },
+  {
+    "id": "python-frequency",
+    "language": "python",
+    "title": "Fréquence des mots",
+    "difficulty": "Intermédiaire",
+    "category": "Structures de données",
+    "statement": "Lire une ligne de mots en minuscules séparés par des espaces. Afficher chaque mot et sa fréquence au format mot:n, triés alphabétiquement et séparés par des espaces.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "from collections import Counter\nc=Counter(input().split())\nprint(\" \".join(f\"{w}:{c[w]}\" for w in sorted(c)))\n",
+    "tests": [
+      {
+        "stdin": "b a b",
+        "expected": "a:1 b:2"
+      },
+      {
+        "stdin": "x x x",
+        "expected": "x:3"
+      },
+      {
+        "stdin": "z a m",
+        "expected": "a:1 m:1 z:1"
+      }
+    ],
+    "explanation": "Counter regroupe les occurrences ; sorted impose un ordre stable."
+  },
+  {
+    "id": "python-pairs",
+    "language": "python",
+    "title": "Paires de somme cible",
+    "difficulty": "Avancé",
+    "category": "Algorithmes",
+    "statement": "Première ligne : liste non vide d’entiers. Seconde ligne : cible. Compter les paires d’indices i<j dont la somme vaut la cible, y compris les doublons.",
+    "starterCode": "# Écrivez votre solution ici.\n",
+    "solution": "from collections import defaultdict\na=list(map(int,input().split()))\nt=int(input())\nf=defaultdict(int)\ncount=0\nfor x in a:\n    count+=f[t-x]\n    f[x]+=1\nprint(count)\n",
+    "tests": [
+      {
+        "stdin": "1 2 3 2\n4",
+        "expected": "2"
+      },
+      {
+        "stdin": "2 2 2\n4",
+        "expected": "3"
+      },
+      {
+        "stdin": "1 3\n9",
+        "expected": "0"
+      }
+    ],
+    "explanation": "Un dictionnaire des éléments déjà vus compte les compléments sans double comptage, en O(n)."
+  },
+  {
+    "id": "c-sum",
+    "language": "c",
+    "title": "Addition avec scanf",
+    "difficulty": "Débutant",
+    "category": "Variables",
+    "statement": "Lire deux entiers de valeur absolue ≤ 10000 et afficher leur somme.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main() {\n    int a,b; scanf(\"%d %d\",&a,&b); printf(\"%d\\n\",a+b);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3 4",
+        "expected": "7"
+      },
+      {
+        "stdin": "-2 9",
+        "expected": "7"
+      },
+      {
+        "stdin": "0 0",
+        "expected": "0"
+      }
+    ],
+    "explanation": "scanf remplit les variables via leurs adresses ; printf affiche un entier."
+  },
+  {
+    "id": "c-sign",
+    "language": "c",
+    "title": "Signe d’un entier",
+    "difficulty": "Débutant",
+    "category": "Conditions",
+    "statement": "Lire un entier et afficher positif, negatif ou zero.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main() {\n    int n; scanf(\"%d\",&n); puts(n>0?\"positif\":n<0?\"negatif\":\"zero\");\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "4",
+        "expected": "positif"
+      },
+      {
+        "stdin": "-1",
+        "expected": "negatif"
+      },
+      {
+        "stdin": "0",
+        "expected": "zero"
+      }
+    ],
+    "explanation": "Comparer à zéro distingue trois cas exclusifs."
+  },
+  {
+    "id": "c-sum-n",
+    "language": "c",
+    "title": "Somme de 1 à n",
+    "difficulty": "Débutant",
+    "category": "Boucles",
+    "statement": "Lire n (0 à 1000), afficher la somme de 1 à n.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main() {\n    int n,s=0; scanf(\"%d\",&n); for(int i=1;i<=n;i++) s+=i; printf(\"%d\\n\",s);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expected": "15"
+      },
+      {
+        "stdin": "0",
+        "expected": "0"
+      },
+      {
+        "stdin": "100",
+        "expected": "5050"
+      }
+    ],
+    "explanation": "Initialiser un accumulateur à zéro et ajouter chaque entier."
+  },
+  {
+    "id": "c-minimum",
+    "language": "c",
+    "title": "Minimum d’un tableau",
+    "difficulty": "Débutant",
+    "category": "Tableaux / listes",
+    "statement": "Lire n (1 à 100), suivi de n entiers, afficher le minimum.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main() {\n    int n,a[100]; scanf(\"%d\",&n); for(int i=0;i<n;i++) scanf(\"%d\",&a[i]); int m=a[0]; for(int i=1;i<n;i++) if(a[i]<m)m=a[i]; printf(\"%d\\n\",m);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "4 5 2 7 3",
+        "expected": "2"
+      },
+      {
+        "stdin": "3 -3 -9 -1",
+        "expected": "-9"
+      },
+      {
+        "stdin": "1 42",
+        "expected": "42"
+      }
+    ],
+    "explanation": "Initialiser le minimum au premier élément, pas à zéro."
+  },
+  {
+    "id": "c-length",
+    "language": "c",
+    "title": "Longueur d’un mot",
+    "difficulty": "Débutant",
+    "category": "Chaînes de caractères",
+    "statement": "Lire un mot ASCII de 1 à 100 caractères et afficher sa longueur, sans strlen.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main() {\n    char s[101]; scanf(\"%100s\",s); int n=0; while(s[n]!=0)n++; printf(\"%d\\n\",n);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "hello",
+        "expected": "5"
+      },
+      {
+        "stdin": "a",
+        "expected": "1"
+      },
+      {
+        "stdin": "EHEIM",
+        "expected": "5"
+      }
+    ],
+    "explanation": "Une chaîne C se termine par le caractère nul ; compter avant ce terminateur."
+  },
+  {
+    "id": "c-gcd",
+    "language": "c",
+    "title": "PGCD de deux entiers",
+    "difficulty": "Intermédiaire",
+    "category": "Fonctions",
+    "statement": "Lire deux entiers entre 1 et 100000. Afficher leur PGCD avec une fonction.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\nint gcd(int a,int b){while(b){int r=a%b;a=b;b=r;}return a;}\n\nint main() {\n    int a,b; scanf(\"%d %d\",&a,&b); printf(\"%d\\n\",gcd(a,b));\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "12 18",
+        "expected": "6"
+      },
+      {
+        "stdin": "17 5",
+        "expected": "1"
+      },
+      {
+        "stdin": "8 8",
+        "expected": "8"
+      }
+    ],
+    "explanation": "L’algorithme d’Euclide remplace (a,b) par (b,a%b) jusqu’à b=0."
+  },
+  {
+    "id": "c-swap",
+    "language": "c",
+    "title": "Échanger avec des pointeurs",
+    "difficulty": "Intermédiaire",
+    "category": "Pointeurs",
+    "statement": "Lire deux entiers puis les échanger via une fonction recevant leurs adresses. Afficher les deux valeurs dans le nouvel ordre.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\nvoid swap(int *a,int *b){int t=*a;*a=*b;*b=t;}\n\nint main() {\n    int a,b; scanf(\"%d %d\",&a,&b); swap(&a,&b); printf(\"%d %d\\n\",a,b);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3 5",
+        "expected": "5 3"
+      },
+      {
+        "stdin": "-1 0",
+        "expected": "0 -1"
+      },
+      {
+        "stdin": "7 7",
+        "expected": "7 7"
+      }
+    ],
+    "explanation": "Les pointeurs permettent de modifier les variables de main par déréférencement."
+  },
+  {
+    "id": "c-reverse",
+    "language": "c",
+    "title": "Inverser un mot",
+    "difficulty": "Intermédiaire",
+    "category": "Chaînes de caractères",
+    "statement": "Lire un mot ASCII de 1 à 100 caractères et l’afficher à l’envers.",
+    "starterCode": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[101]; scanf(\"%100s\",s); for(int i=(int)strlen(s)-1;i>=0;i--)putchar(s[i]); putchar(10);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "abc",
+        "expected": "cba"
+      },
+      {
+        "stdin": "a",
+        "expected": "a"
+      },
+      {
+        "stdin": "level",
+        "expected": "level"
+      }
+    ],
+    "explanation": "Parcourir les indices de la fin vers le début."
+  },
+  {
+    "id": "c-binary",
+    "language": "c",
+    "title": "Recherche binaire",
+    "difficulty": "Avancé",
+    "category": "Algorithmes",
+    "statement": "Lire n (1 à 100), n entiers distincts triés croissants puis une cible. Afficher son indice à partir de zéro, ou -1.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\n\nint main() {\n    int n,a[100],t; scanf(\"%d\",&n); for(int i=0;i<n;i++)scanf(\"%d\",&a[i]); scanf(\"%d\",&t); int lo=0,hi=n-1,ans=-1; while(lo<=hi){int m=lo+(hi-lo)/2;if(a[m]==t){ans=m;break;}if(a[m]<t)lo=m+1;else hi=m-1;}printf(\"%d\\n\",ans);\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5 1 3 5 7 9 7",
+        "expected": "3"
+      },
+      {
+        "stdin": "3 2 4 6 1",
+        "expected": "-1"
+      },
+      {
+        "stdin": "1 8 8",
+        "expected": "0"
+      }
+    ],
+    "explanation": "Éliminer la moitié impossible à chaque étape ; la complexité est logarithmique."
+  },
+  {
+    "id": "c-fib",
+    "language": "c",
+    "title": "Suite de Fibonacci",
+    "difficulty": "Intermédiaire",
+    "category": "Récursivité",
+    "statement": "Lire n (0 à 30) et afficher F(n), avec F(0)=0 et F(1)=1. Utiliser une fonction récursive.",
+    "starterCode": "#include <stdio.h>\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <stdio.h>\nint fib(int n){return n<2?n:fib(n-1)+fib(n-2);}\n\nint main() {\n    int n; scanf(\"%d\",&n); printf(\"%d\\n\",fib(n));\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "0",
+        "expected": "0"
+      },
+      {
+        "stdin": "1",
+        "expected": "1"
+      },
+      {
+        "stdin": "10",
+        "expected": "55"
+      }
+    ],
+    "explanation": "Les deux cas de base stoppent la récursion ; sinon additionner les deux termes précédents."
+  },
+  {
+    "id": "cpp-sum",
+    "language": "cpp",
+    "title": "Somme avec cin et cout",
+    "difficulty": "Débutant",
+    "category": "Variables",
+    "statement": "Lire deux entiers et afficher leur somme.",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a,b; cin>>a>>b; cout<<a+b<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "2 3",
+        "expected": "5"
+      },
+      {
+        "stdin": "-2 -4",
+        "expected": "-6"
+      },
+      {
+        "stdin": "0 8",
+        "expected": "8"
+      }
+    ],
+    "explanation": "Les opérateurs >> et << lisent et écrivent des valeurs typées."
+  },
+  {
+    "id": "cpp-grade",
+    "language": "cpp",
+    "title": "Résultat à un examen",
+    "difficulty": "Débutant",
+    "category": "Conditions",
+    "statement": "Lire une note entière de 0 à 20, afficher admis si elle est au moins 10, sinon ajourne.",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n; cin>>n; cout<<(n>=10?\"admis\":\"ajourne\")<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "10",
+        "expected": "admis"
+      },
+      {
+        "stdin": "9",
+        "expected": "ajourne"
+      },
+      {
+        "stdin": "20",
+        "expected": "admis"
+      }
+    ],
+    "explanation": "La condition inclut le seuil 10."
+  },
+  {
+    "id": "cpp-multiples",
+    "language": "cpp",
+    "title": "Multiples de trois",
+    "difficulty": "Débutant",
+    "category": "Boucles",
+    "statement": "Lire n (0 à 1000). Compter les multiples positifs de trois ne dépassant pas n.",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n,count=0; cin>>n; for(int i=3;i<=n;i+=3)count++; cout<<count<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "10",
+        "expected": "3"
+      },
+      {
+        "stdin": "0",
+        "expected": "0"
+      },
+      {
+        "stdin": "3",
+        "expected": "1"
+      }
+    ],
+    "explanation": "Avancer par pas de trois inclut uniquement les multiples."
+  },
+  {
+    "id": "cpp-power",
+    "language": "cpp",
+    "title": "Puissance entière",
+    "difficulty": "Intermédiaire",
+    "category": "Fonctions",
+    "statement": "Lire a entre -10 et 10 et b entre 0 et 8. Afficher a^b, avec 0^0=1. Utiliser une fonction.",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\nusing namespace std;\nlong long power(int a,int b){long long r=1;while(b--)r*=a;return r;}\n\nint main() {\n    int a,b;cin>>a>>b;cout<<power(a,b)<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "2 5",
+        "expected": "32"
+      },
+      {
+        "stdin": "-3 3",
+        "expected": "-27"
+      },
+      {
+        "stdin": "0 0",
+        "expected": "1"
+      }
+    ],
+    "explanation": "Multiplier b fois à partir de 1, ce qui traite aussi b=0."
+  },
+  {
+    "id": "cpp-vector",
+    "language": "cpp",
+    "title": "Trier un vector",
+    "difficulty": "Intermédiaire",
+    "category": "Tableaux / listes",
+    "statement": "Lire n (1 à 100), puis n entiers. Afficher les entiers triés croissants, séparés par des espaces.",
+    "starterCode": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<int> a(n);for(int &x:a)cin>>x;sort(a.begin(),a.end());for(int i=0;i<n;i++){if(i)cout<<\" \";cout<<a[i];}cout<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "4 3 1 4 2",
+        "expected": "1 2 3 4"
+      },
+      {
+        "stdin": "3 -1 -3 -1",
+        "expected": "-3 -1 -1"
+      },
+      {
+        "stdin": "1 7",
+        "expected": "7"
+      }
+    ],
+    "explanation": "std::sort trie la plage définie par les itérateurs du vector."
+  },
+  {
+    "id": "cpp-string",
+    "language": "cpp",
+    "title": "Compter un caractère",
+    "difficulty": "Débutant",
+    "category": "Chaînes de caractères",
+    "statement": "Lire un mot ASCII puis un caractère séparé par un espace. Afficher le nombre d’occurrences exactes.",
+    "starterCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;char c;cin>>s>>c;int count=0;for(char x:s)if(x==c)count++;cout<<count<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "banana a",
+        "expected": "3"
+      },
+      {
+        "stdin": "ABC a",
+        "expected": "0"
+      },
+      {
+        "stdin": "aaa a",
+        "expected": "3"
+      }
+    ],
+    "explanation": "Parcourir la string avec une boucle range-based."
+  },
+  {
+    "id": "cpp-rectangle",
+    "language": "cpp",
+    "title": "Classe Rectangle",
+    "difficulty": "Intermédiaire",
+    "category": "POO",
+    "statement": "Lire largeur et hauteur entières positives (≤1000). Créer une classe Rectangle avec une méthode aire et afficher son résultat.",
+    "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\nusing namespace std;\nclass Rectangle{int w,h;public: Rectangle(int a,int b):w(a),h(b){} int aire()const{return w*h;}};\n\nint main() {\n    int w,h;cin>>w>>h;Rectangle r(w,h);cout<<r.aire()<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "3 4",
+        "expected": "12"
+      },
+      {
+        "stdin": "1 9",
+        "expected": "9"
+      },
+      {
+        "stdin": "10 10",
+        "expected": "100"
+      }
+    ],
+    "explanation": "Le constructeur initialise les dimensions privées ; la méthode publique calcule l’aire."
+  },
+  {
+    "id": "cpp-distinct",
+    "language": "cpp",
+    "title": "Éléments distincts avec set",
+    "difficulty": "Intermédiaire",
+    "category": "Structures de données",
+    "statement": "Lire n (1 à 100), puis n entiers. Afficher le nombre de valeurs distinctes.",
+    "starterCode": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n,x; cin>>n;set<int>s;while(n--){cin>>x;s.insert(x);}cout<<s.size()<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "5 1 1 4 2 4",
+        "expected": "3"
+      },
+      {
+        "stdin": "3 5 5 5",
+        "expected": "1"
+      },
+      {
+        "stdin": "4 -1 0 1 2",
+        "expected": "4"
+      }
+    ],
+    "explanation": "Un set ne conserve chaque valeur qu’une fois."
+  },
+  {
+    "id": "cpp-map",
+    "language": "cpp",
+    "title": "Fréquences avec map",
+    "difficulty": "Intermédiaire",
+    "category": "Structures de données",
+    "statement": "Lire n (1 à 100), puis n mots minuscules. Afficher mot:n pour chaque mot, en ordre alphabétique, séparés par des espaces.",
+    "starterCode": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;map<string,int> m;while(n--){string s;cin>>s;m[s]++;}bool first=true;for(auto const &p:m){if(!first)cout<<\" \";first=false;cout<<p.first<<\":\"<<p.second;}cout<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "4 z a z b",
+        "expected": "a:1 b:1 z:2"
+      },
+      {
+        "stdin": "1 x",
+        "expected": "x:1"
+      },
+      {
+        "stdin": "3 b b b",
+        "expected": "b:3"
+      }
+    ],
+    "explanation": "std::map maintient les clés triées ; ++ incrémente le compteur."
+  },
+  {
+    "id": "cpp-brackets",
+    "language": "cpp",
+    "title": "Parenthèses équilibrées",
+    "difficulty": "Avancé",
+    "category": "Structures de données",
+    "statement": "Lire une chaîne non vide de (), [] et {}. Afficher oui si chaque ouverture est fermée dans le bon ordre, sinon non.",
+    "starterCode": "#include <iostream>\n#include <stack>\n#include <string>\nusing namespace std;\n\nint main() {\n    // Votre solution\n    return 0;\n}\n",
+    "solution": "#include <iostream>\n#include <stack>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;cin>>s;stack<char> st;bool ok=true;for(char ch:s){if(ch=='('||ch=='['||ch=='{')st.push(ch);else{char need=ch==')'?'(':ch==']'?'[':'{';if(st.empty()||st.top()!=need){ok=false;break;}st.pop();}}cout<<(ok&&st.empty()?\"oui\":\"non\")<<endl;\n    return 0;\n}\n",
+    "tests": [
+      {
+        "stdin": "([]{})",
+        "expected": "oui"
+      },
+      {
+        "stdin": "([)]",
+        "expected": "non"
+      },
+      {
+        "stdin": "(((",
+        "expected": "non"
+      }
+    ],
+    "explanation": "Une pile mémorise les ouvertures ; chaque fermeture doit correspondre au sommet."
+  },
+  {
+    "id": "javascript-sum",
+    "language": "javascript",
+    "title": "Addition de deux nombres",
+    "difficulty": "Débutant",
+    "category": "Variables",
+    "statement": "Lire deux entiers sur une ligne et afficher leur somme.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const [a,b]=readline().trim().split(/\\s+/).map(Number);\nconsole.log(a+b);\n",
+    "tests": [
+      {
+        "stdin": "2 3",
+        "expected": "5"
+      },
+      {
+        "stdin": "-4 1",
+        "expected": "-3"
+      },
+      {
+        "stdin": "0 0",
+        "expected": "0"
+      }
+    ],
+    "explanation": "Number convertit les chaînes en nombres avant l’addition."
+  },
+  {
+    "id": "javascript-parity",
+    "language": "javascript",
+    "title": "Pair ou impair",
+    "difficulty": "Débutant",
+    "category": "Conditions",
+    "statement": "Lire un entier et afficher pair ou impair.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const n=Number(readline());\nconsole.log(n%2===0?\"pair\":\"impair\");\n",
+    "tests": [
+      {
+        "stdin": "8",
+        "expected": "pair"
+      },
+      {
+        "stdin": "-3",
+        "expected": "impair"
+      },
+      {
+        "stdin": "0",
+        "expected": "pair"
+      }
+    ],
+    "explanation": "Modulo 2 détermine la divisibilité."
+  },
+  {
+    "id": "javascript-sum-n",
+    "language": "javascript",
+    "title": "Somme de 1 à n",
+    "difficulty": "Débutant",
+    "category": "Boucles",
+    "statement": "Lire n de 0 à 1000 et afficher la somme des entiers de 1 à n.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const n=Number(readline());let sum=0;for(let i=1;i<=n;i++)sum+=i;console.log(sum);\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expected": "15"
+      },
+      {
+        "stdin": "0",
+        "expected": "0"
+      },
+      {
+        "stdin": "100",
+        "expected": "5050"
+      }
+    ],
+    "explanation": "let permet de réassigner l’accumulateur à chaque itération."
+  },
+  {
+    "id": "javascript-factorial",
+    "language": "javascript",
+    "title": "Factorielle par fonction",
+    "difficulty": "Intermédiaire",
+    "category": "Fonctions",
+    "statement": "Lire n entre 0 et 12 et afficher n! en utilisant une fonction.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r;}\nconsole.log(fact(Number(readline())));\n",
+    "tests": [
+      {
+        "stdin": "5",
+        "expected": "120"
+      },
+      {
+        "stdin": "0",
+        "expected": "1"
+      },
+      {
+        "stdin": "10",
+        "expected": "3628800"
+      }
+    ],
+    "explanation": "La fonction renvoie le produit de 2 à n, initialisé à 1."
+  },
+  {
+    "id": "javascript-double",
+    "language": "javascript",
+    "title": "Doubler un tableau",
+    "difficulty": "Débutant",
+    "category": "Tableaux / listes",
+    "statement": "Lire une liste non vide d’entiers séparés par des espaces. Doubler chaque élément avec map et afficher la liste en séparant les nombres par des espaces.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const a=readline().trim().split(/\\s+/).map(Number);console.log(a.map(x=>2*x).join(\" \"));\n",
+    "tests": [
+      {
+        "stdin": "1 2 3",
+        "expected": "2 4 6"
+      },
+      {
+        "stdin": "-3 0",
+        "expected": "-6 0"
+      },
+      {
+        "stdin": "7",
+        "expected": "14"
+      }
+    ],
+    "explanation": "map crée un nouveau tableau en appliquant la fonction à chaque élément."
+  },
+  {
+    "id": "javascript-filter",
+    "language": "javascript",
+    "title": "Garder les positifs",
+    "difficulty": "Intermédiaire",
+    "category": "Tableaux / listes",
+    "statement": "Lire une liste non vide d’entiers séparés par des espaces. Avec filter, conserver uniquement ceux strictement positifs, dans le même ordre. Si aucun, afficher vide.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const a=readline().trim().split(/\\s+/).map(Number);const r=a.filter(x=>x>0);console.log(r.length?r.join(\" \"):\"vide\");\n",
+    "tests": [
+      {
+        "stdin": "-2 0 5 1",
+        "expected": "5 1"
+      },
+      {
+        "stdin": "-1 0",
+        "expected": "vide"
+      },
+      {
+        "stdin": "3 3",
+        "expected": "3 3"
+      }
+    ],
+    "explanation": "filter conserve les valeurs pour lesquelles le prédicat est vrai."
+  },
+  {
+    "id": "javascript-reduce",
+    "language": "javascript",
+    "title": "Somme des carrés",
+    "difficulty": "Intermédiaire",
+    "category": "Tableaux / listes",
+    "statement": "Lire une liste non vide d’entiers entre -100 et 100. Avec reduce, afficher la somme des carrés.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const a=readline().trim().split(/\\s+/).map(Number);console.log(a.reduce((s,x)=>s+x*x,0));\n",
+    "tests": [
+      {
+        "stdin": "1 2 3",
+        "expected": "14"
+      },
+      {
+        "stdin": "-2 0",
+        "expected": "4"
+      },
+      {
+        "stdin": "7",
+        "expected": "49"
+      }
+    ],
+    "explanation": "reduce accumule les carrés avec une valeur initiale de 0."
+  },
+  {
+    "id": "javascript-reverse",
+    "language": "javascript",
+    "title": "Inverser une chaîne",
+    "difficulty": "Débutant",
+    "category": "Chaînes de caractères",
+    "statement": "Lire une ligne ASCII (espaces autorisés) et afficher ses caractères en ordre inverse.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "console.log([...readline()].reverse().join(\"\"));\n",
+    "tests": [
+      {
+        "stdin": "abc",
+        "expected": "cba"
+      },
+      {
+        "stdin": "a b",
+        "expected": "b a"
+      },
+      {
+        "stdin": "x",
+        "expected": "x"
+      }
+    ],
+    "explanation": "Transformer en tableau, inverser puis réunir les caractères."
+  },
+  {
+    "id": "javascript-objects",
+    "language": "javascript",
+    "title": "Total des achats",
+    "difficulty": "Intermédiaire",
+    "category": "Structures de données",
+    "statement": "Lire une ligne JSON représentant un tableau d’objets avec prix et quantite entiers non négatifs. Afficher le total prix × quantite.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const items=JSON.parse(readline());console.log(items.reduce((s,i)=>s+i.prix*i.quantite,0));\n",
+    "tests": [
+      {
+        "stdin": "[{\"prix\":5,\"quantite\":2},{\"prix\":3,\"quantite\":4}]",
+        "expected": "22"
+      },
+      {
+        "stdin": "[]",
+        "expected": "0"
+      },
+      {
+        "stdin": "[{\"prix\":10,\"quantite\":0}]",
+        "expected": "0"
+      }
+    ],
+    "explanation": "JSON.parse reconstruit les objets puis reduce calcule la somme des produits."
+  },
+  {
+    "id": "javascript-anagram",
+    "language": "javascript",
+    "title": "Vérifier deux anagrammes",
+    "difficulty": "Avancé",
+    "category": "Algorithmes",
+    "statement": "Lire deux mots ASCII non vides, un par ligne. Afficher oui s’ils ont les mêmes caractères avec les mêmes fréquences, sans tenir compte de la casse, sinon non.",
+    "starterCode": "// readline() lit une ligne de stdin.\n// Écrivez votre solution ici.\n",
+    "solution": "const canon=s=>[...s.toLowerCase()].sort().join(\"\");console.log(canon(readline())===canon(readline())?\"oui\":\"non\");\n",
+    "tests": [
+      {
+        "stdin": "Chien\nNiche",
+        "expected": "oui"
+      },
+      {
+        "stdin": "aab\nabb",
+        "expected": "non"
+      },
+      {
+        "stdin": "a\naa",
+        "expected": "non"
+      }
+    ],
+    "explanation": "Trier les caractères normalisés produit une représentation identique uniquement pour les anagrammes."
+  }
+]
